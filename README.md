@@ -72,6 +72,11 @@ depth-chart spots and jersey numbers may be off.
   (cards, books, WAiNK landmarks/curiosities/sculptures, meditation spots,
   flamingos, stunts and more) with where to find each. Search, hide done, and a
   "My list" tab for your own goals.
+- **Missables**: every story point of no return in order, with what you lose,
+  what you keep and a do-first checklist; side-quest soft-locks; missable
+  collectibles; a best-ending checklist and key choices. A banner on the
+  checklist always shows the next point of no return, and those missions are
+  flagged in the story list.
 - **Map**: a sketch of Leonida with every named area as a circle showing what's
   left there. Tap an area for its checklist; drag circles to fix positions.
 - **Trophies**: all 55 trophies by tier. Mission and collectible trophies fill
