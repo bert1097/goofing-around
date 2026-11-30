@@ -191,6 +191,23 @@ test('backup, restore, in-page confirm and old-save upgrade', async p => {
 });
 
 // ---------- layouts ----------
+test('desktop: steps above the gun, stage size fixed across steps, Next always on screen', async p => {
+  const h = helpers(p); await h.open(); await h.gun('ar15');
+  const order = await p.evaluate(() => document.querySelector('#strip').getBoundingClientRect().bottom <= document.querySelector('#stage').getBoundingClientRect().top);
+  assert(order, 'steps sit above the gun');
+  const seen = new Set(); let nextOk = true;
+  const n = await p.locator('#strip button').count();
+  for (let i = 0; i < n; i++) {
+    await p.locator('#strip button').nth(i).click();
+    const r = await p.evaluate(() => { const st = document.querySelector('#stage').getBoundingClientRect(); return [Math.round(st.width) + 'x' + Math.round(st.height), document.querySelector('#pkGo').getBoundingClientRect().bottom <= innerHeight]; });
+    seen.add(r[0]); nextOk = nextOk && r[1];
+  }
+  eq(seen.size, 1, 'stage keeps one size on every step');
+  assert(nextOk, 'Next button visible on every step');
+  const widths = await p.$$eval('#strip button', bs => new Set(bs.map(b => Math.round(b.getBoundingClientRect().width))).size);
+  eq(widths, 1, 'step buttons share one width');
+}, { viewport: { width: 1366, height: 768 } });
+
 test('phone layout: no sideways scroll, pinned stage, tabs, tap tips', async p => {
   const h = helpers(p); await h.open();
   eq(await p.evaluate(() => document.documentElement.scrollWidth), 390, 'firearm screen fits');
