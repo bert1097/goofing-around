@@ -99,6 +99,9 @@ product-customizer front end, the way sneaker sites let you build your own shoe.
   prices as CSV (both shown for copying, since artifact pages can't download),
   restore by pasting a backup or choosing a file, or reset to the starter data.
 
+**Footer:** the page ends with the "Powered by Brett AI" footer, copied from
+`bai-project-repository/viewer/shared/powered-by-footer.html`.
+
 **Sharing:** the Share button copies a link that carries the whole build, so opening it loads that
 build. The live demo is at https://parts-bin-demo.pages.dev and `parts-bin/deploy.sh` republishes it.
 Tests live in `parts-bin/tests/` (`node parts-bin/tests/run.js`).
