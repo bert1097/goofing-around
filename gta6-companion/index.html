@@ -137,20 +137,19 @@ const PONR=[
    "Meditate on Lucia's balcony (reported as Chapter 1 only; counts for Positive Mental Attitude)",
    "Drive Cal home in Ring the Bell! for the Rusty Anchor clothing",
    "Don't over-upgrade Jason's Ganado: it's lost after Chapter 1 (as are Ultimate Edition bonus vehicles)",
-   "Make a manual save before Tourist Trap (there's no mission replay)"],collect:true},
+   "Make a manual save before Tourist Trap (there's no mission replay)"],coll:0},
  {mission:"Girl's Trip",ch:2,title:"Vicki's dance at Delight's",lose:["Vicki's strip dance (she quits later)"],after:true,
   todo:["Right after Girl's Trip, watch Vicki dance at Delight's Cabaret"]},
  {mission:'Coffee Break',ch:2,title:'Capri Cops secret mission shotgun',after:true,lose:['Unique CPD Moreland 850 shotgun'],
   todo:['In the Capri Cops secret mission, take the CPD Moreland 850 from the right side of the police car trunk']},
  {mission:'Checking Out',ch:2,title:'Leaving the Starlet Motel (end of Chapter 2)',lose:['Starlet Motel and its pickups','Small Chapter 2 side bits around the motel and Delights'],
-  todo:['Grab the Victor Maravilla, Bryson Powers and Vicki cards at the Starlet Motel','Grab the motel magazines: Children of Wizard Wang and Help Me Help You Help Me',
+  coll:1,todo:[
    'Pay Linda the $900 rent (she holds Lucia\'s necklace as collateral)','Help Wyman with his car in the motel parking lot (easy to walk past)',
    'Play the pool game at Delights after Afternoon Delight (unlocks a small side mission)','Take the free Moreland 850 shotgun from the Room 6 bed as Jason (reported)',
    'Have $15,000 (needed to start Checking Out)','Make a manual save in its own slot']},
  {mission:'Bricked Up',ch:3,title:"Boobie's Bricks cash",during:true,lose:['$3,500 bag in the first room'],todo:['Take the $3,500 bag before leaving the first room']},
- {mission:'The Cartel Heist',ch:3,title:'End of Chapter 3',lose:['Some Chapter 3 pickups (guides disagree on exact timing)'],
+ {mission:'The Cartel Heist',ch:3,coll:2,title:'End of Chapter 3',lose:['Some Chapter 3 pickups (guides disagree on exact timing)'],
   todo:["Solve Boobie's laptop puzzle and claim Vanessa's Growler + garage (safest before this heist)",
-   "Grab the apartment magazines: Passion B.C. (by the bathtub) and Two Pricks in the Bush (TV table)",
    'Race Against Yago is timed: do it before the timer runs out',"Don't quit Gil's practice before the safe opens, or you lose the Kalinga .50",
    'Plant all 3 bombs in Hidden Charges for more vault time','Make a manual save before the heist']},
  {mission:'Ocean Beach',ch:4,title:"Leaving Boobie's apartment",lose:["Boobie's apartment (Chapter 3 safe house)","Laptop puzzle: free Del Rio Boulevard Garage","Vanessa's Growler (Standout vehicle)"],
@@ -194,6 +193,14 @@ const CHOICES=[
  {m:"Attend Eddie Acosta's Party",ch:null,q:'Pay Eddie?',a:"Don't pay: the $20,000 NFT is worthless. Refuse and use the bike ramp to escape the roof."},
 ];
 const ENDING=['$2 million in Family Savings','Max relationship level between Jason and Lucia','Low criminal profiles (spare people where it counts)','In the finale, shoot Mendez','Keep both Jason and Lucia alive','Choose to swim at the end'];
+
+const MISS_LOCS=[
+ {place:"Jason's house, Key Lento",ch:1,before:'Tourist Trap',items:[{c:'Ashes of Glory'},{c:'Lethal by Design'},{c:'Orca A Whole Different Animal'},{c:'Body Copy'},{c:'Off the Hook',area:'Key Lento',note:/shed/}]},
+ {place:'Starlet Motel, Port Gellhorn',ch:2,before:'Checking Out',items:[{c:'Victor Maravilla - Standard'},{c:'Bryson Powers - Standard',extra:'A player reports the laundry room is boarded up after Chapter 2'},{c:'Children of Wizard Wang'},
+   {t:'Help Me Help You Help Me (magazine): table in the reception room'},{t:"Vicki card: check the motel office (disputed: some say you can still get it later)"}]},
+ {place:"Boobie's apartment, Bayside",ch:3,before:'The Cartel Heist',items:[{t:'Passion B.C. (magazine): beside the bathtub'},{t:'Two Pricks in the Bush (magazine): table in front of the TV'}],
+   tip:'Passion B.C. also has a copy on the bar at Tiki Touchdown in Key Lento, so it isn\'t lost for good.'},
+];
 
 // ---------- spoilers ----------
 function firstOpen(){const i=ITEMS.main.findIndex(x=>!isDone(x));return i<0?ITEMS.main.length:i}
@@ -376,22 +383,24 @@ $('#hidedoneT').onchange=renderTroph;
 function refresh(){renderMiss();renderList();renderMap();if(selArea)selectArea(selArea);renderTroph()}
 // ---------- missables ----------
 const mainIdx=n=>ITEMS.main.findIndex(x=>x.name===n);
-const MISS_COLL=()=>ITEMS.collectibles.filter(x=>/missable/i.test(x.note)||(/Chapter 1\./.test(x.note)&&/Jason/.test(x.note)));
+function locItems(L){return L.items.map(i=>{if(i.t)return {name:i.t,k:'missloc|'+L.place+'|'+i.t};
+  const it=ITEMS.collectibles.find(x=>x.name===i.c&&(!i.note||i.note.test(x.note))&&(!i.area||x.area===i.area));return it?{...it,extra:i.extra,_loc:L}:null}).filter(Boolean)}
+const MISS_COLL=()=>MISS_LOCS.flatMap(locItems).filter(x=>x.cat==='collectibles');
 const MC_KEYS=new Set();
 const PONR_BY_MISSION={};PONR.forEach(p=>(PONR_BY_MISSION[p.mission]||=[]).push(p));
 SIDE_PONR.forEach(p=>(PONR_BY_MISSION[p.mission]||=[]).push(p));
 const todoItem=(p,t)=>({name:t,k:'miss|'+p.mission+'|'+t});
-function ponrTodos(p){const a=p.todo.map(t=>todoItem(p,t));if(p.collect)a.push(...MISS_COLL());return a}
+function ponrTodos(p){const a=p.todo.map(t=>todoItem(p,t));if(p.coll!=null)a.push(...locItems(MISS_LOCS[p.coll]));return a}
 function ponrPassed(p){const it=ITEMS.main.find(x=>x.name===p.mission)||ITEMS.optional.find(x=>x.name===p.mission);return it&&isDone(it)}
 function nextPonr(){return PONR.find(p=>!ponrPassed(p))}
 function warnChip(it){
-  if(it.cat==='collectibles'&&MISS_COLL().some(x=>x.k===it.k))return '<span class="warn" data-goto="miss">⚠ Missable: before Tourist Trap</span>';
+  if(it.cat==='collectibles'){const m=MISS_COLL().find(x=>x.k===it.k);if(m)return `<span class="warn" data-goto="miss">⚠ Missable: before ${esc(m._loc.before)}</span>`}
   const ps=(it.cat==='main'||it.cat==='optional')&&PONR_BY_MISSION[it.name];
   if(!ps)return '';
   const left=ps.reduce((n,p)=>n+ponrTodos(p).filter(x=>!isDone(x)).length,0);
   return `<span class="warn" data-goto="miss">⚠ ${ps[0].during?'Missable inside':ps[0].after?'Missable after':'Point of no return'}${left?` · ${left} to do first`:''}</span>`;
 }
-const liItem=it=>`<li class="${isDone(it)?'done':''}"><input type="checkbox" data-k="${esc(it.k)}" ${isDone(it)?'checked':''}><span class="b"><span class="n">${esc(it.name)}</span>${it.area?`<span class="chip" data-area="${esc(it.area)}">${esc(it.area)}</span>`:''}${it.cat==='collectibles'&&it.note?`<span class="note">${esc(it.note)}</span>`:''}</span></li>`;
+const liItem=it=>`<li class="${isDone(it)?'done':''}"><input type="checkbox" data-k="${esc(it.k)}" ${isDone(it)?'checked':''}><span class="b"><span class="n">${esc(it.name)}</span>${it.area?`<span class="chip" data-area="${esc(it.area)}">${esc(it.area)}</span>`:''}${it.cat==='collectibles'&&it.note?`<span class="note">${esc(it.note)}</span>`:''}${it.extra?`<span class="tip">${esc(it.extra)}</span>`:''}</span></li>`;
 function ponrCard(p,cls,hide){
   const todos=ponrTodos(p),d=todos.filter(isDone).length;
   const when=p.during?'During':p.after?'Right after':'Before starting';
@@ -407,7 +416,8 @@ function renderMiss(){
   }else{$('#banner').innerHTML='';$('#missnext').innerHTML='<div class="banner">All story points of no return passed.</div>'}
   const fo=firstOpen();$('#ponr').innerHTML=PONR.map(p=>ponrCard(p,ponrPassed(p)?'past':p===nx?'next':'',p!==nx&&!ponrPassed(p)&&mainIdx(p.mission)>fo)).join('');
   $('#sideponr').innerHTML=SIDE_PONR.map((p,i)=>ponrCard(p,ponrPassed(p)?'past':'',i>0&&!ponrPassed(p))).join('');
-  $('#misscoll').innerHTML=`<div class="card"><h3>Jason's house, Key Lento <span class="chip">Chapter 1 · Before Tourist Trap</span></h3><ul class="items">${MISS_COLL().map(liItem).join('')}</ul></div>`;
+  $('#misscoll').innerHTML=MISS_LOCS.map(L=>{const its=locItems(L),d=its.filter(isDone).length;const past=ponrPassed(PONR.find(p=>p.mission===L.before));
+   return `<div class="card ${past?'past':''}"><h3>${esc(L.place)} <span class="chip">Chapter ${L.ch} · Before ${esc(L.before)}</span><span class="hint">${d}/${its.length} done</span></h3>${sp(!past&&L.ch>curCh(),`<ul class="items">${its.map(liItem).join('')}</ul>${L.tip?`<p class="tip">${esc(L.tip)}</p>`:''}`)}</div>`}).join('')+'<p class="hint">Some titles have extra copies elsewhere in Leonida, so a missed one may not be gone for good. Magazines, books and comics count toward 100%.</p>';
   $('#ending').innerHTML=`<div class="card">${sp(curCh()<5,`<ul class="items">${ENDING.map(t=>liItem({name:t,k:'end|'+t})).join('')}</ul>`)}<p class="hint">Missing a step can mean a worse ending. Save before Meet Abe so you can replay the finale.</p></div>`;
   $('#choices').innerHTML=CHOICES.map(c=>`<div class="choice"><span class="q">${c.star?'★ ':''}${esc(c.q)}</span> <span class="chip">${c.ch?'Ch '+c.ch+' · ':''}${esc(c.m)}</span>${sp(!c.ch||c.ch>curCh()?(c.ch?true:false):false,`<span class="note">${esc(c.a)}</span>`)}</div>`).join('');
 }
