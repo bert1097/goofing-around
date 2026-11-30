@@ -77,6 +77,9 @@ depth-chart spots and jersey numbers may be off.
   collectibles; a best-ending checklist and key choices. A banner on the
   checklist always shows the next point of no return, and those missions are
   flagged in the story list.
+- **Spoiler toggle**: in the header. When hidden, anything past your story
+  progress (later chapters' missions, upcoming points of no return, later
+  choices, hidden trophies, the ending checklist) is blurred until you tap it.
 - **Map**: a sketch of Leonida with every named area as a circle showing what's
   left there. Tap an area for its checklist; drag circles to fix positions.
 - **Trophies**: all 55 trophies by tier. Mission and collectible trophies fill

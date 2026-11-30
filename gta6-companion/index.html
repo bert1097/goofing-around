@@ -10,6 +10,10 @@
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,sans-serif}
 header{position:sticky;top:0;z-index:5;padding:10px 16px;background:linear-gradient(90deg,#3a1630,#14303a);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+body.nospoil .sp:not(.shown){filter:blur(6px);cursor:pointer;user-select:none}
+body.nospoil .sp:not(.shown) *{pointer-events:none}
+#spoilbtn{font-size:13px;padding:4px 10px}
+#spoilbtn.on{border-color:var(--sun);color:var(--sun)}
 h2{font-size:17px;margin:22px 0 6px}
 .card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:12px;margin-bottom:10px}
 .card.past{border-left-color:#7ee06b;opacity:.75}
@@ -75,6 +79,7 @@ footer a{color:var(--dim)}
 <header>
   <h1>Leonida <span>Log</span></h1>
   <div class="tot"><b id="pct">0%</b><div class="bar"><i id="pbar"></i></div><span id="cnt"></span></div>
+  <button id="spoilbtn" title="Blur story details you haven't reached yet"></button>
   <nav><button data-tab="list" class="on">Checklist</button><button data-tab="miss">Missables</button><button data-tab="map">Map</button><button data-tab="troph">Trophies</button></nav>
 </header>
 <main>
@@ -167,6 +172,12 @@ const CHOICES=[
 ];
 const ENDING=['$2 million in Family Savings','Max relationship level between Jason and Lucia','Low criminal profiles (spare people where it counts)','In the finale, shoot Mendez','Keep both Jason and Lucia alive','Choose to swim at the end'];
 
+// ---------- spoilers ----------
+function firstOpen(){const i=ITEMS.main.findIndex(x=>!isDone(x));return i<0?ITEMS.main.length:i}
+function curCh(){const it=ITEMS.main[firstOpen()];return it?+it.group.split(' ')[1]:6}
+const spoilOn=()=>S.spoilers===false;
+const sp=(hide,html)=>hide&&spoilOn()?`<span class="sp" title="Spoiler: tap to reveal">${html}</span>`:html;
+function renderSpoilBtn(){document.body.classList.toggle('nospoil',spoilOn());const b=document.getElementById('spoilbtn');b.textContent=spoilOn()?'🙈 Spoilers hidden':'👁 Spoilers shown';b.classList.toggle('on',spoilOn())}
 const CATS=[
  {id:'main',name:'Story',grp:'Chapter'},
  {id:'optional',name:'Side missions'},
@@ -206,7 +217,7 @@ function renderList(){
     if(!vis.length&&(q||hide))continue;
     const open=q||openGroups.has(g)||groups.length===1;
     h+=`<details class="grp" data-g="${esc(g)}" ${open?'open':''}><summary><span class="t">${esc(g)}</span><span class="c">${s.d}/${s.t}</span><span class="bar"><i style="width:${s.p}%"></i></span></summary><ul class="items">`+
-      vis.map(it=>`<li class="${isDone(it)?'done':''}"><input type="checkbox" data-k="${esc(it.k)}" ${isDone(it)?'checked':''}><span class="b"><span class="n">${esc(it.name)}</span>${it.area?`<span class="chip" data-area="${esc(it.area)}">${esc(it.area)}</span>`:''}${it.cat==='optional'&&it.note?`<span class="chip sf">${esc(it.note)}</span>`:''}${warnChip(it)}${it.note&&it.cat!=='optional'?`<span class="note">${esc(it.note)}</span>`:''}</span>${it.cat==='custom'?`<button class="x" data-rm="${it.i}">✕</button>`:''}</li>`).join('')+`</ul></details>`;
+      vis.map(it=>`<li class="${isDone(it)?'done':''}"><input type="checkbox" data-k="${esc(it.k)}" ${isDone(it)?'checked':''}><span class="b">${sp(it.cat==='main'&&+it.group.split(' ')[1]>curCh(),`<span class="n">${esc(it.name)}</span>`)}${it.area?`<span class="chip" data-area="${esc(it.area)}">${esc(it.area)}</span>`:''}${it.cat==='optional'&&it.note?`<span class="chip sf">${esc(it.note)}</span>`:''}${sp(it.cat==='main'&&+it.group.split(' ')[1]>curCh(),warnChip(it)+(it.note&&it.cat!=='optional'?`<span class="note">${esc(it.note)}</span>`:''))}</span>${it.cat==='custom'?`<button class="x" data-rm="${it.i}">✕</button>`:''}</li>`).join('')+`</ul></details>`;
   }
   if(cat==='custom')h+=`<form class="add" id="addc"><input placeholder="Add your own goal" required><button>Add</button></form>`;
   $('#groups').innerHTML=h||'<p class="hint">Nothing matches.</p>';
@@ -328,7 +339,7 @@ function renderTroph(){
     const ts=DATA.trophies.filter(t=>t.group===tier),st=ts.map(trophyState),d=st.filter(s=>s.earned).length;
     h+=`<details class="grp" open><summary><span class="t"><span class="tier" style="background:${TIERCOL[tier]}">${tier}</span></span><span class="c">${d}/${ts.length}</span><span class="bar"><i style="width:${Math.round(d/ts.length*100)}%"></i></span></summary><ul class="items">`;
     ts.forEach((t,i)=>{const s=st[i];if(hide&&s.earned)return;
-      h+=`<li class="${s.earned?'done':''}"><input type="checkbox" data-t="${esc(t.name)}" ${s.earned?'checked':''} ${s.auto?'disabled title="Earned from your checklist"':''}><span class="b"><span class="n">${esc(t.name)}</span><span class="note">${esc(t.note)}</span>${s.prog?`<span class="prog"><span class="bar"><i style="width:${Math.round(s.prog[0]/s.prog[1]*100)}%"></i></span>${s.prog[0]}/${s.prog[1]} ${s.prog[2]}</span>`:''}${s.g.tip?`<span class="tip">${esc(s.g.tip)}</span>`:''}</span></li>`});
+      h+=`<li class="${s.earned?'done':''}"><input type="checkbox" data-t="${esc(t.name)}" ${s.earned?'checked':''} ${s.auto?'disabled title="Earned from your checklist"':''}><span class="b">${sp(/\(Hidden\)/.test(t.name)&&!s.earned,`<span class="n">${esc(t.name)}</span><span class="note">${esc(t.note)}</span>`)}${s.prog?`<span class="prog"><span class="bar"><i style="width:${Math.round(s.prog[0]/s.prog[1]*100)}%"></i></span>${s.prog[0]}/${s.prog[1]} ${s.prog[2]}</span>`:''}${s.g.tip?`<span class="tip">${esc(s.g.tip)}</span>`:''}</span></li>`});
     h+='</ul></details>';
   }
   $('#trophs').innerHTML=h;
@@ -355,12 +366,12 @@ function warnChip(it){
   return `<span class="warn" data-goto="miss">⚠ ${ps[0].during?'Missable inside':ps[0].after?'Missable after':'Point of no return'}${left?` · ${left} to do first`:''}</span>`;
 }
 const liItem=it=>`<li class="${isDone(it)?'done':''}"><input type="checkbox" data-k="${esc(it.k)}" ${isDone(it)?'checked':''}><span class="b"><span class="n">${esc(it.name)}</span>${it.area?`<span class="chip" data-area="${esc(it.area)}">${esc(it.area)}</span>`:''}${it.cat==='collectibles'&&it.note?`<span class="note">${esc(it.note)}</span>`:''}</span></li>`;
-function ponrCard(p,cls){
+function ponrCard(p,cls,hide){
   const todos=ponrTodos(p),d=todos.filter(isDone).length;
   const when=p.during?'During':p.after?'Right after':'Before starting';
-  return `<div class="card ${cls}"><h3>${esc(p.title)} <span class="chip">${p.ch?'Chapter '+p.ch+' · ':''}${when} ${esc(p.mission)}</span><span class="hint">${d}/${todos.length} done</span></h3>
-  <ul class="lose">${p.lose.map(x=>`<li>Lose: ${esc(x)}</li>`).join('')}</ul>${p.keep?`<ul class="keep">${p.keep.map(x=>`<li>Keep: ${esc(x)}</li>`).join('')}</ul>`:''}
-  <ul class="items">${todos.map(liItem).join('')}</ul></div>`;
+  return `<div class="card ${cls}"><h3>${sp(hide,esc(p.title))} <span class="chip">${p.ch?'Chapter '+p.ch+' · ':''}${when} ${esc(p.mission)}</span><span class="hint">${d}/${todos.length} done</span></h3>
+  ${sp(hide,`<span style="display:block"><ul class="lose">${p.lose.map(x=>`<li>Lose: ${esc(x)}</li>`).join('')}</ul>${p.keep?`<ul class="keep">${p.keep.map(x=>`<li>Keep: ${esc(x)}</li>`).join('')}</ul>`:''}
+  <ul class="items">${todos.map(liItem).join('')}</ul></span>`)}</div>`;
 }
 function renderMiss(){
   const nx=nextPonr();
@@ -368,15 +379,17 @@ function renderMiss(){
     const html=`<div class="banner" data-goto="miss">⚠ Next point of no return: <b>${esc(nx.title)}</b> (${nx.during?'during':nx.after?'right after':'before'} <b>${esc(nx.mission)}</b>)${left?` · ${left} thing${left>1?'s':''} to do first`:' · all clear'}</div>`;
     $('#banner').innerHTML=html;$('#missnext').innerHTML=html.replace('data-goto="miss"','');
   }else{$('#banner').innerHTML='';$('#missnext').innerHTML='<div class="banner">All story points of no return passed.</div>'}
-  $('#ponr').innerHTML=PONR.map(p=>ponrCard(p,ponrPassed(p)?'past':p===nx?'next':'')).join('');
-  $('#sideponr').innerHTML=SIDE_PONR.map(p=>ponrCard(p,ponrPassed(p)?'past':'')).join('');
+  const fo=firstOpen();$('#ponr').innerHTML=PONR.map(p=>ponrCard(p,ponrPassed(p)?'past':p===nx?'next':'',p!==nx&&!ponrPassed(p)&&mainIdx(p.mission)>fo)).join('');
+  $('#sideponr').innerHTML=SIDE_PONR.map((p,i)=>ponrCard(p,ponrPassed(p)?'past':'',i>0&&!ponrPassed(p))).join('');
   $('#misscoll').innerHTML=`<div class="card"><h3>Jason's house, Key Lento <span class="chip">Chapter 1 · Before Tourist Trap</span></h3><ul class="items">${MISS_COLL().map(liItem).join('')}</ul></div>`;
-  $('#ending').innerHTML=`<div class="card"><ul class="items">${ENDING.map(t=>liItem({name:t,k:'end|'+t})).join('')}</ul><p class="hint">Missing a step can mean a worse ending. Save before Meet Abe so you can replay the finale.</p></div>`;
-  $('#choices').innerHTML=CHOICES.map(c=>`<div class="choice"><span class="q">${c.star?'★ ':''}${esc(c.q)}</span> <span class="chip">${c.ch?'Ch '+c.ch+' · ':''}${esc(c.m)}</span><span class="note">${esc(c.a)}</span></div>`).join('');
+  $('#ending').innerHTML=`<div class="card">${sp(curCh()<5,`<ul class="items">${ENDING.map(t=>liItem({name:t,k:'end|'+t})).join('')}</ul>`)}<p class="hint">Missing a step can mean a worse ending. Save before Meet Abe so you can replay the finale.</p></div>`;
+  $('#choices').innerHTML=CHOICES.map(c=>`<div class="choice"><span class="q">${c.star?'★ ':''}${esc(c.q)}</span> <span class="chip">${c.ch?'Ch '+c.ch+' · ':''}${esc(c.m)}</span>${sp(!c.ch||c.ch>curCh()?(c.ch?true:false):false,`<span class="note">${esc(c.a)}</span>`)}</div>`).join('');
 }
+document.addEventListener('click',e=>{const s=e.target.closest('body.nospoil .sp:not(.shown)');if(s){e.preventDefault();e.stopPropagation();s.classList.add('shown');}},true);
+document.getElementById('spoilbtn').onclick=()=>{S.spoilers=spoilOn();save();renderSpoilBtn();refresh()};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)showTab(g.dataset.goto)});
 
-renderMiss();renderList();renderMap();renderTroph();
+renderSpoilBtn();renderMiss();renderList();renderMap();renderTroph();
 </script>
 </body>
 </html>
