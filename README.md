@@ -99,6 +99,10 @@ product-customizer front end, the way sneaker sites let you build your own shoe.
   prices as CSV (both shown for copying, since artifact pages can't download),
   restore by pasting a backup or choosing a file, or reset to the starter data.
 
+**Sharing:** the Share button copies a link that carries the whole build, so opening it loads that
+build. The live demo is at https://parts-bin-demo.pages.dev and `parts-bin/deploy.sh` republishes it.
+Tests live in `parts-bin/tests/` (`node parts-bin/tests/run.js`).
+
 The page also runs as a claude.ai artifact: `python3 parts-bin/build-artifact.py out.html`
 strips the document wrapper the viewer adds itself.
 

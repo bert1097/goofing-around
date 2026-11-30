@@ -363,6 +363,17 @@
   .mtabs, #pList .mname { display: none; }
   .build-main > * { min-width: 0; }
 
+  .examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .example { text-align: left; border: 1.5px solid transparent; background: var(--panel); border-radius: 18px; padding: 10px; box-shadow: var(--shadow); cursor: pointer; display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
+  .example:hover { border-color: var(--accent); }
+  .example .thumb { border-radius: 12px; background: radial-gradient(120% 90% at 50% 35%, var(--stage-a), var(--stage-b)); aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden; }
+  .example .thumb svg { width: 92%; height: auto; filter: drop-shadow(0 0 1.5px var(--gun-edge)); }
+  .ex-body { display: grid; gap: 3px; min-width: 0; }
+  .ex-k { font: 700 11.5px var(--cond); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+  .ex-t { font-weight: 800; font-size: 16px; }
+  .ex-d { font-size: 13px; color: var(--ink-2); }
+  .ex-m { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+
   /* ---------- Catalog ---------- */
   .toolbar { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
   .count-row { display: flex; align-items: center; gap: 10px; margin: 4px 0 10px; font-size: 14px; color: var(--ink-2); flex-wrap: wrap; }
@@ -415,6 +426,9 @@
   @media (max-width: 899px) {
     .buildbar { gap: 10px; padding: 8px 0; }
     .bb-name, .bb-gun .links, #bbPlan, .buildbar .total .sub, .buildbar .total .tip { display: none; }
+    .bb-actions .btn { padding: 5px 9px; }
+    .examples { grid-template-columns: 1fr; }
+    .example { grid-template-columns: 96px 1fr; }
     .bb-gun strong { font-size: 15px; }
     .buildbar .total .amt { font-size: 19px; }
     #bParts .build-main .stage { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 57px + 54px); z-index: 5; box-shadow: 0 6px 14px rgba(0,0,0,.08); }
@@ -514,6 +528,7 @@
           <input type="search" id="pickQ" placeholder="Search firearms" aria-label="Search firearms">
         </div>
       </div>
+      <div id="pickExamples"></div>
       <div id="pickGrid"></div>
     </div>
 
@@ -542,7 +557,7 @@
       <input class="bb-name" type="text" id="bName" placeholder="Name this build" aria-label="Build name">
       <button type="button" class="bb-fit" id="bbFit" aria-label="Go to fit check"></button>
       <div class="total"><div class="amt"><span id="bTotal">$0</span><button type="button" class="tip" aria-label="More info" data-tip="Uses the lowest price you've logged at a store. Without one it uses an estimate, marked with ~ and est.">i</button></div><div class="sub" id="bTotalSub">Pick parts to start</div></div>
-      <div class="bb-actions"><button class="btn small" id="bbPlan" type="button">Plan</button><button class="btn small primary" id="bbSave" type="button">Save</button></div>
+      <div class="bb-actions"><button class="btn small" id="bbPlan" type="button">Plan</button><button class="btn small" id="bbShare" type="button">Share</button><button class="btn small primary" id="bbSave" type="button">Save</button></div>
     </div>
     <div class="build-main">
       <div class="stage" id="stage">
@@ -834,7 +849,7 @@ const SEED_PARTS = [
   P("Trijicon", "RMR Type 2", "Pistol optic", RMR_PISTOLS, 550, "RMR footprint", "Plate-system slides (Glock MOS, M&P, P320, CZ) need the RMR plate for that slide.", { needs: RMR_NEEDS, steps: ST.pistolOptic, msrp: 779 }),
   P("Holosun", "507C X2", "Pistol optic", RMR_PISTOLS, 330, "RMR footprint", "Plate-system slides need the RMR plate for that slide.", { needs: RMR_NEEDS, steps: ST.pistolOptic, msrp: 364.69 }),
   P("Trijicon", "SRO", "Pistol optic", RMR_PISTOLS, 650, "RMR footprint", "Large window; about 1.4\" tall vs the RMR's 1\".", { needs: RMR_NEEDS, steps: ST.pistolOptic, msrp: 822 }),
-  P("Holosun", "507K X2", "Pistol optic", K_PISTOLS, 300, "Holosun K footprint", "K = RMSc screw spacing without the rear recoil-lug holes. Bolts straight onto P365-family cuts; four-lug RMSc cuts need a plate.", { needs: [N("optic", ["K", "RMSc-K"], { why: "K-footprint optics don't fit a four-lug RMSc cut without an adapter plate or modified recoil posts." })], steps: ST.pistolOptic, msrp: 348.22 }),
+  P("Holosun", "507K X2", "Pistol optic", K_PISTOLS, 300, "Holosun K footprint", "K = RMSc screw spacing without the rear recoil-lug holes. Bolts straight onto P365-family cuts; four-lug RMSc cuts need a plate.", { needs: [N("optic", ["K", "RMSc-K"], { why: "K-footprint optics bolt onto P365-style RMSc cuts. A four-lug RMSc cut needs an adapter plate, and a slide with no cut needs milling." })], steps: ST.pistolOptic, msrp: 348.22 }),
   P("Holosun", "EPS Carry", "Pistol optic", K_PISTOLS, 360, "Holosun K footprint", "Enclosed emitter. Ships with an RMSc-to-K plate.", { needs: [N("optic", ["K", "RMSc-K", "RMSc"])], steps: [S(2, 5, "On a four-lug RMSc cut, fit the RMSc-to-K plate that comes with the optic first.", ["Torx / hex drivers"], N("optic", "RMSc")), ...ST.pistolOptic], msrp: 388.22 }),
   P("Shield Sights", "RMSc", "Pistol optic", K_PISTOLS, 330, "RMSc footprint", "", { needs: [N("optic", ["RMSc", "RMSc-K"])], steps: ST.pistolOptic, msrp: 429.99 }),
 
@@ -844,7 +859,7 @@ const SEED_PARTS = [
   P("EGW", "CZ P-10 C optic plate (RMR)", "Adapter plate", ["cz-p10c"], null, "CZ Optics Ready → RMR", "EGW also makes 407K/507K and 509T plates for this slide.", { needs: [N("optic", "cz-or")], gives: { optic: "RMR" }, occ: ["optic plate"], steps: ST.plate, since: 3 }),
   P("C&H Precision", "Hellcat OSP to 407K/507K plate", "Adapter plate", ["spr-hellcat"], 51.49, "Four-lug RMSc → K", "", { needs: [N("optic", "RMSc")], gives: { optic: "K" }, occ: ["optic plate"], steps: ST.plate, since: 3, msrp: 51.49 }),
   P("Slide milling shop", "RMR optic cut", "Service", [...G_FULL, "sig-p320", "sw-mp2", "cz-p10c"], 175, "No cut → RMR", "Price varies by shop.", { needs: [N("optic", "none", { why: "This slide already has an optic cut." })], gives: { optic: "RMR" }, occ: ["optic cut"], steps: ST.mill, since: 2 }),
-  P("Slide milling shop", "RMSc optic cut", "Service", K_PISTOLS, 150, "No cut → RMSc", "Price varies by shop.", { needs: [N("optic", "none", { why: "This slide already has an optic cut." })], gives: { optic: "RMSc" }, occ: ["optic cut"], steps: ST.mill, since: 2 }),
+  P("Slide milling shop", "RMSc optic cut", "Service", K_PISTOLS, 150, "No cut → RMSc", "Price varies by shop.", { needs: [N("optic", "none", { why: "This slide already has an optic cut." })], gives: { optic: "RMSc-K" }, occ: ["optic cut"], steps: ST.mill, since: 2 }),
 
   P("Aimpoint", "Micro T-2", "Rifle optic", ["ar15"], 900, "Micro footprint", "This is the no-mount version. Aimpoint also sells it with a low mount, or AR15-ready with an LRP mount and spacer.", { needs: [N("top_rail", "picatinny"), N("scope_mount", "micro", { why: "The Micro T-2 needs a Micro mount to sit at AR height." })], steps: ST.rifleOptic }),
   P("EOTech", "EXPS3", "Rifle optic", ["ar15"], 750, "Picatinny", "Holographic; built-in mount.", { needs: [N("top_rail", "picatinny")], steps: ST.rifleOptic }),
@@ -2941,7 +2956,7 @@ function artFor(plat, iface) {
 /* ================= State ================= */
 const STORE_KEY = "partsbin.v1";
 const BANNER_KEY = "partsbin.banner";
-const DATA_VERSION = 3;
+const DATA_VERSION = 4;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -3491,6 +3506,7 @@ function renderPick() {
     return ps.length ? `<h2 class="sec">${t}s</h2><div class="pick-grid">${ps.map(card).join("")}</div>` : "";
   }).join("");
   $("#pickGrid").innerHTML = groups || `<div class="empty-slot">No firearms match. Add one on the Firearms tab.</div>`;
+  if (!q && !pState.type) renderExamples(); else $("#pickExamples").innerHTML = "";
   $$("#pickGrid [data-gun]").forEach(b => b.onclick = () => chooseGun(b.dataset.gun));
 }
 async function chooseGun(id) {
@@ -3767,6 +3783,7 @@ function saveBuild(asNew) {
 }
 $("#bSave").addEventListener("click", () => saveBuild(false));
 $("#bbSave").addEventListener("click", () => saveBuild(false));
+$("#bbShare").addEventListener("click", () => shareBuild(build));
 $("#bNameM").addEventListener("input", e => { build.name = e.target.value; $("#stageName").textContent = build.name || platformById(build.platform)?.name || ""; persistDraft(); });
 const isPhone = () => matchMedia("(max-width: 899px)").matches;
 // On phones the parts list, fit check and plan are tabs; on desktop they sit side by side.
@@ -4146,10 +4163,11 @@ function renderBuilds() {
       <div style="font-size:22px;font-weight:800">${est ? "~" : ""}${money(total)}</div>
       <div>${bad ? `<span class="fit no">✕ ${bad} won't work</span>` : fix ? `<span class="fit fix">＋ ${fix} need parts</span>` : `<span class="fit ok">✓ Fits together</span>`} <span class="lvl l${ev.plan.lvl}">${esc(LEVELS[ev.plan.lvl])}</span></div>
       <div class="faint" style="font-size:13px">${ev.items.length ? ev.items.map(x => esc(pname(x.part))).join(" · ") : "Factory parts only"}</div>
-      <div class="row"><button class="btn small primary" data-open="${esc(b.id)}">Open</button><button class="btn small" data-dup="${esc(b.id)}">Duplicate</button><button class="btn small danger" data-del="${esc(b.id)}">Delete</button></div>
+      <div class="row"><button class="btn small primary" data-open="${esc(b.id)}">Open</button><button class="btn small" data-share="${esc(b.id)}">Share</button><button class="btn small" data-dup="${esc(b.id)}">Duplicate</button><button class="btn small danger" data-del="${esc(b.id)}">Delete</button></div>
     </div>`;
   }).join("")}</div>`;
   $$("#buildList [data-open]").forEach(x => x.onclick = () => { build = fixBuild(clone(db.builds.find(b => b.id === x.dataset.open))); slotIdx = 0; bStage = "parts"; persistDraft(); setView("build"); });
+  $$("#buildList [data-share]").forEach(x => x.onclick = () => shareBuild(fixBuild(clone(db.builds.find(b => b.id === x.dataset.share)))));
   $$("#buildList [data-dup]").forEach(x => x.onclick = () => { const b = clone(db.builds.find(b => b.id === x.dataset.dup)); b.id = uid(); b.name += " (copy)"; b.saved = today(); b.done = {}; db.builds.unshift(b); save(); renderBuilds(); });
   $$("#buildList [data-del]").forEach(x => x.onclick = async () => { const b = db.builds.find(b => b.id === x.dataset.del); if (!(await ask(`Delete “${b.name}”?`, "Delete", true))) return; db.builds = db.builds.filter(y => y.id !== b.id); if (build.id === b.id) build.id = null; save(); renderBuilds(); });
 }
@@ -4218,6 +4236,73 @@ function showText({ title, hint, text = "", go, onImport }) {
   if (!onImport) { ta.focus(); ta.select(); }
 }
 
+/* ================= Share links & example builds =================
+   A build travels in the link itself (#build=...), so a shared link needs no account or server. */
+function encodeBuild(b) {
+  const o = { v: 1, p: b.platform, c: b.config, k: b.picks, x: b.extras, f: [b.finish.a, b.finish.b], ...(b.name ? { n: b.name } : {}) };
+  return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decodeBuild(code) {
+  try {
+    const o = JSON.parse(decodeURIComponent(escape(atob(code.replace(/-/g, "+").replace(/_/g, "/")))));
+    const plat = platformById(o.p); if (!plat) return null;
+    const slots = slotsFor(plat);
+    const picks = {};
+    Object.entries(o.k || {}).forEach(([slot, id]) => { const pt = partById(id); if (pt && pt.fits.includes(plat.id) && slots.some(x => x.id === slot)) picks[slot] = id; });
+    const extras = (Array.isArray(o.x) ? o.x : []).filter(id => partById(id)?.fits.includes(plat.id));
+    const config = {}; (plat.options || []).forEach(opt => { const i = o.c?.[opt.id]; if (Number.isInteger(i) && i >= 0 && i < opt.choices.length) config[opt.id] = i; });
+    const hex = c => /^#[0-9a-f]{6}$/i.test(c || "") ? c : FINISHES[0][1];
+    return fixBuild({ id: null, name: String(o.n || "").slice(0, 80), platform: plat.id, picks, extras, config, finish: { a: hex(o.f?.[0]), b: hex(o.f?.[1]) }, done: {} });
+  } catch (e) { return null; }
+}
+function shareLink(b) { return location.href.split("#")[0] + "#build=" + encodeBuild(b); }
+async function shareBuild(b) {
+  const link = shareLink(b);
+  try { await navigator.clipboard.writeText(link); toast("Link copied. Anyone with it can open this build."); }
+  catch (e) { showText({ title: "Share this build", hint: "Copy this link and send it. Opening it loads the build.", text: link, go: "Copy" }); }
+}
+function openSharedFromLink() {
+  const m = location.hash.match(/^#build=([A-Za-z0-9_-]+)$/);
+  if (!m) return false;
+  const b = decodeBuild(m[1]);
+  try { history.replaceState(null, "", location.href.split("#")[0]); } catch (e) {}
+  if (!b) { toast("That build link couldn't be opened."); return false; }
+  build = b; slotIdx = 0; bStage = "parts"; persistDraft();
+  toast("Opened a shared build. Save it to keep your own copy.");
+  return true;
+}
+
+const EXAMPLES = [
+  { title: "Glock 19 carry setup", blurb: "Red dot on the MOS plate, co-witness sights, compact light, IWB holster.",
+    build: { platform: "glock-19", config: { gen: 2, slide: 1 }, picks: { optic: "holosun-507c-x2", sights: "trijicon-suppressor-night-sights-glock", light: "streamlight-tlr-7a", magazine: "magpul-pmag-17-gl9", holster: "vedder-lighttuck-iwb" }, extras: ["c-h-precision-glock-mos-rmr-plate-gl-rsh"] } },
+  { title: "AR-15 home defense", blurb: "Holographic sight, weapon light on an M-LOK rail, adjustable stock.",
+    build: { platform: "ar15", config: { upper: 0, handguard: 2, barrel: 0, thread: 0, pins: 0, tube: 0 }, picks: { optic: "eotech-exps3", light: "surefire-x300u-a", stock: "b5-systems-bravo-stock", grip: "magpul-moe-k2-grip", charging: "radian-weapons-raptor-ambidextrous-charging-handle", magazine: "magpul-pmag-30-ar-m4-gen-m3" }, extras: ["magpul-m-lok-aluminum-rail-section-5-slot"] } },
+  { title: "P365XL everyday carry", blurb: "Small red dot that bolts straight on, subcompact light, IWB holster.",
+    build: { platform: "sig-p365xl", config: {}, picks: { optic: "holosun-507k-x2", light: "streamlight-tlr-7-sub", holster: "vedder-lighttuck-iwb" }, extras: [] } },
+];
+function exampleBuild(e) { return fixBuild({ ...clone(e.build), id: null, name: e.title, finish: { a: FINISHES[0][1], b: FINISHES[0][1] }, done: {} }); }
+function renderExamples() {
+  const box = $("#pickExamples");
+  const cards = EXAMPLES.map((e, i) => {
+    const plat = platformById(e.build.platform); if (!plat) return "";
+    const b = exampleBuild(e), ev = evaluate(b);
+    let total = 0, est = false; ev.items.forEach(x => { const pr = priceOf(x.part); if (pr) { total += pr.amount; est = est || pr.est; } });
+    const bad = ev.issues.some(x => x.type === "no" || x.type === "conflict"), fix = ev.issues.some(x => x.type === "fix");
+    return `<button type="button" class="example" data-ex="${i}">
+      <div class="thumb">${Object.keys(b.picks).reduce((h, slot) => h.split(`class="acc slot" data-slot="${slot}"`).join(`class="acc slot on" data-slot="${slot}"`), gunSvg(plat, b, ev.final, "", true))}</div>
+      <div class="ex-body"><div class="ex-k">Example · ${esc(plat.name)}</div><div class="ex-t">${esc(e.title)}</div><div class="ex-d">${esc(e.blurb)}</div>
+      <div class="ex-m"><span class="price">${est ? "~" : ""}${money(total)}</span><span>${ev.items.length} parts</span>${bad ? `<span class="fit no">✕ Needs work</span>` : fix ? `<span class="fit fix">＋ Needs parts</span>` : `<span class="fit ok">✓ All fits</span>`}</div></div>
+    </button>`;
+  }).join("");
+  box.innerHTML = cards ? `<h2 class="sec" style="margin-top:4px">Or start from an example</h2><div class="examples">${cards}</div><h2 class="sec">All firearms</h2>` : "";
+  $$("#pickExamples [data-ex]").forEach(x => x.onclick = () => openExample(+x.dataset.ex));
+}
+async function openExample(i) {
+  const hasPicks = Object.keys(build.picks).length || build.extras.length;
+  if (hasPicks && !(await ask("Open this example? Your current picks will be replaced. Save the build first if you want to keep it.", "Open example"))) return;
+  build = exampleBuild(EXAMPLES[i]); slotIdx = 0; persistDraft(); goStage("parts");
+}
+
 /* ================= Light / dark ================= */
 const THEME_KEY = "partsbin.theme";
 const MOON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
@@ -4274,6 +4359,8 @@ document.addEventListener("click", e => { const m = $("#dataMenu"); if (m.open &
 try { if (localStorage.getItem(BANNER_KEY) !== "hide") $("#banner").hidden = false; } catch (e) { $("#banner").hidden = false; }
 $("#bannerClose").addEventListener("click", () => { $("#banner").hidden = true; try { localStorage.setItem(BANNER_KEY, "hide"); } catch (e) {} });
 
+if (openSharedFromLink()) view = "build";
+addEventListener("hashchange", () => { if (openSharedFromLink()) setView("build"); });
 renderView();
 </script>
 </body>
