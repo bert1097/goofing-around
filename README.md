@@ -2,6 +2,9 @@
 
 > Personal side project for goofing around. It is **not** part of Brett AI and
 > should not be picked up by any Brett AI tooling, scanners, or indexes.
+>
+> Projects start here as folders. When one grows up, `python3 tools/graduate.py <folder>`
+> moves it to its own repo with its history (dry run by default; see CLAUDE.md).
 
 A tiny falling-sand toy in a single HTML file. Open `index.html` in a browser.
 
