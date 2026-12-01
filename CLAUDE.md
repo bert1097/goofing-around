@@ -23,4 +23,6 @@ How:
 3. It opens a PR here that swaps the folder for a pointer in README.md. Brett merges it.
 4. Open a session on the new repo and check deploy and tests from the root.
 
+Every graduated page gets the "Powered by Brett AI" footer (`tools/bai-footer.html`: divider, badge, contact line; follows the page's light/dark look). Use `--no-footer` only if Brett says so.
+
 If a project turns into Brett AI work, it does not get its own repo this way. Ask Brett where it goes.

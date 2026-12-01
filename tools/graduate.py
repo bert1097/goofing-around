@@ -12,6 +12,8 @@ What it does:
   2. In the new repo: the project's section of this README becomes README.md, CLAUDE.md is
      copied over, and doc paths like `parts-bin/tests/run.js` become `tests/run.js`.
      A "Graduated from" note records where it came from and the last commit here.
+     Every page (*.html outside tests/ and research/) gets the "Powered by Brett AI" footer from
+     tools/bai-footer.html, unless it already has one. Skip with --no-footer.
   3. With --go: creates the GitHub repo (private unless --public) and pushes it as main.
   4. With --go: opens a PR here that removes the folder and leaves a pointer in README.md.
      Nothing is deleted until you merge that PR, and git history keeps the old copy either way.
@@ -65,11 +67,30 @@ def rewrite_paths(root: pathlib.Path, folder: str):
     return changed, leftovers
 
 
+FOOTER_SKIP = {"tests", "research", "node_modules", ".git"}
+
+
+def add_footer(root: pathlib.Path, footer: str):
+    added = []
+    for p in sorted(root.rglob("*.html")):
+        if FOOTER_SKIP & set(p.relative_to(root).parts):
+            continue
+        s = p.read_text(errors="ignore")
+        if "bai-footer" in s:
+            continue
+        i = s.lower().rfind("</body>")
+        s = s[:i] + footer + s[i:] if i >= 0 else s.rstrip() + "\n" + footer
+        p.write_text(s)
+        added.append(str(p.relative_to(root)))
+    return added
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("folder")
     ap.add_argument("--name", help="new repo name (default: the folder name)")
     ap.add_argument("--public", action="store_true", help="make the new repo public (default private)")
+    ap.add_argument("--no-footer", action="store_true", help="don't add the Powered by Brett AI footer")
     ap.add_argument("--go", action="store_true", help="actually create the repo and open the PR")
     a = ap.parse_args()
 
@@ -119,13 +140,19 @@ def main():
         cl = re.sub(r"(?ms)^## Graduating a project.*?(?=^## |\Z)", "", cl).rstrip() + "\n"
         (work / "CLAUDE.md").write_text(cl)
     changed, leftovers = rewrite_paths(work, folder)
+    footer_src = repo / "tools" / "bai-footer.html"
+    footed = [] if a.no_footer else add_footer(work, footer_src.read_text()) if footer_src.exists() else None
     run(["git", "add", "-A"], cwd=work)
     run(["git", "commit", "-q", "-m", f"Graduate from goofing-around/{folder}\n\n"
-         f"README section, CLAUDE.md and paths moved over. Last commit in goofing-around: {last}."], cwd=work)
+         f"README section, CLAUDE.md and paths moved over; Powered by Brett AI footer added. Last commit in goofing-around: {last}."], cwd=work)
 
     print(f"→ New repo built at {work}  ({n_commits} commits + 1 graduation commit)")
     print(f"  README.md: {'section moved' if sec else 'stub (no README section found)'}; paths fixed in: "
           f"{', '.join(changed) or 'none'}")
+    if footed is None:
+        print("  ! tools/bai-footer.html is missing, so no footer was added")
+    elif not a.no_footer:
+        print(f"  Footer added to: {', '.join(footed) or 'none (every page already had one)'}")
     if leftovers:
         print(f"  ! Still mentions '{folder}/' (check these by hand after graduating):\n    " +
               leftovers.replace("\n", "\n    "))
