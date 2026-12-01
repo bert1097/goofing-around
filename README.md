@@ -63,6 +63,33 @@ depth-chart spots and jersey numbers may be off.
 
 ---
 
+# Leonida Log
+
+`gta6-companion/index.html` is a single-file GTA VI completion companion.
+
+- **Checklist**: all 94 story missions by chapter, 30 side missions (Strangers &
+  Freaks ones tagged), 26 robbery opportunities by gang, and 238 collectibles
+  (cards, books, WAiNK landmarks/curiosities/sculptures, meditation spots,
+  flamingos, stunts and more) with where to find each. Search, hide done, and a
+  "My list" tab for your own goals.
+- **Missables**: every story point of no return in order, with what you lose,
+  what you keep and a do-first checklist; side-quest soft-locks; missable
+  collectibles; a best-ending checklist and key choices. A banner on the
+  checklist always shows the next point of no return, and those missions are
+  flagged in the story list.
+- **Spoiler toggle**: in the header. When hidden, anything past your story
+  progress (later chapters' missions, upcoming points of no return, later
+  choices, hidden trophies, the ending checklist) is blurred until you tap it.
+- **Map**: a sketch of Leonida with every named area as a circle showing what's
+  left there. Tap an area for its checklist; drag circles to fix positions.
+- **Trophies**: all 55 trophies by tier. Mission and collectible trophies fill
+  from your checklist, with tips.
+
+Lists come from Game8's GTA 6 wiki (Nov 2026, still a work in progress there).
+Area positions are approximate. Progress saves to your claude.ai account.
+
+---
+
 # Parts Bin
 
 `parts-bin/index.html` is a single-file aftermarket firearm parts catalog with a
