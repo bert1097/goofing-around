@@ -83,7 +83,7 @@ def main():
         sys.exit("✗ Uncommitted changes here. Commit or stash them first.")
     if a.go:
         run(["gh", "auth", "status"])
-        if subprocess.run(["gh", "repo", "view", f"{OWNER}/{name}"], capture_output=True).returncode == 0:
+        if subprocess.run(["gh", "api", f"repos/{OWNER}/{name}"], capture_output=True).returncode == 0:
             sys.exit(f"✗ {OWNER}/{name} already exists. Pick another --name.")
 
     base = run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=repo)
@@ -134,10 +134,12 @@ def main():
         print("\nDry run only. Nothing on GitHub or in goofing-around changed. Add --go to do it for real.")
         return
 
-    vis = "--public" if a.public else "--private"
-    print(f"→ Creating {OWNER}/{name} ({vis[2:]}) and pushing")
-    run(["gh", "repo", "create", f"{OWNER}/{name}", vis, "--source", str(work), "--push",
-         "--description", f"{title}. Graduated from goofing-around."], capture=False)
+    print(f"→ Creating {OWNER}/{name} ({'public' if a.public else 'private'}) and pushing")
+    # REST calls only: they work on a PC and inside Claude Code sessions (which block GraphQL)
+    run(["gh", "api", "user/repos", "-f", f"name={name}", "-F", f"private={str(not a.public).lower()}",
+         "-f", f"description={title}. Graduated from goofing-around."])
+    run(["git", "remote", "add", "origin", f"https://github.com/{OWNER}/{name}.git"], cwd=work)
+    run(["git", "push", "-q", "-u", "origin", "main"], cwd=work)
 
     branch = f"graduate/{folder}"
     run(["git", "switch", "-q", "-c", branch], cwd=repo)
@@ -152,10 +154,11 @@ def main():
     run(["git", "add", "-A"], cwd=repo)
     run(["git", "commit", "-q", "-m", f"Graduate {folder} to {OWNER}/{name}"], cwd=repo)
     run(["git", "push", "-q", "-u", "origin", branch], cwd=repo)
-    url = run(["gh", "pr", "create", "--base", base, "--head", branch, "--title", f"Graduate {title} to its own repo",
-               "--body", f"{title} now lives at https://github.com/{OWNER}/{name} with its history.\n\n"
-                         f"This PR removes `{folder}/` here and leaves a pointer in README.md. "
-                         f"Merge it once the new repo looks right."], cwd=repo)
+    url = run(["gh", "api", f"repos/{OWNER}/goofing-around/pulls", "--jq", ".html_url",
+               "-f", f"title=Graduate {title} to its own repo", "-f", f"head={branch}", "-f", f"base={base}",
+               "-f", f"body={title} now lives at https://github.com/{OWNER}/{name} with its history.\n\n"
+                     f"This PR removes `{folder}/` here and leaves a pointer in README.md. "
+                     f"Merge it once the new repo looks right."], cwd=repo)
     run(["git", "switch", "-q", base], cwd=repo)
     print(f"\n✓ Done. New repo: https://github.com/{OWNER}/{name}\n  Cleanup PR here: {url}")
     print("  Next: open a Claude Code session on the new repo, check deploy scripts and tests run from the root.")
