@@ -92,11 +92,15 @@
   <h2>Did it work?</h2>
   <div class="wrap"><table id="m-out"></table></div>
   <p class="note">Offense EPA per play in those games minus what both teams' season strength predicts. Negative means the offense did worse than expected, which is good for the defense.</p>
+  <p class="note" id="m-pay"></p>
   <h2>WR1 target share</h2>
   <div class="wrap"><table id="m-wr1"></table></div>
   <h2>League-wide pattern</h2>
   <div class="wrap"><table id="m-league"></table></div>
   <p class="note">Average shift across all 256 defense-seasons, 2018 to 2025. This is the check that the method can see adaptation at all.</p>
+  <h2>Do the league's moves pay off?</h2>
+  <div class="wrap"><table id="m-moves"></table></div>
+  <p class="note">The 11 moves the league clearly makes (exploration seasons, 2.5 standard errors or more, pressure excluded). Payoff is how much better the move works against the offenses the league uses it on than against other offenses, in offense EPA per play, after down, distance, field zone, score, offense personnel and both teams' strength. Positive means the move is the right one for the defense. Intervals resample whole games 1,000 times. H6 on the Hypotheses tab.</p>
 </section>
 
 <section id="hyp"><div id="hyp-body"></div></section>
@@ -121,16 +125,20 @@
     <li>On the Explore tab, win probability is rounded to the nearest percent, so counts can differ by about 1% from the pipeline's exact filter.</li>
     <li>Opponent-adjusted EPA comes from a ridge regression per season with a term for each offense, each defense and home field.</li>
     <li>Eras: exploration 2018 to 2021, holdout 2022, replication 2023 to 2025 on the new data source.</li>
+    <li>Whether adapting works (H6 to H8, added 2026-12-06). The league's moves are the behavior by offense-type pairs whose league shift is 2.5 standard errors or more from zero in exploration seasons. H6 fits offense EPA on each play with the behavior, the offense type and their interaction, plus situation, personnel, both teams' strength and season terms; the interaction is the payoff. H7 scores each game by how far the defense moved in the league's direction in the first half, against its own other games that season, and compares that with the offense's EPA over expectation in the second half, so a play's own result can't feed into its plan. H7 uses games with at least 8 neutral plays in each half. H8 shrinks each defense-season's H7 slope toward the league's, for defense-seasons with at least 6 such games.</li>
   </ol>
   <h2>Changes from the pre-registered plan</h2>
   <ul>
     <li>Pressure was dropped from the adaptiveness score and from H5. It was first counted as a defensive choice, but pressure lowers offense EPA on its own, which made H5 look significant. Without it, H5's effect disappears.</li>
     <li>H4 compares coverage with the defense's own season norm, not the league's, so man-heavy teams don't qualify for every game.</li>
+    <li>H7's average alignment was added as a check after the H6 to H8 results came in. It shows the alignment score picks up real moves; it isn't part of any yes or no.</li>
   </ul>
   <h2>Known limits</h2>
   <ul>
     <li>About 17 games a season means each team sees an offense type only 4 to 7 times. A typical defense-season shift has a standard error of about 6 points, while real league-wide shifts are 1 to 4 points. Single team-seasons can't show most real adaptation. Pooling seasons under the same coordinator is the next step.</li>
     <li>Offense types use the full season, including the game being measured.</li>
+    <li>H6 compares plays where a defense made a move with plays where it didn't. If defenses save a move for the situations where it works best, that comparison overstates it; if they use it more widely against an offense type, the extra uses may be weaker ones. Neither is controlled beyond pre-snap situation and personnel.</li>
+    <li>The outcome for H6 to H8 is offense EPA per play overall, not the targeted result (rushing EPA for a stacked box, the WR1's production for two-high).</li>
     <li>Coordinators aren't in the data yet, only head coaches.</li>
     <li>Double teams aren't in free data.</li>
     <li>This is observational. Defenses choose when to shift, so results are associations, not causes.</li>
@@ -318,16 +326,28 @@ function runModel() {
   $('m-wr1').innerHTML = w ? `<tr><th>Games vs WR1-dependent teams</th><th>WR1 target share vs his norm</th><th>95% interval</th></tr>
     <tr><td>${w.games}</td><td class="${cls(-w.hi, -w.lo)}">${fmtPts(w.share_gap)}</td><td class="dim">${fmtPts(w.lo)} to ${fmtPts(w.hi)}</td></tr>
     <tr><td colspan="3" class="dim" style="white-space:normal;text-align:left">${w.opponents.replace(/</g, '&lt;')}</td></tr>` : '<tr><td>No WR1-dependent opponents this season.</td></tr>';
+  const dp = D.defense_payoff.find(r => r.defense === def && r.season === season);
+  $('m-pay').textContent = dp
+    ? `Does ${def}'s adapting pay off in ${season}? In ${dp.games} games, each 1 unit of first-half alignment with the league's moves went with ${(dp.slope >= 0 ? '+' : '') + dp.slope.toFixed(3)} offense EPA per play in the second half (standard error ${dp.se.toFixed(3)}; negative is good for the defense). Defenses don't differ by more than this noise, so the shrunk estimate is the league's ${(dp.shrunk >= 0 ? '+' : '') + dp.shrunk.toFixed(3)} for every team (H8).`
+    : `${def} ${season}: under 6 games with enough plays in both halves to measure whether its adapting paid off.`;
   $('m-league').innerHTML = `<tr><th>Behavior</th>${Object.values(TYPE_NAMES).map(t => `<th>${t}</th>`).join('')}</tr>` +
     BEH.map(([b, bl]) => `<tr><td>${bl}</td>${Object.keys(TYPE_NAMES).map(t => {
       const r = D.league.find(x => x.behavior === b && x.offense_type === t);
       return `<td class="${cls(r.lo, r.hi)}" title="95% interval ${fmtPts(r.lo)} to ${fmtPts(r.hi)}">${fmtPts(r.mean)}</td>`; }).join('')}</tr>`).join('');
 }
+{
+  const ERAS = [['exploration', '2018–21'], ['holdout', '2022'], ['replication', '2023–25']];
+  const moves = D.payoff.filter(r => r.era === 'exploration');
+  $('m-moves').innerHTML = `<tr><th>Move</th>${ERAS.map(([, l]) => `<th>Payoff ${l}</th><th>95% interval</th>`).join('')}</tr>` +
+    moves.map(m => `<tr><td>${m.direction > 0 ? 'More' : 'Less'} ${BEH.find(([b]) => b === m.behavior)[1].toLowerCase()} vs ${TYPE_NAMES[m.offense_type].toLowerCase().replace('qb', 'QB').replace('wr1', 'WR1').replace('te-', 'TE-')}</td>` +
+      ERAS.map(([e]) => { const r = D.payoff.find(x => x.era === e && x.behavior === m.behavior && x.offense_type === m.offense_type);
+        return `<td class="${cls(r.lo, r.hi)}">${(r.payoff >= 0 ? '+' : '') + r.payoff.toFixed(3)}</td><td class="dim">${r.lo.toFixed(3)} to ${r.hi.toFixed(3)}</td>`; }).join('') + '</tr>').join('');
+}
 $('m-def').oninput = runModel; $('m-season').oninput = runModel;
 
 // ---- hypotheses ----
 function runHyp() {
-  const H = D.hypotheses, pct = v => (v * 100).toFixed(1) + '%';
+  const H = D.hypotheses, pct = v => (v * 100).toFixed(1) + '%', sgn = v => (v >= 0 ? '+' : '') + v.toFixed(3);
   const e = H.H1.exploration, ho = H.H1.holdout, re = H.H1.replication;
   const items = [
     ['H1. Individual defenses adapt more than chance would produce', 'Not supported at the team-season level',
@@ -340,8 +360,14 @@ function runHyp() {
      `In ${H.H4.heavy_coverage_games} games where the defense played man or two-high at least 10 points above its own norm against a WR1-dependent offense, the WR1's target share moved ${fmtPts(H.H4.heavy_share_gap)} points (${fmtPts(H.H4.heavy_lo)} to ${fmtPts(H.H4.heavy_hi)}). In the other ${H.H4.other_games} games: ${fmtPts(H.H4.other_share_gap)}.`],
     ['H5. Adapting works', 'Not supported',
      `Each 1 standard deviation of game-level change in a defense's behavior goes with ${H.H5.all.slope} EPA per play for the offense (95% interval ${H.H5.all.lo} to ${H.H5.all.hi}, ${H.H5.all.games.toLocaleString()} games). An early version that counted pressure as a choice found a significant effect, which came from pressure itself lowering EPA.`],
+    ['H6. The moves defenses make are the right ones', 'Not supported',
+     `Averaged over the league's 11 clear moves, the payoff is ${sgn(H.H6.exploration.avg_payoff)} EPA per play in exploration seasons (95% interval ${H.H6.exploration.lo} to ${H.H6.exploration.hi}), ${sgn(H.H6.holdout.avg_payoff)} in the holdout and ${sgn(H.H6.replication.avg_payoff)} in replication. Positive would mean the moves work better against the offenses they're used on. ${H.H6.exploration.moves_positive} of 11 moves are positive in exploration seasons, and none survives the false discovery correction in any era. The clearest single result runs the wrong way: an eighth man in the box helps less against run-heavy offenses than against others (Model results, last table).`],
+    ['H7. Games where a defense adapts go better', 'Not supported',
+     `Each 1 unit of first-half alignment with the league's moves goes with ${sgn(H.H7.all.slope)} offense EPA per play over expectation in the second half (95% interval ${H.H7.all.lo} to ${H.H7.all.hi}, ${H.H7.all.games.toLocaleString()} games). The bar was a negative slope. Defenses do make these moves (average alignment ${sgn(H.H7.mean_alignment.first_half)}, about 8 standard errors above zero), so the test can see adapting; adapting just doesn't go with better results. In-game reactions could hide a small benefit, since a defense that is getting run on may stack the box more.`],
+    ['H8. Some defenses adapt better than others, and it lasts', 'Not testable yet',
+     `Across ${H.H8.defense_seasons} defense-seasons, team-level payoffs vary no more than sampling noise predicts, so shrinkage pulls every team to the league average and there is nothing to correlate year to year. With about 8 usable games a season this was expected. Pooling seasons under the same defensive coordinator is the next step.`],
   ];
-  $('hyp-body').innerHTML = `<p class="note">Hypotheses were written on 2026-12-05 before team results were computed. Each has a pre-set bar for a yes.</p>` +
+  $('hyp-body').innerHTML = `<p class="note">H1 to H5 were written on 2026-12-05 and H6 to H8 on 2026-12-06, each before its results were computed. Each has a pre-set bar for a yes.</p>` +
     items.map(([t, v, d]) => `<div class="verdict"><b>${t}</b><span class="dim">${v}.</span> ${d}</div>`).join('');
 }
 

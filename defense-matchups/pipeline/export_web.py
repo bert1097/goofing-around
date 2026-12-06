@@ -76,6 +76,8 @@ shifts = pd.read_parquet(B / "shifts.parquet")
 adapt = pd.read_parquet(B / "adaptiveness.parquet")
 outc = pd.read_parquet(B / "outcomes.parquet")
 wr1 = pd.read_parquet(B / "wr1.parquet")
+pay = pd.read_parquet(B / "payoff.parquet")
+dpay = pd.read_parquet(B / "defense_payoff.parquet")
 hyp = json.loads((B / "hypotheses_results.json").read_text())
 
 # league-wide average shift (the positive control)
@@ -100,6 +102,9 @@ data = dict(
     outcomes=recs(outc, ["season", "defense", "offense_type", "games", "epa_gap", "lo", "hi"]),
     wr1=recs(wr1, ["season", "defense", "games", "share_gap", "lo", "hi", "opponents"]),
     league=recs(lc, ["behavior", "offense_type", "mean", "lo", "hi", "count"]),
+    payoff=recs(pay, ["era", "behavior", "offense_type", "direction", "plays_type", "payoff",
+                      "lo", "hi", "p", "q"]),
+    defense_payoff=recs(dpay, ["season", "defense", "games", "slope", "se", "shrunk"]),
     hypotheses=hyp,
 )
 OUT.write_text(json.dumps(data, separators=(",", ":")))

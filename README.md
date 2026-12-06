@@ -173,5 +173,6 @@ toward a star receiver), and whether it works. Built with Tommy.
   Serve `site/` with `python -m http.server` and open it.
 
 First pass: defenses adapt league-wide, but a single team-season is too small a
-sample to show it. Data from nflverse; participation data from 2023 on is from
+sample to show it. Second pass (H6 to H8): the moves defenses make don't show
+any payoff in offense EPA, and no team stands out at it yet. Data from nflverse; participation data from 2023 on is from
 FTN Data (CC-BY-SA 4.0).

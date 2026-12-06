@@ -7,6 +7,7 @@
 3. Opponent-adjusted EPA (ridge per season) and the game-level EPA gap.
 4. WR1 target-share gap.
 5. Hypothesis tests H1 to H5.
+6. Whether adapting works: H6 to H8 (pre-registered 2026-12-06).
 
 Usage: python -I analyze.py <build_dir>
 """
@@ -241,10 +242,180 @@ for e, g in h5.assign(era=h5.season.map(era)).groupby("era"):
     results["H5"][e] = dict(games=len(g), slope=round(np.polyfit(x, y, 1)[0], 4),
                             lo=round(np.percentile(bs, 2.5), 4), hi=round(np.percentile(bs, 97.5), 4))
 
+# ---------- 6. does adapting work? (H6 to H8, pre-registered 2026-12-06) ----------
+# The 11 league moves and their directions, fixed in hypotheses.md from the
+# exploration seasons. The assert below checks they still match the data.
+MOVES = [("stacked_box", "run_heavy", +1), ("stacked_box", "elite_qb", -1),
+         ("stacked_box", "wr1_dependent", -1), ("two_high", "run_heavy", -1),
+         ("two_high", "wr1_dependent", +1), ("two_high", "elite_qb", +1),
+         ("blitz", "run_heavy", +1), ("blitz", "elite_qb", -1),
+         ("blitz", "wr1_dependent", -1), ("man", "te_heavy", -1),
+         ("man", "wr1_dependent", -1)]
+_lc = (shifts[(shifts.era == "exploration") & (shifts.behavior != "pressure")]
+       .groupby(["behavior", "offense_type"])["shift"].agg(["mean", "sem"]))
+_found = {(b, t, int(np.sign(r["mean"]))) for (b, t), r in _lc.iterrows()
+          if abs(r["mean"] / r["sem"]) >= 2.5}
+assert _found == set(MOVES), f"league moves changed: {sorted(_found ^ set(MOVES))}"
+DIR = {(b, t): d for b, t, d in MOVES}
+
+
+def boot_weights(n_games):
+    """Game-level bootstrap as multinomial counts, one row per replicate."""
+    return RNG.multinomial(n_games, np.full(n_games, 1 / n_games), size=N_BOOT)
+
+
+# H6: play-level payoff of each move, per era
+pl = neutral.copy()
+pl["era"] = pl.season.map(era)
+top_pers = pl.personnel_group.value_counts().index[:8]
+pl["pers"] = pl.personnel_group.where(pl.personnel_group.isin(top_pers), "other").fillna("na")
+pl["dist_d"] = pl.distance.astype(str)
+CTRL = ["down", "dist_d", "field_zone", "score_bucket", "pers"]
+
+h6_rows, h6_boot = [], {}
+for e, ge in pl.groupby("era"):
+    game_codes, game_ids = pd.factorize(ge.game_id)
+    W = boot_weights(len(game_ids))
+    base = pd.get_dummies(ge[CTRL].astype(str), drop_first=True).astype(float)
+    season_d = pd.get_dummies(ge.season.astype(str), prefix="s").astype(float)
+    for b, t, d in MOVES:
+        m = ge[f"b_{b}"].notna().to_numpy()
+        bb = ge[f"b_{b}"].to_numpy(dtype=float)[m]
+        tt = ge[f"is_{t}"].fillna(0).to_numpy(dtype=float)[m]
+        sd = season_d.to_numpy()[m]
+        # season-specific behavior and type effects, one pooled interaction
+        X = np.column_stack([np.ones(m.sum()), base.to_numpy()[m][:, base.to_numpy()[m].std(0) > 0],
+                             ge.exp_epa.to_numpy()[m], sd[:, 1:], sd * bb[:, None], sd * tt[:, None],
+                             bb * tt])
+        y = ge.epa.to_numpy()[m]
+        g = game_codes[m]
+        k = X.shape[1]
+        # per-game sufficient statistics, so each bootstrap replicate is one solve
+        XtX = np.zeros((len(game_ids), k, k)); Xty = np.zeros((len(game_ids), k))
+        np.add.at(XtX, g, X[:, :, None] * X[:, None, :]); np.add.at(Xty, g, X * y[:, None])
+        coef = np.linalg.lstsq(XtX.sum(0), Xty.sum(0), rcond=None)[0][-1]
+        A = np.einsum("rg,gij->rij", W, XtX); c = W @ Xty
+        bcoef = np.array([np.linalg.lstsq(A[r], c[r], rcond=None)[0][-1] for r in range(N_BOOT)])
+        pay, bpay = -d * coef, -d * bcoef
+        n_t = int((tt * (1 - np.isnan(bb))).sum())
+        p_two = min(1.0, 2 * min((bpay <= 0).mean(), (bpay >= 0).mean()) + 1 / N_BOOT)
+        h6_rows.append(dict(era=e, behavior=b, offense_type=t, direction=d, plays_type=n_t,
+                            payoff=pay, lo=np.percentile(bpay, 2.5), hi=np.percentile(bpay, 97.5),
+                            p=p_two))
+        h6_boot[(e, b, t)] = (n_t, bpay)
+payoff = pd.DataFrame(h6_rows)
+payoff["q"] = payoff.groupby("era").p.transform(bh)
+results["H6"] = {}
+for e, g in payoff.groupby("era"):
+    w = g.plays_type.to_numpy() / g.plays_type.sum()
+    avg_boot = sum(wi * h6_boot[(e, b, t)][1] for wi, b, t in zip(w, g.behavior, g.offense_type))
+    results["H6"][e] = dict(moves=len(g), avg_payoff=round(float((w * g.payoff).sum()), 4),
+                            lo=round(np.percentile(avg_boot, 2.5), 4),
+                            hi=round(np.percentile(avg_boot, 97.5), 4),
+                            moves_positive=int((g.payoff > 0).sum()),
+                            bh_discoveries_q10=int((g.q < 0.10).sum()))
+
+# H7: first-half alignment vs second-half EPA gap
+pb = neutral[neutral.game_half.isin(["Half1", "Half2"])]
+gkey = ["season", "defense", "game_id", "offense"]
+half_n = pb.groupby(gkey + ["game_half"]).size().unstack(fill_value=0)
+ok = half_n[(half_n.get("Half1", 0) >= 8) & (half_n.get("Half2", 0) >= 8)].index
+otype_flags = otypes.set_index(["season", "offense"])[[f"is_{t}" for t in TYPES]]
+
+
+def alignment(sub):
+    """Per game: sum over behaviors of direction x (game rate - own other-games rate) / sd."""
+    parts = []
+    for b in [b for b in BEHAVIORS if b != "b_pressure"]:
+        r = neutral[neutral[f"res_{b}"].notna()]
+        season_tot = r.groupby(["season", "defense"])[f"res_{b}"].agg(["sum", "size"])
+        game_tot = r.groupby(gkey)[f"res_{b}"].agg(["sum", "size"])
+        s = sub[sub[f"res_{b}"].notna()].groupby(gkey)[f"res_{b}"].agg(["sum", "size"])
+        st = season_tot.reindex(s.index.droplevel([2, 3])).to_numpy()
+        gt = game_tot.reindex(s.index).to_numpy()
+        loo = (st[:, 0] - gt[:, 0]) / (st[:, 1] - gt[:, 1])
+        dev = s["sum"] / s["size"] - loo
+        flags = otype_flags.reindex(pd.MultiIndex.from_arrays(
+            [s.index.get_level_values(0), s.index.get_level_values(3)])).fillna(0).to_numpy()
+        dirn = sum(flags[:, i] * DIR.get((b[2:], t), 0) for i, t in enumerate(TYPES))
+        parts.append((dirn * dev / dev.std()).rename(b))
+    df = pd.concat(parts, axis=1)
+    typed = otype_flags.reindex(pd.MultiIndex.from_arrays(
+        [df.index.get_level_values(0), df.index.get_level_values(3)])).sum(axis=1).to_numpy() > 0
+    return df[typed].sum(axis=1, min_count=1)
+
+
+def epa_gap(sub):
+    g = sub.groupby(gkey).agg(epa=("epa", "mean"), exp=("exp_epa", "mean"))
+    return g.epa - g.exp
+
+
+def slope_ci(x, y):
+    sl = np.polyfit(x, y, 1)[0]
+    bs = [np.polyfit(x[i], y[i], 1)[0] for i in RNG.choice(len(x), (N_BOOT, len(x)))]
+    return dict(games=len(x), slope=round(sl, 4), lo=round(np.percentile(bs, 2.5), 4),
+                hi=round(np.percentile(bs, 97.5), 4))
+
+
+h7 = pd.concat([alignment(pb[pb.game_half == "Half1"]).rename("aligned"),
+                epa_gap(pb[pb.game_half == "Half2"]).rename("gap")], axis=1).dropna()
+h7 = h7[h7.index.isin(ok)].reset_index()
+h7["era"] = h7.season.map(era)
+results["H7"] = {"all": slope_ci(h7.aligned.to_numpy(), h7.gap.to_numpy())}
+for e, g in h7.groupby("era"):
+    results["H7"][e] = slope_ci(g.aligned.to_numpy(), g.gap.to_numpy())
+whole = pd.concat([alignment(neutral).rename("aligned"), epa_gap(neutral).rename("gap")],
+                  axis=1).dropna()
+results["H7"]["secondary_whole_game"] = slope_ci(whole.aligned.to_numpy(), whole.gap.to_numpy())
+# positive control: defenses do make these moves, so mean alignment should be above zero
+results["H7"]["mean_alignment"] = dict(first_half=round(h7.aligned.mean(), 3),
+                                       whole_game=round(whole.aligned.mean(), 3),
+                                       sd_first_half=round(h7.aligned.std(), 3))
+
+# H8: each defense-season's own slope, shrunk, and its year-to-year stability
+league_slope = np.polyfit(h7.aligned, h7.gap, 1)[0]
+ds = []
+for (season, defense), g in h7.groupby(["season", "defense"]):
+    if len(g) < 6 or g.aligned.std() == 0:
+        continue
+    x, y = g.aligned.to_numpy(), g.gap.to_numpy()
+    sl, ic = np.polyfit(x, y, 1)
+    resid = y - (sl * x + ic)
+    se = np.sqrt(resid.var(ddof=2) / ((x - x.mean()) ** 2).sum())
+    ds.append(dict(season=season, defense=defense, era=era(season), games=len(g), slope=sl, se=se))
+ds = pd.DataFrame(ds)
+tau2 = max(ds.slope.var() - (ds.se ** 2).mean(), 0)
+ds["shrink_weight"] = tau2 / (tau2 + ds.se ** 2)
+ds["shrunk"] = league_slope + ds.shrink_weight * (ds.slope - league_slope)
+# payoff: positive = adapting goes with less offense EPA for this defense
+ds["payoff"] = -ds.shrunk
+ds = ds.merge(adapt[["season", "defense", "adaptiveness"]], on=["season", "defense"], how="left")
+pv = ds.pivot(index="defense", columns="season", values="payoff")
+pairs8 = pd.concat([pd.DataFrame({"x": pv[s], "y": pv[s + 1], "season": s})
+                    for s in pv.columns if s + 1 in pv.columns]).dropna()
+pairs8 = pairs8[pairs8.season != 2022]
+if tau2 > 0 and len(pairs8) > 2:
+    r8 = np.corrcoef(pairs8.x, pairs8.y)[0, 1]
+    teams8 = pairs8.index.unique(); boot8 = []
+    for _ in range(N_BOOT):
+        bb = pairs8.loc[RNG.choice(teams8, len(teams8))]
+        boot8.append(np.corrcoef(bb.x, bb.y)[0, 1])
+    results["H8"] = dict(r=round(r8, 3), lo=round(np.nanpercentile(boot8, 2.5), 3),
+                         hi=round(np.nanpercentile(boot8, 97.5), 3), pairs=len(pairs8),
+                         tau=round(np.sqrt(tau2), 4), defense_seasons=len(ds))
+else:
+    # no spread between defenses beyond sampling noise: every slope shrinks to the league's
+    results["H8"] = dict(r=None, lo=None, hi=None, pairs=len(pairs8), tau=0.0,
+                         defense_seasons=len(ds))
+results["H8"]["corr_with_adaptiveness"] = round(ds[["payoff", "adaptiveness"]].corr().iloc[0, 1], 3) \
+    if tau2 > 0 else None
+
 # ---------- save ----------
 shifts.to_parquet(B / "shifts.parquet", index=False)
 adapt.to_parquet(B / "adaptiveness.parquet", index=False)
 outcomes.to_parquet(B / "outcomes.parquet", index=False)
 wr1_out.to_parquet(B / "wr1.parquet", index=False)
+payoff.to_parquet(B / "payoff.parquet", index=False)
+ds.to_parquet(B / "defense_payoff.parquet", index=False)
 (B / "hypotheses_results.json").write_text(json.dumps(results, indent=2))
 print(json.dumps(results, indent=2))

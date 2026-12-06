@@ -10,6 +10,13 @@ First pass is done and published in `site/`. Findings:
 - One defense-season can't show it. Each team sees an offense type only 4 to 7 times, so the standard error is about 6 points against real shifts of 1 to 4. No single shift survives the false discovery correction.
 - The Patriots (2018 to 2023) rank 11th of 32 in adaptiveness. No evidence yet that adapting lowers offense EPA.
 
+Second pass (2026-12-06), whether the adapting defenses do works, pre-registered as H6 to H8:
+
+- H6, play level: the 11 league moves (exploration seasons, |z| of 2.5 or more, pressure excluded; listed in `hypotheses.md` and asserted in `analyze.py`) don't work better against the offenses they're used on. Average payoff is -0.012, -0.005 and -0.012 EPA per play across the three eras, all intervals spanning zero. "More stacked box vs run-heavy" is -0.064 (interval -0.112 to -0.015) in exploration: the eighth man helps less against run-heavy teams.
+- H7, game level: first-half alignment against second-half EPA gap has slope +0.004 (-0.001 to 0.009) over 1,891 games. The positive control passes: mean alignment is +0.45, about 8 standard errors above zero.
+- H8: per defense-season slopes vary no more than noise (tau 0), so shrinkage sends every team to the league slope. It needs coordinator pooling.
+- One reading: defenses may already be close to an equilibrium where each move's marginal payoff is about zero. Worth checking with the targeted outcome (rush EPA for box, WR1 production for two-high) before saying more.
+
 The research plan is a claude.ai doc (https://claude.ai/artifact/47wWefphhfEoFeDKyLXoer). The first explorer page is a claude.ai artifact (https://claude.ai/artifact/K2EwJSVPMdZxFCJcaB2SAW). This repo copy is the one to keep updating.
 
 ## Decisions to keep
@@ -24,7 +31,7 @@ The research plan is a claude.ai doc (https://claude.ai/artifact/47wWefphhfEoFeD
 
 ## Next steps, in order
 
-1. Add defensive coordinators (not in nflverse; needs a source, research it) and pool seasons under the same coordinator.
+1. Add defensive coordinators (not in nflverse; needs a source, research it) and pool seasons under the same coordinator. Then rerun H8 per coordinator (pre-register that first).
 2. Use offense metrics as continuous values instead of top-third cutoffs.
 3. Fit shifts as one hierarchical model (defense random effects, behavior by offense-type interactions) instead of per defense-season.
 4. Compute offense types leaving out the game being measured (they currently use the full season).
@@ -38,6 +45,8 @@ The research plan is a claude.ai doc (https://claude.ai/artifact/47wWefphhfEoFeD
 - Stacked box rates also drop in 2024 with the new source. Within-season comparison handles it.
 - The page packs plays into a 20-byte binary row (layout in `export_web.py`, decoder in `web/template.html`). Change both together.
 - Win probability on the Explore tab is rounded to whole percents, so counts differ by about 1% from the pipeline.
+- H6 to H8 sit at the end of `analyze.py` so they draw from the shared random generator after every older result. Add new analyses after them, not before, or H1 to H8 numbers all move.
+- `build_plays.py` now carries `game_half`; overtime plays are in neither half for H7.
 - Random seeds are fixed (Python `20261205`, page bootstrap seeded too). A rerun should reproduce every number; if it doesn't, something changed.
 - Seeds alone aren't enough: the bootstrap and permutation draws follow row order, and DuckDB doesn't keep row order stable. Every table the pipeline writes needs an explicit `order by`, and picks like WR1 need a tie-break (2019 IND has a tie in targets). Since 2026-12-06, three back-to-back runs give a byte-identical `web_data.json`.
 - `site/data/web_data.json` is derived from CC-BY-SA data and must keep its license file and FTN credit.

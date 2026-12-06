@@ -26,7 +26,7 @@ select
   p.game_id, p.play_id::int as play_id, p.season, p.week,
   p.posteam as offense, p.defteam as defense, p.home_team,
   case when p.defteam = p.home_team then p.home_coach else p.away_coach end as def_head_coach,
-  p.down, p.ydstogo, p.yardline_100, p.wp, p.half_seconds_remaining,
+  p.down, p.ydstogo, p.yardline_100, p.wp, p.half_seconds_remaining, p.game_half,
   p.score_differential, p.play_type, p.pass, p.rush, p.qb_dropback,
   p.epa, p.success, p.qb_epa, p.pass_oe, p.xpass,
   p.receiver_player_id, p.receiver_player_name,
