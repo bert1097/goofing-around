@@ -1,0 +1,1155 @@
+[
+  {
+    "season": 2020,
+    "team": "ARI",
+    "official_dc": "Vance Joseph",
+    "segments": [
+      {
+        "caller": "Vance Joseph",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default. Kingsbury missed Week 6 (COVID); Joseph shared HC duties, no change in defensive caller reported."
+  },
+  {
+    "season": 2020,
+    "team": "ATL",
+    "official_dc": "Raheem Morris",
+    "segments": [
+      {
+        "caller": "Raheem Morris",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 5
+      },
+      {
+        "caller": "Jeff Ulbrich",
+        "role": "DC",
+        "first_week": 6,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [],
+    "notes": "Split calling carried over from late 2019: LB coach Jeff Ulbrich called 1st/2nd downs, Morris 3rd downs and two-minute (per search-result summaries of AJC/SI reporting; no verbatim quote captured). Dan Quinn fired after Week 5 (Oct 11, 2020); Morris became interim HC and Ulbrich interim DC from Week 6, the two continuing to share calls. Segment lists the primary caller; treat as shared."
+  },
+  {
+    "season": 2020,
+    "team": "BAL",
+    "official_dc": "Don Martindale",
+    "segments": [
+      {
+        "caller": "Don Martindale",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "BUF",
+    "official_dc": "Leslie Frazier",
+    "segments": [
+      {
+        "caller": "Leslie Frazier",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "CAR",
+    "official_dc": "Phil Snow",
+    "segments": [
+      {
+        "caller": "Phil Snow",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "CHI",
+    "official_dc": "Chuck Pagano",
+    "segments": [
+      {
+        "caller": "Chuck Pagano",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "CIN",
+    "official_dc": "Lou Anarumo",
+    "segments": [
+      {
+        "caller": "Lou Anarumo",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "CLE",
+    "official_dc": "Joe Woods",
+    "segments": [
+      {
+        "caller": "Joe Woods",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "DAL",
+    "official_dc": "Mike Nolan",
+    "segments": [
+      {
+        "caller": "Mike Nolan",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "DEN",
+    "official_dc": "Ed Donatell",
+    "segments": [
+      {
+        "caller": "Vic Fangio",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.foxsports.com/articles/nfl/broncos-dcoordinator-ed-donatell-under-covid19-protocols",
+        "publisher": "Fox Sports (AP)",
+        "date_published": "",
+        "quote": "That leaves head coach Vic Fangio without his top assistant on the sideline as he calls the defensive plays."
+      }
+    ],
+    "notes": "HC Fangio called defense. DC Donatell missed Week 8 (Chargers) and much of November with COVID-19; no change in caller. Publication date not captured. Quote taken from a web search result snippet; WebFetch was blocked in this session so the page was not opened directly."
+  },
+  {
+    "season": 2020,
+    "team": "DET",
+    "official_dc": "Cory Undlin",
+    "segments": [
+      {
+        "caller": "Cory Undlin",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 15
+      },
+      {
+        "caller": "Evan Rothstein",
+        "role": "other",
+        "first_week": 16,
+        "last_week": 16
+      },
+      {
+        "caller": "Cory Undlin",
+        "role": "DC",
+        "first_week": 17,
+        "last_week": 17
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.ksat.com/sports/2020/12/24/lions-bevell-cant-coach-vs-bucs-due-to-covid-protocols/",
+        "publisher": "AP (via KSAT)",
+        "date_published": "2020-12-24",
+        "quote": "Evan Rothstein, who helps the team with research and analysis, will calls plays on defense."
+      }
+    ],
+    "notes": "Undlin called plays under Patricia and continued after Patricia was fired (Nov 28, after Week 12) under interim HC Darrell Bevell. Week 16 (Dec 26 vs TB): Undlin and position coaches out on COVID close-contact; Evan Rothstein (head coach assistant/research and analysis) called the defense. Wikipedia head_coach blank in CSV (Patricia fired). Quote typo ('will calls') as it appeared in the snippet. Quote taken from a web search result snippet; WebFetch was blocked in this session so the page was not opened directly."
+  },
+  {
+    "season": 2020,
+    "team": "GB",
+    "official_dc": "Mike Pettine",
+    "segments": [
+      {
+        "caller": "Mike Pettine",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "HOU",
+    "official_dc": "Anthony Weaver",
+    "segments": [
+      {
+        "caller": "Anthony Weaver",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [],
+    "notes": "Bill O'Brien fired after Week 4 (0-4); Romeo Crennel interim HC. Reporting (search summaries) says Weaver kept his DC responsibilities; no verbatim quote captured."
+  },
+  {
+    "season": 2020,
+    "team": "IND",
+    "official_dc": "Matt Eberflus",
+    "segments": [
+      {
+        "caller": "Matt Eberflus",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "JAX",
+    "official_dc": "Todd Wash",
+    "segments": [
+      {
+        "caller": "Todd Wash",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 11
+      },
+      {
+        "caller": "Joe Danna",
+        "role": "other",
+        "first_week": 12,
+        "last_week": 12
+      },
+      {
+        "caller": "Todd Wash",
+        "role": "DC",
+        "first_week": 13,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [],
+    "notes": "Week 12 (Nov 29 vs CLE): Wash out under COVID-19 protocols; safeties/secondary coach Joe Danna called the defense from the box (per search summaries of NFL.com/Jaguars.com/AP reports; no verbatim quote captured)."
+  },
+  {
+    "season": 2020,
+    "team": "KC",
+    "official_dc": "Steve Spagnuolo",
+    "segments": [
+      {
+        "caller": "Steve Spagnuolo",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "LA",
+    "official_dc": "Brandon Staley",
+    "segments": [
+      {
+        "caller": "Brandon Staley",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "LAC",
+    "official_dc": "Gus Bradley",
+    "segments": [
+      {
+        "caller": "Gus Bradley",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "LV",
+    "official_dc": "Paul Guenther",
+    "segments": [
+      {
+        "caller": "Paul Guenther",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 14
+      },
+      {
+        "caller": "Rod Marinelli",
+        "role": "DC",
+        "first_week": 15,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [],
+    "notes": "Guenther fired Dec 13, 2020 after Week 14 loss to IND; DL coach Rod Marinelli interim DC for Weeks 15-17. Search summaries say Gruden let Marinelli call the plays; no verbatim quote captured. CSV dc column shows the end-of-season interim."
+  },
+  {
+    "season": 2020,
+    "team": "MIA",
+    "official_dc": "Josh Boyer",
+    "segments": [
+      {
+        "caller": "Josh Boyer",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default. Boyer is credited as play-caller by team coverage; some later reporting says Flores had a hand in defensive calls. No contrary week-level source."
+  },
+  {
+    "season": 2020,
+    "team": "MIN",
+    "official_dc": "Andre Patterson; Adam Zimmer",
+    "segments": [
+      {
+        "caller": "Mike Zimmer",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://thevikingage.com/2021/12/12/blame-mike-zimmer-minesota-vikings-defense-downfall/",
+        "publisher": "The Viking Age",
+        "date_published": "2021-12-12",
+        "quote": "With Mike Zimmer being the guy who calls the plays for Minnesota's defense each week, he's going to be the one who receives the majority of the blame for the unit's struggles during the last two seasons."
+      }
+    ],
+    "notes": "Co-DCs Patterson and Adam Zimmer; HC Mike Zimmer kept calling defense (Star Tribune Sept 2020 column per search summary). Quote is from a fan-site opinion piece covering 2020-2021. Quote taken from a web search result snippet; WebFetch was blocked in this session so the page was not opened directly."
+  },
+  {
+    "season": 2020,
+    "team": "NE",
+    "official_dc": "",
+    "segments": [
+      {
+        "caller": "Steve Belichick",
+        "role": "other",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://nesn.com/2020/11/bill-belichick-makes-surprising-acknowledgement-about-patriots-defense/",
+        "publisher": "NESN",
+        "date_published": "2020-11",
+        "quote": "Steve made a couple good calls that put us in the right defense against a couple of those, as well."
+      }
+    ],
+    "notes": "No DC title. Steve Belichick (position coach) widely reported as defensive play-caller since 2019; Bill Belichick credited his calls in Nov 2020 (Cardinals game). Bill Belichick's own share unclear. Quote taken from a web search result snippet; WebFetch was blocked in this session so the page was not opened directly."
+  },
+  {
+    "season": 2020,
+    "team": "NO",
+    "official_dc": "Dennis Allen",
+    "segments": [
+      {
+        "caller": "Dennis Allen",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "NYG",
+    "official_dc": "Patrick Graham",
+    "segments": [
+      {
+        "caller": "Patrick Graham",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "NYJ",
+    "official_dc": "Gregg Williams",
+    "segments": [
+      {
+        "caller": "Gregg Williams",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 13
+      },
+      {
+        "caller": "Frank Bush",
+        "role": "DC",
+        "first_week": 14,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [],
+    "notes": "Williams fired Dec 7, 2020 after Week 13 Cover-0 loss to LV; assistant HC/ILB coach Frank Bush named interim DC, first game Week 14 at SEA (40-3 loss). Caller inferred from interim DC title; no verbatim quote captured."
+  },
+  {
+    "season": 2020,
+    "team": "PHI",
+    "official_dc": "Jim Schwartz",
+    "segments": [
+      {
+        "caller": "Jim Schwartz",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "PIT",
+    "official_dc": "Keith Butler",
+    "segments": [
+      {
+        "caller": "Keith Butler",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "SEA",
+    "official_dc": "Ken Norton Jr.",
+    "segments": [
+      {
+        "caller": "Ken Norton Jr.",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "SF",
+    "official_dc": "Robert Saleh",
+    "segments": [
+      {
+        "caller": "Robert Saleh",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "TB",
+    "official_dc": "Todd Bowles",
+    "segments": [
+      {
+        "caller": "Todd Bowles",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2020,
+    "team": "TEN",
+    "official_dc": "",
+    "segments": [
+      {
+        "caller": "Shane Bowen",
+        "role": "other",
+        "first_week": 1,
+        "last_week": 2
+      },
+      {
+        "caller": "Mike Vrabel",
+        "role": "HC",
+        "first_week": 3,
+        "last_week": 3
+      },
+      {
+        "caller": "Shane Bowen",
+        "role": "other",
+        "first_week": 4,
+        "last_week": 17
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.tennesseetitans.com/news/hot-topics-from-titans-hc-mike-vrabel-s-season-ending-presser",
+        "publisher": "Tennessee Titans",
+        "date_published": "",
+        "quote": "Shane led the meetings, Shane led the walk-throughs. Shane called the defense."
+      },
+      {
+        "url": "https://paulkuharsky.com/news/titans-defensive-play-caller-shane-bowen-missed-vikings-game-is-in-covid-19-protocol",
+        "publisher": "PaulKuharsky.com",
+        "date_published": "",
+        "quote": "Head coach Mike Vrabel called the plays on defense since Bowen was not with the team."
+      }
+    ],
+    "notes": "No DC title in 2020; OLB coach Shane Bowen called defense. Week 3 (Sept 27 at MIN): Bowen out after positive COVID-19 test, Vrabel called the defense. Quotes from search snippets; second quote's attribution to the Kuharsky page inferred from search results. Quote taken from a web search result snippet; WebFetch was blocked in this session so the page was not opened directly."
+  },
+  {
+    "season": 2020,
+    "team": "WAS",
+    "official_dc": "Jack Del Rio",
+    "segments": [
+      {
+        "caller": "Jack Del Rio",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "ARI",
+    "official_dc": "Vance Joseph",
+    "segments": [
+      {
+        "caller": "Vance Joseph",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "ATL",
+    "official_dc": "Dean Pees",
+    "segments": [
+      {
+        "caller": "Dean Pees",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "BAL",
+    "official_dc": "Don Martindale",
+    "segments": [
+      {
+        "caller": "Don Martindale",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "BUF",
+    "official_dc": "Leslie Frazier",
+    "segments": [
+      {
+        "caller": "Leslie Frazier",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "CAR",
+    "official_dc": "Phil Snow",
+    "segments": [
+      {
+        "caller": "Phil Snow",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "CHI",
+    "official_dc": "Sean Desai",
+    "segments": [
+      {
+        "caller": "Sean Desai",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default. Desai entered COVID protocols in Dec 2021 (Mike Pettine designated backup) but cleared and called Week 15 vs MIN per ESPN/Bears reports."
+  },
+  {
+    "season": 2021,
+    "team": "CIN",
+    "official_dc": "Lou Anarumo",
+    "segments": [
+      {
+        "caller": "Lou Anarumo",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "CLE",
+    "official_dc": "Joe Woods",
+    "segments": [
+      {
+        "caller": "Joe Woods",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "DAL",
+    "official_dc": "Dan Quinn",
+    "segments": [
+      {
+        "caller": "Dan Quinn",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default. McCarthy missed Week 12 (COVID) with Quinn taking a larger game-management role; no change in defensive caller reported."
+  },
+  {
+    "season": 2021,
+    "team": "DEN",
+    "official_dc": "Ed Donatell",
+    "segments": [
+      {
+        "caller": "Vic Fangio",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.si.com/nfl/broncos/news/broncos-fire-vic-fangio-george-paton-coaching-search",
+        "publisher": "Mile High Huddle (SI)",
+        "date_published": "2022-01",
+        "quote": "Fangio, who doubled as the play-caller, regularly fielded solid defenses"
+      }
+    ],
+    "notes": "HC Fangio called defense in 2019-2020; no report of a handoff to Donatell in 2021; firing coverage describes him as the play-caller. Quote taken from a web search result snippet; WebFetch was blocked in this session so the page was not opened directly."
+  },
+  {
+    "season": 2021,
+    "team": "DET",
+    "official_dc": "Aaron Glenn",
+    "segments": [
+      {
+        "caller": "Aaron Glenn",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "GB",
+    "official_dc": "Joe Barry",
+    "segments": [
+      {
+        "caller": "Joe Barry",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "HOU",
+    "official_dc": "Lovie Smith",
+    "segments": [
+      {
+        "caller": "Lovie Smith",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default. Lovie Smith (associate HC/DC) assumed caller; no contrary source."
+  },
+  {
+    "season": 2021,
+    "team": "IND",
+    "official_dc": "Matt Eberflus",
+    "segments": [
+      {
+        "caller": "Matt Eberflus",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "JAX",
+    "official_dc": "Joe Cullen",
+    "segments": [
+      {
+        "caller": "Joe Cullen",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default. Urban Meyer fired Dec 16, 2021 (after Week 14); Darrell Bevell interim HC. No report of a change in defensive caller (Cullen)."
+  },
+  {
+    "season": 2021,
+    "team": "KC",
+    "official_dc": "Steve Spagnuolo",
+    "segments": [
+      {
+        "caller": "Steve Spagnuolo",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "LA",
+    "official_dc": "Raheem Morris",
+    "segments": [
+      {
+        "caller": "Raheem Morris",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "LAC",
+    "official_dc": "Renaldo Hill",
+    "segments": [
+      {
+        "caller": "Brandon Staley",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.chargers.com/news/brandon-staley-justin-herbert-reflects-season-2021",
+        "publisher": "Chargers.com",
+        "date_published": "2022-01",
+        "quote": "took on the tough task of being both the leader of the team and calling the plays on defense with defensive coordinator Renaldo Hill up in the booth on gamedays"
+      }
+    ],
+    "notes": "HC Staley called defense; DC Hill in the booth. Quote seen in a chargers.com-restricted search; attribution to this specific article inferred. Quote taken from a web search result snippet; WebFetch was blocked in this session so the page was not opened directly."
+  },
+  {
+    "season": 2021,
+    "team": "LV",
+    "official_dc": "Gus Bradley",
+    "segments": [
+      {
+        "caller": "Gus Bradley",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default. Gruden resigned after Week 5; Rich Bisaccia interim HC (did not call plays); Bradley stayed in charge of the defense."
+  },
+  {
+    "season": 2021,
+    "team": "MIA",
+    "official_dc": "Josh Boyer",
+    "segments": [
+      {
+        "caller": "Josh Boyer",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [],
+    "notes": "Disputed. Boyer announced as play-caller; around Week 10 (vs BAL) Flores was seen apparently calling defense and later reports said Flores took over, but Flores and Boyer denied it and Boyer told the Miami Herald he called all 17 games. Recorded Boyer per the principals' statements; possible Flores from ~Week 10. No verbatim quote captured."
+  },
+  {
+    "season": 2021,
+    "team": "MIN",
+    "official_dc": "Andre Patterson; Adam Zimmer",
+    "segments": [
+      {
+        "caller": "Mike Zimmer",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.startribune.com/vikings-season-preview-coach-mike-zimmer-cincinnati-bengals/600096220/",
+        "publisher": "Star Tribune",
+        "date_published": "2021-09",
+        "quote": "Zimmer will again call defensive plays after entertaining the idea of turning that over to his son and co-defensive coordinator, Adam, who called the defense in the preseason."
+      },
+      {
+        "url": "https://thevikingage.com/2021/12/12/blame-mike-zimmer-minesota-vikings-defense-downfall/",
+        "publisher": "The Viking Age",
+        "date_published": "2021-12-12",
+        "quote": "With Mike Zimmer being the guy who calls the plays for Minnesota's defense each week, he's going to be the one who receives the majority of the blame for the unit's struggles during the last two seasons."
+      }
+    ],
+    "notes": "Adam Zimmer called the preseason only; Mike Zimmer called regular season. Quote taken from a web search result snippet; WebFetch was blocked in this session so the page was not opened directly."
+  },
+  {
+    "season": 2021,
+    "team": "NE",
+    "official_dc": "",
+    "segments": [
+      {
+        "caller": "Steve Belichick",
+        "role": "other",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://nesn.com/2022/09/bill-belichick-defends-patriots-controversial-play-calling-plan/",
+        "publisher": "NESN",
+        "date_published": "2022-09",
+        "quote": "Steve (Belichick) has been calling defenses. We were pretty high up there statistically last year."
+      }
+    ],
+    "notes": "No DC title; Bill Belichick (2022) says Steve called the defense in 2021. Jerod Mayo had a large weekly role. Quote taken from a web search result snippet; WebFetch was blocked in this session so the page was not opened directly."
+  },
+  {
+    "season": 2021,
+    "team": "NO",
+    "official_dc": "Dennis Allen",
+    "segments": [
+      {
+        "caller": "Dennis Allen",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default. Payton missed Week 15 (COVID); Allen served as acting HC. No contrary source on defensive calls."
+  },
+  {
+    "season": 2021,
+    "team": "NYG",
+    "official_dc": "Patrick Graham",
+    "segments": [
+      {
+        "caller": "Patrick Graham",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "NYJ",
+    "official_dc": "Jeff Ulbrich",
+    "segments": [
+      {
+        "caller": "Jeff Ulbrich",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "PHI",
+    "official_dc": "Jonathan Gannon",
+    "segments": [
+      {
+        "caller": "Jonathan Gannon",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "PIT",
+    "official_dc": "Keith Butler",
+    "segments": [
+      {
+        "caller": "Keith Butler",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "SEA",
+    "official_dc": "Ken Norton Jr.",
+    "segments": [
+      {
+        "caller": "Ken Norton Jr.",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "SF",
+    "official_dc": "DeMeco Ryans",
+    "segments": [
+      {
+        "caller": "DeMeco Ryans",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "TB",
+    "official_dc": "Todd Bowles",
+    "segments": [
+      {
+        "caller": "Todd Bowles",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "TEN",
+    "official_dc": "Shane Bowen",
+    "segments": [
+      {
+        "caller": "Shane Bowen",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  },
+  {
+    "season": 2021,
+    "team": "WAS",
+    "official_dc": "Jack Del Rio",
+    "segments": [
+      {
+        "caller": "Jack Del Rio",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; no contrary source found."
+  }
+]
