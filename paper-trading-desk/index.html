@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Trading Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a broker's ledger sheet. One loud number (account value) on top,
+   then ticket + positions side by side, then the ruled trade ledger. */
+:root {
+  --paper: #e8eee5;
+  --sheet: #f6f9f3;
+  --ink: #15231b;
+  --muted: #586a5e;
+  --rule: #c4d0c3;
+  --accent: #0b4f8a;
+  --accent-ink: #ffffff;
+  --gain: #17723a;
+  --loss: #b3261e;
+  --warn: #8a5a00;
+  --c1: #0b4f8a; --c2: #b86a14; --c3: #6a3fa0; --c4: #0f7c7c; --c5: #a8324e; --c6: #5d6b1f;
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0f1713; --sheet: #17221c; --ink: #e2ebe3; --muted: #8fa396; --rule: #2b3b32;
+    --accent: #7fb6f0; --accent-ink: #0b1620; --gain: #5fd08a; --loss: #ff8a7a; --warn: #e4b454;
+    --c1: #7fb6f0; --c2: #e9a352; --c3: #b998ea; --c4: #5cc9c9; --c5: #ee839c; --c6: #b5c561;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1713; --sheet: #17221c; --ink: #e2ebe3; --muted: #8fa396; --rule: #2b3b32;
+  --accent: #7fb6f0; --accent-ink: #0b1620; --gain: #5fd08a; --loss: #ff8a7a; --warn: #e4b454;
+  --c1: #7fb6f0; --c2: #e9a352; --c3: #b998ea; --c4: #5cc9c9; --c5: #ee839c; --c6: #b5c561;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 15px/1.5 var(--body);
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 56px; display: flex; flex-direction: column; gap: 24px; }
+h1, h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .02em; margin: 0; text-wrap: balance; }
+h1 { font-size: 22px; }
+h2 { font-size: 20px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.gain { color: var(--gain); } .loss { color: var(--loss); } .muted { color: var(--muted); }
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* header */
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; border-bottom: 3px double var(--ink); padding-bottom: 10px; }
+.top p { margin: 0; color: var(--muted); font-size: 13px; }
+
+.banner { background: var(--sheet); border: 1px dashed var(--warn); border-radius: 4px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; font-size: 14px; }
+.banner[hidden] { display: none; }
+
+/* summary */
+.summary { display: grid; grid-template-columns: minmax(260px, 1.3fr) 2fr; gap: 20px 32px; align-items: end; }
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.big { font-family: var(--display); font-weight: 800; font-size: clamp(52px, 10vw, 92px); line-height: 1; margin-top: 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ret { font-family: var(--mono); font-size: 16px; font-weight: 500; margin-top: 6px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; }
+.stat { border-top: 1px solid var(--ink); padding-top: 6px; min-width: 0; }
+.stat .num { font-size: 17px; font-weight: 500; display: block; overflow-wrap: anywhere; }
+
+.alloc { display: flex; flex-direction: column; gap: 8px; }
+.strip { display: flex; height: 18px; border: 1px solid var(--ink); border-radius: 2px; overflow: hidden; background: var(--sheet); }
+.strip span { display: block; min-width: 2px; }
+.strip .cash { background: repeating-linear-gradient(135deg, var(--rule) 0 4px, transparent 4px 8px); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
+.legend i.cash { background: repeating-linear-gradient(135deg, var(--muted) 0 2px, transparent 2px 4px); border: 1px solid var(--muted); }
+
+/* main grid */
+.main { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 16px; min-width: 0; }
+.card > h2 { margin-bottom: 12px; }
+.ticket { border-color: var(--ink); border-top-width: 4px; }
+form { display: flex; flex-direction: column; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+input[type=text], input[type=number], input[type=date], textarea {
+  width: 100%; min-width: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 3px;
+  padding: 8px 10px; font-family: var(--mono); font-size: 15px;
+}
+input:focus, textarea:focus { border-color: var(--accent); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); border-radius: 3px; overflow: hidden; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { text-align: center; padding: 8px; cursor: pointer; font-family: var(--display); font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: .05em; }
+.seg input:checked + label.b { background: var(--gain); color: var(--sheet); }
+.seg input:checked + label.s { background: var(--loss); color: var(--sheet); }
+.seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -3px; }
+.btn { cursor: pointer; border: 1px solid var(--ink); background: transparent; border-radius: 3px; padding: 6px 12px; font-size: 13px; font-weight: 500; }
+.btn:hover { background: var(--paper); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); padding: 10px 14px; font-size: 15px; font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.small { padding: 2px 8px; font-size: 12px; }
+.btn.link { border: 0; padding: 0; color: var(--accent); text-decoration: underline; background: none; }
+.hint { font-size: 13px; color: var(--muted); margin: 0; min-height: 1.5em; }
+.err { font-size: 13px; color: var(--loss); margin: 0; font-weight: 500; }
+.err:empty { display: none; }
+
+/* tables */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 500; text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--ink); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; vertical-align: middle; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+td.l, th.l { text-align: left; }
+.tick { font-family: var(--mono); font-weight: 600; font-size: 15px; }
+td input.mark { width: 96px; text-align: right; padding: 4px 6px; font-size: 14px; }
+.age { display: block; font-size: 11px; color: var(--muted); }
+.age.stale { color: var(--warn); font-weight: 600; }
+.pill { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px; border: 1px solid currentColor; text-transform: uppercase; }
+.chip { font-size: 11px; color: var(--muted); border: 1px dashed var(--muted); border-radius: 3px; padding: 0 5px; margin-left: 6px; }
+.acts { display: flex; gap: 6px; justify-content: flex-end; }
+.empty { color: var(--muted); padding: 16px 0 4px; margin: 0; }
+.headrow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 12px; }
+.headrow h2 { margin: 0; }
+.undo { font-size: 13px; }
+.undo[hidden] { display: none; }
+
+/* calls */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chipbtn { cursor: pointer; border: 1px solid var(--rule); background: var(--paper); border-radius: 99px; padding: 4px 12px; font-size: 13px; text-align: left; }
+.chipbtn b { font-family: var(--mono); font-weight: 600; }
+.chipbtn[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--sheet); }
+.chipbtn[aria-pressed="true"] .gain, .chipbtn[aria-pressed="true"] .loss, .chipbtn[aria-pressed="true"] .muted { color: inherit; }
+.record { margin: 0 0 12px; font-size: 14px; }
+.callform { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; align-items: end; border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 14px; }
+.callform .wide { grid-column: span 2; }
+select { width: 100%; background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: 8px 10px; font-size: 15px; }
+@media (max-width: 420px) { .callform .wide { grid-column: auto; } }
+
+/* account */
+.acct { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; }
+.acct .field { width: 180px; }
+.acct .grow { flex: 1 1 260px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+#backupBox { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+#backupBox[hidden] { display: none; }
+#backupText { height: 96px; font-size: 12px; }
+.foot { font-size: 13px; color: var(--muted); max-width: 65ch; margin: 0; }
+
+@media (max-width: 820px) {
+  .summary, .main { grid-template-columns: minmax(0, 1fr); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Paper Trading Desk</h1>
+    <p>Pretend money, real bookkeeping. Saved in this browser only.</p>
+  </header>
+
+  <div class="banner" id="exampleBanner" hidden>
+    <span>These are <strong>example trades</strong> so you can see how the desk works.</span>
+    <button class="btn" id="startFresh" type="button">Clear examples and start</button>
+  </div>
+  <div class="banner" id="storageBanner" hidden>
+    <span>This browser is not saving the page's data. Use <strong>Copy backup</strong> before you close it.</span>
+  </div>
+
+  <section class="summary" aria-label="Account summary">
+    <div>
+      <div class="label">Account value</div>
+      <div class="big" id="total">$0</div>
+      <div class="ret" id="ret"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="label">Cash</span><span class="num" id="sCash"></span></div>
+      <div class="stat"><span class="label">In stocks</span><span class="num" id="sInv"></span></div>
+      <div class="stat"><span class="label">Unrealized</span><span class="num" id="sUnr"></span></div>
+      <div class="stat"><span class="label">Realized</span><span class="num" id="sReal"></span></div>
+    </div>
+  </section>
+
+  <section class="alloc" aria-label="Allocation">
+    <div class="strip" id="strip"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <div class="main">
+    <section class="card ticket">
+      <h2>Trade ticket</h2>
+      <form id="ticket" novalidate>
+        <div class="seg">
+          <input type="radio" name="side" id="sideBuy" value="buy" checked><label class="b" for="sideBuy">Buy</label>
+          <input type="radio" name="side" id="sideSell" value="sell"><label class="s" for="sideSell">Sell</label>
+        </div>
+        <div class="field">
+          <label for="fTicker">Ticker</label>
+          <input type="text" id="fTicker" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AAPL">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="fShares">Shares</label>
+            <input type="number" id="fShares" min="0" step="any" inputmode="decimal" placeholder="10">
+          </div>
+          <div class="field">
+            <label for="fPrice">Price per share</label>
+            <input type="number" id="fPrice" min="0" step="any" inputmode="decimal" placeholder="0.00">
+          </div>
+        </div>
+        <div class="field">
+          <label for="fDate">Trade date</label>
+          <input type="date" id="fDate">
+        </div>
+        <p class="hint" id="ticketHint">Pick an earlier date to record a trade you would have made in the past.</p>
+        <p class="err" id="ticketErr" role="alert"></p>
+        <button class="btn primary" type="submit" id="place">Place buy order</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="headrow">
+        <h2>Positions</h2>
+        <span class="muted" style="font-size:13px">Type today's price in the Last price box. The ticker opens a quote page.</span>
+      </div>
+      <div class="scroll">
+        <table id="posTable">
+          <thead><tr>
+            <th>Ticker</th><th>Shares</th><th>Avg cost</th><th>Last price</th><th>Value</th><th>Unrealized</th><th>Weight</th><th></th>
+          </tr></thead>
+          <tbody id="posBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="posEmpty" hidden>No open positions. Place a buy order to open one.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="headrow">
+      <h2>Calls by handle</h2>
+      <span class="muted" style="font-size:13px">Log what an Instagram or X account recommended, then see how each call has done since.</span>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="record" id="record"></p>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>Date</th><th class="l">Handle</th><th class="l">Call</th><th class="l">Ticker</th><th>Price then</th><th>Price now</th><th>Since call</th><th></th>
+        </tr></thead>
+        <tbody id="callBody"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="callEmpty" hidden>No calls logged yet. Add one below.</p>
+    <form class="callform" id="callForm" novalidate>
+      <div class="field"><label for="cPlat">Platform</label>
+        <select id="cPlat"><option value="x">X / Twitter</option><option value="ig">Instagram</option></select></div>
+      <div class="field"><label for="cHandle">Handle</label>
+        <input type="text" id="cHandle" maxlength="31" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@handle"></div>
+      <div class="field"><label for="cStance">They said</label>
+        <select id="cStance"><option value="buy">Buy</option><option value="sell">Sell / avoid</option></select></div>
+      <div class="field"><label for="cTicker">Ticker</label>
+        <input type="text" id="cTicker" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="NVDA"></div>
+      <div class="field"><label for="cDate">Date of post</label>
+        <input type="date" id="cDate"></div>
+      <div class="field"><label for="cPrice">Price that day</label>
+        <input type="number" id="cPrice" min="0" step="any" inputmode="decimal" placeholder="0.00"></div>
+      <div class="field wide"><label for="cUrl">Link to post (optional)</label>
+        <input type="text" id="cUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://"></div>
+      <button class="btn primary" type="submit">Log this call</button>
+      <p class="err wide" id="callErr" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="headrow">
+      <h2>Trade ledger</h2>
+      <span class="undo" id="undo" hidden>Trade removed. <button class="btn link" id="undoBtn" type="button">Undo</button></span>
+    </div>
+    <p class="err" id="ledgerErr" role="alert"></p>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>Date</th><th class="l">Side</th><th class="l">Ticker</th><th>Shares</th><th>Price</th><th>Amount</th><th>Realized</th><th>Cash after</th><th></th>
+        </tr></thead>
+        <tbody id="ledBody"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="ledEmpty" hidden>No trades yet.</p>
+  </section>
+
+  <section class="card">
+    <h2>Account</h2>
+    <div class="acct">
+      <div class="field">
+        <label for="cash0">Starting cash</label>
+        <input type="number" id="cash0" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="grow">
+        <button class="btn" id="copyBackup" type="button">Copy backup</button>
+        <button class="btn" id="showRestore" type="button">Restore from backup</button>
+        <button class="btn" id="reset" type="button">Erase everything</button>
+      </div>
+    </div>
+    <p class="err" id="acctErr" role="alert" style="margin-top:8px"></p>
+    <div id="backupBox" hidden>
+      <label class="label" for="backupText" id="backupLabel">Backup</label>
+      <textarea id="backupText" spellcheck="false"></textarea>
+      <div><button class="btn" id="doRestore" type="button">Load this backup</button></div>
+    </div>
+  </section>
+
+  <p class="foot">This page cannot fetch live quotes or read Instagram or X. You log calls yourself, and positions are valued at the last price you typed (or your most recent trade price). Average cost method; no commissions, dividends, splits or short selling. Not investment advice.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'paper-trading-desk-v1';
+  var COLORS = ['--c1', '--c2', '--c3', '--c4', '--c5', '--c6'];
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- dates ----------
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function today() { return iso(new Date()); }
+  function daysAgo(n) { var d = new Date(); d.setDate(d.getDate() - n); return iso(d); }
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function showDate(s) { return parse(s).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); }
+  function ageDays(s) { return Math.round((parse(today()) - parse(s)) / 864e5); }
+
+  // ---------- formatting ----------
+  var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  var usd0 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  function money(n) { return usd.format(Math.abs(n) < 0.005 ? 0 : n); }
+  function signed(n) { return (n > 0.004 ? '+' : '') + money(n); }
+  function pct(n) { return (n > 0 ? '+' : '') + (n * 100).toFixed(2) + '%'; }
+  function qty(n) { return String(+n.toFixed(4)); }
+  function cls(n) { return n > 0.004 ? 'gain' : n < -0.004 ? 'loss' : 'muted'; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  var OKH = /^[A-Za-z0-9._]{1,30}$/;
+
+  // ---------- state ----------
+  var state, storageOK = true, lastRemoved = null, focus = null;
+
+  function examples() {
+    var t = [
+      ['buy', 'VTI', 60, 262.40, 150], ['buy', 'AAPL', 40, 198.15, 121], ['buy', 'COST', 12, 905.50, 96],
+      ['buy', 'MSFT', 25, 421.80, 74], ['sell', 'AAPL', 15, 226.30, 33], ['buy', 'VTI', 20, 281.75, 9]
+    ];
+    var marks = { VTI: 287.10, AAPL: 231.45, COST: 878.20, MSFT: 446.90 };
+    var s = { cash0: 100000, trades: [], prices: {}, calls: [], example: true };
+    [['x', 'example_charts', 'buy', 'AAPL', 198.15, 121], ['x', 'example_charts', 'buy', 'MSFT', 421.80, 74],
+     ['x', 'example_charts', 'sell', 'COST', 940.00, 60], ['ig', 'example.dividends', 'buy', 'VTI', 262.40, 150],
+     ['ig', 'example.dividends', 'buy', 'COST', 905.50, 96]].forEach(function (c, i) {
+      s.calls.push({ id: 'exc' + i, platform: c[0], handle: c[1], stance: c[2], ticker: c[3], price: c[4], date: daysAgo(c[5]), url: '', at: i });
+    });
+    t.forEach(function (r, i) {
+      s.trades.push({ id: 'ex' + i, side: r[0], ticker: r[1], shares: r[2], price: r[3], date: daysAgo(r[4]), at: i, back: false });
+    });
+    Object.keys(marks).forEach(function (k) { s.prices[k] = { p: marks[k], d: today() }; });
+    return s;
+  }
+  function blank() { return { cash0: 100000, trades: [], prices: {}, calls: [], example: false }; }
+
+  // Accepts anything (saved data or a pasted backup) and returns a clean state, or null.
+  function sanitize(raw) {
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.trades)) return null;
+    var s = { cash0: 0, trades: [], prices: {}, calls: [], example: !!raw.example };
+    var c = Number(raw.cash0);
+    s.cash0 = isFinite(c) && c >= 0 ? c : 100000;
+    var okT = /^[A-Z0-9.\-]{1,8}$/, okD = /^\d{4}-\d{2}-\d{2}$/;
+    raw.trades.forEach(function (t, i) {
+      if (!t || typeof t !== 'object') return;
+      var sh = Number(t.shares), pr = Number(t.price);
+      if ((t.side !== 'buy' && t.side !== 'sell') || !okT.test(t.ticker) || !okD.test(t.date)) return;
+      if (!(sh > 0) || !(pr >= 0) || !isFinite(sh) || !isFinite(pr)) return;
+      s.trades.push({ id: 't' + i + '_' + Math.random().toString(36).slice(2, 8), side: t.side, ticker: t.ticker, shares: sh, price: pr, date: t.date, at: Number(t.at) || i, back: !!t.back });
+    });
+    if (raw.prices && typeof raw.prices === 'object') {
+      Object.keys(raw.prices).forEach(function (k) {
+        var m = raw.prices[k];
+        if (okT.test(k) && m && isFinite(Number(m.p)) && Number(m.p) >= 0 && okD.test(m.d)) s.prices[k] = { p: Number(m.p), d: m.d };
+      });
+    }
+    if (Array.isArray(raw.calls)) raw.calls.forEach(function (c, i) {
+      if (!c || typeof c !== 'object') return;
+      var pr = Number(c.price);
+      if ((c.platform !== 'x' && c.platform !== 'ig') || (c.stance !== 'buy' && c.stance !== 'sell')) return;
+      if (!OKH.test(c.handle) || !okT.test(c.ticker) || !okD.test(c.date) || !(pr > 0) || !isFinite(pr)) return;
+      s.calls.push({ id: 'c' + i + '_' + Math.random().toString(36).slice(2, 8), platform: c.platform, handle: c.handle, stance: c.stance, ticker: c.ticker, price: pr, date: c.date, url: typeof c.url === 'string' && /^https:\/\/\S+$/.test(c.url) ? c.url.slice(0, 500) : '', at: Number(c.at) || i });
+    });
+    return s;
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { var s = sanitize(JSON.parse(raw)); if (s) return s; }
+    } catch (e) { storageOK = false; }
+    return examples();
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOK = true; }
+    catch (e) { storageOK = false; }
+  }
+
+  // ---------- bookkeeping ----------
+  // Replays every trade in date order. Returns positions, cash and realized P&L,
+  // or an error if the ledger would ever sell shares it doesn't hold or overspend cash.
+  function replay(trades, cash0) {
+    var sorted = trades.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.at - b.at; });
+    var cash = cash0, pos = {}, realized = 0, per = {}, cashAfter = {}, last = {};
+    for (var i = 0; i < sorted.length; i++) {
+      var t = sorted[i], amt = t.shares * t.price;
+      var p = pos[t.ticker] || (pos[t.ticker] = { shares: 0, cost: 0 });
+      if (t.side === 'buy') {
+        cash -= amt;
+        if (cash < -0.005) return { error: 'Not enough cash on ' + showDate(t.date) + ' to buy ' + qty(t.shares) + ' ' + t.ticker + '. The account would be short by ' + money(-cash) + '.' };
+        p.shares += t.shares; p.cost += amt;
+      } else {
+        if (p.shares - t.shares < -1e-9) return { error: 'On ' + showDate(t.date) + ' the account holds ' + qty(p.shares) + ' ' + t.ticker + ', so it cannot sell ' + qty(t.shares) + '.' };
+        var avg = p.cost / p.shares, r = (t.price - avg) * t.shares;
+        p.cost -= avg * t.shares; p.shares -= t.shares;
+        if (p.shares < 1e-9) { p.shares = 0; p.cost = 0; }
+        cash += amt; realized += r; per[t.id] = r;
+      }
+      cashAfter[t.id] = cash;
+      last[t.ticker] = t.price;
+    }
+    return { sorted: sorted, cash: cash, pos: pos, realized: realized, per: per, cashAfter: cashAfter, last: last };
+  }
+  function markOf(book, tk) { return state.prices[tk] ? state.prices[tk].p : book.last[tk]; }
+  function heldOn(tk, date) {
+    var n = 0;
+    state.trades.forEach(function (t) { if (t.ticker === tk && t.date <= date) n += t.side === 'buy' ? t.shares : -t.shares; });
+    return Math.max(0, n);
+  }
+
+  // ---------- render ----------
+  function render() {
+    var book = replay(state.trades, state.cash0);
+    if (book.error) { $('ledgerErr').textContent = book.error; return; }
+
+    var rows = Object.keys(book.pos).filter(function (k) { return book.pos[k].shares > 0; }).map(function (k) {
+      var p = book.pos[k], m = markOf(book, k), v = p.shares * m;
+      return { tk: k, shares: p.shares, avg: p.cost / p.shares, mark: m, value: v, unr: v - p.cost, cost: p.cost };
+    }).sort(function (a, b) { return b.value - a.value; });
+    var invested = rows.reduce(function (s, r) { return s + r.value; }, 0);
+    var unr = rows.reduce(function (s, r) { return s + r.unr; }, 0);
+    var total = book.cash + invested, gain = total - state.cash0;
+
+    // summary
+    $('total').textContent = total >= 1e5 ? usd0.format(total) : money(total);
+    var ret = $('ret');
+    ret.className = 'ret ' + cls(gain);
+    ret.textContent = signed(gain) + (state.cash0 > 0 ? '  (' + pct(gain / state.cash0) + ')' : '') + ' since start';
+    $('sCash').textContent = money(book.cash);
+    $('sInv').textContent = money(invested);
+    $('sUnr').textContent = signed(unr); $('sUnr').className = 'num ' + cls(unr);
+    $('sReal').textContent = signed(book.realized); $('sReal').className = 'num ' + cls(book.realized);
+
+    // allocation strip
+    var strip = '', legend = '';
+    rows.forEach(function (r, i) {
+      var w = total > 0 ? r.value / total * 100 : 0, c = 'var(' + COLORS[i % COLORS.length] + ')';
+      strip += '<span style="width:' + w.toFixed(3) + '%;background:' + c + '" title="' + esc(r.tk) + ' ' + w.toFixed(1) + '%"></span>';
+      legend += '<span><i style="background:' + c + '"></i><span class="num">' + esc(r.tk) + ' ' + w.toFixed(1) + '%</span></span>';
+    });
+    var cw = total > 0 ? book.cash / total * 100 : 100;
+    strip += '<span class="cash" style="width:' + cw.toFixed(3) + '%" title="Cash ' + cw.toFixed(1) + '%"></span>';
+    legend += '<span><i class="cash"></i><span class="num">Cash ' + cw.toFixed(1) + '%</span></span>';
+    $('strip').innerHTML = strip; $('legend').innerHTML = legend;
+
+    // positions
+    $('posBody').innerHTML = rows.map(function (r) {
+      var m = state.prices[r.tk], age = m ? ageDays(m.d) : null;
+      var ageTxt = age === null ? 'from last trade' : age <= 0 ? 'priced today' : 'priced ' + age + 'd ago';
+      var tk = esc(r.tk);
+      return '<tr>' +
+        '<td><a class="tick" href="https://finance.yahoo.com/quote/' + encodeURIComponent(r.tk) + '" target="_blank" rel="noopener">' + tk + '</a></td>' +
+        '<td class="num">' + qty(r.shares) + '</td>' +
+        '<td class="num">' + money(r.avg) + '</td>' +
+        '<td><input class="mark" type="number" min="0" step="any" inputmode="decimal" id="mark-' + tk + '" data-mark="' + tk + '" value="' + (+r.mark.toFixed(4)) + '" aria-label="Last price for ' + tk + '">' +
+          '<span class="age' + (age !== null && age > 7 ? ' stale' : '') + '">' + ageTxt + '</span></td>' +
+        '<td class="num">' + money(r.value) + '</td>' +
+        '<td class="num ' + cls(r.unr) + '">' + signed(r.unr) + '<span class="age ' + cls(r.unr) + '">' + (r.cost > 0 ? pct(r.unr / r.cost) : '') + '</span></td>' +
+        '<td class="num">' + (total > 0 ? (r.value / total * 100).toFixed(1) : '0.0') + '%</td>' +
+        '<td><div class="acts"><button class="btn small" type="button" data-act="buy" data-tk="' + tk + '">Buy</button>' +
+          '<button class="btn small" type="button" data-act="sell" data-tk="' + tk + '">Sell</button></div></td></tr>';
+    }).join('');
+    $('posEmpty').hidden = rows.length > 0;
+
+    // ledger, newest first
+    $('ledBody').innerHTML = book.sorted.slice().reverse().map(function (t) {
+      var r = book.per[t.id], buy = t.side === 'buy';
+      return '<tr>' +
+        '<td class="num">' + esc(showDate(t.date)) + (t.back ? '<span class="chip" title="Entered after the trade date">backdated</span>' : '') + '</td>' +
+        '<td class="l"><span class="pill ' + (buy ? 'gain' : 'loss') + '">' + t.side + '</span></td>' +
+        '<td class="l tick">' + esc(t.ticker) + '</td>' +
+        '<td class="num">' + qty(t.shares) + '</td>' +
+        '<td class="num">' + money(t.price) + '</td>' +
+        '<td class="num">' + (buy ? '−' : '+') + money(t.shares * t.price) + '</td>' +
+        '<td class="num ' + (r === undefined ? 'muted' : cls(r)) + '">' + (r === undefined ? '·' : signed(r)) + '</td>' +
+        '<td class="num muted">' + money(book.cashAfter[t.id]) + '</td>' +
+        '<td><button class="btn small" type="button" data-del="' + esc(t.id) + '" aria-label="Remove this trade">Remove</button></td></tr>';
+    }).join('');
+    $('ledEmpty').hidden = book.sorted.length > 0;
+
+    renderCalls(book);
+
+    $('exampleBanner').hidden = !state.example;
+    $('storageBanner').hidden = storageOK;
+    $('undo').hidden = !lastRemoved;
+    if (document.activeElement !== $('cash0')) $('cash0').value = state.cash0;
+    hint(book);
+  }
+
+  // ---------- calls by handle ----------
+  function hkey(c) { return c.platform + ':' + c.handle.toLowerCase(); }
+  function callMove(c, book) {
+    var m = markOf(book, c.ticker);
+    if (m === undefined) return null;
+    return (c.stance === 'buy' ? m - c.price : c.price - m) / c.price;
+  }
+  function renderCalls(book) {
+    var groups = {}, order = [];
+    state.calls.forEach(function (c) {
+      var k = hkey(c);
+      if (!groups[k]) { groups[k] = { key: k, platform: c.platform, handle: c.handle, calls: [] }; order.push(k); }
+      groups[k].calls.push(c);
+    });
+    if (focus && !groups[focus]) focus = null;
+    function stats(list) {
+      var n = 0, right = 0, sum = 0;
+      list.forEach(function (c) { var mv = callMove(c, book); if (mv === null) return; n++; sum += mv; if (mv > 0) right++; });
+      return { n: n, right: right, avg: n ? sum / n : 0 };
+    }
+    var chips = '<button class="chipbtn" type="button" data-focus="" aria-pressed="' + (!focus) + '">All handles</button>';
+    order.forEach(function (k) {
+      var g = groups[k], st = stats(g.calls);
+      chips += '<button class="chipbtn" type="button" data-focus="' + esc(k) + '" aria-pressed="' + (focus === k) + '"><b>@' + esc(g.handle) + '</b> ' +
+        (g.platform === 'ig' ? 'Instagram' : 'X') + ' · ' + g.calls.length + (st.n ? ' · <span class="' + cls(st.avg) + '">' + pct(st.avg) + '</span>' : '') + '</button>';
+    });
+    $('chips').innerHTML = chips;
+
+    var list = state.calls.filter(function (c) { return !focus || hkey(c) === focus; })
+      .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : b.at - a.at; });
+    var rec = $('record');
+    if (focus) {
+      var g = groups[focus], st = stats(list);
+      var url = (g.platform === 'ig' ? 'https://www.instagram.com/' : 'https://x.com/') + encodeURIComponent(g.handle);
+      rec.innerHTML = '<a href="' + url + '" target="_blank" rel="noopener">@' + esc(g.handle) + '</a> has ' + list.length + ' logged call' + (list.length === 1 ? '' : 's') + '. ' +
+        (st.n ? st.right + ' of ' + st.n + ' moved their way, average <span class="num ' + cls(st.avg) + '">' + pct(st.avg) + '</span> per call.' : '');
+    } else {
+      rec.textContent = order.length ? 'Pick a handle to see only its calls and its record.' : '';
+    }
+    $('callBody').innerHTML = list.map(function (c) {
+      var mv = callMove(c, book), m = markOf(book, c.ticker), tk = esc(c.ticker), buy = c.stance === 'buy';
+      return '<tr>' +
+        '<td class="num">' + esc(showDate(c.date)) + '</td>' +
+        '<td class="l"><button class="btn link" type="button" data-focus="' + esc(hkey(c)) + '">@' + esc(c.handle) + '</button> <span class="muted">' + (c.platform === 'ig' ? 'IG' : 'X') + '</span></td>' +
+        '<td class="l"><span class="pill ' + (buy ? 'gain' : 'loss') + '">' + c.stance + '</span></td>' +
+        '<td class="l tick">' + tk + '</td>' +
+        '<td class="num">' + money(c.price) + '</td>' +
+        '<td><input class="mark" type="number" min="0" step="any" inputmode="decimal" id="cmark-' + esc(c.id) + '" data-mark="' + tk + '" value="' + (m === undefined ? '' : +m.toFixed(4)) + '" placeholder="enter" aria-label="Current price for ' + tk + '"></td>' +
+        '<td class="num ' + (mv === null ? 'muted' : cls(mv)) + '">' + (mv === null ? 'needs a price' : pct(mv)) + '</td>' +
+        '<td><div class="acts">' +
+          (c.url ? '<a class="btn small" href="' + esc(c.url) + '" target="_blank" rel="noopener">Post</a>' : '') +
+          '<button class="btn small" type="button" data-trade="' + esc(c.id) + '">Paper trade it</button>' +
+          '<button class="btn small" type="button" data-delcall="' + esc(c.id) + '">Remove</button></div></td></tr>';
+    }).join('');
+    $('callEmpty').hidden = list.length > 0;
+  }
+
+  // ---------- ticket ----------
+  function side() { return $('sideSell').checked ? 'sell' : 'buy'; }
+  function readTicket() {
+    return {
+      side: side(),
+      ticker: $('fTicker').value.trim().toUpperCase(),
+      shares: parseFloat($('fShares').value),
+      price: parseFloat($('fPrice').value),
+      date: $('fDate').value
+    };
+  }
+  function hint(book) {
+    book = book || replay(state.trades, state.cash0);
+    var f = readTicket(), h = $('ticketHint'), msg;
+    $('place').textContent = 'Place ' + f.side + ' order';
+    var amt = f.shares * f.price, back = f.date && f.date < today();
+    if (f.side === 'sell' && f.ticker && f.date) {
+      msg = 'You hold ' + qty(heldOn(f.ticker, f.date)) + ' ' + f.ticker + (back ? ' on ' + showDate(f.date) : '') + '.';
+      if (amt > 0) msg += ' Proceeds ' + money(amt) + '.';
+    } else if (amt > 0 && !book.error) {
+      msg = 'Costs ' + money(amt) + '. Cash now: ' + money(book.cash) + '.';
+    } else {
+      msg = 'Pick an earlier date to record a trade you would have made in the past.';
+    }
+    if (back && amt > 0) msg += ' Recorded as a backdated trade.';
+    h.textContent = msg;
+  }
+  function prefill(sd, tk, date, price) {
+    var book = replay(state.trades, state.cash0);
+    (sd === 'sell' ? $('sideSell') : $('sideBuy')).checked = true;
+    $('fTicker').value = tk;
+    $('fDate').value = date || today();
+    var m = price !== undefined ? price : book.error ? undefined : markOf(book, tk);
+    $('fPrice').value = m === undefined ? '' : +m.toFixed(4);
+    $('fShares').value = '';
+    $('ticketErr').textContent = '';
+    hint(book);
+    $('fShares').focus();
+  }
+
+  $('ticket').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = readTicket(), err = $('ticketErr');
+    if (!/^[A-Z0-9.\-]{1,8}$/.test(f.ticker)) { err.textContent = 'Enter a ticker symbol, like AAPL or BRK.B.'; return; }
+    if (!(f.shares > 0) || !isFinite(f.shares)) { err.textContent = 'Enter how many shares, more than zero.'; return; }
+    if (!(f.price > 0) || !isFinite(f.price)) { err.textContent = 'Enter the price per share.'; return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date)) { err.textContent = 'Pick a trade date.'; return; }
+    if (f.date > today()) { err.textContent = 'The trade date cannot be in the future.'; return; }
+    var t = { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), side: f.side, ticker: f.ticker, shares: f.shares, price: f.price, date: f.date, at: Date.now(), back: f.date < today() };
+    var book = replay(state.trades.concat([t]), state.cash0);
+    if (book.error) { err.textContent = book.error; return; }
+    err.textContent = '';
+    state.trades.push(t);
+    var m = state.prices[t.ticker];
+    if (!m || t.date >= m.d) state.prices[t.ticker] = { p: t.price, d: t.date };
+    lastRemoved = null;
+    save();
+    $('fShares').value = '';
+    render();
+  });
+  ['sideBuy', 'sideSell', 'fTicker', 'fShares', 'fPrice', 'fDate'].forEach(function (id) {
+    $(id).addEventListener('input', function () { $('ticketErr').textContent = ''; hint(); });
+    $(id).addEventListener('change', function () { hint(); });
+  });
+
+  // ---------- positions ----------
+  $('posBody').addEventListener('change', function (e) { setMark(e); });
+  $('posBody').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]');
+    if (b) prefill(b.getAttribute('data-act'), b.getAttribute('data-tk'));
+  });
+
+  // ---------- calls ----------
+  function setMark(e) {
+    var tk = e.target.getAttribute('data-mark');
+    if (!tk) return;
+    var v = parseFloat(e.target.value);
+    if (!(v >= 0) || !isFinite(v)) { render(); return; }
+    state.prices[tk] = { p: v, d: today() };
+    save(); render();
+  }
+  $('callBody').addEventListener('change', setMark);
+  function onFocusClick(e) {
+    var b = e.target.closest('[data-focus]');
+    if (!b) return false;
+    focus = b.getAttribute('data-focus') || null; render(); return true;
+  }
+  $('chips').addEventListener('click', onFocusClick);
+  $('callBody').addEventListener('click', function (e) {
+    if (onFocusClick(e)) return;
+    var b = e.target.closest('[data-trade]'), d = e.target.closest('[data-delcall]'), id, c;
+    if (b) {
+      id = b.getAttribute('data-trade');
+      c = state.calls.filter(function (x) { return x.id === id; })[0];
+      if (c) { prefill(c.stance, c.ticker, c.date, c.price); $('ticket').scrollIntoView({ block: 'center' }); }
+    } else if (d) {
+      id = d.getAttribute('data-delcall');
+      state.calls = state.calls.filter(function (x) { return x.id !== id; });
+      save(); render();
+    }
+  });
+  $('callForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('callErr');
+    var handle = $('cHandle').value.trim().replace(/^@/, ''), tk = $('cTicker').value.trim().toUpperCase();
+    var price = parseFloat($('cPrice').value), date = $('cDate').value, url = $('cUrl').value.trim();
+    if (!OKH.test(handle)) { err.textContent = 'Enter the handle, like @name. Letters, numbers, dots and underscores only.'; return; }
+    if (!/^[A-Z0-9.\-]{1,8}$/.test(tk)) { err.textContent = 'Enter the ticker they talked about.'; return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > today()) { err.textContent = 'Pick the date of the post, today or earlier.'; return; }
+    if (!(price > 0) || !isFinite(price)) { err.textContent = 'Enter the share price on the day of the post.'; return; }
+    if (url && !/^https:\/\/\S+$/.test(url)) { err.textContent = 'The link must start with https://, or leave it empty.'; return; }
+    err.textContent = '';
+    var c = { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), platform: $('cPlat').value, handle: handle, stance: $('cStance').value, ticker: tk, price: price, date: date, url: url.slice(0, 500), at: Date.now() };
+    state.calls.push(c);
+    focus = hkey(c);
+    save();
+    $('cTicker').value = ''; $('cPrice').value = ''; $('cUrl').value = '';
+    render();
+  });
+
+  // ---------- ledger ----------
+  $('ledBody').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-del]');
+    if (!b) return;
+    var id = b.getAttribute('data-del'), rest = state.trades.filter(function (t) { return t.id !== id; });
+    var book = replay(rest, state.cash0);
+    if (book.error) { $('ledgerErr').textContent = 'That trade cannot be removed because later trades depend on it. ' + book.error; return; }
+    $('ledgerErr').textContent = '';
+    lastRemoved = state.trades.filter(function (t) { return t.id === id; })[0];
+    state.trades = rest;
+    save(); render();
+  });
+  $('undoBtn').addEventListener('click', function () {
+    if (!lastRemoved) return;
+    state.trades.push(lastRemoved); lastRemoved = null;
+    save(); render();
+  });
+
+  // ---------- account ----------
+  $('cash0').addEventListener('change', function (e) {
+    var v = parseFloat(e.target.value), err = $('acctErr');
+    if (!(v >= 0) || !isFinite(v)) { err.textContent = 'Starting cash must be zero or more.'; e.target.value = state.cash0; return; }
+    var book = replay(state.trades, v);
+    if (book.error) { err.textContent = 'That is too little for the trades already recorded. ' + book.error; e.target.value = state.cash0; return; }
+    err.textContent = ''; state.cash0 = v; save(); render();
+  });
+  $('startFresh').addEventListener('click', function () { state = blank(); lastRemoved = null; save(); render(); });
+
+  var resetArmed = null;
+  $('reset').addEventListener('click', function () {
+    var b = $('reset');
+    if (!resetArmed) {
+      b.textContent = 'Click again to erase all trades';
+      resetArmed = setTimeout(function () { resetArmed = null; b.textContent = 'Erase everything'; }, 4000);
+      return;
+    }
+    clearTimeout(resetArmed); resetArmed = null; b.textContent = 'Erase everything';
+    state = blank(); lastRemoved = null; save(); render();
+  });
+
+  function openBox(label, text, restoring) {
+    $('backupBox').hidden = false;
+    $('backupLabel').textContent = label;
+    $('backupText').value = text;
+    $('doRestore').hidden = !restoring;
+    $('backupText').focus(); $('backupText').select();
+  }
+  $('copyBackup').addEventListener('click', function () {
+    var text = JSON.stringify(state), b = $('copyBackup');
+    var fallback = function () { openBox('Copy this text and keep it somewhere safe', text, false); };
+    try {
+      navigator.clipboard.writeText(text).then(function () {
+        b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy backup'; }, 1800);
+      }, fallback);
+    } catch (e) { fallback(); }
+  });
+  $('showRestore').addEventListener('click', function () { openBox('Paste a backup here', '', true); });
+  $('doRestore').addEventListener('click', function () {
+    var err = $('acctErr'), s = null;
+    try { s = sanitize(JSON.parse($('backupText').value)); } catch (e) { s = null; }
+    if (!s) { err.textContent = 'That text is not a backup from this page. Paste the whole thing you copied.'; return; }
+    var book = replay(s.trades, s.cash0);
+    if (book.error) { err.textContent = 'That backup does not add up. ' + book.error; return; }
+    err.textContent = ''; state = s; lastRemoved = null; save();
+    $('backupBox').hidden = true; render();
+  });
+
+  // ---------- start ----------
+  state = load();
+  $('fDate').value = today();
+  $('fDate').max = today();
+  $('cDate').value = today();
+  $('cDate').max = today();
+  render();
+})();
+</script>
+</body>
+</html>
