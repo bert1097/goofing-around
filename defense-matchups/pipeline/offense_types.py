@@ -24,15 +24,18 @@ proe as (
   from neutral group by 1, 2
 ),
 targets as (
-  select season, offense, receiver_player_id, any_value(receiver_player_name) as name, count(*) n
+  select season, offense, receiver_player_id, min(receiver_player_name) as name, count(*) n
   from plays where is_reg and pass = 1 and receiver_player_id is not null
   group by 1, 2, 3
 ),
 wr1 as (
-  select season, offense,
-         arg_max(receiver_player_id, n) as wr1_id, arg_max(name, n) as wr1_name,
-         max(n) * 1.0 / sum(n) as wr1_target_share
-  from targets group by 1, 2
+  -- one row per offense-season, so id and name are the same player; ties on
+  -- targets go to the lower player id so reruns pick the same one
+  select season, offense, receiver_player_id as wr1_id, name as wr1_name,
+         n * 1.0 / sum(n) over (partition by season, offense) as wr1_target_share
+  from targets
+  qualify row_number() over (partition by season, offense
+                             order by n desc, receiver_player_id) = 1
 ),
 te as (
   -- share of plays with 2 or more tight ends; null where personnel is missing
@@ -46,6 +49,7 @@ select p.season, p.offense, p.pass_oe, p.epa_per_dropback,
 from proe p
 join wr1 w using (season, offense)
 join te t using (season, offense)
+order by p.season, p.offense
 """).df()
 
 pct = lambda col: df.groupby("season")[col].rank(pct=True)

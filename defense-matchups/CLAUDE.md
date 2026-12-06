@@ -39,5 +39,6 @@ The research plan is a claude.ai doc (https://claude.ai/artifact/47wWefphhfEoFeD
 - The page packs plays into a 20-byte binary row (layout in `export_web.py`, decoder in `web/template.html`). Change both together.
 - Win probability on the Explore tab is rounded to whole percents, so counts differ by about 1% from the pipeline.
 - Random seeds are fixed (Python `20261205`, page bootstrap seeded too). A rerun should reproduce every number; if it doesn't, something changed.
+- Seeds alone aren't enough: the bootstrap and permutation draws follow row order, and DuckDB doesn't keep row order stable. Every table the pipeline writes needs an explicit `order by`, and picks like WR1 need a tie-break (2019 IND has a tie in targets). Since 2026-12-06, three back-to-back runs give a byte-identical `web_data.json`.
 - `site/data/web_data.json` is derived from CC-BY-SA data and must keep its license file and FTN credit.
 - This repo is public. The page names Brett and Tommy; check with Brett before adding anything more personal.

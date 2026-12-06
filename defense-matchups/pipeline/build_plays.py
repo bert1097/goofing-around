@@ -74,7 +74,10 @@ select *,
 from plays_all
 """)
 
-con.execute(f"copy plays to '{OUT / 'plays.parquet'}' (format parquet, compression zstd)")
+# Explicit order: DuckDB's row order isn't stable between runs, and the
+# bootstrap and permutation draws in analyze.py depend on it.
+con.execute(f"""copy (select * from plays order by game_id, play_id)
+  to '{OUT / 'plays.parquet'}' (format parquet, compression zstd)""")
 
 print(con.execute("""
 select season, count(*) plays,
