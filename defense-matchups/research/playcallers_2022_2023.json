@@ -1,0 +1,1231 @@
+[
+  {
+    "season": 2022,
+    "team": "ARI",
+    "official_dc": "Vance Joseph",
+    "segments": [
+      {
+        "caller": "Vance Joseph",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "ATL",
+    "official_dc": "Dean Pees",
+    "segments": [
+      {
+        "caller": "Dean Pees",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "BAL",
+    "official_dc": "Mike Macdonald",
+    "segments": [
+      {
+        "caller": "Mike Macdonald",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "BUF",
+    "official_dc": "Leslie Frazier",
+    "segments": [
+      {
+        "caller": "Leslie Frazier",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season. Title: assistant head coach/defensive coordinator."
+  },
+  {
+    "season": 2022,
+    "team": "CAR",
+    "official_dc": "Phil Snow",
+    "segments": [
+      {
+        "caller": "Phil Snow",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 5
+      },
+      {
+        "caller": "Al Holcomb",
+        "role": "other",
+        "first_week": 6,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://nbcsports.com/nfl/profootballtalk/rumor-mill/news/steve-wilks-firing-defensive-coordinator-was-my-decision-al-holcomb-will-call-plays-now",
+        "publisher": "ProFootballTalk (NBC Sports)",
+        "date_published": "2022-10",
+        "quote": "Wilks said assistant head coach-defense Al Holcomb would take over as interim defensive coordinator and call defensive plays starting the week against the Rams."
+      }
+    ],
+    "notes": "Snow fired Oct 10, 2022 with HC Matt Rhule (after Week 5). Holcomb (assistant head coach-defense, then interim DC) called from Week 6 (Oct 16 at Rams). Fetches of team sites were blocked in this session; quote taken from search-result text/headline."
+  },
+  {
+    "season": 2022,
+    "team": "CHI",
+    "official_dc": "Alan Williams",
+    "segments": [
+      {
+        "caller": "Alan Williams",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [],
+    "notes": "Search results report Eberflus said he would not call defensive plays in 2022 so Williams would; no verbatim quote captured. Eberflus took over only in 2023."
+  },
+  {
+    "season": 2022,
+    "team": "CIN",
+    "official_dc": "Lou Anarumo",
+    "segments": [
+      {
+        "caller": "Lou Anarumo",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "CLE",
+    "official_dc": "Joe Woods",
+    "segments": [
+      {
+        "caller": "Joe Woods",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "DAL",
+    "official_dc": "Dan Quinn",
+    "segments": [
+      {
+        "caller": "Dan Quinn",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "DEN",
+    "official_dc": "Ejiro Evero",
+    "segments": [
+      {
+        "caller": "Ejiro Evero",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season. HC Nathaniel Hackett (offense) fired Dec 26; Evero stayed DC."
+  },
+  {
+    "season": 2022,
+    "team": "DET",
+    "official_dc": "Aaron Glenn",
+    "segments": [
+      {
+        "caller": "Aaron Glenn",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "GB",
+    "official_dc": "Joe Barry",
+    "segments": [
+      {
+        "caller": "Joe Barry",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "HOU",
+    "official_dc": "",
+    "segments": [
+      {
+        "caller": "Lovie Smith",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.aol.com/news/texans-coach-lovie-smith-call-154318172.html",
+        "publisher": "AOL (syndicated)",
+        "date_published": "2022",
+        "quote": "Texans coach Lovie Smith will call defensive plays in 2022"
+      },
+      {
+        "url": "https://houstontexans.com/news/texans-hc-lovie-smith-i-will-be-calling-the-defenses",
+        "publisher": "Houston Texans",
+        "date_published": "2022-02",
+        "quote": "I will be calling the defenses this year."
+      }
+    ],
+    "notes": "No DC title on 2022 staff; HC Lovie Smith called the defense. Fetches of team sites were blocked in this session; quote taken from search-result text/headline."
+  },
+  {
+    "season": 2022,
+    "team": "IND",
+    "official_dc": "Gus Bradley",
+    "segments": [
+      {
+        "caller": "Gus Bradley",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season. HC Frank Reich fired Nov 7 (Jeff Saturday interim); Bradley stayed DC."
+  },
+  {
+    "season": 2022,
+    "team": "JAX",
+    "official_dc": "Mike Caldwell",
+    "segments": [
+      {
+        "caller": "Mike Caldwell",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "KC",
+    "official_dc": "Steve Spagnuolo",
+    "segments": [
+      {
+        "caller": "Steve Spagnuolo",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "LA",
+    "official_dc": "Raheem Morris",
+    "segments": [
+      {
+        "caller": "Raheem Morris",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "LAC",
+    "official_dc": "Renaldo Hill",
+    "segments": [
+      {
+        "caller": "Brandon Staley",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://spectrumnews1.com/ca/la-east/sports/2023/02/28/chargers--derrick-ansley-has-new-role--but-same-objectives",
+        "publisher": "Spectrum News 1",
+        "date_published": "2023-02-28",
+        "quote": "Staley will continue to call the defensive signals during games."
+      }
+    ],
+    "notes": "Staley called the defense in 2021 and 2023 per reporting; 'continue' in the Feb 2023 source implies he called it in 2022. Hill held the DC title. Fetches of team sites were blocked in this session; quote taken from search-result text/headline."
+  },
+  {
+    "season": 2022,
+    "team": "LV",
+    "official_dc": "Patrick Graham",
+    "segments": [
+      {
+        "caller": "Patrick Graham",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "MIA",
+    "official_dc": "Josh Boyer",
+    "segments": [
+      {
+        "caller": "Josh Boyer",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "MIN",
+    "official_dc": "Ed Donatell",
+    "segments": [
+      {
+        "caller": "Ed Donatell",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "NE",
+    "official_dc": "",
+    "segments": [
+      {
+        "caller": "Steve Belichick",
+        "role": "other",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://nesn.com/2022/09/bill-belichick-defends-patriots-controversial-play-calling-plan",
+        "publisher": "NESN",
+        "date_published": "2022-09",
+        "quote": "Steve [Belichick] has been calling defenses."
+      }
+    ],
+    "notes": "No DC title. Steve Belichick (linebackers coach) was de facto defensive play-caller. Fetches of team sites were blocked in this session; quote taken from search-result text/headline."
+  },
+  {
+    "season": 2022,
+    "team": "NO",
+    "official_dc": "Ryan Nielsen; Kris Richard",
+    "segments": [
+      {
+        "caller": "Dennis Allen",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.cbssports.com/nfl/news/falcons-hire-saints-ryan-nielsen-as-new-defensive-coordinator-to-replace-retired-dean-pees",
+        "publisher": "CBS Sports",
+        "date_published": "2023-01",
+        "quote": "Head coach Dennis Allen called the plays in New Orleans while Nielsen and defensive backs coach Kris Richard were co-defensive coordinators."
+      }
+    ],
+    "notes": "Co-DCs held titles; HC Allen called the defense. Fetches of team sites were blocked in this session; quote taken from search-result text/headline."
+  },
+  {
+    "season": 2022,
+    "team": "NYG",
+    "official_dc": "Don Martindale",
+    "segments": [
+      {
+        "caller": "Don Martindale",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "NYJ",
+    "official_dc": "Jeff Ulbrich",
+    "segments": [
+      {
+        "caller": "Jeff Ulbrich",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.profootballrumors.com/2021/01/jets-hc-robert-saleh-expected-to-give-defensive-playing-calling-duties-to-dc-jeff-ulbrich",
+        "publisher": "Pro Football Rumors",
+        "date_published": "2021-01",
+        "quote": "Jets DC Jeff Ulbrich To Call Defensive Plays"
+      }
+    ],
+    "notes": "Arrangement set in 2021 under Saleh; later reporting says Ulbrich was the defensive play-caller through Saleh's tenure (2021-24). Fetches of team sites were blocked in this session; quote taken from search-result text/headline."
+  },
+  {
+    "season": 2022,
+    "team": "PHI",
+    "official_dc": "Jonathan Gannon",
+    "segments": [
+      {
+        "caller": "Jonathan Gannon",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "PIT",
+    "official_dc": "Teryl Austin",
+    "segments": [
+      {
+        "caller": "Teryl Austin",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.audacy.com/kdkaradio/sports/austin-says-hes-calling-plays-how-they-work-to-improve",
+        "publisher": "KDKA Radio (Audacy)",
+        "date_published": "",
+        "quote": "Austin says he’s calling plays, how they work to improve"
+      }
+    ],
+    "notes": "Austin promoted Feb 2022; Tomlin had called plays under Keith Butler and can still step in. Source year not confirmed as 2022. Fetches of team sites were blocked in this session; quote taken from search-result text/headline."
+  },
+  {
+    "season": 2022,
+    "team": "SEA",
+    "official_dc": "Clint Hurtt",
+    "segments": [
+      {
+        "caller": "Clint Hurtt",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season. Search results describe Hurtt as a first-time play caller in 2022; no verbatim quote captured."
+  },
+  {
+    "season": 2022,
+    "team": "SF",
+    "official_dc": "DeMeco Ryans",
+    "segments": [
+      {
+        "caller": "DeMeco Ryans",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2022,
+    "team": "TB",
+    "official_dc": "",
+    "segments": [
+      {
+        "caller": "Todd Bowles",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://atozsports.com/?p=148129",
+        "publisher": "A to Z Sports",
+        "date_published": "2022",
+        "quote": "That will still be handled by Bowles, who's been calling the plays on defense for the last three seasons."
+      },
+      {
+        "url": "https://www.yardbarker.com/nfl/articles/buccaneers_name_larry_foote_kacy_rodgers_co_dcs_todd_bowles_to_call_defensive_plays/s1_14819_37359841",
+        "publisher": "Yardbarker",
+        "date_published": "2022",
+        "quote": "Buccaneers name Larry Foote, Kacy Rodgers co-DCs, Todd Bowles to call defensive plays"
+      }
+    ],
+    "notes": "wiki_staff has no DC title; some 2022 reports describe Larry Foote and Kacy Rodgers as co-DCs. Bowles called the defense. Second quote is the URL headline. Fetches of team sites were blocked in this session; quote taken from search-result text/headline."
+  },
+  {
+    "season": 2022,
+    "team": "TEN",
+    "official_dc": "Shane Bowen",
+    "segments": [
+      {
+        "caller": "Shane Bowen",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season. HC Mike Vrabel is defensive-minded; no source found on 2022 split."
+  },
+  {
+    "season": 2022,
+    "team": "WAS",
+    "official_dc": "Jack Del Rio",
+    "segments": [
+      {
+        "caller": "Jack Del Rio",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "ARI",
+    "official_dc": "Nick Rallis",
+    "segments": [
+      {
+        "caller": "Nick Rallis",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jonathan-gannon-confirms-nick-rallis-will-call-the-defense",
+        "publisher": "ProFootballTalk (NBC Sports)",
+        "date_published": "2023",
+        "quote": "Gannon confirmed Wednesday that new defensive coordinator Nick Rallis will call the defensive plays for the Cardinals in 2023."
+      }
+    ],
+    "notes": "HC Jonathan Gannon (defensive background) gave play-calling to Rallis. Fetches of team sites were blocked in this session; quote taken from search-result text/headline."
+  },
+  {
+    "season": 2023,
+    "team": "ATL",
+    "official_dc": "Ryan Nielsen",
+    "segments": [
+      {
+        "caller": "Ryan Nielsen",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "BAL",
+    "official_dc": "Mike Macdonald",
+    "segments": [
+      {
+        "caller": "Mike Macdonald",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "BUF",
+    "official_dc": "",
+    "segments": [
+      {
+        "caller": "Sean McDermott",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.thescore.com/nfl/news/2612517",
+        "publisher": "theScore",
+        "date_published": "2023",
+        "quote": "McDermott says he'll be Bills' defensive play-caller in 2023"
+      },
+      {
+        "url": "https://www.audacy.com/wgr550/sports/bills/mcdermott-confirms-he-will-call-defensive-plays-in-2023",
+        "publisher": "WGR 550 (Audacy)",
+        "date_published": "2023",
+        "quote": "McDermott confirms he will call defensive plays in 2023"
+      }
+    ],
+    "notes": "Leslie Frazier took 2023 off; no DC hired. HC McDermott called the defense. Quotes are headlines."
+  },
+  {
+    "season": 2023,
+    "team": "CAR",
+    "official_dc": "Ejiro Evero",
+    "segments": [
+      {
+        "caller": "Ejiro Evero",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season. HC Frank Reich fired Nov 27 (Chris Tabor interim); Evero stayed DC."
+  },
+  {
+    "season": 2023,
+    "team": "CHI",
+    "official_dc": "Alan Williams",
+    "segments": [
+      {
+        "caller": "Alan Williams",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 1
+      },
+      {
+        "caller": "Matt Eberflus",
+        "role": "HC",
+        "first_week": 2,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.fox32chicago.com/sports/chicago-bears-matt-eberflus-call-defensive-plays-against-bucs-alan-williams-miss-game",
+        "publisher": "FOX 32 Chicago",
+        "date_published": "2023-09",
+        "quote": "Bears' Eberflus to call defensive plays against Bucs with Alan Williams set to miss game"
+      },
+      {
+        "url": "https://nbcsports.com/nfl/profootballtalk/rumor-mill/news/matt-eberflus-plans-to-call-defensive-plays-for-the-rest-of-the-season",
+        "publisher": "ProFootballTalk (NBC Sports)",
+        "date_published": "2023-09",
+        "quote": "matt eberflus plans to call defensive plays for the rest of the season"
+      }
+    ],
+    "notes": "Williams away from team before Week 2 (Sept 17 at TB); Eberflus called that game and, after Williams resigned Sept 20, the rest of the season. One outlet said Williams called the first two games; most reporting says Eberflus called Week 2. Second quote is the URL headline text. Fetches of team sites were blocked in this session; quote taken from search-result text/headline."
+  },
+  {
+    "season": 2023,
+    "team": "CIN",
+    "official_dc": "Lou Anarumo",
+    "segments": [
+      {
+        "caller": "Lou Anarumo",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "CLE",
+    "official_dc": "Jim Schwartz",
+    "segments": [
+      {
+        "caller": "Jim Schwartz",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "DAL",
+    "official_dc": "Dan Quinn",
+    "segments": [
+      {
+        "caller": "Dan Quinn",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "DEN",
+    "official_dc": "Vance Joseph",
+    "segments": [
+      {
+        "caller": "Vance Joseph",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "DET",
+    "official_dc": "Aaron Glenn",
+    "segments": [
+      {
+        "caller": "Aaron Glenn",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "GB",
+    "official_dc": "Joe Barry",
+    "segments": [
+      {
+        "caller": "Joe Barry",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "HOU",
+    "official_dc": "Matt Burke",
+    "segments": [
+      {
+        "caller": "DeMeco Ryans",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://sportstalk790.iheart.com/content/2023-07-27-demeco-ryans-to-call-texans-defensive-plays",
+        "publisher": "SportsTalk 790 (iHeart)",
+        "date_published": "2023-07-27",
+        "quote": "DeMeco Ryans to call Texans' defensive plays"
+      }
+    ],
+    "notes": "Burke held DC title; HC Ryans called the defense in 2023 and 2024 (Burke took over in 2025). Quote is the headline."
+  },
+  {
+    "season": 2023,
+    "team": "IND",
+    "official_dc": "Gus Bradley",
+    "segments": [
+      {
+        "caller": "Gus Bradley",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "JAX",
+    "official_dc": "Mike Caldwell",
+    "segments": [
+      {
+        "caller": "Mike Caldwell",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "KC",
+    "official_dc": "Steve Spagnuolo",
+    "segments": [
+      {
+        "caller": "Steve Spagnuolo",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "LA",
+    "official_dc": "Raheem Morris",
+    "segments": [
+      {
+        "caller": "Raheem Morris",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "LAC",
+    "official_dc": "Derrick Ansley",
+    "segments": [
+      {
+        "caller": "Brandon Staley",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 15
+      },
+      {
+        "caller": "Derrick Ansley",
+        "role": "DC",
+        "first_week": 16,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://sports.yahoo.com/chargers-coach-brandon-staley-tells-reporters-to-stop-asking-that-question-im-going-to-call-the-defenses-005614046.html",
+        "publisher": "Yahoo Sports",
+        "date_published": "2023-11",
+        "quote": "Chargers coach Brandon Staley tells reporters to 'stop asking that question. I’m going to [call] the defenses'"
+      },
+      {
+        "url": "https://atozsports.com/nashville/volunteers/latest-nfl-news-provides-football-tennessee-vols-coach/",
+        "publisher": "A to Z Sports",
+        "date_published": "2023-12",
+        "quote": "With Staley out in Los Angeles, Ansley is expected to finally get a chance to call defensive plays for the Chargers."
+      }
+    ],
+    "notes": "Staley called the defense until fired Dec 15, 2023 (after Week 15 loss at LV on Dec 14). Ansley expected to call Weeks 16-18 under interim HC Giff Smith; a search result also says Ansley called the final three weeks, publisher not identified. Fetches of team sites were blocked in this session; quote taken from search-result text/headline."
+  },
+  {
+    "season": 2023,
+    "team": "LV",
+    "official_dc": "Patrick Graham",
+    "segments": [
+      {
+        "caller": "Patrick Graham",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season. HC Josh McDaniels fired Oct 31 (Antonio Pierce interim); Graham stayed DC."
+  },
+  {
+    "season": 2023,
+    "team": "MIA",
+    "official_dc": "Vic Fangio",
+    "segments": [
+      {
+        "caller": "Vic Fangio",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "MIN",
+    "official_dc": "Brian Flores",
+    "segments": [
+      {
+        "caller": "Brian Flores",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "NE",
+    "official_dc": "",
+    "segments": [
+      {
+        "caller": "Steve Belichick",
+        "role": "other",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.nbcsportsboston.com/nfl/new-england-patriots/report-steve-belichick-is-patriots-defensive-play-caller/392007/",
+        "publisher": "NBC Sports Boston",
+        "date_published": "",
+        "quote": "Report: Steve Belichick is Patriots defensive play-caller"
+      }
+    ],
+    "notes": "No DC title. Steve Belichick (outside linebackers coach) called the defense; coverage of his Feb 2024 Washington hire says he called Patriots defensive plays through 2023. Quote is a headline of uncertain date."
+  },
+  {
+    "season": 2023,
+    "team": "NO",
+    "official_dc": "Joe Woods",
+    "segments": [
+      {
+        "caller": "Dennis Allen",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://cbssports.com/nfl/news/saints-to-hire-former-browns-defensive-coordinator-joe-woods-for-same-role-with-new-orleans",
+        "publisher": "CBS Sports",
+        "date_published": "2023-02",
+        "quote": "Allen will remain the play-caller on defense for the Saints (just as he was last year), while Woods will be his top assistant and help out with the defensive backs."
+      }
+    ],
+    "notes": "Woods held DC title; Allen called the defense until his Nov 2024 firing. Fetches of team sites were blocked in this session; quote taken from search-result text/headline."
+  },
+  {
+    "season": 2023,
+    "team": "NYG",
+    "official_dc": "Don Martindale",
+    "segments": [
+      {
+        "caller": "Don Martindale",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "NYJ",
+    "official_dc": "Jeff Ulbrich",
+    "segments": [
+      {
+        "caller": "Jeff Ulbrich",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [],
+    "notes": "Search results report Ulbrich was the defensive play-caller throughout Saleh's tenure (2021-24); no verbatim quote captured for 2023."
+  },
+  {
+    "season": 2023,
+    "team": "PHI",
+    "official_dc": "Sean Desai",
+    "segments": [
+      {
+        "caller": "Sean Desai",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 14
+      },
+      {
+        "caller": "Matt Patricia",
+        "role": "other",
+        "first_week": 15,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.cbsnews.com/amp/philadelphia/news/matt-patricia-will-call-defensive-plays-for-eagles-sean-desai-remains-coordinator-ap-source-says",
+        "publisher": "CBS News Philadelphia (AP)",
+        "date_published": "2023-12",
+        "quote": "Matt Patricia will call defensive plays for Eagles, Sean Desai remains coordinator, AP source says"
+      },
+      {
+        "url": "https://www.cbssports.com/nfl/news/eagles-juggle-jalen-hurts-illness-matt-patricia-calling-defensive-plays-ahead-of-monday-game-vs-seahawks",
+        "publisher": "CBS Sports",
+        "date_published": "2023-12",
+        "quote": "Eagles juggle Jalen Hurts illness, Matt Patricia calling defensive plays before Seahawks game on Monday night"
+      }
+    ],
+    "notes": "Patricia (senior defensive assistant) called from Week 15 (Mon Dec 18 at SEA); Desai kept DC title, moved to booth. Quotes are headlines."
+  },
+  {
+    "season": 2023,
+    "team": "PIT",
+    "official_dc": "Teryl Austin",
+    "segments": [
+      {
+        "caller": "Teryl Austin",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.si.com/nfl/steelers/onsi/news/teryl-austin-reveals-who-calling-pittsburgh-steelers-defensive-plays",
+        "publisher": "Sports Illustrated (All Steelers)",
+        "date_published": "2023",
+        "quote": "If Mike wants to call something, he calls it and that's how we roll."
+      }
+    ],
+    "notes": "Austin is the primary caller; Tomlin can step in. Publication year (2023) per search summary, unconfirmed. Fetches of team sites were blocked in this session; quote taken from search-result text/headline."
+  },
+  {
+    "season": 2023,
+    "team": "SEA",
+    "official_dc": "Clint Hurtt",
+    "segments": [
+      {
+        "caller": "Clint Hurtt",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "SF",
+    "official_dc": "Steve Wilks",
+    "segments": [
+      {
+        "caller": "Steve Wilks",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season."
+  },
+  {
+    "season": 2023,
+    "team": "TB",
+    "official_dc": "",
+    "segments": [
+      {
+        "caller": "Todd Bowles",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://buccaneers.com/news/bucs-gameplan-management-growth-young-players-briannas-blitz",
+        "publisher": "Tampa Bay Buccaneers",
+        "date_published": "",
+        "quote": "for the second-straight year in 2023, Todd Bowles managed both head coaching duties and acted as the team's defensive play-caller"
+      }
+    ],
+    "notes": "No DC title in wiki_staff (Kacy Rodgers and Larry Foote reported as co-DCs). Fetches of team sites were blocked in this session; quote taken from search-result text/headline."
+  },
+  {
+    "season": 2023,
+    "team": "TEN",
+    "official_dc": "Shane Bowen",
+    "segments": [
+      {
+        "caller": "Shane Bowen",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season. HC Mike Vrabel is defensive-minded; no source found on 2023 split."
+  },
+  {
+    "season": 2023,
+    "team": "WAS",
+    "official_dc": "Jack Del Rio",
+    "segments": [
+      {
+        "caller": "Jack Del Rio",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 12
+      },
+      {
+        "caller": "Ron Rivera",
+        "role": "HC",
+        "first_week": 13,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.thescore.com/nfl/news/2779899",
+        "publisher": "theScore (AP)",
+        "date_published": "2023-11-30",
+        "quote": "Rivera takes over Commanders' defense, just in time to face the Dolphins and their NFL-best offense"
+      },
+      {
+        "url": "https://www.commanders.com/news/rivera-looking-to-do-things-differently-as-defensive-play-caller",
+        "publisher": "Washington Commanders",
+        "date_published": "2023-12",
+        "quote": "rivera looking to do things differently as defensive play caller"
+      }
+    ],
+    "notes": "Del Rio fired Nov 24, 2023 after Week 12 Thanksgiving loss at DAL. Rivera called from Week 13 (Dec 3 vs MIA); bye Week 14. Quotes are headlines (second as shown in URL). wiki_staff lists Rivera as interim DC."
+  }
+]
