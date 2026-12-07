@@ -14,6 +14,10 @@ body.nospoil .sp:not(.shown){filter:blur(6px);cursor:pointer;user-select:none}
 body.nospoil .sp:not(.shown) *{pointer-events:none}
 #spoilbtn{font-size:13px;padding:4px 10px}
 #spoilbtn.on{border-color:var(--sun);color:var(--sun)}
+details.extras{margin-top:4px;font-size:14px}
+details.extras summary{cursor:pointer;color:var(--teal);font-size:13px}
+ul.items.sub{padding:2px 0 0 4px}
+ul.items.sub li{padding:5px 0;border-top:1px dotted var(--line)}
 h2{font-size:17px;margin:22px 0 6px}
 .card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:12px;margin-bottom:10px}
 .card.past{border-left-color:#7ee06b;opacity:.75}
@@ -130,8 +134,8 @@ const PONR=[
  {mission:'Don Gone',ch:1,title:"Donnie's revolver (during the mission)",during:true,lose:["Unique Donnie's H&L .38 revolver"],
   todo:["Open the trunk of Donnie's car and take the H&L .38 before destroying the car","Take Donnie's aviators from his trailer"]},
  {mission:'Tourist Trap',ch:1,title:'Chapter 1 point of no return',lose:['Chapter 1 safe house','Wallet money and BuckMe money','Personal vehicles (even Ultimate Edition ones) and all their mods','Most regular guns from your weapon wheel (bought ones can reportedly be recovered from a gun locker; ground pickups are gone)',"Jason's fitness (temporary reset)"],
-  keep:['Family Savings','Unique weapons (gold)','Relationship with Lucia','Floor stash money (go back to the house later)'],
-  todo:["Spend or deposit wallet and BuckMe cash into Family Savings (max $5,000)","Repair Jason's house and do Lucia's errands for relationship points","Tell Lucia about Brian's retirement (Day Release choice)",
+  keep:['Family Savings','Unique weapons (gold)','Relationship with Lucia','Floor stash money: DISPUTED (Game8 says go back for it later; VGTimes says the house burns in the finale, so deposit it first)'],
+  todo:["Spend or deposit wallet and BuckMe cash into Family Savings (max $5,000)","Empty the floor stash in Jason's bedroom into BuckMe/Family Savings (it may burn with the house)","Repair Jason's house and do Lucia's errands for relationship points","Tell Lucia about Brian's retirement (Day Release choice)",
    "Do Shirley's jobs: Shirley's Rum and Steal the Scooter (gone once Tourist Trap starts)",
    "Buy Lucia's necklace at the jewelry shop after Feng Shui ($475)",
    "Meditate on Lucia's balcony (reported as Chapter 1 only; counts for Positive Mental Attitude)",
@@ -206,6 +210,31 @@ const MISS_LOCS=[
 
 const MY_NOTES={'Moses':'📝 Your note: register the Sultan with Moses.'};
 
+// Optional bits nested under the story mission they belong to. same: text of a Missables to-do, so both share one tick.
+const EXTRAS={
+ 'Gone Fishing':[{t:'Repair the House: walls, railing, roof and stairs',n:"Relationship boost when Lucia arrives; missable",same:"Repair Jason's house"}],
+ 'Island Dreams':[{t:'Search the Dive Sites',n:'Kenton texts you wreck markers through Chapter 1; metal-detect for treasure. Good money'}],
+ 'Feng Shui':[{t:'Pick Up & Drop Off Groceries',n:"Lucia errand before Coming Home (relationship)"},{t:'Buy Flowers',n:'Lucia errand (relationship)'},
+   {t:'Buy Lucia a Necklace',n:'Jewelry shop, $475',same:"Lucia's necklace"},{t:'Get the Chop',n:'Lucia errand (relationship)'},{t:"Get Lucia's Clothes",n:'Lucia errand (relationship)'}],
+ 'Coming Home':[{t:'Buy Lucia a drink, and skip the drugs with Donnie',n:'Both affect your relationship level'}],
+ 'Buck Me':[{t:'Deposit Cash Into BuckMe',n:"Move the floor-stash money in Jason's bedroom into the app",same:'Empty the floor stash'},{t:'Save for the Future',n:'Family Savings: max $5,000 in Chapter 1, $2M later for the best ending',same:'Spend or deposit wallet'}],
+ 'Down to Earth':[{t:'Meditate with Lucia',n:'Follow her to the pier: first meditation spot (Positive Mental Attitude trophy)',same:"Meditate on Lucia's balcony"},
+   {t:'Find the Lost Drugs',n:'Swamp search for the missing packages; use Focus Mode or listen for the tracker. Expect enemies'}],
+ 'Clear Skies':[{t:'Building a Life',n:"Help Lucia build the glass table, then offer her a ride to the community center"},{t:'Clock Out',n:'Pick Lucia up from the community center and drive her home (relationship)'}],
+ 'Swamped':[{t:'Ring the Bell! (before meeting Brian)',n:"After Day Release Cal texts: go to the Rusty Anchor in Key Lento before the marina, take the shot, drive him home. Unlocks the Rusty Anchor shirt and cap",same:'Ring the Bell!'}],
+ 'Don Gone':[{t:"Take Donnie's H&L .38 from his car trunk",same:"Open the trunk of Donnie's car"},{t:"Take Donnie's aviators from his trailer",same:"Donnie's aviators"},
+   {t:"Donnie's Lost Drugs",n:'Underwater in a sunken boat: take Jason\'s boat from his dock, go in daylight'}],
+ 'Tourist Trap':[{t:"Shirley's jobs: Shirley's Rum and Steal the Scooter",same:"Shirley's jobs"},{t:'Make a manual save first',same:'Make a manual save before Tourist Trap'}],
+ "Girl's Trip":[{t:"Watch Vicki dance at Delights right after this mission",same:'watch Vicki dance'}],
+ 'Coffee Break':[{t:'Capri Cops secret mission: grab the CPD Moreland 850 from the trunk',same:'Capri Cops secret mission'}],
+ 'Afternoon Delight':[{t:'Play the pool game at Delights',n:'Unlocks a small side mission, gone after Chapter 2',same:'pool game at Delights'}],
+ 'Checking Out':[{t:'Pay Linda the $900 rent',same:'Pay Linda'},{t:'Help Wyman with his car in the motel lot',same:'Help Wyman'},{t:'Have $15,000',same:'Have $15,000'}],
+ 'Bricked Up':[{t:'Take the $3,500 bag in the first room',same:'Take the $3,500 bag'}],
+ 'Hidden Charges':[{t:'Plant all 3 bombs',n:'More vault time in The Cartel Heist',same:'Plant all 3 bombs'}],
+ 'Lawyer Up':[{t:"Shayna's ride (as Lucia): drive near Hamlet for her message",same:"Shayna's ride"}],
+ 'Power Play':[{t:"Do Felipe's Bad Driver job before this",same:'Bad Driver job'}],
+};
+
 // ---------- spoilers ----------
 function firstOpen(){const i=ITEMS.main.findIndex(x=>!isDone(x));return i<0?ITEMS.main.length:i}
 function curCh(){const it=ITEMS.main[firstOpen()];return it?+it.group.split(' ')[1]:6}
@@ -254,14 +283,14 @@ function renderList(){
     if(!vis.length&&(q||hide))continue;
     const open=q||openGroups.has(g)||groups.length===1;
     h+=`<details class="grp" data-g="${esc(g)}" ${open?'open':''}><summary><span class="t">${esc(g)}</span><span class="c">${s.d}/${s.t}</span><span class="bar"><i style="width:${s.p}%"></i></span></summary><ul class="items">`+
-      vis.map(it=>`<li class="${isDone(it)?'done':''}"><input type="checkbox" data-k="${esc(it.k)}" ${isDone(it)?'checked':''}><span class="b">${sp(it.cat==='main'&&+it.group.split(' ')[1]>curCh(),`<span class="n">${esc(it.name)}</span>`)}${it.area?`<span class="chip" data-area="${esc(it.area)}">${esc(it.area)}</span>`:''}${it.cat==='main'&&it.loc?`<span class="chip" data-area="${esc(it.loc)}">${it.approx?'~ ':''}${esc(it.approx?({1:'Keys',2:'Port Gellhorn'}[it.loc[3]]||'Vice City'):it.loc)}</span>`:''}${it.cat==='main'&&it.obj?`<span class="note">On the map: “${esc(it.obj)}”</span>`:''}${it.cat==='main'&&MY_NOTES[it.name]?`<span class="tip">${esc(MY_NOTES[it.name])}</span>`:''}${it.cat==='optional'&&it.note?`<span class="chip sf">${esc(it.note)}</span>`:''}${sp(it.cat==='main'&&+it.group.split(' ')[1]>curCh(),warnChip(it)+(it.note&&it.cat!=='optional'?`<span class="note">${esc(it.note)}</span>`:''))}</span>${it.cat==='custom'?`<button class="x" data-rm="${it.i}">✕</button>`:''}</li>`).join('')+`</ul></details>`;
+      vis.map(it=>`<li class="${isDone(it)?'done':''}"><input type="checkbox" data-k="${esc(it.k)}" ${isDone(it)?'checked':''}><span class="b">${sp(it.cat==='main'&&+it.group.split(' ')[1]>curCh(),`<span class="n">${esc(it.name)}</span>`)}${it.area?`<span class="chip" data-area="${esc(it.area)}">${esc(it.area)}</span>`:''}${it.cat==='main'&&it.loc?`<span class="chip" data-area="${esc(it.loc)}">${it.approx?'~ ':''}${esc(it.approx?({1:'Keys',2:'Port Gellhorn'}[it.loc[3]]||'Vice City'):it.loc)}</span>`:''}${it.cat==='main'&&it.obj?`<span class="note">On the map: “${esc(it.obj)}”</span>`:''}${it.cat==='main'&&MY_NOTES[it.name]?`<span class="tip">${esc(MY_NOTES[it.name])}</span>`:''}${sp(it.cat==='main'&&+it.group.split(' ')[1]>curCh(),extrasHtml(it))}${it.cat==='optional'&&it.note?`<span class="chip sf">${esc(it.note)}</span>`:''}${sp(it.cat==='main'&&+it.group.split(' ')[1]>curCh(),warnChip(it)+(it.note&&it.cat!=='optional'?`<span class="note">${esc(it.note)}</span>`:''))}</span>${it.cat==='custom'?`<button class="x" data-rm="${it.i}">✕</button>`:''}</li>`).join('')+`</ul></details>`;
   }
   if(cat==='custom')h+=`<form class="add" id="addc"><input placeholder="Add your own goal" required><button>Add</button></form>`;
   $('#groups').innerHTML=h||'<p class="hint">Nothing matches.</p>';
 }
 $('#cattabs').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;openGroups=new Set([ (cat==='main'?'Chapter 1':'') ]);renderList()};
 $('#q').oninput=renderList;$('#hidedone').onchange=renderList;
-document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.g!=null){d.open?openGroups.add(d.dataset.g):openGroups.delete(d.dataset.g)}},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.ex!=null){d.open?OPEN_EX.add(d.dataset.ex):OPEN_EX.delete(d.dataset.ex);return}if(d.dataset&&d.dataset.g!=null){d.open?openGroups.add(d.dataset.g):openGroups.delete(d.dataset.g)}},true);
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.k==null)return;if(t.checked)S.done[t.dataset.k]=1;else delete S.done[t.dataset.k];save();refresh()});
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-area]');if(a){e.preventDefault();showTab('map');selectArea(a.dataset.area);return}
@@ -398,6 +427,13 @@ const todoItem=(p,t)=>({name:t,k:'miss|'+p.mission+'|'+t});
 function ponrTodos(p){const a=p.todo.map(t=>todoItem(p,t));if(p.coll!=null)a.push(...locItems(MISS_LOCS[p.coll]));return a}
 function ponrPassed(p){const it=ITEMS.main.find(x=>x.name===p.mission)||ITEMS.optional.find(x=>x.name===p.mission);return it&&isDone(it)}
 function nextPonr(){return PONR.find(p=>!ponrPassed(p))}
+const OPEN_EX=new Set();
+function extrasFor(name){return (EXTRAS[name]||[]).map(e=>{let k='extra|'+name+'|'+e.t;
+  if(e.same)for(const p of PONR){const hit=p.todo.find(x=>x.includes(e.same));if(hit){k=todoItem(p,hit).k;break}}
+  return {name:e.t,note:e.n||'',k}})}
+function extrasHtml(it){if(it.cat!=='main')return '';const ex=extrasFor(it.name);if(!ex.length)return '';
+  const d=ex.filter(isDone).length;
+  return `<details class="extras" data-ex="${esc(it.name)}" ${OPEN_EX.has(it.name)?'open':''}><summary>Optional bits for this mission · ${d}/${ex.length}</summary><ul class="items sub">${ex.map(e=>`<li class="${isDone(e)?'done':''}"><input type="checkbox" data-k="${esc(e.k)}" ${isDone(e)?'checked':''}><span class="b"><span class="n">${esc(e.name)}</span>${e.note?`<span class="note">${esc(e.note)}</span>`:''}</span></li>`).join('')}</ul></details>`}
 function warnChip(it){
   if(it.cat==='collectibles'){const m=MISS_COLL().find(x=>x.k===it.k);if(m)return `<span class="warn" data-goto="miss">⚠ Missable: before ${esc(m._loc.before)}</span>`}
   const ps=(it.cat==='main'||it.cat==='optional')&&PONR_BY_MISSION[it.name];
