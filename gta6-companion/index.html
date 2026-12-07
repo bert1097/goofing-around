@@ -204,6 +204,8 @@ const MISS_LOCS=[
    tip:'Passion B.C. also has a copy on the bar at Tiki Touchdown in Key Lento, so it isn\'t lost for good.'},
 ];
 
+const MY_NOTES={'Moses':'📝 Your note: register the Sultan with Moses.'};
+
 // ---------- spoilers ----------
 function firstOpen(){const i=ITEMS.main.findIndex(x=>!isDone(x));return i<0?ITEMS.main.length:i}
 function curCh(){const it=ITEMS.main[firstOpen()];return it?+it.group.split(' ')[1]:6}
@@ -252,7 +254,7 @@ function renderList(){
     if(!vis.length&&(q||hide))continue;
     const open=q||openGroups.has(g)||groups.length===1;
     h+=`<details class="grp" data-g="${esc(g)}" ${open?'open':''}><summary><span class="t">${esc(g)}</span><span class="c">${s.d}/${s.t}</span><span class="bar"><i style="width:${s.p}%"></i></span></summary><ul class="items">`+
-      vis.map(it=>`<li class="${isDone(it)?'done':''}"><input type="checkbox" data-k="${esc(it.k)}" ${isDone(it)?'checked':''}><span class="b">${sp(it.cat==='main'&&+it.group.split(' ')[1]>curCh(),`<span class="n">${esc(it.name)}</span>`)}${it.area?`<span class="chip" data-area="${esc(it.area)}">${esc(it.area)}</span>`:''}${it.cat==='main'&&it.loc?`<span class="chip" data-area="${esc(it.loc)}">${it.approx?'~ ':''}${esc(it.approx?({1:'Keys',2:'Port Gellhorn'}[it.loc[3]]||'Vice City'):it.loc)}</span>`:''}${it.cat==='main'&&it.obj?`<span class="note">On the map: “${esc(it.obj)}”</span>`:''}${it.cat==='optional'&&it.note?`<span class="chip sf">${esc(it.note)}</span>`:''}${sp(it.cat==='main'&&+it.group.split(' ')[1]>curCh(),warnChip(it)+(it.note&&it.cat!=='optional'?`<span class="note">${esc(it.note)}</span>`:''))}</span>${it.cat==='custom'?`<button class="x" data-rm="${it.i}">✕</button>`:''}</li>`).join('')+`</ul></details>`;
+      vis.map(it=>`<li class="${isDone(it)?'done':''}"><input type="checkbox" data-k="${esc(it.k)}" ${isDone(it)?'checked':''}><span class="b">${sp(it.cat==='main'&&+it.group.split(' ')[1]>curCh(),`<span class="n">${esc(it.name)}</span>`)}${it.area?`<span class="chip" data-area="${esc(it.area)}">${esc(it.area)}</span>`:''}${it.cat==='main'&&it.loc?`<span class="chip" data-area="${esc(it.loc)}">${it.approx?'~ ':''}${esc(it.approx?({1:'Keys',2:'Port Gellhorn'}[it.loc[3]]||'Vice City'):it.loc)}</span>`:''}${it.cat==='main'&&it.obj?`<span class="note">On the map: “${esc(it.obj)}”</span>`:''}${it.cat==='main'&&MY_NOTES[it.name]?`<span class="tip">${esc(MY_NOTES[it.name])}</span>`:''}${it.cat==='optional'&&it.note?`<span class="chip sf">${esc(it.note)}</span>`:''}${sp(it.cat==='main'&&+it.group.split(' ')[1]>curCh(),warnChip(it)+(it.note&&it.cat!=='optional'?`<span class="note">${esc(it.note)}</span>`:''))}</span>${it.cat==='custom'?`<button class="x" data-rm="${it.i}">✕</button>`:''}</li>`).join('')+`</ul></details>`;
   }
   if(cat==='custom')h+=`<form class="add" id="addc"><input placeholder="Add your own goal" required><button>Add</button></form>`;
   $('#groups').innerHTML=h||'<p class="hint">Nothing matches.</p>';
@@ -322,7 +324,7 @@ function selectArea(a){
   const its=(areaItems()[a]||[]).filter(fitsFilter),s=stat(its);
   const g={};for(const it of its)(g[it.cat==='optional'?'Side mission':it.cat==='main'?'Story · '+it.group:it.group]||=[]).push(it);
   $('#areapanel').innerHTML=`<details class="grp" open><summary><span class="t">${esc(a)} <span class="hint">· ${AREA_REGION[a]||'region unknown'}</span></span><span class="c">${s.d}/${s.t}</span><span class="bar"><i style="width:${s.p}%"></i></span></summary><ul class="items">`+
-    Object.entries(g).map(([t,arr])=>arr.map(it=>`<li class="${isDone(it)?'done':''}"><input type="checkbox" data-k="${esc(it.k)}" ${isDone(it)?'checked':''}><span class="b"><span class="n">${esc(it.name)}</span><span class="chip">${esc(t)}</span>${it.obj?`<span class="note">On the map: “${esc(it.obj)}”</span>`:''}${it.note&&it.cat!=='optional'?`<span class="note">${esc(it.note)}</span>`:''}</span></li>`).join('')).join('')+`</ul></details>`;
+    Object.entries(g).map(([t,arr])=>arr.map(it=>`<li class="${isDone(it)?'done':''}"><input type="checkbox" data-k="${esc(it.k)}" ${isDone(it)?'checked':''}><span class="b"><span class="n">${esc(it.name)}</span><span class="chip">${esc(t)}</span>${it.obj?`<span class="note">On the map: “${esc(it.obj)}”</span>`:''}${it.cat==='main'&&MY_NOTES[it.name]?`<span class="tip">${esc(MY_NOTES[it.name])}</span>`:''}${it.note&&it.cat!=='optional'?`<span class="note">${esc(it.note)}</span>`:''}</span></li>`).join('')).join('')+`</ul></details>`;
   $('#areapanel').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 // drag + tap
