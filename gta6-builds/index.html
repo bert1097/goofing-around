@@ -381,6 +381,24 @@ const SLOTS=[
 ];
 const TABNOTE={perf:'One guide says no mod shop sells armor, bulletproof glass or bulletproof tires, and brakes are only cosmetic calipers in the Wheels tab.',pro:'Pro Build kits are priced per car and only show at the shop that matches the kit. Buy a kit before single parts.',body:'Trucks get fewer body parts than cars: mostly bumpers, side steps, bed accessories and antennas.'};
 const spw=(on,html)=>on?`<span class="sp" title="Story spoiler: tap to show">${html}</span>`:html;
+
+// how each car looks out of the box, from its name or guide descriptions (drawing only)
+const LOOK={
+ 'devils-gauntlet':{c:'#8e1116',c2:'#151515',f:'Metallic'},'gauntlet-hellfire':{c:'#1c1c1c',c2:'#b5121b',liv:'flames',lc:'#e8501c'},
+ 'firebug-dominator':{c:'#d2401a',c2:'#1a1a1a',hood:1},'vigero-zx':{conv:1,c:'#2a4f8f'},
+ 'royal-emerus':{c:'#9b111e',f:'Pearl'},'gold-infernus':{c:'#d4af37',f:'Chrome'},'dante-vitello':{c:'#f2f2f2',f:'Pearl',c2:'#c9a227'},
+ 'teniente-manana':{conv:1,c:'#c9a227',f:'Pearl',low:1,rims:'Lowrider',rc:'#e8c35a',rf:'Chrome'},
+ 'sunrise-emperor':{c:'#f08a24',f:'Pearl',low:1,rims:'Lowrider',rc:'#e0e0e0',rf:'Chrome'},
+ 'seafoam-picador':{c:'#7fd1b9',f:'Pearl',low:1,rims:'Lowrider',rc:'#e0e0e0',rf:'Chrome'},
+ 'verdant-buccaneer':{c:'#1f7a3a',f:'Metallic',low:1,rims:'Lowrider',rc:'#e0e0e0',rf:'Chrome'},
+ 'cereza-manana':{conv:1,c:'#a3132b',f:'Pearl',low:1,rims:'Lowrider',rc:'#e0e0e0',rf:'Chrome'},
+ 'peppermint-stanier':{c:'#f4f4f2',f:'Pearl',liv:'stripes',lc:'#d81e2c',donk:1,rc:'#d81e2c'},
+ 'charred-toros':{c:'#1b1b1b',f:'Matte',donk:1,rc:'#3a3a3a',rf:'Chrome'},'donk-verus':{c:'#5b2a86',f:'Pearl',donk:1},'donk-caddy':{c:'#e8e2d0',donk:1},
+ 'caliente-picador':{c:'#c0261c',liv:'flames',lc:'#ffb000',hotrod:1},'brimstone-golfer':{c:'#3b0d0d',liv:'flames',lc:'#ff6a00',hotrod:1},'red-hot-hustler':{c:'#d7191c',hotrod:1},
+ 'blackmoth-kamacho':{c:'#151515',f:'Matte',lift:1,rims:'Off-road'},'tj-caracara':{c:'#f2f2f2',c2:'#1a1a1a',lift:1,rims:'Off-road'},'smuggler-caracara':{c:'#3a3f36',f:'Matte'},
+ 'survivor-riata':{c:'#7a5a3a',f:'Matte',lift:1,rims:'Off-road'},'burnished-alvino':{c:'#8c5a2b',f:'Metallic'},
+ 'node-thrax':{c:'#101820',f:'Gloss',c2:'#d4af37'},'moses-sultan':{c:'#2b5d9c',f:'Metallic'},'ganado':{c:'#7e8b62',c2:'#e8e0c8'},
+};
 const SLOT=Object.fromEntries(SLOTS.map(s=>[s.id,s]));
 const BLANK=new Set(['none','stock','']);
 
@@ -414,7 +432,16 @@ const BODY={
  bike:{p:'M150,108 Q176,88 222,92 L276,100 L258,116 L168,120 Z',w:'',wh:[112,292],r:28,bike:1,deck:[0,0]},
 };
 function carSVG(b,small){
- const v=b.veh||{},m=b.mods||{},sh=BODY[v.shape]||BODY.coupe;
+ const v=b.veh||{},L=LOOK[v.vid]||{},sh=BODY[v.shape]||BODY.coupe,bm=b.mods||{};
+ const m={...bm};
+ if(!m.paint1?.c&&L.c)m.paint1={c:L.c,f:L.f||'Gloss'};
+ if(!m.paint2?.c&&L.c2)m.paint2={c:L.c2};
+ if(BLANK.has(m.livery?.o||'none')&&L.liv)m.livery={o:L.liv,c:L.lc};
+ if(BLANK.has(m.rims?.o||'stock')&&(L.rims||L.donk))m.rims={o:L.donk?'Donk':L.rims};
+ if(!m.rimcol?.c&&L.rc)m.rimcol={c:L.rc,f:L.rf||'Gloss'};
+ if(BLANK.has(m.susp?.o||'stock')&&(L.low||L.donk||L.lift))m.susp={o:L.low?'lowered':L.donk?'lift-at':'raised'};
+ if(BLANK.has(m.hood?.o||'stock')&&L.hood)m.hood={o:'custom'};
+ if(BLANK.has(m.rimsize?.o||'stock')&&L.donk)m.rimsize={o:'3'};
  const p1=safeCol(m.paint1?.c)||'#b9b2aa',p2=safeCol(m.paint2?.c)||mix(p1,'#000',.35),fin=m.paint1?.f||'Gloss';
  const susp=m.susp?.o,lift={lowered:7,raised:-10,'lift-mod':-8,'lift-at':-12,'lift-x':-18,portal:-15}[susp]||0;
  const rimT=m.rims?.o||'stock',size=+(m.rimsize?.o)||0;
@@ -464,13 +491,14 @@ function carSVG(b,small){
   body=`<g><path d="M${sh.wh[0]},${groundY-r} L170,104 M${sh.wh[1]},${groundY-r} L250,116 L200,120 L170,104" stroke="#2a2a2a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M150,96 L136,84" stroke="#2a2a2a" stroke-width="4"/><path d="${sh.p}" fill="url(#pg${k})"/><path d="M226,96 L272,100 L262,108 L224,104 Z" fill="${p2}"/><path d="M190,124 L270,134" stroke="#9a9a9a" stroke-width="5" stroke-linecap="round"/>${lights}</g>`;
  }else{
   body=`<g transform="translate(0,${(groundY-r-(sh.r? (146-sh.r*0.9) : 120))-38+lift})">
-   <clipPath id="cl${k}"><path d="${sh.p}"/></clipPath>
+   <clipPath id="cl${k}"><path d="${sh.p}"/></clipPath><clipPath id="cv${k}"><rect x="0" y="${L.conv?(v.shape==='super'?109:104):0}" width="400" height="200"/></clipPath><g clip-path="url(#cv${k})">
    <path d="${sh.p}" fill="url(#pg${k})"/>
    <g clip-path="url(#cl${k})">${lower}${livery}</g>
    ${sh.cage?`<path d="${sh.cage}" stroke="#222" stroke-width="5" fill="none" stroke-linejoin="round"/>`:''}
    ${sh.w?`<path d="${sh.w}" fill="${tint[0]}" opacity="${tint[1]}"/>`:''}
    ${cageL}${snork}${hood}${spoil}${splitter}${heavyF}${heavyR}${skirt}${lights}${winch}${hitch}${nos}
    <path d="${sh.p}" fill="none" stroke="#0007" stroke-width="1.2"/>
+   </g>${L.conv?`<path d="M${v.shape==='muscle'?178:150},104 l16,-16" stroke="#cfd8dc" stroke-width="3"/><path d="M${v.shape==='muscle'?206:186},104 q8,-12 22,-10 q10,2 10,10 z" fill="#3a2a24"/>`:''}${L.hotrod?`<rect x="88" y="92" width="26" height="16" rx="3" fill="#c9ccd1" stroke="#555"/><rect x="92" y="84" width="18" height="9" rx="2" fill="#888"/><path d="M118,128 q20,10 40,14" stroke="#c9ccd1" stroke-width="4" fill="none"/>`:''}
   </g>`;
  }
  const sky=small?'':`<rect x="0" y="${groundY}" width="400" height="24" fill="#1a1412"/><rect x="0" y="${groundY+10}" width="400" height="2" fill="#ffd27a" opacity=".5" stroke-dasharray="20 14"/><circle cx="330" cy="60" r="34" fill="#ffd38a" opacity=".55"/><path d="M0,${groundY} L30,150 L44,${groundY} M60,${groundY} L66,120 L74,${groundY}" stroke="#2a1a1f" stroke-width="3" opacity=".35"/>`;
