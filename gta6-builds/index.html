@@ -12,6 +12,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+body.nospoil .sp:not(.shown){filter:blur(6px);cursor:pointer;user-select:none}
+#spoil{font-size:14px;padding:6px 12px;min-height:40px;background:transparent;color:#f6eee6;border-color:#5a4a44}
+#spoil.on{border-color:var(--hot);color:#ffb3a6}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
 h1{font-size:clamp(26px,4vw,40px)}h2{font-size:22px;margin:0 0 10px}
@@ -127,6 +130,7 @@ footer a{color:var(--teal)}
 <header>
   <div><h1>Build Sheet</h1><div class="sub">GTA VI: which parts fit your car, where to buy them, and in what order</div></div>
   <div class="sync" id="sync">Saved in this browser</div>
+  <button type="button" id="spoil" aria-pressed="true">Spoilers hidden</button>
 </header>
 <div class="garage" id="garage" aria-label="Your builds"></div>
 <div class="examples" id="examples"></div>
@@ -192,7 +196,7 @@ footer a{color:var(--teal)}
     </div>
   </section>
 </main>
-<footer>Fan-made planner, not from Rockstar. Facts come from fan guides found in Dec 2026: <a href="https://www.keengamer.com/articles/guides/gta-6-all-14-mod-shop-locations-and-vehicle-customization/">KeenGamer</a> (shops, menu, Pro Builds, challenges), GTABase, GTA Boss, Game8, Dexerto, Vice and others (car stats, locations, protection parts). Guides often disagree and each part's fit says how well it's backed: <b>named</b> means a guide names that car, <b>its kind</b> means a guide names that kind of car, <b>not confirmed</b> means nobody says. Prices are what guides logged and can differ by car and shop, so the price box is yours to correct. Builds save to your claude.ai account when you're signed in.</footer>
+<footer>Fan-made planner, not from Rockstar. Facts come from fan guides found in Dec 2026: <a href="https://www.keengamer.com/articles/guides/gta-6-all-14-mod-shop-locations-and-vehicle-customization/">KeenGamer</a> (shops, menu, Pro Builds, challenges), GTABase, GTA Boss, Game8, Dexerto, Vice and others (car stats, locations, protection parts). Guides often disagree and each part's fit says how well it's backed: <b>named</b> means a guide names that car, <b>its kind</b> means a guide names that kind of car, <b>not confirmed</b> means nobody says. Prices are what guides logged and can differ by car and shop, so the price box is yours to correct. Builds save privately to your claude.ai account (only you can see them), so they follow you to other devices. The spoiler toggle blurs car locations tied to story missions; tap a blurred line to read it.</footer>
 
 <dialog id="dlg"><form method="dialog" id="dlgform"><h2 id="dlgt"></h2><div id="dlgb"></div><div class="actions" id="dlga"></div></form></dialog>
 <div class="toast" id="toast"></div>
@@ -229,11 +233,11 @@ const SHOPS=[
 const SHOP=Object.fromEntries(SHOPS.map(s=>[s.n,s]));
 // vehicles: stats are the in-game 0-10 bars as fan guides read them
 const VEH=[
- {id:'moses-sultan',name:"Moses' Sultan",mfr:'Emperor',cls:'Tuner',shape:'sedan',spec:'Vice Auto Customs',stock:{spd:4.9,acc:6.1,asp:4.6,off:4.5,str:3.0},
+ {id:'moses-sultan',sp:1,name:"Moses' Sultan",mfr:'Emperor',cls:'Tuner',shape:'sedan',spec:'Vice Auto Customs',stock:{spd:4.9,acc:6.1,asp:4.6,off:4.5,str:3.0},
   where:"Moses Watkins gives it to you free after you deliver every car he texts you to find (guides say 6 or 7 jobs). His jobs open in Chapter 2; it waits in the small garage next to his shop in Port Gellhorn.",reg:'$1,600 to register (one guide)',src:'Game8, GTABase, Dexerto',note:'Same as a street Sultan but 0.2 better asphalt handling. 39 parts at a mod shop.'},
  {id:'sultan',name:'Sultan',mfr:'Emperor',cls:'Tuner',shape:'sedan',spec:'Vice Auto Customs',stock:{spd:4.9,acc:6.1,asp:4.4,off:4.5,str:3.0},
   where:'Parked at about 28 spots across the map, most often around Balsero. One guide also points to one parked near the Caledonia Boulevard Garage in Vice City.',reg:'$5,400 to register; sells for about $1,460',src:'GTABase, GTA Playbook'},
- {id:'node-thrax',name:"Andrew Node's Thrax",mfr:'Truffade',cls:'Super',shape:'super',spec:'Whisler Motorsport',stock:{spd:9.2,off:3.8},
+ {id:'node-thrax',sp:1,name:"Andrew Node's Thrax",mfr:'Truffade',cls:'Super',shape:'super',spec:'Whisler Motorsport',stock:{spd:9.2,off:3.8},
   where:"Finish the No Flusher conspiracy side quest in Vice Beach; it leads to Andrew Node's mansion on Starfish Island.",reg:'Free to keep per one guide; another lists $70,000',src:'AlcastHQ, GTABase',note:'Fastest car in the game in most lists: about 177 mph flat out, about 182 mph on nitrous (one test).'},
  {id:'thrax',name:'Thrax',mfr:'Truffade',cls:'Super',shape:'super',spec:'Whisler Motorsport',stock:{spd:8.7},where:'No reliable spawn listed yet.',reg:'$100,000 to register (one database)',src:'GTABase',note:'9.3 Speed fully upgraded.'},
  {id:'tj-caracara',name:'Truth & Justice Caracara',mfr:'Vapid',cls:'Pickup',shape:'pickup',spec:'Wasteland Off-Road',stock:{off:8.4},
@@ -241,19 +245,67 @@ const VEH=[
  {id:'caracara',name:'Caracara 4x4',mfr:'Vapid',cls:'Pickup',shape:'pickup',spec:'Wasteland Off-Road',stock:{spd:4.2,acc:5.1,off:6.7,str:3.0},
   where:'Usually in the Hamilton Private Health Clinic lot in Key Lento; another guide says it parks around Frogwater and Ambrosia.',src:'Game8, gameta'},
  {id:'smuggler-caracara',name:'Smuggler Caracara',mfr:'Vapid',cls:'Pickup',shape:'pickup',spec:'Wasteland Off-Road',stock:{spd:5.9,acc:7.3},where:'At Brooks Boatworks in Port Gellhorn (one guide).',src:'gtaplaybook',note:'Called the strongest pickup.'},
- {id:'blackmoth-kamacho',name:'Black Moth Kamacho',mfr:'Canis',cls:'Off-road',shape:'pickup',spec:'Wasteland Off-Road',stock:{spd:5.4,acc:6.9,off:8.3},where:'In the Watson Bay Safehouse garage per one guide; others list it elsewhere.',src:'thebestmods, gtaplaybook'},
+ {id:'blackmoth-kamacho',name:'Black Moth Kamacho',mfr:'Canis',cls:'Off-road',shape:'pickup',spec:'Wasteland Off-Road',stock:{spd:5.4,acc:6.9,off:8.3},where:'In the Watson Bay Safehouse garage per one guide; others list it elsewhere. No tracker.',reg:'$6,700 to register',src:'thebestmods, gtaplaybook'},
  {id:'kamacho',name:'Kamacho',mfr:'Canis',cls:'Off-road',shape:'pickup',spec:'Wasteland Off-Road',stock:{off:6.7,str:3.0},where:'Street spawns in the country; no fixed spot listed.',src:'GTABase'},
  {id:'contender',name:'Contender',mfr:'Karin',cls:'Pickup',shape:'pickup',spec:'Wasteland Off-Road',stock:{spd:4.5,acc:5.5,off:6.7,str:6.2},
   where:'Reliably in the garage behind the red roller door at the Gloriana Key Water Treatment Plant.',src:'Vice, EDC Tips',note:'Fastest stock truck. Vice got it to 7.1 off-road upgraded.'},
  {id:'toros',name:'Toros',mfr:'Pegassi',cls:'SUV',shape:'suv',spec:'Wasteland Off-Road',stock:{str:3.0},where:'No fixed spot listed.',src:'GTA Boss',note:'Low stock Strength, so it needs protection parts.'},
- {id:'elegy',name:"'90 Elegy",mfr:'Annis',cls:'Tuner',shape:'coupe',spec:'Vice Auto Customs',stock:{spd:5.5,acc:6.4,asp:4.9,off:3.9},where:"Yago's car; you mod it at Euroform Automotive during his racing activities.",src:'KeenGamer, Sportskeeda',note:'Most guides call it the best tuner to build.'},
- {id:'ganado',name:"'70 Ganado",mfr:'Vapid',cls:'Retro',shape:'pickup',spec:'Coastal Auto Care',stock:{},where:"Jason's truck from the start of the game.",note:'Lost after Chapter 1 with every mod on it, so keep it cheap.',src:'Leonida Log, KeenGamer'},
- {id:'dom-buggy',name:'Dominator Buggy',mfr:'Vapid',cls:'Off-road',shape:'buggy',spec:'Wasteland Off-Road',stock:{},where:"Wyman's buggy.",src:'oslink'},
+ {id:'elegy',sp:1,name:"'90 Elegy",mfr:'Annis',cls:'Tuner',shape:'coupe',spec:'Vice Auto Customs',stock:{spd:5.5,acc:6.4,asp:4.9,off:3.9},where:"Yago's car; you mod it at Euroform Automotive during his racing activities.",src:'KeenGamer, Sportskeeda',note:'Most guides call it the best tuner to build.'},
+ {id:'ganado',sp:1,name:"'70 Ganado",mfr:'Vapid',cls:'Retro',shape:'pickup',spec:'Coastal Auto Care',stock:{},where:"Jason's truck from the start of the game.",note:'Lost after Chapter 1 with every mod on it, so keep it cheap.',src:'Leonida Log, KeenGamer'},
+ {id:'dom-buggy',sp:1,name:'Dominator Buggy',mfr:'Vapid',cls:'Off-road',shape:'buggy',spec:'Wasteland Off-Road',stock:{},where:"Wyman's buggy.",src:'oslink'},
  {id:'zerusso',name:'Zerusso',mfr:'Pegassi',cls:'Super',shape:'super',spec:'Whisler Motorsport',stock:{},where:'No fixed spot listed.',note:'Corners like it is on rails; a top race pick.'},
- {id:'growler',name:'Growler',mfr:'',cls:'Sports',shape:'coupe',spec:'Whisler Motorsport',stock:{},where:"Vanessa's Growler: solve Boobie's laptop puzzle (Chapter 3) to claim it with a free garage.",src:'Leonida Log'},
+ {id:'growler',sp:1,name:'Growler',mfr:'',cls:'Sports',shape:'coupe',spec:'Whisler Motorsport',stock:{},where:"Vanessa's Growler: solve Boobie's laptop puzzle (Chapter 3) to claim it with a free garage.",src:'Leonida Log'},
+
+ // muscle
+ {id:'devils-gauntlet',name:"Devil's Rope Gauntlet",mfr:'Bravado',cls:'Muscle',shape:'muscle',spec:'Capri Classic',stock:{spd:8.3,acc:8.3},where:'In the Hog Stars garage in Ambrosia. No tracker, so you can register it early.',src:'Game8, thebestmods, leonidahub',note:'Best muscle car in every list.'},
+ {id:'gauntlet-hellfire',name:'Gauntlet Hellfire',mfr:'Bravado',cls:'Muscle',shape:'muscle',spec:'Capri Classic',stock:{spd:7.8,acc:7.8},where:'Guides disagree: near the Fin and Farm Bar in Ocean Beach, or at the M7 junkyard near Hamlet.',src:"Deltia's Gaming, thebestmods",note:'Best regular muscle car.'},
+ {id:'dominator-gt',name:'Dominator GT',mfr:'Vapid',cls:'Muscle',shape:'muscle',spec:'Capri Classic',stock:{spd:6.3,acc:6.8},where:'Random street spawn; one guide puts one at a police scene in Key Lento.',src:'GTA Forever, GTA Xtreme'},
+ {id:'firebug-dominator',name:'Firebug Dominator',mfr:'Vapid',cls:'Muscle',shape:'muscle',spec:'Capri Classic',stock:{},where:'Parked outside the La Cascara Motel in Port Gellhorn.',src:'Sportskeeda',note:'Supercharged Dominator.'},
+ {id:'dominator-asp',name:'Dominator ASP',mfr:'Vapid',cls:'Muscle',shape:'muscle',spec:'Capri Classic',stock:{},where:'At Ambrosia Raceway.',src:"Deltia's Gaming"},
+ {id:'vigero-zx',name:'Vigero ZX Convertible',mfr:'Declasse',cls:'Muscle',shape:'muscle',spec:'Capri Classic',stock:{},where:'Random traffic spawn.',src:'ESO UI'},
+ {id:'vamos',name:'Vamos',mfr:'Declasse',cls:'Muscle',shape:'muscle',spec:'Capri Classic',stock:{},where:'A standout one sits in a keypad garage on Rockledge Rd, Grayson (Lummox County); one guide gives code 2727, then hotwire it.',reg:'$6,000 to register, the cheapest muscle car',src:'GTA 6 Wiki, leonidahub'},
+ {id:'cuban-hermes',name:'Cuban Hermes',mfr:'Albany',cls:'Muscle',shape:'muscle',spec:'Capri Classic',stock:{},where:'In a padlocked SCOOP container at the Draper Island Docks, Port Gellhorn.',reg:"$21,650 to register a '50 Hermes",src:'leonidahub, GTA 6 Wiki'},
+ // sports and super
+ {id:'comet-s2',sp:1,name:'Comet S2',mfr:'Pfister',cls:'Sports',shape:'coupe',spec:'Whisler Motorsport',stock:{},where:'Free: one of the five picks in the Chapter 4 mission Company Cars.',src:'KeenGamer'},
+ {id:'status-rsx',name:'Status RSX',mfr:'Grotti',cls:'Sports',shape:'coupe',spec:'Whisler Motorsport',stock:{},where:'At Gellhorn International Raceway near Port Gellhorn.',src:'KeenGamer'},
+ {id:'coquette-d10',name:'Coquette D10',mfr:'Invetero',cls:'Sports',shape:'coupe',spec:'Whisler Motorsport',stock:{},where:'Street traffic; steal one as a daily driver.',src:'KeenGamer'},
+ {id:'vitello',name:'Vitello',mfr:'Pegassi',cls:'Super',shape:'super',spec:'Whisler Motorsport',stock:{},where:'Street spawn; no fixed spot listed.',src:'Vice, gta6.house',note:'Scissor doors.'},
+ {id:'dante-vitello',sp:1,name:"Dante's Vitello",mfr:'Pegassi',cls:'Super',shape:'super',spec:'Whisler Motorsport',stock:{},where:"Parked at Dante Fresh's mansion on Starfish Island.",src:'gta6.house',note:'Better than a stock Vitello on all five stats.'},
+ {id:'royal-emerus',name:'Royal Ruby Emerus',mfr:'Progen',cls:'Super',shape:'super',spec:'Whisler Motorsport',stock:{},where:'In the open garage at the Vespucci Mansion on Neptune Circle, Vespucci Island. Stock Emerus copies are also in a Chatfield Storage container on Waxman Island.',src:'KeenGamer, leonidahub'},
+ {id:'gold-infernus',name:'Gold Rope Infernus',mfr:'Pegassi',cls:'Super',shape:'super',spec:'Whisler Motorsport',stock:{},where:'Outside a small house north of the Ambrosia marker, Kelly County. Armed alarm and an advanced tracker.',reg:'$34,750 to register',src:'leonidahub'},
+ // lowriders
+ {id:'teniente-manana',name:'Teniente Manana',mfr:'Albany',cls:'Lowrider',shape:'sedan',spec:'Lowballers Customs',stock:{},where:'At the M7 Nova Auto Junkyard in Hamlet.',src:'AlcastHQ, allthings.how',note:"Gold convertible built from a '77 Manana."},
+ {id:'sunrise-emperor',name:'Sunrise Emperor',mfr:'Albany',cls:'Lowrider',shape:'sedan',spec:'Lowballers Customs',stock:{},where:'Down an alleyway in Stockyard.',src:'AlcastHQ'},
+ {id:'seafoam-picador',name:'Seafoam Picador',mfr:'Declasse',cls:'Lowrider',shape:'muscle',spec:'Lowballers Customs',stock:{},where:'In a parking garage in Ocean Beach.',src:'AlcastHQ'},
+ {id:'verdant-buccaneer',name:'Verdant Buccaneer',mfr:'Albany',cls:'Lowrider',shape:'muscle',spec:'Lowballers Customs',stock:{},where:'At an M7 weed operation near Millport.',src:'AlcastHQ'},
+ {id:'cereza-manana',name:'Cereza Manana',mfr:'Albany',cls:'Lowrider',shape:'sedan',spec:'Lowballers Customs',stock:{},where:'At a crime scene in Ocean Beach.',src:'allthings.how'},
+ // donks
+ {id:'peppermint-stanier',name:'Peppermint Stanier',mfr:'Vapid',cls:'Donk',shape:'sedan',spec:'Rideout Customs',stock:{},where:'Outside a store in La Perle.',src:'gmtreks, AlcastHQ',note:'XL wheels, pearl paint.'},
+ {id:'charred-toros',name:'Charred Toros',mfr:'Pegassi',cls:'Donk',shape:'suv',spec:'Rideout Customs',stock:{},where:'At a house in La Perle.',src:'gmtreks'},
+ {id:'donk-verus',name:'Donk Verus',mfr:'Dinka',cls:'Donk',shape:'sedan',spec:'Rideout Customs',stock:{},where:'In a shipping container in Rockridge.',src:'gmtreks'},
+ {id:'donk-caddy',name:'Donk Caddy',mfr:'Maibatsu',cls:'Donk',shape:'sedan',spec:'Rideout Customs',stock:{},where:'At the Dwindle Wood Retirement Community.',src:'gmtreks'},
+ // hot rods
+ {id:'caliente-picador',name:'Caliente Picador',mfr:'Declasse',cls:'Hot rod',shape:'muscle',spec:'Stockyard Speedshop',stock:{},where:'In a shipping container in North Mariana County.',src:'AlcastHQ'},
+ {id:'brimstone-golfer',name:'Brimstone Golfer',mfr:'Vapid',cls:'Hot rod',shape:'muscle',spec:'Stockyard Speedshop',stock:{},where:'At Leaf Links in Vice Beach.',src:'AlcastHQ',note:"Heavily built '32 Golfer."},
+ {id:'red-hot-hustler',name:'Red Hot Hustler',mfr:'',cls:'Hot rod',shape:'muscle',spec:'Stockyard Speedshop',stock:{},where:'At a beachfront hotel in Capri.',src:'AlcastHQ'},
+ // trucks
+ {id:'cliffhanger',name:"'72 Cliffhanger",mfr:'Western',cls:'Off-road',shape:'pickup',spec:'Wasteland Off-Road',stock:{},where:'No fixed spot listed.',src:'meowdb',note:'Has logged off-road Pro Build kits: Standard $2,055, Elite $13,305.'},
+ {id:'sandking-xt',name:'Sandking XT',mfr:'Vapid',cls:'Pickup',shape:'pickup',spec:'Wasteland Off-Road',stock:{},where:'No fixed spot listed.',src:'meowdb'},
+ {id:'survivor-riata',sp:1,name:'Survivor Riata',mfr:'Vapid',cls:'Off-road',shape:'pickup',spec:'Wasteland Off-Road',stock:{},where:"A GTA+ reward, built by Wyman at his scrapyard.",src:'leonidahub'},
+ // bikes
+ {id:'burnished-alvino',name:'Burnished Alvino',mfr:'Principe',cls:'Sports bike',shape:'bike',spec:'Two Wheel Fury Motorsport',stock:{spd:7.6,acc:8.3},where:'No fixed spot in the results.',reg:'$34,000 to register (one guide)',src:'Game8',note:'Fastest bike.'},
+ {id:'sfb1000',name:'SFB 1000',mfr:'Nagasaki',cls:'Sports bike',shape:'bike',spec:'Two Wheel Fury Motorsport',stock:{spd:7.1,asp:8.1},where:'Street spawn. A free one sits in a Capri mansion garage.',src:'Game8',note:'Best all-round bike.'},
+ {id:'kd-sfb1000',sp:1,name:"KD's SFB 1000",mfr:'Nagasaki',cls:'Sports bike',shape:'bike',spec:'Two Wheel Fury Motorsport',stock:{},where:'A free mission reward.',src:'Game8'},
+ {id:'emilio-lectro',sp:1,name:"Emilio's Lectro",mfr:'Principe',cls:'Sports bike',shape:'bike',spec:'Two Wheel Fury Motorsport',stock:{spd:7.4},where:"Inside Emilio's Auto Center in Rockridge, Vice City.",src:'Game8'},
+ {id:'sanchez',name:'Sanchez',mfr:'Maibatsu',cls:'Dirt bike',shape:'bike',spec:'Dirt Merchants',stock:{off:7.7},where:'Common in the country.',src:'GTA 6 Central',note:'Top off-road bike with the Manchez. Speed is listed as 3.9 or 4.7.'},
+ {id:'manchez',name:'Manchez',mfr:'Maibatsu',cls:'Dirt bike',shape:'bike',spec:'Dirt Merchants',stock:{off:7.7},where:'Common in the country.',src:'GTA 6 Central'},
+ {id:'sovereign',name:'Sovereign 107',mfr:'Western',cls:'Chopper',shape:'bike',spec:'Ledford Motorcycle Workshop',stock:{spd:4.9},where:'Spawns around Port Gellhorn and the Keys Causeway.',src:'Community Wiki'},
+ {id:'nightblade',name:'Nightblade',mfr:'Western',cls:'Chopper',shape:'bike',spec:'Ledford Motorcycle Workshop',stock:{spd:4.4},where:'No fixed spot listed.',src:'Community Wiki'},
+ {id:'avarus',name:'Avarus',mfr:'LCC',cls:'Chopper',shape:'bike',spec:'Ledford Motorcycle Workshop',stock:{spd:3.6},where:'No fixed spot listed.',src:'Community Wiki',note:'Slowest chopper.'},
  {id:'enduro',name:'Enduro',mfr:'Dinka',cls:'Dirt bike',shape:'bike',spec:'Dirt Merchants',stock:{},where:'No fixed spot listed.'},
 ];
 const VID=Object.fromEntries(VEH.map(v=>[v.id,v]));
+const vehOpts=sel=>CLASSES.filter(c=>VEH.some(v=>v.cls===c)).map(c=>`<optgroup label="${c}">${VEH.filter(v=>v.cls===c).map(v=>`<option value="${v.id}" ${v.id===sel?'selected':''}>${esc([v.mfr,v.name].filter(Boolean).join(' '))}</option>`).join('')}</optgroup>`).join('');
 const STATS=[['spd','Speed'],['acc','Acceleration'],['asp','Asphalt handling'],['off','Off-road handling'],['str','Strength']];
 const TABS=[['pro','Pro Builds'],['cos','Cosmetics'],['body','Bodywork'],['perf','Performance'],['wheels','Wheels'],['int','Interior']];
 const FIN=['Gloss','Metallic','Pearl','Matte','Satin','Chrome'];
@@ -278,13 +330,22 @@ const PARTS={
  eng:{n:'Engine upgrade',tab:'perf',slot:'engine',ids:[],cls:CLASSES,shops:['any'],say:"Stage 1 $900 and Stage 2 $1,800, as logged on Jason's Ganado.",src:'HeistAtlas, Leonidex'},
  trans:{n:'Transmission upgrade',tab:'perf',slot:'trans',ids:[],cls:CLASSES,shops:['any'],say:'Level 1 $540 and Level 2 $1,350 in one guide; $600 and $1,500 in another.',src:'meowdb, gta6motors'},
  kitSusp:{n:'Suspension kit',tab:'perf',slot:'susp',ids:['ganado'],cls:CARS,no:BIKES,shops:['spec'],say:'Raised kit $600 and lowered kit $750 at Coastal Auto Care (listed as wheel kits there).',src:'Leonidex'},
- retro:{n:'Retro Pro Build',tab:'pro',slot:'kit',ids:['ganado'],cls:[],no:CLASSES.filter(c=>c!=='Retro'),shops:['Coastal Auto Care'],say:"Pro Build kits for Jason's '70 Ganado at Coastal Auto Care.",src:'KeenGamer'},
+
+ turbo:{n:'Turbo',tab:'perf',slot:'turbo',p:5400,ids:['sandking-xt'],cls:CARS,no:BIKES,shops:['any'],eff:{acc:.5,spd:.2},say:'Turbo Upgrade shows on several Performance menus at $5,400; $4,860 was seen on a Vapid Sandking XT.',src:'meowdb'},
+ lift:{n:'Lift kit',tab:'perf',slot:'susp',p:2000,ids:[],cls:['Pickup','Off-road','SUV'],no:[...BIKES,'Super','Lowrider'],shops:['Wasteland Off-Road'],eff:{off:.6,asp:-.3},say:'Wasteland Off-Road specialises in lift kits: Moderate $1,000, All-Terrain $2,000 (seen at $1,800) and Extreme Off-Road $6,000 (seen at $5,400). Portal suspension is $1,250 and called the best-value mud upgrade.',src:'space4games, gta6racecars, gtadojo',alt:['kitSusp']},
+ snorkel:{n:'Snorkel',tab:'body',slot:'snorkel',p:285,ids:[],cls:['Pickup','Off-road'],no:[...BIKES,...STREET,'Super'],shops:['Wasteland Off-Road'],say:'A Domed Snorkel is listed at $285 at Wasteland Off-Road; another site says $500 to $600. Reported only for trucks and some off-roaders. Lets you drive through deeper water.',src:'Pleb Masters, gta6.house'},
+ kitStreet:{n:'Street Racing Pro Build',tab:'pro',slot:'kit',ids:[],cls:['Tuner','Sports'],no:CLASSES.filter(c=>!['Tuner','Sports'].includes(c)),shops:['Vice Auto Customs'],say:'Vice Auto Customs sells Street Racing Builds: Standard $4,460, Advanced $18,220, Elite $25,200. Prices are set per car.',src:'meowdb, gta6motors'},
+ kitOff:{n:'Off-Road Pro Build',tab:'pro',slot:'kit',ids:['cliffhanger'],cls:['Pickup','Off-road','SUV'],no:[...BIKES,...STREET,'Super'],shops:['Wasteland Off-Road'],say:"Logged on the Western '72 Cliffhanger: Standard $2,055 and Elite $13,305. A Standard kit (paint, lift, all-terrain tires) was also seen at $3,705.",src:'meowdb, space4games'},
+ kitMuscle:{n:'Muscle Pro Build',tab:'pro',slot:'kit',ids:[],cls:['Muscle'],no:[...BIKES],shops:['Capri Classic'],say:'Capri Classic builds style and tune cars into muscle cars. A Muscle Build Elite was seen on stream at $21,615; one source lists Standard $1,535 and Advanced $2,730.',src:'meowdb, gta6gang'},
+ kitLow:{n:'Lowrider Pro Build',tab:'pro',slot:'kit',ids:[],cls:['Lowrider'],no:[...BIKES],shops:['Lowballers Customs'],say:'Lowrider builds exist on some cars; no prices logged yet.',src:'gta6motors'},
+ kitLux:{n:'Luxury Pro Build',tab:'pro',slot:'kit',ids:[],cls:['Luxury','Sedan'],no:[...BIKES],shops:['Euroform Automotive'],say:'Luxury builds exist on some cars; no prices logged yet.',src:'gta6motors'},
+ retro:{n:'Retro Pro Build',tab:'pro',slot:'kit',ids:['ganado'],cls:['Retro'],no:BIKES,shops:['Coastal Auto Care'],say:"Retro Build kits at Coastal Auto Care, logged on Jason's '70 Ganado (also listed for the Ruiner).",src:'KeenGamer'},
 };
 const FITTXT={yes:'named for this car',class:'fits its kind',unknown:'not confirmed',no:"doesn't fit"};
 
 // mod menu slots. option: [key,label,knownPrice,hint,partId]
 const SLOTS=[
- {id:'kit',tab:'pro',lb:'Full kit',type:'opt',opts:[['none','No kit'],['retro-std','Retro Build Standard',1535,'Custom paint and interior','retro'],['retro-adv','Retro Build Advanced',2730,'Adds engine modifications','retro'],['retro-elite','Retro Build Elite',null,'Price varies by the build shown','retro'],['retro-ue','Retro Build, Ultimate Edition',0,'Free for Ultimate Edition owners','retro'],['other','Another kit']],named:'other'},
+ {id:'kit',tab:'pro',lb:'Full kit',type:'opt',opts:[['none','No kit'],['retro-std','Retro Build Standard',1535,'Custom paint and interior','retro'],['retro-adv','Retro Build Advanced',2730,'Adds engine modifications','retro'],['retro-elite','Retro Build Elite',null,'Price varies by the build shown','retro'],['retro-ue','Retro Build, Ultimate Edition',0,'Free for Ultimate Edition owners','retro'],['street-std','Street Racing Build Standard',4460,'','kitStreet'],['street-adv','Street Racing Build Advanced',18220,'','kitStreet'],['street-elite','Street Racing Build Elite',25200,'','kitStreet'],['off-std','Off-Road Build Standard',2055,'','kitOff'],['off-elite','Off-Road Build Elite',13305,'','kitOff'],['muscle-std','Muscle Build Standard',1535,'','kitMuscle'],['muscle-adv','Muscle Build Advanced',2730,'','kitMuscle'],['muscle-elite','Muscle Build Elite',21615,'','kitMuscle'],['low','Lowrider Build',null,'','kitLow'],['lux','Luxury Build',null,'','kitLux'],['other','Another kit']],named:'other'},
  {id:'wkit',tab:'pro',lb:'Wheel kit',type:'opt',opts:[['none','No wheel kit'],['other','A wheel kit']],named:'other'},
  {id:'paint1',tab:'cos',lb:'Primary paint',type:'paint',fins:FIN},
  {id:'paint2',tab:'cos',lb:'Secondary paint',sm:'Lower body and trim',type:'paint',fins:FIN},
@@ -296,6 +357,8 @@ const SLOTS=[
  {id:'bumperF',tab:'body',lb:'Front bumper',type:'opt',opts:[['stock','Stock'],['custom','Styled bumper'],['reinF','Reinforced',null,'','reinF'],['bashF','Bash bar',370,'','bashF'],['offF','Off-road bumper',null,'','offF']],named:'custom',ph:'Name in the menu'},
  {id:'bumperR',tab:'body',lb:'Rear bumper',type:'opt',opts:[['stock','Stock'],['custom','Styled bumper'],['reinR','Reinforced',null,'','reinR'],['bashR','Bash bar',370,'','bashR'],['offR','Off-road bumper',null,'','offR']],named:'custom',ph:'Name in the menu'},
  {id:'spoiler',tab:'body',lb:'Spoiler',type:'part'},
+ {id:'exhaust',tab:'body',lb:'Exhaust',sm:'Looks only',type:'part'},
+ {id:'snorkel',tab:'body',lb:'Snorkel',type:'opt',opts:[['none','None'],['snorkel','Domed Snorkel',285,'','snorkel']]},
  {id:'hood',tab:'body',lb:'Hood or scoop',type:'part'},
  {id:'skirts',tab:'body',lb:'Side skirts',type:'part'},
  {id:'lights',tab:'body',lb:'Headlights',type:'part'},
@@ -303,27 +366,32 @@ const SLOTS=[
  {id:'winch',tab:'body',lb:'Winch',type:'part'},
  {id:'engine',tab:'perf',lb:'Engine',type:'opt',opts:[['stock','Stock'],['s1','Stage 1',900,'','eng'],['s2','Stage 2',1800,'','eng'],['other','Highest stage on offer',null,'','eng']]},
  {id:'trans',tab:'perf',lb:'Transmission',type:'opt',opts:[['stock','Stock'],['l1','Level 1',540,'','trans'],['l2','Level 2',1350,'','trans']]},
- {id:'brakes',tab:'perf',lb:'Brakes',type:'opt',opts:[['stock','Stock'],['b1','Upgrade 1'],['b2','Upgrade 2'],['b3','Best on offer']],note:'No reliable brake prices yet.'},
- {id:'susp',tab:'perf',lb:'Suspension',type:'opt',opts:[['stock','Stock'],['lowered','Lowered',750,'','kitSusp'],['raised','Raised',600,'','kitSusp']]},
+ {id:'turbo',tab:'perf',lb:'Turbo',type:'opt',opts:[['none','None'],['turbo','Turbo Upgrade',5400,'','turbo']]},
+ {id:'susp',tab:'perf',lb:'Suspension',type:'opt',opts:[['stock','Stock'],['lowered','Lowered',750,'','kitSusp'],['raised','Raised',600,'','kitSusp'],['lift-mod','Moderate lift kit',1000,'','lift'],['lift-at','All-Terrain lift kit',2000,'','lift'],['lift-x','Extreme Off-Road lift kit',6000,'','lift'],['portal','Portal suspension',1250,'','lift']]},
  {id:'nos',tab:'perf',lb:'Nitrous',type:'opt',opts:[['none','None'],['nos','Nitrous Boost',5000,'','nos']]},
  {id:'rims',tab:'wheels',lb:'Rim style',type:'opt',opts:RIMS.map(r=>[r==='Stock'?'stock':r,r==='Stock'?'Stock rims':r]),ph:'Rim name'},
  {id:'rimcol',tab:'wheels',lb:'Rim colour',type:'paint',fins:RIMFIN},
  {id:'rimsize',tab:'wheels',lb:'Rim size',type:'opt',opts:[['stock','Stock'],['1','+1 inch'],['2','+2 inches'],['3','+3 inches']]},
- {id:'tires',tab:'wheels',lb:'Tires',type:'opt',opts:[['stock','Stock'],['custom','Custom tires']],named:'custom',ph:'Which tires'},
+ {id:'calipers',tab:'wheels',lb:'Brake calipers',sm:'Looks only',type:'paint',fins:['Gloss','Matte']},
+ {id:'tires',tab:'wheels',lb:'Tires',type:'opt',opts:[['stock','Stock'],['allterrain','All-terrain'],['rally','Rally'],['sand','Sand'],['paddle','Paddle'],['custom','Other tires']],named:'custom',ph:'Which tires',note:'Off-road tire types are from Wasteland Off-Road. No shop sells bulletproof tires.'},
  {id:'cage',tab:'int',lb:'Roll cage',type:'opt',opts:[['none','None'],['cage','Roll cage',2500,'','cage']]},
  {id:'uph',tab:'int',lb:'Upholstery',type:'paint',fins:['Leather','Cloth','Suede']},
  {id:'stitch',tab:'int',lb:'Stitching',type:'paint',fins:['Contrast','Matching']},
  {id:'trim',tab:'int',lb:'Trim',type:'text',ph:'Dash, wheel, seats...'},
 ];
+const TABNOTE={perf:'One guide says no mod shop sells armor, bulletproof glass or bulletproof tires, and brakes are only cosmetic calipers in the Wheels tab.',pro:'Pro Build kits are priced per car and only show at the shop that matches the kit. Buy a kit before single parts.',body:'Trucks get fewer body parts than cars: mostly bumpers, side steps, bed accessories and antennas.'};
+const spw=(on,html)=>on?`<span class="sp" title="Story spoiler: tap to show">${html}</span>`:html;
 const SLOT=Object.fromEntries(SLOTS.map(s=>[s.id,s]));
 const BLANK=new Set(['none','stock','']);
 
 // example builds people can start from
 const EX=[
- {k:'speed',lb:'Max speed',vid:'node-thrax',name:'Top speed Thrax',mods:{engine:{o:'other'},trans:{o:'l2',p:1350},nos:{o:'nos',p:5000},brakes:{o:'b3'},susp:{o:'lowered',p:750},spoiler:{o:'custom',t:'Race wing'},paint1:{c:'#f2f2f2',f:'Pearl'},paint2:{c:'#111111',f:'Gloss'},rims:{o:'Racing'},rimcol:{c:'#1a1a1a',f:'Satin Solid'}},notes:'Fastest car in the game. Expect about 9.3 Speed with everything on. Specialist work at Whisler Motorsport; one guide also suggests Euroform Automotive.'},
- {k:'strength',lb:'Max strength',vid:'tj-caracara',name:'Battering ram Caracara',mods:{bumperF:{o:'reinF'},bumperR:{o:'reinR'},engine:{o:'s2',p:1800},trans:{o:'l2',p:1350},susp:{o:'raised',p:600},winch:{o:'custom',t:'Winch'},paint1:{c:'#2b2f2a',f:'Matte'},rims:{o:'Off-road'}},notes:'Wasteland Off-Road upgrades take it to about 7.2 Strength, the best verified number in the guides.'},
- {k:'offroad',lb:'Best off-road',vid:'blackmoth-kamacho',name:'Black Moth trail truck',mods:{bumperF:{o:'offF'},bumperR:{o:'offR'},susp:{o:'raised',p:600},rims:{o:'Off-road'},tires:{o:'custom',t:'Off-road tires'},engine:{o:'s2',p:1800},trans:{o:'l2',p:1350},paint1:{c:'#4b5a3a',f:'Satin'},lights:{o:'custom',t:'Roof light bar'}},notes:'8.3 off-road stock. The Truth & Justice Caracara (8.4) is the other pick.'},
+ {k:'speed',lb:'Max speed',vid:'node-thrax',name:'Top speed Thrax',mods:{engine:{o:'other'},trans:{o:'l2',p:1350},nos:{o:'nos',p:5000},turbo:{o:'turbo'},susp:{o:'lowered',p:750},spoiler:{o:'custom',t:'Race wing'},paint1:{c:'#f2f2f2',f:'Pearl'},paint2:{c:'#111111',f:'Gloss'},rims:{o:'Racing'},rimcol:{c:'#1a1a1a',f:'Satin Solid'}},notes:'Fastest car in the game. Expect about 9.3 Speed with everything on. Specialist work at Whisler Motorsport; one guide also suggests Euroform Automotive.'},
+ {k:'strength',lb:'Max strength',vid:'tj-caracara',name:'Battering ram Caracara',mods:{bumperF:{o:'reinF'},bumperR:{o:'reinR'},engine:{o:'s2',p:1800},trans:{o:'l2',p:1350},susp:{o:'lift-at'},winch:{o:'custom',t:'Winch'},paint1:{c:'#2b2f2a',f:'Matte'},rims:{o:'Off-road'}},notes:'Wasteland Off-Road upgrades take it to about 7.2 Strength, the best verified number in the guides.'},
+ {k:'offroad',lb:'Best off-road',vid:'blackmoth-kamacho',name:'Black Moth trail truck',mods:{bumperF:{o:'offF'},bumperR:{o:'offR'},susp:{o:'lift-x'},snorkel:{o:'snorkel'},rims:{o:'Off-road'},tires:{o:'allterrain'},engine:{o:'s2',p:1800},trans:{o:'l2',p:1350},paint1:{c:'#4b5a3a',f:'Satin'},lights:{o:'custom',t:'Roof light bar'}},notes:'8.3 off-road stock. The Truth & Justice Caracara (8.4) is the other pick.'},
  {k:'sultan',lb:'Sultan brawler',vid:'moses-sultan',name:'Sultan street brawler',mods:{bumperF:{o:'bashF',p:370},bumperR:{o:'bashR',p:370},cage:{o:'cage',p:2500},engine:{o:'s2',p:1800},trans:{o:'l2',p:1350},nos:{o:'nos',p:5000},paint1:{c:'#e4e7ea',f:'Metallic'},paint2:{c:'#1d2226',f:'Satin'},livery:{o:'stripes',c:'#d6262b'},rims:{o:'Tuner'},rimcol:{c:'#9aa0a6',f:'Gloss'}},notes:"The toughest Sultan the guides back: roll cage plus bash bars. Reinforced bumpers aren't confirmed on it; check Bodywork at Vice Auto Customs and switch the bumpers if they're there."},
+ {k:'muscle',lb:'Top muscle',vid:'devils-gauntlet',name:"Devil's Rope drag car",mods:{engine:{o:'s2'},trans:{o:'l2'},turbo:{o:'turbo'},nos:{o:'nos'},hood:{o:'custom',t:'Cowl scoop'},exhaust:{o:'custom',t:'Side pipes'},paint1:{c:'#7a0f14',f:'Metallic'},paint2:{c:'#111111',f:'Gloss'},livery:{o:'stripes',c:'#f2f2f2'},rims:{o:'Muscle'},rimcol:{c:'#cfd3d6',f:'Chrome'}},notes:'8.3 Speed and Acceleration stock and tracker-free, so register it early. Capri Classic is the muscle specialist.'},
+ {k:'lowrider',lb:'Lowrider',vid:'teniente-manana',name:'Teniente cruiser',mods:{kit:{o:'low'},susp:{o:'lowered'},rims:{o:'Lowrider'},rimcol:{c:'#e8c35a',f:'Chrome'},paint1:{c:'#d4a72c',f:'Pearl'},tint:{o:'light'},glow:{o:'full',c:'#ff4fd8'},uph:{c:'#f4ead8',f:'Leather'}},notes:'Lowballers Customs is the lowrider specialist. The lowrider kit price is not logged yet.'},
  {k:'tuner',lb:'Street tuner',vid:'elegy',name:'Elegy night runner',mods:{paint1:{c:'#1d6fd6',f:'Pearl'},paint2:{c:'#111418',f:'Matte'},livery:{o:'number',c:'#ffffff'},glow:{o:'side',c:'#31e6ff',p:480},tint:{o:'dark'},plate:{o:'custom',t:'NITE RN'},spoiler:{o:'custom',t:'Carbon wing'},bumperF:{o:'custom',t:'Street splitter'},engine:{o:'s2',p:1800},trans:{o:'l2',p:1350},nos:{o:'nos',p:5000},susp:{o:'lowered',p:750},rims:{o:'Tuner'},rimcol:{c:'#c9ccd1',f:'Satin Solid'},rimsize:{o:'2'}}},
  {k:'retro',lb:'Cheap Ganado',vid:'ganado',name:'Ganado sunset cruiser',mods:{kit:{o:'retro-std',p:1535},paint1:{c:'#e8673a',f:'Gloss'},paint2:{c:'#f4e3c1',f:'Gloss'},livery:{o:'stripes',c:'#f4e3c1'},rims:{o:'Retro'},rimcol:{c:'#d9dde0',f:'Chrome'}},notes:'This truck and its mods are gone after Chapter 1. The Standard kit is the cheap way to make it look good.'},
 ];
@@ -348,7 +416,7 @@ const BODY={
 function carSVG(b,small){
  const v=b.veh||{},m=b.mods||{},sh=BODY[v.shape]||BODY.coupe;
  const p1=safeCol(m.paint1?.c)||'#b9b2aa',p2=safeCol(m.paint2?.c)||mix(p1,'#000',.35),fin=m.paint1?.f||'Gloss';
- const susp=m.susp?.o,lift=susp==='lowered'?7:susp==='raised'?-10:0;
+ const susp=m.susp?.o,lift={lowered:7,raised:-10,'lift-mod':-8,'lift-at':-12,'lift-x':-18,portal:-15}[susp]||0;
  const rimT=m.rims?.o||'stock',size=+(m.rimsize?.o)||0;
  let r=sh.r+size*1.6+(rimT==='Off-road'?4:0)+(rimT==='Donk'?6:0);
  const rimR=r*(rimT==='Donk'?.82:rimT==='Lowrider'?.7:.6+size*.04);
@@ -380,6 +448,7 @@ function carSVG(b,small){
  const bar=(x,w)=>`<rect x="${x}" y="${bodyBase-12}" width="${w}" height="14" rx="3" fill="#1d1d1d" stroke="#555" stroke-width="1.5"/>`;
  const heavyF=heavy(m.bumperF?.o)&&!sh.bike?bar(v.shape==='suv'||v.shape==='pickup'?24:20,26):'';
  const heavyR=heavy(m.bumperR?.o)&&!sh.bike?bar(v.shape==='suv'||v.shape==='pickup'?354:352,26):'';
+ const snork=m.snorkel?.o==='snorkel'&&!sh.bike?`<path d="M${v.shape==='suv'||v.shape==='pickup'?120:110},${v.shape==='suv'||v.shape==='pickup'?96:108} v-40 h8" stroke="#1d1d1d" stroke-width="5" fill="none"/>`:'';
  const cageL=m.cage?.o==='cage'&&sh.w?`<path d="${sh.w}" fill="none" stroke="#222" stroke-width="2.5" opacity=".8"/>`:'';
  const splitter=m.bumperF&&m.bumperF.o==='custom'&&!sh.bike?`<path d="M${v.shape==='suv'||v.shape==='pickup'?30:24},${bodyBase} h40 l-4,4 h-38 z" fill="#111"/>`:'';
  const skirt=m.skirts&&!BLANK.has(m.skirts.o||'stock')&&!sh.bike?`<rect x="${sh.wh[0]+r}" y="${bodyBase-3}" width="${sh.wh[1]-sh.wh[0]-2*r}" height="6" rx="2" fill="#111"/>`:'';
@@ -389,7 +458,7 @@ function carSVG(b,small){
  const nos=m.nos?.o==='nos'?`<path d="M${sh.bike?262:372},${bodyBase-6} q16,-4 28,2 q-12,5 -28,4 z" fill="#5fd1ff" opacity=".9"/><path d="M${sh.bike?262:372},${bodyBase-5} q10,-1 16,2 q-8,2 -16,1 z" fill="#fff"/>`:'';
  const spokes=n=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return `M0,0 L${(Math.cos(a)*rimR*.92).toFixed(1)},${(Math.sin(a)*rimR*.92).toFixed(1)}`}).join(' ');
  const nSp={Retro:0,Muscle:5,Tuner:10,Racing:6,Luxury:14,'Off-road':6,Lowrider:24,Donk:7,stock:5}[rimT]??5;
- const wheel=x=>`<g transform="translate(${x},${groundY-r})"><circle r="${r}" fill="#121212"/>${rimT==='Off-road'?`<circle r="${r-1}" fill="none" stroke="#2c2c2c" stroke-width="3" stroke-dasharray="4 3"/>`:''}<circle r="${rimR}" fill="${rimFill}"/>${nSp?`<path d="${spokes(nSp)}" stroke="${mix(rc,'#000',.45)}" stroke-width="${nSp>12?1:2.4}"/>`:`<circle r="${rimR*.55}" fill="none" stroke="${mix(rc,'#000',.35)}" stroke-width="2"/>`}<circle r="${rimR*.22}" fill="${mix(rc,'#000',.3)}"/></g>`;
+ const wheel=x=>`<g transform="translate(${x},${groundY-r})"><circle r="${r}" fill="#121212"/>${rimT==='Off-road'?`<circle r="${r-1}" fill="none" stroke="#2c2c2c" stroke-width="3" stroke-dasharray="4 3"/>`:''}<circle r="${rimR}" fill="${rimFill}"/>${nSp?`<path d="${spokes(nSp)}" stroke="${mix(rc,'#000',.45)}" stroke-width="${nSp>12?1:2.4}"/>`:`<circle r="${rimR*.55}" fill="none" stroke="${mix(rc,'#000',.35)}" stroke-width="2"/>`}<circle r="${rimR*.22}" fill="${mix(rc,'#000',.3)}"/>${safeCol(m.calipers?.c)?`<path d="M${-rimR*.5},${-rimR*.35} a${rimR*.6},${rimR*.6} 0 0 1 ${rimR*.5},${-rimR*.35}" stroke="${m.calipers.c}" stroke-width="5" fill="none"/>`:''}</g>`;
  let body;
  if(sh.bike){
   body=`<g><path d="M${sh.wh[0]},${groundY-r} L170,104 M${sh.wh[1]},${groundY-r} L250,116 L200,120 L170,104" stroke="#2a2a2a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M150,96 L136,84" stroke="#2a2a2a" stroke-width="4"/><path d="${sh.p}" fill="url(#pg${k})"/><path d="M226,96 L272,100 L262,108 L224,104 Z" fill="${p2}"/><path d="M190,124 L270,134" stroke="#9a9a9a" stroke-width="5" stroke-linecap="round"/>${lights}</g>`;
@@ -400,7 +469,7 @@ function carSVG(b,small){
    <g clip-path="url(#cl${k})">${lower}${livery}</g>
    ${sh.cage?`<path d="${sh.cage}" stroke="#222" stroke-width="5" fill="none" stroke-linejoin="round"/>`:''}
    ${sh.w?`<path d="${sh.w}" fill="${tint[0]}" opacity="${tint[1]}"/>`:''}
-   ${cageL}${hood}${spoil}${splitter}${heavyF}${heavyR}${skirt}${lights}${winch}${hitch}${nos}
+   ${cageL}${snork}${hood}${spoil}${splitter}${heavyF}${heavyR}${skirt}${lights}${winch}${hitch}${nos}
    <path d="${sh.p}" fill="none" stroke="#0007" stroke-width="1.2"/>
   </g>`;
  }
@@ -468,11 +537,12 @@ function estimate(b){
  const d={spd:0,acc:0,asp:0,off:0,str:0};
  const eng={s1:.4,s2:.8,other:1.1}[o('engine')]||0;d.spd+=eng;d.acc+=eng*.8;
  d.acc+={l1:.3,l2:.6}[o('trans')]||0;
- const br={b1:.15,b2:.3,b3:.45}[o('brakes')]||0;d.asp+=br;
  if(o('susp')==='lowered'){d.asp+=.4;d.off-=.4}
  if(o('susp')==='raised'){d.off+=.5;d.asp-=.3}
+ {const L={'lift-mod':[.4,-.2],'lift-at':[.7,-.3],'lift-x':[1.1,-.6],portal:[.9,-.4]}[o('susp')];if(L){d.off+=L[0];d.asp+=L[1]}}
+ if(o('tires')==='allterrain'||o('tires')==='rally')d.off+=.2;
  if(o('rims')==='Off-road')d.off+=.3;
- for(const sl of ['bumperF','bumperR','cage','nos']){const v=m[sl];if(!v||BLANK.has(v.o||''))continue;const op=optOf(SLOT[sl],v),P=op&&PARTS[op[4]];if(P&&P.eff)for(const k in P.eff)d[k]+=P.eff[k]}
+ for(const sl of ['bumperF','bumperR','cage','nos','turbo']){const v=m[sl];if(!v||BLANK.has(v.o||''))continue;const op=optOf(SLOT[sl],v),P=op&&PARTS[op[4]];if(P&&P.eff)for(const k in P.eff)d[k]+=P.eff[k]}
  const out={};for(const [k] of STATS){out[k]=s[k]==null||s[k]===''?null:Math.max(0,Math.min(10,+s[k]+d[k]))}
  return out;
 }
@@ -499,7 +569,7 @@ const fitChip=f=>f.lv==='class'&&!f.show?'':`<span class="fit ${f.lv}">${FITTXT[
 function slotHTML(s){
  const b=B(),veh=b.veh,v=b.mods[s.id]||{},chg=changed(s,v);let ctl='',known='';
  if(s.type==='opt'){
-  ctl=`<select data-k="o" aria-label="${esc(s.lb)}">${s.opts.map(o=>{const f=o[4]?fit(o[4],veh):null;const tag=f&&PARTS[o[4]].cls!==CLASSES&&PARTS[o[4]].cls!==CARS?' · '+FITTXT[f.lv]:'';return `<option value="${esc(o[0])}" ${o[0]===(v.o||s.opts[0][0])?'selected':''} ${f&&f.lv==='no'&&o[0]!==v.o?'disabled':''}>${esc(o[1])}${o[2]!=null&&o[2]!==''?' · '+money(o[2]):''}${tag}</option>`}).join('')}</select>`;
+  ctl=`<select data-k="o" aria-label="${esc(s.lb)}">${s.opts.map(o=>{const f=o[4]?fit(o[4],veh):null;const tag=f&&PARTS[o[4]].cls!==CLASSES&&PARTS[o[4]].cls!==CARS?' · '+FITTXT[f.lv]:'';if(f&&f.lv==='no'&&o[0]!==v.o)return '';return `<option value="${esc(o[0])}" ${o[0]===(v.o||s.opts[0][0])?'selected':''}>${esc(o[1])}${o[2]!=null&&o[2]!==''?' · '+money(o[2]):''}${tag}</option>`}).join('')}</select>`;
   if(s.col&&chg)ctl+=`<input type="color" data-k="c" aria-label="${esc(s.lb)} colour" value="${safeCol(v.c)||(s.id==='glow'?'#31e6ff':'#ffffff')}">`;
   if((s.named&&v.o===s.named)||(s.ph&&chg&&!s.named))ctl+=`<input type="text" data-k="t" placeholder="${esc(s.ph||'Name')}" value="${esc(v.t||'')}" aria-label="${esc(s.lb)} name">`;
   const o=optOf(s,v);
@@ -522,7 +592,7 @@ function renderTabs(){
  const b=B();
  $('#tabs').innerHTML=TABS.map(([k,l])=>{const n=tabCount(b,k);return `<button type="button" data-tab="${k}" class="${k===tab?'on':''}">${l}${n?` <small>${n}</small>`:''}</button>`}).join('');
  const ex=b.extras.filter(e=>(e.tab||'perf')===tab);
- $('#slots').innerHTML=SLOTS.filter(s=>s.tab===tab).map(slotHTML).join('')+
+ $('#slots').innerHTML=(TABNOTE[tab]&&(tab!=='body'||['pickup','suv'].includes(B().veh.shape))?`<p class="hint" style="margin:8px 0 0">${esc(TABNOTE[tab])}</p>`:'')+SLOTS.filter(s=>s.tab===tab).map(slotHTML).join('')+
   `<div style="margin-top:10px"><div class="hint">Something on the menu that isn't listed here? Add it.</div>${ex.map(e=>`<div class="extra" data-extra="${e.id}"><input type="text" data-x="n" value="${esc(e.n)}" placeholder="Part name" aria-label="Part name"><input type="number" min="0" step="10" data-x="p" placeholder="Price" value="${esc(e.p??'')}" aria-label="Price"><input class="ck" type="checkbox" data-x="d" ${e.d?'checked':''} aria-label="Installed" style="width:44px;height:44px;accent-color:var(--teal)"><button type="button" class="ghost" data-xdel="1" aria-label="Remove">✕</button></div>`).join('')}<button type="button" id="addx" style="margin-top:6px">Add a part to ${TABS.find(t=>t[0]===tab)[1]}</button></div>`;
 }
 
@@ -548,7 +618,7 @@ function visits(b){
 function liItem(i){return `<li class="${i.d?'done':''}"><input type="checkbox" style="width:22px;height:22px;accent-color:var(--teal);flex:none" ${i.d?'checked':''} data-tick="${i.slot?'s:'+i.slot:'x:'+i.extra}" aria-label="Installed"><span>${esc(i.n)}${i.fit&&i.fit!=='class'?` <span class="fit ${i.fit}">${FITTXT[i.fit]}</span>`:''}</span><span class="p">${i.p===''||i.p==null?'<span class="hint">no price</span>':money(i.p)}</span></li>`}
 function planSteps(b){
  const veh=b.veh,V=veh.vid?VID[veh.vid]:null,vs=visits(b),steps=[];
- steps.push({h:'Get the '+(veh.name||'car'),why:[V?.where||'Find one and park it in a garage you own.',V?.reg,V?.note].filter(Boolean),done:!!b.gotCar,car:1});
+ steps.push({h:'Get the '+(veh.name||'car'),why:[V?.where||'Find one and park it in a garage you own.',V?.reg,V?.note].filter(Boolean),done:!!b.gotCar,car:1,sp:!!V?.sp});
  const kitFirst=vs.some(x=>x.items.some(i=>i.slot==='kit'||i.slot==='wkit'));
  vs.forEach((x,ix)=>{const S_=SHOP[x.shop],why=[];
   if(S_)why.push(`${S_.s} · ${S_.a}`);
@@ -568,14 +638,14 @@ function renderPlan(){
  $('#mprog').style.width=(t.it.length?t.done/t.it.length*100:0)+'%';
  $('#mnote').textContent=`${t.done} of ${t.it.length} mods installed`+(t.unk?` · ${t.unk} without a price yet`:'');
  const steps=planSteps(b);
- $('#plan').innerHTML=steps.map(s=>`<li class="${s.done?'done':''}"><h3>${esc(s.h)}</h3>${s.why.map(w=>`<div class="why">${esc(w)}</div>`).join('')}${s.car?`<label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="gotcar" style="width:22px;height:22px;accent-color:var(--teal)" ${b.gotCar?'checked':''}> Got it</label>`:''}${s.items?`<ul class="list">${s.items.map(liItem).join('')}</ul>`:''}</li>`).join('')+(t.it.length?'':'<li><h3>Pick parts</h3><div class="why">Choose parts in the tabs above and they\'ll be sorted into shop visits here.</div></li>');
+ $('#plan').innerHTML=steps.map(s=>`<li class="${s.done?'done':''}"><h3>${esc(s.h)}</h3>${s.why.map(w=>`<div class="why">${spw(s.sp&&!/register/i.test(w),esc(w))}</div>`).join('')}${s.car?`<label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="gotcar" style="width:22px;height:22px;accent-color:var(--teal)" ${b.gotCar?'checked':''}> Got it</label>`:''}${s.items?`<ul class="list">${s.items.map(liItem).join('')}</ul>`:''}</li>`).join('')+(t.it.length?'':'<li><h3>Pick parts</h3><div class="why">Choose parts in the tabs above and they\'ll be sorted into shop visits here.</div></li>');
 }
 function planText(b){const t=totals(b);return `${b.name} (${[b.veh.mfr,b.veh.name].filter(Boolean).join(' ')})\n`+planSteps(b).map((s,i)=>`\n${i+1}. ${s.h}\n`+s.why.map(w=>'   '+w).join('\n')+(s.items?'\n'+s.items.map(x=>`   ${x.d?'[x]':'[ ]'} ${x.n}${x.p!==''&&x.p!=null?' – '+money(x.p):''}${x.fit==='unknown'?' (not confirmed for this car)':''}`).join('\n'):'')).join('\n')+`\n\nPlanned ${money(t.plan)} · Spent ${money(t.spent)}`}
 
 // ---------- fit checker ----------
 let fc={car:'moses-sultan',part:'reinF'};
 function renderFit(){
- $('#fcar').innerHTML=VEH.map(v=>`<option value="${v.id}" ${v.id===fc.car?'selected':''}>${esc([v.mfr,v.name].filter(Boolean).join(' '))}</option>`).join('');
+ $('#fcar').innerHTML=vehOpts(fc.car);
  const shown=Object.entries(PARTS).filter(([k,P])=>P.cls!==CLASSES&&P.cls!==CARS&&k!=='retro'&&k!=='kitSusp');
  $('#fpart').innerHTML=shown.map(([k,P])=>`<option value="${k}" ${k===fc.part?'selected':''}>${esc(P.n)}</option>`).join('');
  const V=VID[fc.car],P=PARTS[fc.part],veh=vehFrom(V),f=fit(fc.part,veh);
@@ -586,10 +656,10 @@ function renderFit(){
  const canAdd=B().veh.vid===fc.car&&f.lv!=='no';
  $('#fitout').innerHTML=`<div class="verdict"><h3><span class="fit ${f.lv}">${FITTXT[f.lv]}</span> ${esc(head)}</h3>
   <p>${esc(perNote(fc.part,veh)||P.say)} <span class="src">(${esc(P.src)})</span></p>
-  <p><b>Find the car:</b> ${esc(V.where)}${V.reg?' '+esc(V.reg)+'.':''}</p>
+  <p><b>Find the car:</b> ${spw(V.sp,esc(V.where))}${V.reg?' '+esc(V.reg)+'.':''}</p>
   <p><b>Where to buy:</b> ${shops.map(n=>esc(n)+(SHOP[n]?.ue?' <span class="chip ue">Ultimate Edition</span>':'')+(n===specialist(veh)?' <span class="chip">its specialist</span>':'')).join(', ')||'Any mod shop'}. It's in the ${tabName} tab.${P.p?` About ${money(P.p)}.`:''}</p>
   ${alts.length?`<p><b>Do this instead:</b> ${alts.map(a=>`${esc(PARTS[a].n)} <span class="fit ${fit(a,veh).lv}">${FITTXT[fit(a,veh).lv]}</span>`).join(', ')}</p>`:''}
-  <div class="actions">${canAdd?`<button type="button" class="pri" id="fadd">Add to ${esc(B().name)}</button>`:`<button type="button" id="fnew">Start a ${esc(V.name)} build with it</button>`}</div></div>`;
+  <div class="actions">${f.lv==='no'?'':canAdd?`<button type="button" class="pri" id="fadd">Add to ${esc(B().name)}</button>`:`<button type="button" id="fnew">Start a ${esc(V.name)} build with it</button>`}</div></div>`;
 }
 function addPart(b,pid){const P=PARTS[pid],s=SLOT[P.slot];const o=s.opts.find(o=>o[4]===pid);const v=val(b,s.id);v.o=o[0];if(v.p===''||v.p==null)v.p=o[2]!=null?o[2]:'';tab=s.tab}
 
@@ -604,10 +674,10 @@ function renderHead(){
  const pl=b.mods.plate;if(pl&&pl.o==='custom'&&pl.t){$('#plate').hidden=false;$('#plate').textContent=pl.t.toUpperCase().slice(0,8)}else $('#plate').hidden=true;
  $('#car').innerHTML=carSVG(b);
  for(const [id,val] of [['bname',b.name],['vname',v.name],['notes',b.notes||'']])if(document.activeElement!==$('#'+id))$('#'+id).value=val;
- $('#vpreset').innerHTML=VEH.map(x=>`<option value="${x.id}" ${x.id===v.vid?'selected':''}>${esc([x.mfr,x.name].filter(Boolean).join(' '))} · ${x.cls}</option>`).join('')+`<option value="" ${V?'':'selected'}>Another vehicle…</option>`;
+ $('#vpreset').innerHTML=vehOpts(v.vid)+`<option value="" ${V?'':'selected'}>Another vehicle…</option>`;
  $('#customveh').hidden=!!V;
  const sp=specialist(v);
- $('#vinfo').innerHTML=V?`<div><b>Where:</b> ${esc(V.where)}</div>${V.reg?`<div><b>Cost:</b> ${esc(V.reg)}</div>`:''}<div><b>Specialist shop:</b> ${esc(sp||'none')}${sp&&SHOP[sp]?' · '+esc(SHOP[sp].a):''}</div>${V.note?`<div class="hint">${esc(V.note)}</div>`:''}`:`<div><b>Specialist shop:</b> ${esc(sp||'None for this class; any shop that serves it')}</div>`;
+ $('#vinfo').innerHTML=V?`<div><b>Where:</b> ${spw(V.sp,esc(V.where))}</div>${V.reg?`<div><b>Cost:</b> ${esc(V.reg)}</div>`:''}<div><b>Specialist shop:</b> ${esc(sp||'none')}${sp&&SHOP[sp]?' · '+esc(SHOP[sp].a):''}</div>${V.note?`<div class="hint">${spw(V.sp,esc(V.note))}</div>`:''}`:`<div><b>Specialist shop:</b> ${esc(sp||'None for this class; any shop that serves it')}</div>`;
  $('#vcls').innerHTML=CLASSES.map(c=>`<option ${c===v.cls?'selected':''}>${c}</option>`).join('');
  $('#vshape').innerHTML=Object.entries(SHAPES).map(([k,l])=>`<option value="${k}" ${k===v.shape?'selected':''}>${l}</option>`).join('');
 }
@@ -668,7 +738,7 @@ $('#undo').onclick=undo;
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.target.matches('input[type=text],textarea')){e.preventDefault();undo()}});
 
 function newBuild(){
- dialog('New build',`<label class="f">Vehicle<select id="nbp">${VEH.map(v=>`<option value="${v.id}">${esc([v.mfr,v.name].filter(Boolean).join(' '))} · ${v.cls}</option>`).join('')}<option value="">Another vehicle…</option></select></label><label class="f">Build name<input id="nbn" type="text" placeholder="e.g. Keys cruiser"></label>`,[['Cancel'],['Create',()=>{
+ dialog('New build',`<label class="f">Vehicle<select id="nbp">${vehOpts('moses-sultan')}<option value="">Another vehicle…</option></select></label><label class="f">Build name<input id="nbn" type="text" placeholder="e.g. Keys cruiser"></label>`,[['Cancel'],['Create',()=>{
   const id=$('#nbp').value;const veh=id?vehFrom(VID[id]):{vid:'',name:'New vehicle',mfr:'',cls:'Sports',shape:'coupe',stock:{},after:{}};
   const b=mkBuild(veh);if($('#nbn').value.trim())b.name=$('#nbn').value.trim();S.builds.push(b);S.cur=b.id;save();renderAll();
   if(!id)$('#vname').select();toast('Build created')},'pri']]);
@@ -698,7 +768,11 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg)}catch(e){dialog('Copy this',`<textarea readonly style="min-height:160px">${esc(txt)}</textarea>`,[['Done']]);setTimeout(()=>$('#dlgb textarea')?.select(),50)}}
 function setSync(t){$('#sync').textContent=t}
 
-renderAll();
+const spoilOn=()=>S.spoil!==true;
+function renderSpoil(){document.body.classList.toggle('nospoil',spoilOn());const b=$('#spoil');b.textContent=spoilOn()?'Spoilers hidden':'Spoilers shown';b.classList.toggle('on',spoilOn());b.setAttribute('aria-pressed',spoilOn())}
+$('#spoil').onclick=()=>{S.spoil=spoilOn();save();renderSpoil()};
+document.addEventListener('click',e=>{const x=e.target.closest('body.nospoil .sp:not(.shown)');if(x){e.preventDefault();e.stopPropagation();x.classList.add('shown')}},true);
+renderSpoil();renderAll();
 
 // ---------- account sync ----------
 (async()=>{try{
@@ -714,11 +788,11 @@ renderAll();
   const byId={};const local=S.sample?[]:S.builds;
   for(const b of [...(c.builds||[]),...local]){if(gone.has(b.id))continue;if(!byId[b.id]||(b.upd||0)>(byId[b.id].upd||0))byId[b.id]=b}
   const merged=Object.values(byId);
-  if(merged.length)S={v:2,builds:merged,gone:[...gone],cur:merged.some(b=>b.id===S.cur)?S.cur:(c.cur&&merged.some(b=>b.id===c.cur)?c.cur:merged[0].id)};
+  if(merged.length)S={v:2,spoil:c.spoil??S.spoil,builds:merged,gone:[...gone],cur:merged.some(b=>b.id===S.cur)?S.cur:(c.cur&&merged.some(b=>b.id===c.cur)?c.cur:merged[0].id)};
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-  cloud=ref;renderAll();
+  cloud=ref;renderSpoil();renderAll();
  }else cloud=ref;
- setSync('Synced to your account');
+ setSync('Saved to your claude.ai account (private)');
  if(!S.sample)save();
 }catch(e){setSync('Saved in this browser')}})();
 }

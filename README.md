@@ -162,7 +162,8 @@ steps are the main gap. The raw findings and the generator live in
 `gta6-builds/index.html` is a single-file GTA VI car build planner. Live copy:
 https://claude.ai/artifact/Syeu3scnPoG1VQQ6arswtZ
 
-- **Cars**: 17 cars, each with where to find it, what it costs to register, its
+- **Cars**: 56 cars and bikes across every class (muscle, super, lowrider, donk,
+  hot rod, off-road, sports bikes, dirt bikes, choppers), each with where to find it, what it costs to register, its
   stock stats and its specialist mod shop (Moses' Sultan, Andrew Node's Thrax,
   the Truth & Justice Caracara, the Black Moth Kamacho, the Contender and others).
 - **Will it fit?**: pick a car and a protection part (reinforced, bash-bar or
@@ -173,9 +174,15 @@ https://claude.ai/artifact/Syeu3scnPoG1VQQ6arswtZ
   specialist, where you repair first and buy any Pro Build kit before single
   parts. Vice Vinyl comes last for wraps. Each part has a checkbox, a price and a
   running total, and parts nobody confirms are flagged before you drive out.
+- **Parts**: protection parts, turbo, lift kits and portal suspension, snorkel,
+  off-road tire types, cosmetic calipers and exhaust, and Pro Build kits by
+  shop (Retro, Street Racing, Off-Road, Muscle, Lowrider, Luxury), each limited
+  to the cars it fits. One guide says no shop sells armor or bulletproof parts.
 - **Example builds**: max speed (Node's Thrax), max strength (T&J Caracara),
-  best off-road (Black Moth Kamacho), a Sultan brawler, a street tuner and a
-  cheap Ganado.
+  best off-road (Black Moth Kamacho), a Sultan brawler, top muscle (Devil's
+  Rope Gauntlet), a lowrider, a street tuner and a cheap Ganado.
+- **Spoiler toggle**: blurs car locations and notes tied to story missions until
+  tapped.
 - A side-view drawing follows paint, finish, livery, wheels, stance, bumpers,
   cage, tint, underglow and nitrous. Stat bars show stock against estimated or
   typed-in post-mod numbers. There are also shopping challenge progress bars and
