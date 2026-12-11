@@ -124,6 +124,8 @@ footer a{color:var(--teal)}
 .src{font-size:12px;color:var(--dim)}
 .vinfo{font-size:14px;margin:4px 0 10px;padding:10px;border-radius:10px;background:var(--panel2)}
 .vinfo b{font-weight:600}
+.photo{margin:0 0 10px}.photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--panel2)}.photo figcaption{font-size:12px;color:var(--dim);margin-top:4px}
+.gcard img{width:100%;height:70px;object-fit:cover;border-radius:8px;display:block}
 </style>
 </head>
 <body>
@@ -196,7 +198,7 @@ footer a{color:var(--teal)}
     </div>
   </section>
 </main>
-<footer>Fan-made planner, not from Rockstar. Facts come from fan guides found in Dec 2026: <a href="https://www.keengamer.com/articles/guides/gta-6-all-14-mod-shop-locations-and-vehicle-customization/">KeenGamer</a> (shops, menu, Pro Builds, challenges), GTABase, GTA Boss, Game8, Dexerto, Vice and others (car stats, locations, protection parts). Guides often disagree and each part's fit says how well it's backed: <b>named</b> means a guide names that car, <b>its kind</b> means a guide names that kind of car, <b>not confirmed</b> means nobody says. Prices are what guides logged and can differ by car and shop, so the price box is yours to correct. Builds save privately to your claude.ai account (only you can see them), so they follow you to other devices. The spoiler toggle blurs car locations tied to story missions; tap a blurred line to read it.</footer>
+<footer>Fan-made planner, not from Rockstar. Facts come from fan guides found in Dec 2026: <a href="https://www.keengamer.com/articles/guides/gta-6-all-14-mod-shop-locations-and-vehicle-customization/">KeenGamer</a> (shops, menu, Pro Builds, challenges), GTABase, GTA Boss, Game8, Dexerto, Vice and others (car stats, locations, protection parts). Guides often disagree and each part's fit says how well it's backed: <b>named</b> means a guide names that car, <b>its kind</b> means a guide names that kind of car, <b>not confirmed</b> means nobody says. Prices are what guides logged and can differ by car and shop, so the price box is yours to correct. Car pictures come from the <a href="https://gta.fandom.com/">GTA Wiki on Fandom</a> and are Rockstar's; most show the GTA V or GTA Online version of the model, labelled as such. Builds save privately to your claude.ai account (only you can see them), so they follow you to other devices. The spoiler toggle blurs car locations tied to story missions; tap a blurred line to read it.</footer>
 
 <dialog id="dlg"><form method="dialog" id="dlgform"><h2 id="dlgt"></h2><div id="dlgb"></div><div class="actions" id="dlga"></div></form></dialog>
 <div class="toast" id="toast"></div>
@@ -399,6 +401,8 @@ const LOOK={
  'survivor-riata':{c:'#7a5a3a',f:'Matte',lift:1,rims:'Off-road'},'burnished-alvino':{c:'#8c5a2b',f:'Metallic'},
  'node-thrax':{c:'#101820',f:'Gloss',c2:'#d4af37'},'moses-sultan':{c:'#2b5d9c',f:'Metallic'},'ganado':{c:'#7e8b62',c2:'#e8e0c8'},
 };
+// photos from the GTA Wiki (Fandom): [file, game it shows, wiki page]
+const PHOTO={"moses-sultan":["img/cars/sultan.jpg","GTA V","Sultan (HD Universe)"],"sultan":["img/cars/sultan.jpg","GTA V","Sultan (HD Universe)"],"node-thrax":["img/cars/thrax.jpg","GTA Online","Thrax"],"thrax":["img/cars/thrax.jpg","GTA Online","Thrax"],"tj-caracara":["img/cars/caracara-4x4.jpg","GTA VI","Caracara 4x4"],"caracara":["img/cars/caracara-4x4.jpg","GTA VI","Caracara 4x4"],"smuggler-caracara":["img/cars/caracara-4x4.jpg","GTA VI","Caracara 4x4"],"blackmoth-kamacho":["img/cars/kamacho.jpg","GTA Online","Kamacho"],"kamacho":["img/cars/kamacho.jpg","GTA Online","Kamacho"],"contender":["img/cars/contender.jpg","GTA Online","Contender"],"toros":["img/cars/toros.jpg","GTA Online","Toros"],"elegy":["img/cars/elegy-retro-custom.jpg","GTA Online","Elegy Retro Custom"],"ganado":["img/cars/ganado.jpg","GTA VI","Ganado"],"growler":["img/cars/growler.jpg","GTA Online","Growler"],"enduro":["img/cars/enduro.jpg","GTA VI","Enduro"],"devils-gauntlet":["img/cars/gauntlet.jpg","GTA V","Gauntlet"],"gauntlet-hellfire":["img/cars/gauntlet-hellfire.jpg","GTA Online","Gauntlet Hellfire"],"dominator-gt":["img/cars/dominator-gt.jpg","GTA Online","Dominator GT"],"firebug-dominator":["img/cars/dominator.jpg","GTA V","Dominator"],"dominator-asp":["img/cars/dominator-asp.jpg","GTA Online","Dominator ASP"],"vigero-zx":["img/cars/vigero-zx-convertible.jpg","GTA Online","Vigero ZX Convertible"],"vamos":["img/cars/vamos.jpg","GTA Online","Vamos"],"cuban-hermes":["img/cars/hermes.jpg","GTA Online","Hermes"],"comet-s2":["img/cars/comet-s2.jpg","GTA Online","Comet S2"],"coquette-d10":["img/cars/coquette-d10.jpg","GTA Online","Coquette D10"],"vitello":["img/cars/vitello.jpg","GTA VI","Vitello"],"dante-vitello":["img/cars/vitello.jpg","GTA VI","Vitello"],"royal-emerus":["img/cars/emerus.jpg","GTA Online","Emerus"],"gold-infernus":["img/cars/infernus.jpg","GTA V","Infernus"],"teniente-manana":["img/cars/manana.jpg","GTA V","Manana"],"sunrise-emperor":["img/cars/emperor.jpg","GTA V","Emperor (HD Universe)"],"seafoam-picador":["img/cars/picador.jpg","GTA V","Picador"],"verdant-buccaneer":["img/cars/buccaneer.jpg","GTA V","Buccaneer (HD Universe)"],"cereza-manana":["img/cars/manana.jpg","GTA V","Manana"],"peppermint-stanier":["img/cars/stanier.jpg","GTA V","Stanier"],"charred-toros":["img/cars/toros.jpg","GTA Online","Toros"],"caliente-picador":["img/cars/picador.jpg","GTA V","Picador"],"red-hot-hustler":["img/cars/hustler.jpg","GTA Online","Hustler"],"sandking-xt":["img/cars/sandking-xl.jpg","GTA V","Sandking XL"],"survivor-riata":["img/cars/riata.jpg","GTA Online","Riata"],"emilio-lectro":["img/cars/lectro.jpg","GTA Online","Lectro"],"sanchez":["img/cars/sanchez.jpg","GTA VI","Sanchez"],"manchez":["img/cars/manchez.jpg","GTA Online","Manchez"],"sovereign":["img/cars/sovereign.jpg","GTA V","Sovereign"],"nightblade":["img/cars/nightblade.jpg","GTA IV","Nightblade"],"avarus":["img/cars/avarus.jpg","GTA Online","Avarus"]};
 const SLOT=Object.fromEntries(SLOTS.map(s=>[s.id,s]));
 const BLANK=new Set(['none','stock','']);
 
@@ -682,7 +686,7 @@ function renderFit(){
  const alts=(P.alt||[]).filter(a=>['yes','class'].includes(fit(a,veh).lv));
  const tabName=TABS.find(t=>t[0]===P.tab)[1];
  const canAdd=B().veh.vid===fc.car&&f.lv!=='no';
- $('#fitout').innerHTML=`<div class="verdict"><h3><span class="fit ${f.lv}">${FITTXT[f.lv]}</span> ${esc(head)}</h3>
+ const fph=PHOTO[V.id];$('#fitout').innerHTML=`<div class="verdict">${fph?`<figure class="photo"><img src="${fph[0]}" alt="${esc(V.name)}" loading="lazy"><figcaption>${esc(fph[1])}${fph[1]==='GTA VI'?'':' version'}. Image: GTA Wiki on Fandom.</figcaption></figure>`:''}<h3><span class="fit ${f.lv}">${FITTXT[f.lv]}</span> ${esc(head)}</h3>
   <p>${esc(perNote(fc.part,veh)||P.say)} <span class="src">(${esc(P.src)})</span></p>
   <p><b>Find the car:</b> ${spw(V.sp,esc(V.where))}${V.reg?' '+esc(V.reg)+'.':''}</p>
   <p><b>Where to buy:</b> ${shops.map(n=>esc(n)+(SHOP[n]?.ue?' <span class="chip ue">Ultimate Edition</span>':'')+(n===specialist(veh)?' <span class="chip">its specialist</span>':'')).join(', ')||'Any mod shop'}. It's in the ${tabName} tab.${P.p?` About ${money(P.p)}.`:''}</p>
@@ -705,7 +709,7 @@ function renderHead(){
  $('#vpreset').innerHTML=vehOpts(v.vid)+`<option value="" ${V?'':'selected'}>Another vehicle…</option>`;
  $('#customveh').hidden=!!V;
  const sp=specialist(v);
- $('#vinfo').innerHTML=V?`<div><b>Where:</b> ${spw(V.sp,esc(V.where))}</div>${V.reg?`<div><b>Cost:</b> ${esc(V.reg)}</div>`:''}<div><b>Specialist shop:</b> ${esc(sp||'none')}${sp&&SHOP[sp]?' · '+esc(SHOP[sp].a):''}</div>${V.note?`<div class="hint">${spw(V.sp,esc(V.note))}</div>`:''}`:`<div><b>Specialist shop:</b> ${esc(sp||'None for this class; any shop that serves it')}</div>`;
+ const ph=V&&PHOTO[V.id];$('#vinfo').innerHTML=(ph?`<figure class="photo"><img src="${ph[0]}" alt="${esc(V.name)}" loading="lazy"><figcaption>${ph[1]==='GTA VI'?'GTA VI':esc(ph[1])+' version of the '+esc(ph[2].replace(/ \(.*\)$/,''))+'. It may look different in GTA VI.'} Image: GTA Wiki on Fandom.</figcaption></figure>`:'')+(V?`<div><b>Where:</b> ${spw(V.sp,esc(V.where))}</div>${V.reg?`<div><b>Cost:</b> ${esc(V.reg)}</div>`:''}<div><b>Specialist shop:</b> ${esc(sp||'none')}${sp&&SHOP[sp]?' · '+esc(SHOP[sp].a):''}</div>${V.note?`<div class="hint">${spw(V.sp,esc(V.note))}</div>`:''}`:`<div><b>Specialist shop:</b> ${esc(sp||'None for this class; any shop that serves it')}</div>`);
  $('#vcls').innerHTML=CLASSES.map(c=>`<option ${c===v.cls?'selected':''}>${c}</option>`).join('');
  $('#vshape').innerHTML=Object.entries(SHAPES).map(([k,l])=>`<option value="${k}" ${k===v.shape?'selected':''}>${l}</option>`).join('');
 }
