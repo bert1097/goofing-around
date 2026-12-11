@@ -154,3 +154,39 @@ S15's required steel mag catch, large-pin and commercial-tube versions, and
 more. It attached 119 sources. About 60% of rules are sourced so far; install
 steps are the main gap. The raw findings and the generator live in
 `parts-bin/research/`. No retailer prices are included; those are yours to log.
+
+---
+
+# Build Sheet
+
+`gta6-builds/index.html` is a single-file GTA VI car build planner. Live copy:
+https://claude.ai/artifact/Syeu3scnPoG1VQQ6arswtZ
+
+- **Cars**: 56 cars and bikes across every class (muscle, super, lowrider, donk,
+  hot rod, off-road, sports bikes, dirt bikes, choppers), each with where to find it, what it costs to register, its
+  stock stats and its specialist mod shop (Moses' Sultan, Andrew Node's Thrax,
+  the Truth & Justice Caracara, the Black Moth Kamacho, the Contender and others).
+- **Will it fit?**: pick a car and a protection part (reinforced, bash-bar or
+  off-road bumpers, roll cage) to see whether guides name that car for it, list
+  it for that kind of car, or don't confirm it. It also shows where to buy the
+  part and what to fit instead. The mod tabs show the same tags on every option.
+- **The plan, in order**: get the car, then one stop per shop, starting with the
+  specialist, where you repair first and buy any Pro Build kit before single
+  parts. Vice Vinyl comes last for wraps. Each part has a checkbox, a price and a
+  running total, and parts nobody confirms are flagged before you drive out.
+- **Parts**: protection parts, turbo, lift kits and portal suspension, snorkel,
+  off-road tire types, cosmetic calipers and exhaust, and Pro Build kits by
+  shop (Retro, Street Racing, Off-Road, Muscle, Lowrider, Luxury), each limited
+  to the cars it fits. One guide says no shop sells armor or bulletproof parts.
+- **Example builds**: max speed (Node's Thrax), max strength (T&J Caracara),
+  best off-road (Black Moth Kamacho), a Sultan brawler, top muscle (Devil's
+  Rope Gauntlet), a lowrider, a street tuner and a cheap Ganado.
+- **Spoiler toggle**: blurs car locations and notes tied to story missions until
+  tapped.
+- A side-view drawing follows paint, finish, livery, wheels, stance, bumpers,
+  cage, tint, underglow and nitrous. Stat bars show stock against estimated or
+  typed-in post-mod numbers. There are also shopping challenge progress bars and
+  build codes to copy and paste.
+
+All facts come from fan guides (Dec 2026), which often disagree. Builds save to
+the user's claude.ai account through the artifact database.
