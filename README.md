@@ -154,3 +154,19 @@ S15's required steel mag catch, large-pin and commercial-tube versions, and
 more. It attached 119 sources. About 60% of rules are sourced so far; install
 steps are the main gap. The raw findings and the generator live in
 `parts-bin/research/`. No retailer prices are included; those are yours to log.
+
+---
+
+# Perfect Season
+
+`perfect-season/index.html` is a single-file football draft game. Spin a random
+franchise and season (1970–2025), read the roster's stat lines and draft one
+player into an open spot. Fill twelve spots (QB, RB, 2 WR, TE, flex, OL, DL,
+LB, CB, S, K), then the season simulates: 17 games and the playoffs. Goal: 20-0.
+
+- Ratings are hidden; stats are generated from them per era (14/16/17-game
+  seasons, lower passing numbers in older years), so you judge per game.
+- "Stats only" mode hides Pro Bowl / All-Pro tags. Three rerolls per draft.
+- Tuned so a drafter who could see true ratings goes 20-0 about 16% of the time;
+  random picks about 0.5%.
+- Every franchise and player is made up. Records save in the browser.
