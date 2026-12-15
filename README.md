@@ -168,7 +168,7 @@ Right answer, you win (faster answers win bigger); wrong or too slow, you lose.
   playoff games is the perfect 20-0.
 - **Difficulty**: Rookie questions in weeks 1-6, Starter in 7-12, Pro Bowl in
   13-17 and the early playoff rounds, Hall of Fame for the Conference title and
-  the Super Bowl. About 160 questions: rules, nicknames, famous plays, records,
+  the Super Bowl. 161 questions: rules, nicknames, famous plays, records,
   Super Bowls, college, franchise history.
 - **Lifelines**: one Audible (drops two wrong answers) and one Challenge (swaps
   the question), refreshed for the playoffs.
