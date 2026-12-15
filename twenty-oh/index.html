@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20-0 football trivia</title>
+<meta name="claude:search" content="20-0 is a football trivia game played as a season: pick a team, answer one timed multiple-choice question per game across 17 weeks and the playoffs, and chase a perfect 20-0 record. It looks like a stadium scoreboard over a striped green field, with a schedule ladder of wins and losses. Questions get harder each stretch, from rules and nicknames to Super Bowl and record-book trivia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--turf:light-dark(#1d6b37,#123f22);--turf2:light-dark(#227a3f,#164a29);
+--board:#0d1510;--chalk:#ffffff;
+--card:light-dark(#ffffff,#13241a);--ink:light-dark(#0f1a13,#eef4ef);--mute:light-dark(#53625a,#a3b5aa);
+--line:light-dark(#dbe3dd,#2a3f31);--win:#18a558;--loss:#e23b2e;--flag:#ffd400;
+--team:#e31837;--team2:#ffb81c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;
+background:var(--turf) repeating-linear-gradient(90deg,var(--turf) 0 8vw,var(--turf2) 8vw 16vw);
+background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+h1,h2,.osw{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:16px max(16px,4vw) 40px}
+header{display:flex;align-items:baseline;gap:14px;color:var(--chalk);padding-block:6px 14px;border-bottom:3px solid rgba(255,255,255,.85);margin-bottom:18px}
+header .logo{font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:40px;letter-spacing:.01em}
+header span{opacity:.85;font-size:15px}
+.panel{background:var(--card);border-radius:14px;padding:clamp(16px,3vw,28px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero{color:var(--chalk);margin-bottom:18px}
+.hero h1{font-size:clamp(44px,9vw,96px);letter-spacing:-.01em;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+.hero p{font-size:17px;max-width:60ch;margin:8px 0 0}
+.lbl{font-weight:600;font-size:15px;margin:0 0 8px}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;margin-bottom:18px}
+.tm{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:transparent;text-align:left;font-size:14px;font-weight:600}
+.tm i{width:18px;height:18px;border-radius:50%;flex:none;border:3px solid}
+.tm[aria-pressed=true]{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.seg button{flex:1 1 200px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:transparent;text-align:left}
+.seg button b{display:block}.seg button small{color:var(--mute);font-size:13px}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:0;border-radius:12px;background:var(--team);color:#fff;font-family:Oswald,Impact,sans-serif;font-size:22px;font-weight:600;letter-spacing:.02em}
+.go.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--mute);font-size:14px}
+/* scoreboard */
+.sb{background:var(--board);color:var(--chalk);border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 0 3px #1f2b23;margin-bottom:12px}
+.sbg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.side{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;border-radius:10px;padding:8px 10px;background:#18231c}
+.side.r{grid-template-columns:minmax(0,1fr) auto;text-align:right}
+.chip{font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:20px;padding:4px 8px;border-radius:6px;border:3px solid;min-width:56px;text-align:center}
+.side .nm{font-size:13px;opacity:.8;line-height:1.2}
+.side .rec{font-family:Oswald,Impact,sans-serif;font-size:28px;line-height:1}
+.clk{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 14px;border-radius:10px;background:#050a07;min-width:96px}
+.clk .t{font-family:Oswald,Impact,sans-serif;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.clk .t.low{color:var(--loss)}
+.clk small{font-size:13px;opacity:.8;white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:#1f2b23;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--flag);width:100%;transform-origin:left}
+.ladder{display:flex;gap:4px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
+.ladder span{flex:none;min-width:34px;height:30px;display:grid;place-items:center;border-radius:6px;font-family:Oswald,Impact,sans-serif;font-size:13px;background:#1f2b23;color:#9fb1a5;border:2px solid transparent}
+.ladder span.w{background:var(--win);color:#fff}.ladder span.l{background:var(--loss);color:#fff}
+.ladder span.cur{border-color:var(--flag);color:#fff}.ladder span.po{min-width:46px}
+.ladder span.bye{background:#2c3c31;color:#fff}
+.ladder .gap{min-width:8px;background:none}
+/* question */
+.q .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;color:var(--mute);font-size:14px;font-weight:600;margin-bottom:8px}
+.q h2{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(20px,3.2vw,26px);line-height:1.3;margin-bottom:16px}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.ans{grid-template-columns:minmax(0,1fr)}}
+.ans button{display:flex;gap:10px;align-items:center;min-height:56px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:transparent;text-align:left;font-size:17px;font-weight:500}
+.ans button kbd{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:6px;background:color-mix(in srgb,var(--ink) 10%,transparent);font:600 13px Inter,sans-serif}
+.ans button:hover:not(:disabled){border-color:var(--ink)}
+.ans button.ok{background:var(--win);border-color:var(--win);color:#fff}
+.ans button.no{background:var(--loss);border-color:var(--loss);color:#fff}
+.ans button.gone{opacity:.25}
+.ans button:disabled{cursor:default}
+.life{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.life button{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:transparent;font-size:15px;font-weight:600}
+.life button:disabled{opacity:.4;cursor:default}
+.life .fl{display:inline-block;width:12px;height:12px;background:var(--flag);border-radius:2px;margin-right:6px;vertical-align:-1px}
+.res{margin-top:16px;padding-top:14px;border-top:2px solid var(--line)}
+.res .fin{font-family:Oswald,Impact,sans-serif;font-size:28px;line-height:1.1}
+.res .fin.w{color:var(--win)}.res .fin.l{color:var(--loss)}
+.res p{margin:6px 0 14px}
+/* end */
+.end h1{font-size:clamp(40px,8vw,64px);margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.stats div{border-top:3px solid var(--team);padding-top:6px}
+.stats b{display:block;font-family:Oswald,Impact,sans-serif;font-size:34px;line-height:1.1}
+.stats span{color:var(--mute);font-size:14px}
+.log{list-style:none;margin:0 0 18px;padding:0;font-size:15px}
+.log li{display:grid;grid-template-columns:5.5em 1.6em minmax(0,1fr) auto;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.log .wl{font-weight:700}.log .wl.w{color:var(--win)}.log .wl.l{color:var(--loss)}
+.log .qq{color:var(--mute);font-size:14px}
+footer{color:var(--chalk);opacity:.85;font-size:13px;margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">20-0</div><span>Football trivia, one season at a time</span></header>
+<main id="app"></main>
+<footer>Trivia checked against the record book through the 2025 NFL season. Keys: 1-4 answer, A audible, C challenge, Enter next.</footer>
+</div>
+<script>
+{
+// [tier, question, answer, [wrong x3], note]. Tiers: 1 rookie, 2 starter, 3 pro bowl, 4 hall of fame. Append only: ids are question text.
+const Q=[
+[1,"How many points is a touchdown worth?","6",["7","5","4"],"The kick or two-point try comes after, as its own play."],
+[1,"How many points is a field goal worth?","3",["2","4","1"],"Three points, from anywhere on the field."],
+[1,"How many points does the defense get for a safety?","2",["1","3","6"],"Two points, and the team that gave it up then kicks off from its own 20."],
+[1,"How many players does each team have on the field at once?","11",["10","12","9"],"Eleven a side. Twelve is a penalty."],
+[1,"How many downs does an offense get to gain 10 yards?","4",["3","5","6"],"Four downs, though most teams punt or kick on fourth."],
+[1,"How many timeouts does each team get per half?","3",["2","4","5"],"Three per half, and unused ones don't carry over."],
+[1,"How long is the field from goal line to goal line?","100 yards",["120 yards","110 yards","90 yards"],"100 yards, plus two 10-yard end zones for 120 in all."],
+[1,"The two-minute warning comes at the end of which quarters?","2nd and 4th",["1st and 3rd","4th only","3rd and 4th"],"It stops the clock with 2:00 left in each half."],
+[1,"Which team plays its home games at Lambeau Field?","Green Bay Packers",["Chicago Bears","Minnesota Vikings","Detroit Lions"],"Lambeau has been home in Green Bay since 1957."],
+[1,"Which team plays its home games at Arrowhead Stadium?","Kansas City Chiefs",["Denver Broncos","Atlanta Falcons","Las Vegas Raiders"],"Arrowhead opened in 1972 and is one of the NFL's loudest."],
+[1,"Who has won the most Super Bowls as a player?","Tom Brady",["Joe Montana","Charles Haley","Terry Bradshaw"],"Brady won seven. Charles Haley is next with five."],
+[1,"Tom Brady won his seventh Super Bowl with which team?","Tampa Bay Buccaneers",["New England Patriots","Los Angeles Chargers","Miami Dolphins"],"The Bucs beat the Chiefs in Super Bowl LV."],
+[1,"Which team is the only one to finish a full season unbeaten and win the Super Bowl?","1972 Miami Dolphins",["2007 New England Patriots","1985 Chicago Bears","1998 Denver Broncos"],"The Dolphins went 17-0. The 2007 Patriots went 18-0, then lost the Super Bowl."],
+[1,"Which two teams host a game every Thanksgiving?","Lions and Cowboys",["Bears and Packers","Giants and Eagles","Cowboys and Commanders"],"Detroit since 1934 (with a wartime break), Dallas since 1966."],
+[1,"Which team is nicknamed \"America's Team\"?","Dallas Cowboys",["New York Giants","Green Bay Packers","Pittsburgh Steelers"],"The name came from a 1978 NFL Films highlight reel."],
+[1,"What is the Super Bowl trophy called?","Vince Lombardi Trophy",["George Halas Trophy","Lamar Hunt Trophy","Pete Rozelle Trophy"],"Halas and Hunt are the NFC and AFC championship trophies."],
+[1,"Which player was known as \"Prime Time\"?","Deion Sanders",["Jerry Rice","Michael Irvin","Randy Moss"],"Sanders also played Major League Baseball."],
+[1,"Which receiver was nicknamed \"Megatron\"?","Calvin Johnson",["Randy Moss","Larry Fitzgerald","Andre Johnson"],"Johnson spent all nine seasons with the Lions."],
+[1,"Which running back was nicknamed \"Beast Mode\"?","Marshawn Lynch",["Adrian Peterson","Derrick Henry","LeSean McCoy"],"Lynch had his best years with the Seahawks."],
+[1,"The \"Legion of Boom\" was which team's secondary?","Seattle Seahawks",["Denver Broncos","Baltimore Ravens","New England Patriots"],"Richard Sherman, Earl Thomas and Kam Chancellor led it."],
+[1,"Which team moved from Oakland to Las Vegas in 2020?","Raiders",["Chargers","Rams","Cardinals"],"The Raiders had also spent 1982 to 1994 in Los Angeles."],
+[1,"Super Bowl LVII was called the \"Kelce Bowl\" because which brothers faced off?","Travis and Jason Kelce",["Peyton and Eli Manning","T.J. and J.J. Watt","Tiki and Ronde Barber"],"Travis's Chiefs beat Jason's Eagles, 38-35."],
+[1,"Who won Super Bowl LIX in February 2025?","Philadelphia Eagles",["Kansas City Chiefs","Buffalo Bills","San Francisco 49ers"],"The Eagles beat the Chiefs 40-22."],
+[1,"The Pro Football Hall of Fame is in which city?","Canton, Ohio",["Green Bay, Wisconsin","Chicago, Illinois","Philadelphia, Pennsylvania"],"The NFL was founded in Canton in 1920."],
+[1,"An offensive lineman moving before the snap is called what?","False start",["Offside","Encroachment","Illegal motion"],"Five yards. Offside and encroachment are defensive."],
+[1,"A pass caught by a defender is called what?","Interception",["Fumble","Safety","Touchback"],"Also known as a pick."],
+[1,"Jerry Rice played most of his career for which team?","San Francisco 49ers",["Oakland Raiders","Seattle Seahawks","Dallas Cowboys"],"16 of his 20 seasons were in San Francisco."],
+[1,"Which college stadium is nicknamed \"The Big House\"?","Michigan Stadium",["Ohio Stadium","Beaver Stadium","Neyland Stadium"],"It seats over 107,000."],
+[1,"Which bowl game is called \"The Granddaddy of Them All\"?","Rose Bowl",["Orange Bowl","Sugar Bowl","Cotton Bowl"],"First played in 1902, it's the oldest bowl game."],
+[1,"Which coach was famous for wearing a cut-off hoodie on the sideline?","Bill Belichick",["Andy Reid","Sean Payton","Mike Tomlin"],"Belichick won six Super Bowls with the Patriots."],
+[1,"Which team won Super Bowl I?","Green Bay Packers",["Kansas City Chiefs","New York Jets","Baltimore Colts"],"The Packers beat the Chiefs 35-10 in January 1967."],
+[1,"Peyton Manning's younger brother, who won two Super Bowls, is named what?","Eli",["Cooper","Archie","Arch"],"Eli's Giants beat the Patriots in both of them."],
+
+[2,"Since 2015, NFL extra-point kicks are snapped from which yard line?","15",["2","10","20"],"That makes it a 33-yard kick. Two-point tries are still from the 2."],
+[2,"What is the penalty for defensive holding?","5 yards and an automatic first down",["10 yards","15 yards","5 yards, no first down"],"Offensive holding is 10 yards."],
+[2,"How many feet must a receiver get down inbounds for an NFL catch?","2",["1","1 if he's diving","Any body part counts"],"College needs only one."],
+[2,"Who caught \"The Catch\" from Joe Montana in the January 1982 NFC Championship?","Dwight Clark",["Jerry Rice","Roger Craig","John Taylor"],"The 49ers beat the Cowboys and went on to win Super Bowl XVI."],
+[2,"Who scored on the \"Immaculate Reception\" in 1972?","Franco Harris",["Lynn Swann","John Stallworth","Rocky Bleier"],"The Steelers beat the Raiders with seconds left."],
+[2,"Who made the \"Helmet Catch\" in Super Bowl XLII?","David Tyree",["Plaxico Burress","Amani Toomer","Steve Smith"],"He pinned the ball to his helmet on the Giants' winning drive."],
+[2,"Who scored the \"Minneapolis Miracle\" touchdown in January 2018?","Stefon Diggs",["Adam Thielen","Kyle Rudolph","Dalvin Cook"],"A 61-yard walk-off against the Saints."],
+[2,"Who intercepted Russell Wilson at the goal line to end Super Bowl XLIX?","Malcolm Butler",["Richard Sherman","Darrelle Revis","Devin McCourty"],"An undrafted rookie made the play of the game."],
+[2,"The Patriots came back from what score to beat the Falcons in Super Bowl LI?","28-3",["24-3","21-0","31-10"],"Down 25 in the third quarter, they won 34-28 in overtime."],
+[2,"Which quarterback coined the term \"Hail Mary\" after a 1975 playoff win?","Roger Staubach",["Fran Tarkenton","Terry Bradshaw","Ken Stabler"],"His long throw to Drew Pearson beat the Vikings."],
+[2,"Which NFL team is owned by its fans as a public company?","Green Bay Packers",["Buffalo Bills","Kansas City Chiefs","Cleveland Browns"],"It's the only publicly owned team in the major U.S. leagues."],
+[2,"Who is the NFL's career rushing leader?","Emmitt Smith",["Walter Payton","Barry Sanders","Frank Gore"],"Smith ran for 18,355 yards."],
+[2,"Who is the NFL's career leader in receiving yards?","Jerry Rice",["Larry Fitzgerald","Terrell Owens","Randy Moss"],"Rice had 22,895, more than 5,000 clear of second place."],
+[2,"Who holds the NFL record for career touchdown passes?","Tom Brady",["Drew Brees","Peyton Manning","Brett Favre"],"Brady threw 649 in the regular season."],
+[2,"Which team lost four Super Bowls in a row in the early 1990s?","Buffalo Bills",["Denver Broncos","Minnesota Vikings","Miami Dolphins"],"Super Bowls XXV through XXVIII."],
+[2,"Which head coach has won the most Super Bowls?","Bill Belichick",["Chuck Noll","Bill Walsh","Joe Gibbs"],"Belichick won six. Noll is next with four."],
+[2,"Which quarterback guaranteed a win in Super Bowl III, then delivered?","Joe Namath",["Johnny Unitas","Len Dawson","Bart Starr"],"His Jets beat the heavily favored Colts 16-7."],
+[2,"Which No. 1 overall pick in 2004 refused to play for the Chargers and was traded?","Eli Manning",["Philip Rivers","Ben Roethlisberger","Carson Palmer"],"He went to the Giants; Rivers went to San Diego."],
+[2,"In which round was Tom Brady drafted?","6th",["3rd","5th","7th"],"Pick 199 in 2000."],
+[2,"What is the last pick of the NFL draft nicknamed?","Mr. Irrelevant",["Mr. Last Call","The Caboose","Mr. Overlooked"],"Brock Purdy was Mr. Irrelevant in 2022."],
+[2,"Which quarterback led \"The Drive\" against the Browns in the 1987 AFC Championship?","John Elway",["Dan Marino","Bernie Kosar","Jim Kelly"],"98 yards to tie it, then a win in overtime."],
+[2,"Which quarterback ran into his own lineman's backside in the 2012 \"Butt Fumble\"?","Mark Sanchez",["Ryan Fitzpatrick","Geno Smith","Tim Tebow"],"Thanksgiving night, Jets vs. Patriots."],
+[2,"Marshawn Lynch's \"Beast Quake\" run came in a playoff game against which team?","New Orleans Saints",["Green Bay Packers","Atlanta Falcons","Chicago Bears"],"The 67-yard run in January 2011 registered on a seismograph."],
+[2,"Which team's defense was called the \"Steel Curtain\"?","Pittsburgh Steelers",["Chicago Bears","Cleveland Browns","Minnesota Vikings"],"It anchored four Super Bowl wins in the 1970s."],
+[2,"Which team's defensive line was called the \"Purple People Eaters\"?","Minnesota Vikings",["Baltimore Ravens","Kansas City Chiefs","Los Angeles Rams"],"Alan Page and Carl Eller were the stars."],
+[2,"Which Bears defensive tackle, nicknamed \"The Fridge,\" also scored in Super Bowl XX?","William Perry",["Dan Hampton","Steve McMichael","Richard Dent"],"Perry ran in a 1-yard touchdown."],
+[2,"Which running back was nicknamed \"Sweetness\"?","Walter Payton",["Gale Sayers","Tony Dorsett","Eric Dickerson"],"Payton played 13 seasons for the Bears."],
+[2,"Which running back was nicknamed \"The Bus\"?","Jerome Bettis",["Jamal Lewis","Larry Csonka","Earl Campbell"],"His last game was a Super Bowl win in his hometown, Detroit."],
+[2,"Who was the first Black quarterback to start and win a Super Bowl?","Doug Williams",["Warren Moon","Randall Cunningham","Steve McNair"],"Washington beat Denver in Super Bowl XXII, and he was MVP."],
+[2,"Which former grocery-store stocker was MVP of Super Bowl XXXIV?","Kurt Warner",["Trent Green","Marshall Faulk","Isaac Bruce"],"Undrafted, he led the \"Greatest Show on Turf\" Rams."],
+[2,"Which head coach has the most wins in NFL history?","Don Shula",["George Halas","Bill Belichick","Tom Landry"],"Shula won 347 games with the Colts and Dolphins."],
+[2,"Which team went 0-16 in 2008?","Detroit Lions",["Cleveland Browns","Oakland Raiders","St. Louis Rams"],"The first 0-16 season in NFL history."],
+[2,"Besides the 2008 Lions, which team went 0-16?","2017 Cleveland Browns",["2009 St. Louis Rams","2020 New York Jets","2011 Indianapolis Colts"],"The 2009 Rams went 1-15; the 2020 Jets went 2-14."],
+[2,"How many Super Bowls did Tom Brady play in?","10",["8","9","12"],"Seven wins and three losses."],
+[2,"Which team's helmet logo appears on only one side?","Pittsburgh Steelers",["Cleveland Browns","Dallas Cowboys","Los Angeles Rams"],"A trial run in 1962 stuck."],
+[2,"Which NFL team has no logo on its helmets?","Cleveland Browns",["Kansas City Chiefs","New York Jets","Chicago Bears"],"Just orange with stripes."],
+[2,"The Houston Oilers became which team?","Tennessee Titans",["Houston Texans","Indianapolis Colts","Jacksonville Jaguars"],"They moved in 1997 and took the Titans name in 1999."],
+[2,"Which team is the NFL's newest franchise?","Houston Texans",["Jacksonville Jaguars","Carolina Panthers","Baltimore Ravens"],"They began play in 2002."],
+[2,"Which team opened the second half of Super Bowl XLIV with a surprise onside kick?","New Orleans Saints",["Indianapolis Colts","Green Bay Packers","Pittsburgh Steelers"],"They recovered it and went on to beat the Colts."],
+[2,"Which was the first Super Bowl to go to overtime?","Super Bowl LI",["Super Bowl XLIX","Super Bowl LIII","Super Bowl LVIII"],"Patriots 34, Falcons 28."],
+[2,"Who was MVP of Super Bowl 50?","Von Miller",["Peyton Manning","DeMarcus Ware","Cam Newton"],"The Broncos' pass rush beat Carolina 24-10."],
+[2,"Who was MVP of Super Bowl LIX?","Jalen Hurts",["Saquon Barkley","A.J. Brown","Josh Sweat"],"Two passing touchdowns and one rushing."],
+[2,"Which receiver was MVP of Super Bowl LVI?","Cooper Kupp",["Ja'Marr Chase","Odell Beckham Jr.","Tee Higgins"],"The Rams beat the Bengals in their own stadium."],
+[2,"Which Ravens linebacker won Super Bowl XLVII in the last game of his career?","Ray Lewis",["Terrell Suggs","Ed Reed","Peter Boulware"],"He had also won Super Bowl XXXV."],
+[2,"Where did Bo Jackson win the Heisman Trophy?","Auburn",["Alabama","LSU","Georgia"],"In 1985, then played for the Raiders and baseball's Royals."],
+[2,"Which of these teams has never played in a Super Bowl?","Detroit Lions",["Cincinnati Bengals","Atlanta Falcons","Carolina Panthers"],"The Bengals, Falcons and Panthers have all made it."],
+[2,"In what year was Super Bowl I played?","1967",["1966","1969","1970"],"January 15, 1967, for the 1966 season."],
+[2,"Which team won Super Bowl XX, 46-10?","Chicago Bears",["San Francisco 49ers","New York Giants","Washington"],"The '85 Bears beat the Patriots."],
+[2,"Which team stopped the 2007 Patriots from finishing 19-0?","New York Giants",["Indianapolis Colts","San Diego Chargers","Philadelphia Eagles"],"Giants 17, Patriots 14 in Super Bowl XLII."],
+[2,"Where did Patrick Mahomes play college football?","Texas Tech",["Texas A&M","Baylor","Oklahoma"],"He also pitched for the Red Raiders' baseball team."],
+[2,"A punt returner waving one arm over his head is signaling what?","Fair catch",["Touchback","Timeout","Let it bounce"],"He can't be hit, and he can't advance the ball."],
+[2,"How many yards is a roughing-the-passer penalty?","15",["5","10","20"],"Plus an automatic first down."],
+[2,"Which team lost the \"13 seconds\" playoff game in January 2022?","Buffalo Bills",["Kansas City Chiefs","Cincinnati Bengals","Tennessee Titans"],"The Chiefs tied it with 13 seconds left and won in overtime."],
+[2,"Which Steelers Hall of Famer was nicknamed \"Mean Joe\"?","Joe Greene",["Jack Lambert","Mel Blount","L.C. Greenwood"],"He's remembered for a Coca-Cola ad as much as his sacks."],
+[2,"Which team's defense was called the \"Monsters of the Midway\"?","Chicago Bears",["Detroit Lions","Green Bay Packers","Cleveland Browns"],"The name dates to the 1940s."],
+
+[3,"Who threw the \"Philly Special\" touchdown pass to Nick Foles in Super Bowl LII?","Trey Burton",["Corey Clement","Zach Ertz","Alshon Jeffery"],"A tight end throwing to the quarterback, on fourth and goal."],
+[3,"Which backup quarterback led the Bills back from 35-3 against the Oilers in January 1993?","Frank Reich",["Jim Kelly","Todd Collins","Doug Flutie"],"A 32-point comeback, the playoff record."],
+[3,"Which team holds the record for most points in a Super Bowl, with 55?","San Francisco 49ers",["Chicago Bears","Dallas Cowboys","Seattle Seahawks"],"They beat the Broncos 55-10 in Super Bowl XXIV."],
+[3,"Who scored on the \"Music City Miracle\" kickoff return in January 2000?","Kevin Dyson",["Frank Wycheck","Derrick Mason","Eddie George"],"Wycheck threw the cross-field lateral to him."],
+[3,"Peyton Manning set the single-season record for TD passes in 2013 with how many?","55",["50","52","49"],"Mahomes came closest since with 50 in 2018."],
+[3,"Who holds the single-season rushing record, 2,105 yards?","Eric Dickerson",["Adrian Peterson","Barry Sanders","Saquon Barkley"],"Set with the Rams in 1984."],
+[3,"Who holds the single-season record for receiving yards, 1,964?","Calvin Johnson",["Jerry Rice","Julio Jones","Cooper Kupp"],"Set in 2012."],
+[3,"Who holds the official career sacks record, with 200?","Bruce Smith",["Reggie White","Kevin Greene","Julius Peppers"],"Sacks became official in 1982."],
+[3,"Who holds the career interceptions record, with 81?","Paul Krause",["Rod Woodson","Ed Reed","Night Train Lane"],"He played for Washington and the Vikings."],
+[3,"Who is the NFL's career scoring leader?","Adam Vinatieri",["Morten Andersen","Gary Anderson","Jerry Rice"],"2,673 points in 24 seasons."],
+[3,"Which team was the first to win a Super Bowl in its home stadium?","Tampa Bay Buccaneers",["Los Angeles Rams","San Francisco 49ers","Miami Dolphins"],"Super Bowl LV. The Rams did it the next year."],
+[3,"Which Super Bowl was halted by a power outage?","Super Bowl XLVII",["Super Bowl XLIV","Super Bowl L","Super Bowl XXXIX"],"About 34 minutes in the dark at the Superdome."],
+[3,"What was the final score of Super Bowl LIII, the lowest-scoring Super Bowl?","Patriots 13, Rams 3",["Patriots 10, Rams 6","Dolphins 14, Washington 7","Patriots 16, Rams 3"],"Only one touchdown all game."],
+[3,"Under what name was the NFL founded in 1920?","American Professional Football Association",["National Professional Football League","American Football League","United States Football Association"],"It became the NFL in 1922."],
+[3,"In what year did the AFL and NFL fully merge?","1970",["1966","1967","1974"],"They agreed in 1966; the merger took effect for 1970."],
+[3,"Who is the only player to win the Heisman Trophy twice?","Archie Griffin",["Tim Tebow","Herschel Walker","Doak Walker"],"Ohio State, 1974 and 1975."],
+[3,"How long is a regular-season overtime period in the NFL?","10 minutes",["15 minutes","12 minutes","Until someone scores"],"Shortened from 15 in 2017. Playoff OT periods are 15."],
+[3,"How is defensive pass interference penalized in the NFL?","Ball at the spot of the foul",["15 yards","10 yards","5 yards"],"It can be the biggest penalty in the game. College caps it at 15."],
+[3,"Which team lost the \"Tuck Rule\" game in the snow in January 2002?","Oakland Raiders",["Pittsburgh Steelers","Indianapolis Colts","Miami Dolphins"],"Brady's apparent fumble was ruled an incomplete pass."],
+[3,"Who fumbled near the goal line in \"The Fumble,\" the 1988 AFC Championship?","Earnest Byner",["Kevin Mack","Bernie Kosar","Webster Slaughter"],"The Browns lost to Denver again."],
+[3,"Which teams played the 1967 \"Ice Bowl\"?","Packers and Cowboys",["Packers and Bears","Browns and Colts","Vikings and Rams"],"About -13 degrees at kickoff; Bart Starr's sneak won it."],
+[3,"Which kicker missed \"Wide Right\" at the end of Super Bowl XXV?","Scott Norwood",["Steve Christie","Mike Vanderjagt","Gary Anderson"],"A 47-yard try; the Giants won 20-19."],
+[3,"Which Bears kicker's \"Double Doink\" ended a January 2019 playoff game?","Cody Parkey",["Robbie Gould","Connor Barth","Eddy Pineiro"],"It hit the upright and the crossbar."],
+[3,"The \"Fearsome Foursome\" was which team's defensive line?","Los Angeles Rams",["Minnesota Vikings","Pittsburgh Steelers","New York Giants"],"Deacon Jones and Merlin Olsen led it."],
+[3,"The \"Orange Crush\" was which team's defense?","Denver Broncos",["Cleveland Browns","Miami Dolphins","Cincinnati Bengals"],"It took Denver to Super Bowl XII."],
+[3,"Which defensive end was called \"The Minister of Defense\"?","Reggie White",["Bruce Smith","Deacon Jones","Michael Strahan"],"He was also an ordained minister."],
+[3,"Which Raiders quarterback was nicknamed \"The Snake\"?","Ken Stabler",["Jim Plunkett","Daryle Lamonica","George Blanda"],"A lefty, MVP in 1974."],
+[3,"Lamar Hunt named the Super Bowl after what?","His kids' Super Ball toy",["A newspaper headline","A fan contest","A Rose Bowl tradition"],"He meant it as a placeholder."],
+[3,"What was Super Bowl I officially called?","AFL-NFL World Championship Game",["NFL Championship Game","World Football Classic","The Pro Bowl"],"\"Super Bowl\" became official with Super Bowl III."],
+[3,"Who was MVP of Super Bowl XLIII after a toe-tap touchdown catch?","Santonio Holmes",["Hines Ward","Larry Fitzgerald","James Harrison"],"With 35 seconds left, against the Cardinals."],
+[3,"Who returned an interception 100 yards at the end of the first half of Super Bowl XLIII?","James Harrison",["Troy Polamalu","Ike Taylor","LaMarr Woodley"],"The longest play in Super Bowl history at the time."],
+[3,"Who caught the winning touchdown in Super Bowl XLII?","Plaxico Burress",["David Tyree","Amani Toomer","Kevin Boss"],"With 35 seconds left, after Tyree's helmet catch."],
+[3,"Emmitt Smith holds the record for career rushing touchdowns with how many?","164",["145","131","173"],"LaDainian Tomlinson is second with 145."],
+[3,"LaDainian Tomlinson set the single-season touchdown record in 2006 with how many?","31",["28","27","25"],"28 rushing and 3 receiving."],
+[3,"Adrian Peterson fell how far short of the single-season rushing record in 2012?","9 yards",["1 yard","27 yards","48 yards"],"He finished with 2,097."],
+[3,"Who caught the \"Fail Mary\" in 2012, on a call by replacement officials?","Golden Tate",["Doug Baldwin","Sidney Rice","Jermaine Kearse"],"The Seahawks beat the Packers and the real officials were back within days."],
+[3,"DeSean Jackson's walk-off punt return in 2010 beat which team?","New York Giants",["Dallas Cowboys","Washington","Chicago Bears"],"The Eagles scored 28 in the last 8 minutes."],
+[3,"Which team won the \"Mile High Miracle\" playoff game in January 2013?","Baltimore Ravens",["Denver Broncos","New England Patriots","Pittsburgh Steelers"],"Flacco hit Jacoby Jones for 70 yards to tie it late."],
+[3,"Which school won the 2013 \"Kick Six\" game?","Auburn",["Alabama","Georgia","LSU"],"Chris Davis returned a missed field goal 109 yards."],
+[3,"Doug Flutie threw his famous 1984 Hail Mary for which school?","Boston College",["Notre Dame","Miami","Penn State"],"To Gerard Phelan, to beat Miami."],
+[3,"Which team moved from the AFC West to the NFC West in 2002?","Seattle Seahawks",["Arizona Cardinals","San Diego Chargers","Kansas City Chiefs"],"Realignment for the Texans' arrival."],
+[3,"The original Cleveland Browns franchise moved and became which team in 1996?","Baltimore Ravens",["Tennessee Titans","Indianapolis Colts","St. Louis Rams"],"Cleveland kept the Browns name and history for a new team in 1999."],
+[3,"In what year did the Colts leave Baltimore for Indianapolis?","1984",["1980","1987","1990"],"Moving vans left in the middle of the night."],
+[3,"How long is the NFL play clock after most plays?","40 seconds",["25 seconds","30 seconds","45 seconds"],"It's 25 after timeouts and other stoppages."],
+[3,"Which was the second Super Bowl to go to overtime?","Super Bowl LVIII",["Super Bowl LIV","Super Bowl LVII","Super Bowl LIII"],"The Chiefs beat the 49ers 25-22."],
+[3,"Which quarterback threw the \"Minneapolis Miracle\" pass?","Case Keenum",["Kirk Cousins","Teddy Bridgewater","Sam Bradford"],"His only playoff win."],
+[3,"Who won the 2016 Heisman Trophy?","Lamar Jackson",["Baker Mayfield","Deshaun Watson","Christian McCaffrey"],"At Louisville, as a sophomore."],
+[3,"Bart Starr was MVP of which Super Bowls?","I and II",["I and III","II only","I only"],"The first two, both with Green Bay."],
+[3,"Before St. Louis and Arizona, the Cardinals played in which city?","Chicago",["Cleveland","Kansas City","Pittsburgh"],"They were in Chicago until 1960."],
+
+[4,"Who is the only player named Super Bowl MVP while on the losing team?","Chuck Howley",["Bob Lilly","Roger Staubach","Larry Fitzgerald"],"Cowboys linebacker, Super Bowl V."],
+[4,"Who scored the first touchdown in Super Bowl history?","Max McGee",["Jim Taylor","Elijah Pitts","Otis Taylor"],"He reportedly expected not to play and had been out late."],
+[4,"Which linebacker was MVP of Super Bowl XLVIII?","Malcolm Smith",["Bobby Wagner","K.J. Wright","Richard Sherman"],"Seattle beat Denver 43-8."],
+[4,"Who was the first player ever picked in an NFL draft, in 1936?","Jay Berwanger",["Sammy Baugh","Byron White","Bronko Nagurski"],"The first Heisman winner; he never played in the NFL."],
+[4,"The 1968 \"Heidi Game\" was the Jets against which team?","Oakland Raiders",["Kansas City Chiefs","Houston Oilers","Miami Dolphins"],"NBC cut to a movie and viewers missed Oakland's comeback."],
+[4,"The Raiders' 1978 \"Holy Roller\" fumble-forward play beat which team?","San Diego Chargers",["Denver Broncos","Kansas City Chiefs","Miami Dolphins"],"It led to a rule limiting fumbles in the final two minutes."],
+[4,"The Raiders' 1974 \"Sea of Hands\" catch ended which team's run at a third straight title?","Miami Dolphins",["Pittsburgh Steelers","Minnesota Vikings","Dallas Cowboys"],"Clarence Davis caught it in traffic."],
+[4,"Which Chargers tight end was carried off after the 1982 \"Epic in Miami\"?","Kellen Winslow",["Ozzie Newsome","John Mackey","Antonio Gates"],"He also blocked a field goal to save the game."],
+[4,"Which team scored on the 2003 \"River City Relay,\" then missed the extra point?","New Orleans Saints",["Jacksonville Jaguars","Atlanta Falcons","Tennessee Titans"],"John Carney's miss handed Jacksonville the win."],
+[4,"Before Los Angeles, the Rams played in which city?","Cleveland",["Chicago","Detroit","Boston"],"They won the 1945 title there, then moved."],
+[4,"After a fair catch, a team may try a free kick for how many points?","3",["1","2","None"],"The fair catch kick is rare but legal."],
+[4,"At least how many offensive players must be on the line of scrimmage at the snap?","7",["5","6","8"],"The other four can be in the backfield."],
+[4,"Who is the only kicker to win NFL MVP?","Mark Moseley",["Jan Stenerud","Adam Vinatieri","Morten Andersen"],"Washington, in the strike-shortened 1982 season."],
+[4,"Jerry Rice holds the record for career touchdown catches with how many?","197",["156","175","212"],"Randy Moss is second with 156."],
+[4,"Brett Favre's record streak of consecutive regular-season starts at quarterback was how long?","297",["213","254","340"],"It ran from 1992 to 2010."],
+[4,"Which team's defense was called the \"No-Name Defense\"?","1972 Miami Dolphins",["1977 Dallas Cowboys","1985 Chicago Bears","2000 Baltimore Ravens"],"Tom Landry said he couldn't recall their names."],
+[4,"Which defensive back was nicknamed \"Night Train\"?","Dick Lane",["Mel Blount","Emlen Tunnell","Lem Barney"],"His 14 interceptions as a rookie in 1952 is still the season record."],
+[4,"Which player was called \"The Galloping Ghost\"?","Red Grange",["Bronko Nagurski","Jim Thorpe","Ernie Nevers"],"His 1925 tour with the Bears made pro football a draw."],
+[4,"Which receiver was nicknamed \"Crazy Legs\"?","Elroy Hirsch",["Don Hutson","Tom Fears","Lance Alworth"],"Rams star of the early 1950s."],
+[4,"Where was Super Bowl I played?","Los Angeles Memorial Coliseum",["Orange Bowl","Tulane Stadium","Rose Bowl"],"It didn't sell out."],
+[4,"The first Monday Night Football game, in 1970, was the Jets at which team?","Cleveland Browns",["Baltimore Colts","Miami Dolphins","Buffalo Bills"],"The Browns won 31-21."],
+[4,"Which team won the 1978 \"Miracle at the Meadowlands\" on a fumble return?","Philadelphia Eagles",["Dallas Cowboys","Washington","New York Jets"],"Herm Edwards scored after a botched handoff instead of a kneel."],
+[4,"Ray Lewis was MVP of which Super Bowl?","Super Bowl XXXV",["Super Bowl XLVII","Super Bowl XXXVII","Super Bowl XXXIV"],"The Ravens beat the Giants 34-7."],
+[4,"Who made the sideline catch that started the Giants' winning drive in Super Bowl XLVI?","Mario Manningham",["Hakeem Nicks","Victor Cruz","Ahmad Bradshaw"],"38 yards, with both feet down."],
+[4,"Who was the first president of the league that became the NFL?","Jim Thorpe",["George Halas","Joe Carr","Bert Bell"],"He was a playing star at the same time."]
+];
+const TEAMS=[
+["BUF","Buffalo","Bills","AFC","#00338D","#C60C30"],["MIA","Miami","Dolphins","AFC","#008E97","#FC4C02"],["NE","New England","Patriots","AFC","#002244","#C60C30"],["NYJ","New York","Jets","AFC","#125740","#FFFFFF"],
+["BAL","Baltimore","Ravens","AFC","#241773","#9E7C0C"],["CIN","Cincinnati","Bengals","AFC","#FB4F14","#000000"],["CLE","Cleveland","Browns","AFC","#311D00","#FF3C00"],["PIT","Pittsburgh","Steelers","AFC","#101820","#FFB612"],
+["HOU","Houston","Texans","AFC","#03202F","#A71930"],["IND","Indianapolis","Colts","AFC","#002C5F","#A2AAAD"],["JAX","Jacksonville","Jaguars","AFC","#006778","#D7A22A"],["TEN","Tennessee","Titans","AFC","#0C2340","#4B92DB"],
+["DEN","Denver","Broncos","AFC","#FB4F14","#002244"],["KC","Kansas City","Chiefs","AFC","#E31837","#FFB81C"],["LV","Las Vegas","Raiders","AFC","#000000","#A5ACAF"],["LAC","Los Angeles","Chargers","AFC","#0080C6","#FFC20E"],
+["DAL","Dallas","Cowboys","NFC","#003594","#869397"],["NYG","New York","Giants","NFC","#0B2265","#A71930"],["PHI","Philadelphia","Eagles","NFC","#004C54","#A5ACAF"],["WAS","Washington","Commanders","NFC","#5A1414","#FFB612"],
+["CHI","Chicago","Bears","NFC","#0B162A","#C83803"],["DET","Detroit","Lions","NFC","#0076B6","#B0B7BC"],["GB","Green Bay","Packers","NFC","#203731","#FFB612"],["MIN","Minnesota","Vikings","NFC","#4F2683","#FFC62F"],
+["ATL","Atlanta","Falcons","NFC","#A71930","#000000"],["CAR","Carolina","Panthers","NFC","#0085CA","#101820"],["NO","New Orleans","Saints","NFC","#101820","#D3BC8D"],["TB","Tampa Bay","Buccaneers","NFC","#D50A0A","#34302B"],
+["ARI","Arizona","Cardinals","NFC","#97233F","#000000"],["LAR","Los Angeles","Rams","NFC","#003594","#FFA300"],["SF","San Francisco","49ers","NFC","#AA0000","#B3995D"],["SEA","Seattle","Seahawks","NFC","#002244","#69BE28"]
+];
+const TIER=["","Rookie","Starter","Pro Bowl","Hall of Fame"];
+const ROUND={WC:"Wild Card",DIV:"Divisional",CONF:"Conference",SB:"Super Bowl"};
+const SECS=20;
+const KEY="twenty-oh.v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const team=a=>TEAMS.find(t=>t[0]===a);
+
+let store={best:0,titles:0,perfect:0,seasons:0,seen:[],pick:"KC",mode:"full"};
+try{Object.assign(store,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+
+let S=null; // season state (plain JSON)
+let timer=null,deadline=0;
+
+function slotTier(slot){if(slot.k==="REG")return slot.w<=6?1:slot.w<=12?2:3;return slot.k==="WC"||slot.k==="DIV"?3:4}
+function slotLabel(slot){return slot.k==="REG"?"Week "+slot.w:ROUND[slot.k]||"Bye"}
+function wins(){return S.games.filter(g=>g.res==="W").length}
+function losses(){return S.games.filter(g=>g.res==="L").length}
+function regRec(){const r=S.games.filter(g=>g.k==="REG");return[r.filter(g=>g.res==="W").length,r.filter(g=>g.res==="L").length]}
+
+function pickQ(tier,avoid){
+  const used=new Set(S.games.map(g=>g.qid).concat(avoid||[]));
+  const pool=Q.map((q,i)=>i).filter(i=>Q[i][0]===tier&&!used.has(i));
+  let fresh=pool.filter(i=>!store.seen.includes(Q[i][1]));
+  if(!fresh.length){store.seen=store.seen.filter(s=>!pool.some(i=>Q[i][1]===s));fresh=pool}
+  return fresh[rnd(fresh.length)];
+}
+
+function newSeason(){
+  const me=team(store.pick);
+  const others=shuffle(TEAMS.filter(t=>t[0]!==me[0]));
+  const slots=[];for(let w=1;w<=17;w++)slots.push({k:"REG",w,opp:others[w-1][0]});
+  S={view:"play",team:me[0],mode:store.mode,slots,games:[],i:0,life:{aud:1,chal:1},cur:null};
+  store.seasons++;save();
+  startGame();
+}
+
+function playoffOpp(k){
+  const me=team(S.team);const used=new Set(S.slots.filter(s=>s.k!=="REG"&&s.opp).map(s=>s.opp));
+  const pool=TEAMS.filter(t=>t[0]!==me[0]&&!used.has(t[0])&&(k==="SB"?t[3]!==me[3]:t[3]===me[3]));
+  return pool[rnd(pool.length)][0];
+}
+
+function startGame(){
+  const slot=S.slots[S.i];
+  if(slot.k!=="REG"&&!slot.opp)slot.opp=playoffOpp(slot.k);
+  const qid=pickQ(slotTier(slot));
+  S.cur={qid,order:shuffle([0,1,2,3]),gone:[],picked:null,done:false};
+  render();startClock();
+}
+
+function startClock(){
+  stopClock();deadline=Date.now()+SECS*1000;
+  timer=setInterval(tick,100);tick();
+}
+function stopClock(){if(timer)clearInterval(timer);timer=null}
+function tick(){
+  const left=Math.max(0,deadline-Date.now());
+  const t=$("#clk"),b=$("#bar");
+  if(t){t.textContent=Math.ceil(left/1000);t.classList.toggle("low",left<=5000)}
+  if(b)b.style.transform="scaleX("+(left/(SECS*1000))+")";
+  if(left<=0)answer(-1);
+}
+
+function finalScore(win,secs){
+  const W=[17,20,21,23,24,24,27,27,28,30,31,31,34,35,38,41,42,45];
+  const L=[0,3,6,7,10,10,13,13,14,16,17,17,20,20,21,23,24,27,28,31,34,35];
+  const hi=W[rnd(W.length)];
+  let margin;
+  if(win)margin=secs<5?14+rnd(15):secs<11?7+rnd(11):1+rnd(7);
+  else margin=1+rnd(17);
+  let lo=L.filter(x=>x<=hi-margin).pop();
+  if(lo===undefined)lo=0;if(lo>=hi)lo=hi-3;
+  return win?[hi,lo]:[lo,hi];
+}
+
+function answer(choice){
+  const c=S.cur;if(!c||c.done)return;
+  stopClock();
+  const secs=Math.min(SECS,(SECS*1000-(deadline-Date.now()))/1000);
+  c.done=true;c.picked=choice;
+  const win=choice===0;
+  const [us,them]=finalScore(win,secs);
+  const slot=S.slots[S.i];
+  S.games.push({k:slot.k,w:slot.w||0,opp:slot.opp,qid:c.qid,res:win?"W":"L",us,them,secs:+secs.toFixed(1),out:choice===-1});
+  if(!store.seen.includes(Q[c.qid][1]))store.seen.push(Q[c.qid][1]);
+  save();render();
+}
+
+function next(){
+  const g=S.games[S.games.length-1],slot=S.slots[S.i];
+  if(S.mode==="perfect"&&g.res==="L")return endSeason();
+  if(slot.k!=="REG"&&g.res==="L")return endSeason();
+  if(slot.k==="SB")return endSeason();
+  S.i++;
+  if(S.i===17){
+    const [w]=regRec();
+    S.life={aud:1,chal:1};
+    if(w>=15){S.bye=true;S.slots.push({k:"DIV"},{k:"CONF"},{k:"SB"})}
+    else if(w>=10){S.slots.push({k:"WC"},{k:"DIV"},{k:"CONF"},{k:"SB"})}
+    else return endSeason();
+  }
+  startGame();
+}
+
+function endSeason(){
+  stopClock();
+  S.view="end";S.cur=null;
+  const w=wins(),l=losses(),last=S.games[S.games.length-1];
+  const champ=last.k==="SB"&&last.res==="W";
+  store.best=Math.max(store.best,w);
+  if(champ)store.titles++;
+  let streak=0;for(const g of S.games){if(g.res==="W")streak++;else break}
+  store.perfect=Math.max(store.perfect,streak);
+  save();render();
+}
+
+function verdict(){
+  const w=wins(),l=losses(),last=S.games[S.games.length-1],[rw,rl]=regRec();
+  const tm=team(S.team)[2];
+  if(last.k==="SB"&&last.res==="W")return l===0?["20-0. Perfect season.","The "+tm+" never lost. That's never been done in the NFL."]:["Champions at "+w+"-"+l+".","The "+tm+" won the Super Bowl. Now try it without a loss."];
+  if(S.mode==="perfect"&&last.res==="L"&&last.k==="REG")return["The streak ends at "+(w)+"-0.","Perfect or bust means one loss and you're done."];
+  if(last.k!=="REG")return["Out in the "+ROUND[last.k]+" round.","The "+tm+" finished "+w+"-"+l+(last.k==="SB"?", one win from a title.":".")];
+  return["Missed the playoffs at "+rw+"-"+rl+".","You need 10 wins for a wild card and 15 for the bye."];
+}
+
+function ladder(){
+  const cells=[];
+  for(let j=0;j<17;j++){
+    const g=S.games[j];const cur=S.view==="play"&&S.i===j&&!(S.cur&&S.cur.done);
+    cells.push('<span class="'+(g?g.res.toLowerCase():"")+(cur?" cur":"")+'" title="Week '+(j+1)+'">'+(g?g.res:j+1)+'</span>');
+  }
+  cells.push('<span class="gap"></span>');
+  const po=S.slots.slice(17);
+  if(!po.length)["WC","DIV","CONF","SB"].forEach(k=>cells.push('<span class="po">'+k+'</span>'));
+  else{
+    if(S.bye)cells.push('<span class="po bye">BYE</span>');
+    po.forEach((s,j)=>{const g=S.games[17+j];const cur=S.view==="play"&&S.i===17+j&&!(S.cur&&S.cur.done);
+      cells.push('<span class="po '+(g?g.res.toLowerCase():"")+(cur?" cur":"")+'">'+(g?g.res:s.k)+'</span>')});
+  }
+  return '<div class="ladder" aria-label="Season schedule">'+cells.join("")+'</div>';
+}
+
+function chip(a){const t=team(a);return '<span class="chip" style="background:'+t[4]+';border-color:'+t[5]+';color:#fff">'+esc(t[0])+'</span>'}
+
+function scoreboard(){
+  const me=team(S.team),slot=S.slots[S.i],op=team(slot.opp);
+  const g=S.cur&&S.cur.done?S.games[S.games.length-1]:null;
+  const w=wins(),l=losses();
+  return '<section class="sb"><div class="sbg">'+
+    '<div class="side">'+chip(me[0])+'<div><div class="rec">'+(g?g.us:w+"-"+l)+'</div><div class="nm">'+esc(me[2])+(g?"":" · record")+'</div></div></div>'+
+    '<div class="clk"><small>'+esc(slotLabel(slot))+'</small><div class="t" id="clk">'+(g?"F":SECS)+'</div><small>'+(g?"final":"seconds")+'</small></div>'+
+    '<div class="side r"><div><div class="rec">'+(g?g.them:"@")+'</div><div class="nm">'+esc(op[1]+" "+op[2])+'</div></div>'+chip(op[0])+'</div>'+
+    '</div><div class="bar"><i id="bar"'+(g?' style="transform:scaleX(0)"':'')+'></i></div>'+ladder()+'</section>';
+}
+
+function playView(){
+  const c=S.cur,q=Q[c.qid],slot=S.slots[S.i],tier=slotTier(slot);
+  const opts=[q[2]].concat(q[3]);
+  const btns=c.order.map((o,n)=>{
+    let cls="";
+    if(c.done){if(o===0)cls="ok";else if(o===c.picked)cls="no";else cls="gone"}
+    else if(c.gone.includes(o))cls="gone";
+    const dis=c.done||c.gone.includes(o);
+    return '<button data-a="'+o+'" class="'+cls+'"'+(dis?" disabled":"")+'><kbd>'+(n+1)+'</kbd><span>'+esc(opts[o])+'</span></button>';
+  }).join("");
+  let res="";
+  if(c.done){
+    const g=S.games[S.games.length-1],me=team(S.team),op=team(g.opp);
+    const head=g.res==="W"?"Win":"Loss";
+    const line=me[0]+" "+g.us+", "+op[0]+" "+g.them;
+    const why=g.out?"Time ran out. ":g.res==="L"?"The answer was "+q[2]+". ":"";
+    const nextLbl=nextLabel();
+    res='<div class="res" aria-live="polite"><div class="fin '+g.res.toLowerCase()+'">'+head+": "+esc(line)+'</div><p>'+esc(why+q[4])+'</p><button class="go" id="next">'+esc(nextLbl)+'</button></div>';
+  }
+  return scoreboard()+'<section class="panel q"><div class="meta"><span>'+esc(TIER[tier])+' question</span><span>'+esc(slotLabel(slot))+' vs. '+esc(team(slot.opp)[2])+'</span></div>'+
+    '<h2>'+esc(q[1])+'</h2><div class="ans">'+btns+'</div>'+
+    (c.done?"":'<div class="life"><button id="aud"'+(S.life.aud?"":" disabled")+'>Audible: drop two answers</button><button id="chal"'+(S.life.chal?"":" disabled")+'><span class="fl"></span>Challenge: new question</button></div>')+
+    res+'</section>';
+}
+
+function nextLabel(){
+  const g=S.games[S.games.length-1],slot=S.slots[S.i];
+  if(S.mode==="perfect"&&g.res==="L")return"See the season";
+  if(slot.k!=="REG"&&g.res==="L")return"See the season";
+  if(slot.k==="SB")return"See the season";
+  if(S.i===16){const [w]=regRec();return w>=15?"Take the bye":w>=10?"On to the Wild Card":"See the season"}
+  const nx=S.slots[S.i+1];
+  return nx&&nx.k!=="REG"?"On to the "+ROUND[nx.k]:"Next game";
+}
+
+function endView(){
+  const [h,sub]=verdict(),w=wins(),l=losses();
+  const pf=S.games.reduce((a,g)=>a+g.us,0),pa=S.games.reduce((a,g)=>a+g.them,0);
+  const avg=S.games.length?(S.games.reduce((a,g)=>a+g.secs,0)/S.games.length).toFixed(1):"0";
+  const log=S.games.map(g=>{const op=team(g.opp);
+    return '<li><span>'+esc(g.k==="REG"?"Week "+g.w:ROUND[g.k])+'</span><span class="wl '+g.res.toLowerCase()+'">'+g.res+'</span><span>'+esc(g.us+"-"+g.them+" vs "+op[2])+'<br><span class="qq">'+esc(Q[g.qid][1])+'</span></span><span class="qq">'+g.secs+'s</span></li>'}).join("");
+  return scoreboardEnd()+'<section class="panel end"><h1>'+esc(h)+'</h1><p>'+esc(sub)+'</p>'+
+    '<div class="stats"><div><b>'+w+"-"+l+'</b><span>record</span></div><div><b>'+(pf-pa>0?"+":"")+(pf-pa)+'</b><span>point differential</span></div><div><b>'+avg+'s</b><span>average answer</span></div><div><b>'+store.titles+'</b><span>titles, all seasons</span></div></div>'+
+    '<div class="row" style="margin-bottom:18px"><button class="go" id="again">New season</button><button class="go alt" id="copy">Copy result</button><button class="go alt" id="home">Change team</button></div>'+
+    '<ol class="log">'+log+'</ol></section>';
+}
+function scoreboardEnd(){
+  const me=team(S.team);
+  return '<section class="sb"><div class="sbg"><div class="side">'+chip(me[0])+'<div><div class="rec">'+wins()+"-"+losses()+'</div><div class="nm">'+esc(me[1]+" "+me[2])+'</div></div></div>'+
+  '<div class="clk"><small>Season</small><div class="t">F</div><small>final</small></div>'+
+  '<div class="side r"><div><div class="rec">'+store.perfect+'-0</div><div class="nm">best perfect start</div></div><span class="chip" style="border-color:#ffd400;background:#050a07;color:#fff">'+store.best+'W</span></div></div>'+ladder()+'</section>';
+}
+
+function startView(){
+  const t=store.pick;
+  return '<section class="hero"><h1>Can you go 20-0?</h1><p>Every game is one football trivia question with a 20-second clock. Go 17-0 for the bye, then win three playoff games for the perfect season. Questions get harder as the year goes on.</p></section>'+
+  '<section class="panel"><p class="lbl">Your team</p><div class="teams">'+TEAMS.map(x=>'<button class="tm" data-t="'+x[0]+'" aria-pressed="'+(x[0]===t)+'" title="'+esc(x[1]+" "+x[2])+'"><i style="background:'+x[4]+';border-color:'+x[5]+'"></i>'+esc(x[0])+'</button>').join("")+'</div>'+
+  '<p class="lbl">Season type</p><div class="seg"><button data-m="full" aria-pressed="'+(store.mode==="full")+'"><b>Full season</b><small>Losses count, but 10 wins makes the playoffs and 15 earns the bye.</small></button><button data-m="perfect" aria-pressed="'+(store.mode==="perfect")+'"><b>Perfect or bust</b><small>First loss ends the season.</small></button></div>'+
+  '<div class="row"><button class="go" id="start">Kick off as '+esc(team(t)[2])+'</button><span class="muted">'+(store.seasons?"Best: "+store.best+" wins · longest perfect start "+store.perfect+"-0 · "+store.titles+" titles":"Each season you get one Audible and one Challenge, and they reset for the playoffs.")+'</span></div></section>';
+}
+
+function setTeamColors(){
+  const t=team(S&&S.view!=="start"?S.team:store.pick);
+  document.documentElement.style.setProperty("--team",t[4]==="#000000"||t[4]==="#101820"?t[5]:t[4]);
+}
+
+function render(){
+  setTeamColors();
+  const app=$("#app");
+  if(!S||S.view==="start")app.innerHTML=startView();
+  else if(S.view==="play")app.innerHTML=playView();
+  else app.innerHTML=endView();
+  const n=$("#next");if(n)n.focus({preventScroll:true});
+}
+
+$("#app").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.t){store.pick=b.dataset.t;save();render();return}
+  if(b.dataset.m){store.mode=b.dataset.m;save();render();return}
+  if(b.dataset.a!==undefined){answer(+b.dataset.a);return}
+  if(b.id==="start"||b.id==="again")return newSeason();
+  if(b.id==="home"){S=null;render();return}
+  if(b.id==="next")return next();
+  if(b.id==="aud")return audible();
+  if(b.id==="chal")return challenge();
+  if(b.id==="copy")return copyResult(b);
+});
+
+function audible(){
+  const c=S.cur;if(!S.life.aud||c.done)return;
+  S.life.aud=0;c.gone=shuffle([1,2,3]).slice(0,2);
+  const left=deadline-Date.now();render();deadline=Date.now()+left;tick();
+}
+function challenge(){
+  const c=S.cur;if(!S.life.chal||c.done)return;
+  S.life.chal=0;
+  const slot=S.slots[S.i];const q=pickQ(slotTier(slot),[c.qid]);
+  if(q===undefined)return;
+  S.cur={qid:q,order:shuffle([0,1,2,3]),gone:[],picked:null,done:false};
+  render();startClock();
+}
+
+function copyResult(b){
+  const me=team(S.team),[h]=verdict();
+  const reg=S.games.filter(g=>g.k==="REG").map(g=>g.res).join("");
+  const po=S.games.filter(g=>g.k!=="REG").map(g=>g.k+" "+g.res).join(" · ");
+  const txt="20-0 football trivia\n"+me[1]+" "+me[2]+" "+wins()+"-"+losses()+": "+h+"\n"+reg+(S.bye?" · BYE":"")+(po?" · "+po:"");
+  const done=ok=>{b.textContent=ok?"Copied":"Copy failed";setTimeout(()=>{b.textContent="Copy result"},1600)};
+  try{navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false))}catch(e){done(false)}
+}
+
+document.addEventListener("keydown",e=>{
+  if(!S||S.view!=="play"||e.metaKey||e.ctrlKey||e.altKey)return;
+  const c=S.cur;
+  if(!c.done&&/^[1-4]$/.test(e.key)){const o=c.order[+e.key-1];if(!c.gone.includes(o))answer(o);e.preventDefault()}
+  else if(!c.done&&(e.key==="a"||e.key==="A"))audible();
+  else if(!c.done&&(e.key==="c"||e.key==="C"))challenge();
+  else if(c.done&&e.key==="Enter"&&document.activeElement?.id!=="next"){next();e.preventDefault()}
+});
+
+window.claude?.hot?.snapshot?.(()=>S);
+function boot(data){
+  if(data&&data.view&&data.slots){S=data;if(S.view==="play"&&S.cur&&!S.cur.done){render();startClock();return}}
+  render();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>

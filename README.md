@@ -154,3 +154,27 @@ S15's required steel mag catch, large-pin and commercial-tube versions, and
 more. It attached 119 sources. About 60% of rules are sourced so far; install
 steps are the main gap. The raw findings and the generator live in
 `parts-bin/research/`. No retailer prices are included; those are yours to log.
+
+---
+
+# 20-0
+
+`twenty-oh/index.html` is a single-file football trivia game played as a season.
+Pick a team; every game is one multiple-choice question on a 20-second clock.
+Right answer, you win (faster answers win bigger); wrong or too slow, you lose.
+
+- **Season**: 17 regular-season games, then the playoffs. 15+ wins earns the
+  bye, 10-14 a wild card, fewer and you're out. Going 17-0 and winning three
+  playoff games is the perfect 20-0.
+- **Difficulty**: Rookie questions in weeks 1-6, Starter in 7-12, Pro Bowl in
+  13-17 and the early playoff rounds, Hall of Fame for the Conference title and
+  the Super Bowl. 161 questions: rules, nicknames, famous plays, records,
+  Super Bowls, college, franchise history.
+- **Lifelines**: one Audible (drops two wrong answers) and one Challenge (swaps
+  the question), refreshed for the playoffs.
+- **Perfect or bust** mode ends the season at the first loss.
+- Best record, titles and seen questions save in the browser, so new seasons
+  favor questions you haven't had. Copy result gives a shareable W/L line.
+
+Facts were checked against the record book through the 2025 season; records
+that could fall (single-season sacks, longest field goal) are left out.
