@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun Times</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --surface: #ffffff; --ink: #1d1d1b; --ink-2: #5f5f5a; --ink-3: #8a8a84;
+    --grid: #e7e7e7; --axis: #c9c9c4; --series: #257de0; --series-fill: #cce3fd;
+    --mark: #1d1d1b; --border: #e2e2dd; --focus: #257de0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111111; --surface: #191919; --ink: #ececea; --ink-2: #a8a8a3; --ink-3: #7a7a75;
+      --grid: #303030; --axis: #4a4a47; --series: #338ced; --series-fill: #1b3554;
+      --mark: #ececea; --border: #2c2c2a; --focus: #338ced;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 28px 20px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 650; }
+  .sub { color: var(--ink-2); margin: 0 0 20px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 18px; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-2); font-weight: 600; }
+  select, input, button { font: inherit; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--axis); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  #custom { display: none; gap: 12px; flex-wrap: wrap; }
+  #custom.on { display: flex; }
+  #custom input { width: 120px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .card .k { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+  .card .v { font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .card .v small { font-size: 13px; font-weight: 500; color: var(--ink-2); margin-left: 4px; }
+  .card .n { font-size: 12px; color: var(--ink-3); margin-top: 2px; min-height: 1.2em; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 16px 8px; }
+  .panel h2 { font-size: 14px; margin: 0 0 2px; font-weight: 650; }
+  .panel .meta { font-size: 12px; color: var(--ink-2); margin-bottom: 6px; }
+  #chart { position: relative; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { fill: var(--ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+  #tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    white-space: nowrap; display: none; }
+  #tip b { font-variant-numeric: tabular-nums; }
+  details { margin-top: 14px; }
+  summary { cursor: pointer; color: var(--ink-2); font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--ink-2); font-weight: 600; }
+  footer { margin-top: 18px; font-size: 12px; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sun Times</h1>
+  <p class="sub">Sunrise, sunset and daylight for any city and date, shown in the city's local time.</p>
+
+  <div class="controls">
+    <label>City <select id="city"></select></label>
+    <label>Date <input type="date" id="date"></label>
+    <button id="today" type="button">Today</button>
+    <div id="custom">
+      <label>Latitude (°N) <input id="lat" type="number" step="0.0001" min="-90" max="90" value="51.4779"></label>
+      <label>Longitude (°E) <input id="lon" type="number" step="0.0001" min="-180" max="180" value="-0.0015"></label>
+      <label>Time zone <select id="tz"></select></label>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="k">Sunrise</div><div class="v" id="rise">–</div><div class="n" id="riseN"></div></div>
+    <div class="card"><div class="k">Sunset</div><div class="v" id="set">–</div><div class="n" id="setN"></div></div>
+    <div class="card"><div class="k">Daylight</div><div class="v" id="len">–</div><div class="n" id="lenN"></div></div>
+    <div class="card"><div class="k">Solar noon</div><div class="v" id="noon">–</div><div class="n" id="tzN"></div></div>
+  </div>
+
+  <section class="panel">
+    <h2 id="chartTitle">Daylight hours across the year</h2>
+    <div class="meta">Hover to read a day; click to select it.</div>
+    <div id="chart"><svg id="svg" viewBox="0 0 880 300" role="img" aria-labelledby="chartTitle"></svg><div id="tip"></div></div>
+    <details>
+      <summary>Table view (15th of each month)</summary>
+      <table><thead><tr><th>Date</th><th>Sunrise</th><th>Sunset</th><th>Daylight</th></tr></thead><tbody id="tbl"></tbody></table>
+    </details>
+  </section>
+
+  <footer>Uses NOAA's solar position equations (after Meeus, <i>Astronomical Algorithms</i>), with the standard −0.833° sunrise/sunset altitude for refraction and the solar disk, at sea level. Expect agreement with published tables to within about a minute at mid latitudes.</footer>
+</main>
+
+<script>
+"use strict";
+// ---------- NOAA solar equations ----------
+const RAD = Math.PI / 180, DEG = 180 / Math.PI;
+const sinD = x => Math.sin(x * RAD), cosD = x => Math.cos(x * RAD), tanD = x => Math.tan(x * RAD);
+
+// Julian day at 0h UTC of a calendar date.
+function julianDay0(y, m, d) {
+  if (m <= 2) { y -= 1; m += 12; }
+  const A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+}
+
+// Declination (deg) and equation of time (minutes) at Julian day jd.
+function solarParams(jd) {
+  const T = (jd - 2451545) / 36525;
+  const L0 = ((280.46646 + T * (36000.76983 + T * 0.0003032)) % 360 + 360) % 360;
+  const M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+  const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+  const C = sinD(M) * (1.914602 - T * (0.004817 + 0.000014 * T)) + sinD(2 * M) * (0.019993 - 0.000101 * T) + sinD(3 * M) * 0.000289;
+  const omega = 125.04 - 1934.136 * T;
+  const lambda = L0 + C - 0.00569 - 0.00478 * sinD(omega);
+  const eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60;
+  const eps = eps0 + 0.00256 * cosD(omega);
+  const decl = Math.asin(sinD(eps) * sinD(lambda)) * DEG;
+  const y = tanD(eps / 2) ** 2;
+  const eot = 4 * DEG * (y * sinD(2 * L0) - 2 * e * sinD(M) + 4 * e * y * sinD(M) * cosD(2 * L0)
+    - 0.5 * y * y * sinD(4 * L0) - 1.25 * e * e * sinD(2 * M));
+  return { decl, eot };
+}
+
+// cos of the sunrise hour angle for altitude -0.833 deg.
+function cosHourAngle(lat, decl) {
+  return (cosD(90.833) - sinD(lat) * sinD(decl)) / (cosD(lat) * cosD(decl));
+}
+
+// Sun times for a local calendar date. offsetMin = zone's UTC offset in minutes (east positive).
+// Returns minutes after local midnight (may be <0 or >=1440 when the event falls on another day).
+function sunTimes(y, m, d, lat, lon, offsetMin) {
+  const jd0 = julianDay0(y, m, d);
+  const jdAtLocal = t => jd0 + (t - offsetMin) / 1440;   // t = local minutes after local midnight
+  const noonAt = t => { const p = solarParams(jdAtLocal(t)); return { p, noon: 720 - 4 * lon - p.eot + offsetMin }; };
+
+  // Solar noon: normalize to this local day, then refine.
+  let noon = noonAt(720).noon;
+  while (noon < 0) noon += 1440;
+  while (noon >= 1440) noon -= 1440;
+  for (let i = 0; i < 2; i++) noon = noonAt(noon).noon - Math.round((noonAt(noon).noon - noon) / 1440) * 1440;
+
+  // Rise/set: iterate with declination and EoT evaluated at the event time itself.
+  function event(sign) {               // sign -1 = rise, +1 = set
+    let t = noon, status = "ok";
+    for (let i = 0; i < 4; i++) {
+      const p = solarParams(jdAtLocal(t));
+      const c = cosHourAngle(lat, p.decl);
+      if (c > 1) return { t: null, status: "night" };
+      if (c < -1) return { t: null, status: "day" };
+      const H = Math.acos(c) * DEG;
+      const n = 720 - 4 * lon - p.eot + offsetMin;
+      t = noon + (n - noon - Math.round((n - noon) / 1440) * 1440) + sign * 4 * H;
+    }
+    return { t, status };
+  }
+  const rise = event(-1), set = event(+1);
+  let daylight;
+  if (rise.status === "night" || set.status === "night") daylight = (rise.status === "day" || set.status === "day") ? null : 0;
+  if (rise.status === "day" && set.status === "day") daylight = 1440;
+  if (rise.status === "ok" && set.status === "ok") daylight = set.t - rise.t;
+  if (daylight === undefined || daylight === null) {
+    // Mixed case (only one event happens on this date): use the midday hour angle.
+    const c = cosHourAngle(lat, solarParams(jdAtLocal(noon)).decl);
+    daylight = c > 1 ? 0 : c < -1 ? 1440 : 8 * Math.acos(c) * DEG;
+  }
+  return { rise: rise.t, set: set.t, riseStatus: rise.status, setStatus: set.status, noon, daylight };
+}
+
+// ---------- time zones ----------
+function tzOffsetMinutes(tz, utcMs) {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "longOffset" }).formatToParts(new Date(utcMs));
+  const name = (parts.find(p => p.type === "timeZoneName") || {}).value || "GMT";
+  const m = name.match(/GMT([+-])(\d{1,2})(?::?(\d{2}))?/);
+  if (!m) return 0;
+  return (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] || 0));
+}
+// Offset in force at local noon on the given date.
+function offsetForDate(tz, y, m, d) {
+  const guess = tzOffsetMinutes(tz, Date.UTC(y, m - 1, d, 12));
+  return tzOffsetMinutes(tz, Date.UTC(y, m - 1, d, 12) - guess * 60000);
+}
+function tzAbbrev(tz, y, m, d) {
+  const off = offsetForDate(tz, y, m, d);
+  const p = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" })
+    .formatToParts(new Date(Date.UTC(y, m - 1, d, 12) - off * 60000)).find(p => p.type === "timeZoneName");
+  const sign = off < 0 ? "−" : "+", a = Math.abs(off);
+  return `${p ? p.value : tz} (UTC${sign}${Math.floor(a / 60)}${a % 60 ? ":" + String(a % 60).padStart(2, "0") : ""})`;
+}
+
+// ---------- formatting ----------
+function fmtClock(t) {
+  let r = Math.round(t), day = 0;
+  while (r < 0) { r += 1440; day--; }
+  while (r >= 1440) { r -= 1440; day++; }
+  return { text: `${String(Math.floor(r / 60)).padStart(2, "0")}:${String(r % 60).padStart(2, "0")}`, day };
+}
+function fmtLen(min) { const r = Math.round(min); return `${Math.floor(r / 60)}h ${String(r % 60).padStart(2, "0")}m`; }
+
+// ---------- cities ----------
+const CITIES = [
+  ["New York", 40.7128, -74.0060, "America/New_York"], ["Los Angeles", 34.0522, -118.2437, "America/Los_Angeles"],
+  ["Chicago", 41.8781, -87.6298, "America/Chicago"], ["Denver", 39.7392, -104.9903, "America/Denver"],
+  ["Anchorage", 61.2181, -149.9003, "America/Anchorage"], ["Honolulu", 21.3069, -157.8583, "Pacific/Honolulu"],
+  ["Toronto", 43.6532, -79.3832, "America/Toronto"], ["Vancouver", 49.2827, -123.1207, "America/Vancouver"],
+  ["Mexico City", 19.4326, -99.1332, "America/Mexico_City"], ["São Paulo", -23.5505, -46.6333, "America/Sao_Paulo"],
+  ["Buenos Aires", -34.6037, -58.3816, "America/Argentina/Buenos_Aires"], ["Ushuaia", -54.8019, -68.3030, "America/Argentina/Ushuaia"],
+  ["Reykjavik", 64.1466, -21.9426, "Atlantic/Reykjavik"], ["London", 51.5074, -0.1278, "Europe/London"],
+  ["Dublin", 53.3498, -6.2603, "Europe/Dublin"], ["Paris", 48.8566, 2.3522, "Europe/Paris"],
+  ["Madrid", 40.4168, -3.7038, "Europe/Madrid"], ["Berlin", 52.5200, 13.4050, "Europe/Berlin"],
+  ["Rome", 41.9028, 12.4964, "Europe/Rome"], ["Stockholm", 59.3293, 18.0686, "Europe/Stockholm"],
+  ["Oslo", 59.9139, 10.7522, "Europe/Oslo"], ["Tromsø", 69.6492, 18.9553, "Europe/Oslo"],
+  ["Helsinki", 60.1699, 24.9384, "Europe/Helsinki"], ["Moscow", 55.7558, 37.6173, "Europe/Moscow"],
+  ["Istanbul", 41.0082, 28.9784, "Europe/Istanbul"], ["Cairo", 30.0444, 31.2357, "Africa/Cairo"],
+  ["Lagos", 6.5244, 3.3792, "Africa/Lagos"], ["Nairobi", -1.2921, 36.8219, "Africa/Nairobi"],
+  ["Cape Town", -33.9249, 18.4241, "Africa/Johannesburg"], ["Dubai", 25.2048, 55.2708, "Asia/Dubai"],
+  ["Mumbai", 19.0760, 72.8777, "Asia/Kolkata"], ["Singapore", 1.3521, 103.8198, "Asia/Singapore"],
+  ["Bangkok", 13.7563, 100.5018, "Asia/Bangkok"], ["Beijing", 39.9042, 116.4074, "Asia/Shanghai"],
+  ["Hong Kong", 22.3193, 114.1694, "Asia/Hong_Kong"], ["Seoul", 37.5665, 126.9780, "Asia/Seoul"],
+  ["Tokyo", 35.6762, 139.6503, "Asia/Tokyo"], ["Sydney", -33.8688, 151.2093, "Australia/Sydney"],
+  ["Perth", -31.9505, 115.8605, "Australia/Perth"], ["Auckland", -36.8485, 174.7633, "Pacific/Auckland"],
+];
+
+// ---------- UI ----------
+const $ = id => document.getElementById(id);
+const citySel = $("city"), dateIn = $("date"), tzSel = $("tz");
+CITIES.forEach((c, i) => citySel.add(new Option(c[0], i)));
+citySel.add(new Option("Custom location…", "custom"));
+const zones = (Intl.supportedValuesOf ? Intl.supportedValuesOf("timeZone") : ["UTC"]);
+zones.forEach(z => tzSel.add(new Option(z.replace(/_/g, " "), z)));
+tzSel.value = zones.includes("Europe/London") ? "Europe/London" : zones[0];
+
+function todayISO() {
+  const n = new Date();
+  return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+}
+dateIn.value = todayISO();
+citySel.value = String(CITIES.findIndex(c => c[0] === "New York"));
+
+function place() {
+  if (citySel.value === "custom") {
+    const lat = Math.max(-90, Math.min(90, parseFloat($("lat").value) || 0));
+    const lon = Math.max(-180, Math.min(180, parseFloat($("lon").value) || 0));
+    return { name: "Custom location", lat, lon, tz: tzSel.value };
+  }
+  const c = CITIES[+citySel.value];
+  return { name: c[0], lat: c[1], lon: c[2], tz: c[3] };
+}
+function compute(p, y, m, d) { return sunTimes(y, m, d, p.lat, p.lon, offsetForDate(p.tz, y, m, d)); }
+
+function render() {
+  $("custom").classList.toggle("on", citySel.value === "custom");
+  const p = place();
+  const [y, m, d] = dateIn.value.split("-").map(Number);
+  if (!y) return;
+  const r = compute(p, y, m, d);
+  const dayNote = k => k > 0 ? `next day (+${k})` : k < 0 ? `previous day (${k})` : "";
+  for (const [id, t, st] of [["rise", r.rise, r.riseStatus], ["set", r.set, r.setStatus]]) {
+    if (t === null) {
+      $(id).textContent = "—";
+      $(id + "N").textContent = st === "day" ? "Sun stays up (midnight sun)" : "Sun stays down (polar night)";
+    } else {
+      const f = fmtClock(t);
+      $(id).textContent = f.text;
+      $(id + "N").textContent = dayNote(f.day);
+    }
+  }
+  $("len").textContent = fmtLen(r.daylight);
+  $("lenN").textContent = `${(r.daylight / 60).toFixed(2)} hours`;
+  $("noon").textContent = fmtClock(r.noon).text;
+  $("tzN").textContent = tzAbbrev(p.tz, y, m, d);
+  $("chartTitle").textContent = `Daylight hours across ${y}: ${p.name} (${p.lat.toFixed(2)}°, ${p.lon.toFixed(2)}°)`;
+  drawChart(p, y, m, d);
+  drawTable(p, y);
+}
+
+// ---------- chart ----------
+const W = 880, H = 300, PAD = { l: 40, r: 14, t: 12, b: 30 };
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let series = [];
+function drawChart(p, y, sm, sd) {
+  const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0, nDays = leap ? 366 : 365;
+  series = [];
+  for (let i = 0; i < nDays; i++) {
+    const dt = new Date(Date.UTC(y, 0, 1 + i));
+    const mm = dt.getUTCMonth() + 1, dd = dt.getUTCDate();
+    series.push({ i, m: mm, d: dd, h: compute(p, y, mm, dd).daylight / 60 });
+  }
+  const iw = W - PAD.l - PAD.r, ih = H - PAD.t - PAD.b;
+  const x = i => PAD.l + (i / (nDays - 1)) * iw, yy = h => PAD.t + ih - (h / 24) * ih;
+  let s = "";
+  for (const h of [0, 6, 12, 18, 24]) {
+    s += `<line x1="${PAD.l}" x2="${W - PAD.r}" y1="${yy(h)}" y2="${yy(h)}" stroke="var(--${h === 0 ? "axis" : "grid"})" stroke-width="1" ${h === 12 ? 'stroke-dasharray="4 3"' : ""}/>`;
+    s += `<text x="${PAD.l - 8}" y="${yy(h) + 4}" text-anchor="end">${h}h</text>`;
+  }
+  let cum = 0;
+  MONTHS.forEach((mn, k) => {
+    const len = new Date(Date.UTC(y, k + 1, 0)).getUTCDate();
+    s += `<text x="${x(cum + len / 2)}" y="${H - 10}" text-anchor="middle">${mn}</text>`;
+    if (k) s += `<line x1="${x(cum)}" x2="${x(cum)}" y1="${yy(0)}" y2="${yy(0) + 4}" stroke="var(--axis)"/>`;
+    cum += len;
+  });
+  const pts = series.map(o => `${x(o.i).toFixed(1)},${yy(o.h).toFixed(1)}`).join(" ");
+  s += `<polygon points="${x(0)},${yy(0)} ${pts} ${x(nDays - 1)},${yy(0)}" fill="var(--series-fill)" opacity="0.6"/>`;
+  s += `<polyline points="${pts}" fill="none" stroke="var(--series)" stroke-width="2" stroke-linejoin="round"/>`;
+  const sel = series.find(o => o.m === sm && o.d === sd);
+  if (sel) {
+    s += `<line x1="${x(sel.i)}" x2="${x(sel.i)}" y1="${PAD.t}" y2="${yy(0)}" stroke="var(--mark)" stroke-width="1" opacity="0.5"/>`;
+    s += `<circle cx="${x(sel.i)}" cy="${yy(sel.h)}" r="5" fill="var(--series)" stroke="var(--surface)" stroke-width="2"/>`;
+    const lx = Math.min(Math.max(x(sel.i), PAD.l + 40), W - PAD.r - 40);
+    s += `<text x="${lx}" y="${Math.max(yy(sel.h) - 12, PAD.t + 10)}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${sel.h.toFixed(1)}h</text>`;
+  }
+  s += `<g id="hover" style="display:none"><line id="hl" y1="${PAD.t}" y2="${yy(0)}" stroke="var(--ink-3)" stroke-width="1"/><circle id="hc" r="4" fill="var(--series)" stroke="var(--surface)" stroke-width="2"/></g>`;
+  s += `<rect id="hit" x="${PAD.l}" y="0" width="${iw}" height="${H}" fill="transparent" style="cursor:crosshair"/>`;
+  const svg = $("svg");
+  svg.innerHTML = s;
+  const tip = $("tip"), g = $("hover"), hit = $("hit");
+  const pick = ev => {
+    const rect = svg.getBoundingClientRect();
+    const sx = (ev.clientX - rect.left) * (W / rect.width);
+    const i = Math.round(((sx - PAD.l) / iw) * (nDays - 1));
+    return series[Math.max(0, Math.min(nDays - 1, i))];
+  };
+  hit.onmousemove = ev => {
+    const o = pick(ev), rect = svg.getBoundingClientRect();
+    g.style.display = "";
+    $("hl").setAttribute("x1", x(o.i)); $("hl").setAttribute("x2", x(o.i));
+    $("hc").setAttribute("cx", x(o.i)); $("hc").setAttribute("cy", yy(o.h));
+    tip.innerHTML = `${MONTHS[o.m - 1]} ${o.d}<br><b>${fmtLen(o.h * 60)}</b> daylight`;
+    tip.style.display = "block";
+    const px = x(o.i) * rect.width / W, tw = tip.offsetWidth;
+    tip.style.left = Math.min(Math.max(px - tw / 2, 0), rect.width - tw) + "px";
+    tip.style.top = Math.max(yy(o.h) * rect.height / H - 54, 0) + "px";
+  };
+  hit.onmouseleave = () => { g.style.display = "none"; tip.style.display = "none"; };
+  hit.onclick = ev => {
+    const o = pick(ev);
+    dateIn.value = `${y}-${String(o.m).padStart(2, "0")}-${String(o.d).padStart(2, "0")}`;
+    render();
+  };
+}
+
+function drawTable(p, y) {
+  let rows = "";
+  for (let m = 1; m <= 12; m++) {
+    const r = compute(p, y, m, 15);
+    const f = t => { if (t === null) return "—"; const c = fmtClock(t); return c.text + (c.day ? ` (${c.day > 0 ? "+" : ""}${c.day}d)` : ""); };
+    rows += `<tr><td>${MONTHS[m - 1]} 15</td><td>${f(r.rise)}</td><td>${f(r.set)}</td><td>${fmtLen(r.daylight)}</td></tr>`;
+  }
+  $("tbl").innerHTML = rows;
+}
+
+[citySel, dateIn, tzSel, $("lat"), $("lon")].forEach(el => el.addEventListener("input", render));
+$("today").onclick = () => { dateIn.value = todayISO(); render(); };
+render();
+window.SunTimes = { sunTimes, offsetForDate, compute, fmtClock, fmtLen, CITIES };
+</script>
+</body>
+</html>
