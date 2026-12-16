@@ -173,8 +173,10 @@ leads and track what they've earned. Live at https://bounty.brett-ai.com
   those emails become admin when they sign up.
 - **Without the server** (opening `index.html` directly, or no `DB` binding), the
   page falls back to an in-browser demo with sample data.
-- **Build and deploy**: `python3 bounty/build.py` writes `bounty/dist/_worker.js`;
-  zip that folder and upload it as a new deployment of the `bounty` project.
+- **Deploy**: run `bounty/deploy.sh` from a Claude Code session (it builds
+  `bounty/dist/_worker.js` and publishes it through the Cloudflare API). Don't use
+  the dashboard's drag-and-drop upload for the back end: it stores `_worker.js` as
+  a plain file and the site 404s. The D1 database `bounty` is already bound as `DB`.
 - **Display panel**: the "Aa Display" button in the bottom right (theme, color,
   text size, spacing, saved per device) is temporary. To remove it, delete the
   block between the `UI OPTIONS PANEL` comments at the end of `index.html`.
