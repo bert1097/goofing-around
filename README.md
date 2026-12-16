@@ -154,3 +154,13 @@ S15's required steel mag catch, large-pin and commercial-tube versions, and
 more. It attached 119 sources. About 60% of rules are sourced so far; install
 steps are the main gap. The raw findings and the generator live in
 `parts-bin/research/`. No retailer prices are included; those are yours to log.
+
+---
+
+# Bounty
+
+`bounty/index.html` is a single-file commission marketplace: producers list a
+product and what they pay per sale, freelance salespeople pick products, log
+leads and track what they've earned. It runs entirely in the browser with
+sample data saved in localStorage (Salesperson, Producer and Admin views, plus
+"Start over"). Live at https://bounty.brett-ai.com (Cloudflare Pages).
