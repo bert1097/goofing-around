@@ -171,6 +171,18 @@ leads and track what they've earned. Live at https://bounty.brett-ai.com
   cookie. Saves use optimistic locking with retries, so simultaneous edits don't
   overwrite each other. Optional `ADMIN_EMAILS` variable (comma-separated):
   those emails become admin when they sign up.
+- **For salespeople**: every lead has a next step and a due date (set when adding
+  the lead, when logging a call, or by editing). Home opens with a Follow-ups list
+  (overdue, today, coming up, and open deals with no next step), and pipeline cards
+  show the next step in color by due date.
+- **Build + monthly pricing**: a product can have a build fee plus a monthly fee,
+  with one commission rate on the build and another on every monthly payment.
+- **House listings**: Brett AI's two services (Single Build + Maintenance, $1,200 +
+  $300/mo; Get to Know Your Business + Improve Efficiencies, $2,000 + $500/mo; 30%
+  of the build + 10% of the monthly) are added once to the live site and the demo,
+  under a Brett AI producer account with no password. Signing up with
+  brett@brett-ai.com claims that account and its listings, so do that right after
+  the back end goes live.
 - **Without the server** (opening `index.html` directly, or no `DB` binding), the
   page falls back to an in-browser demo with sample data.
 - **Deploy**: run `bounty/deploy.sh` from a Claude Code session (it builds

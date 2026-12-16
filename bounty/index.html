@@ -125,6 +125,18 @@ main > h2 { margin-bottom: -8px; }
 .badge-fit { background: var(--brand); color: var(--brand-ink); }
 .badge-on { background: var(--ink); color: var(--bg); }
 
+/* follow-ups */
+.stub-monthly { font: 600 0.85rem var(--mono); }
+.followups { gap: 4px; }
+.followups .line:first-of-type { border-top: 0; }
+.upcoming { margin-top: 8px; font-family: var(--body); }
+.pill-due, .next { font-weight: 600; }
+.pill-due { font-size: 0.8rem; white-space: nowrap; }
+.due-late { color: var(--bad); }
+.due-today { color: var(--warn); }
+.due-later { color: var(--muted); }
+.due-none { color: var(--muted); font-style: italic; }
+
 /* stats */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); overflow: hidden; }
 .stat { padding: 16px 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; min-width: 0; }
@@ -267,7 +279,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
   const CATEGORIES = ['Software', 'Physical product', 'Services', 'Financial', 'Health & wellness', 'Other'];
   const MOTIONS = ['Cold outreach', 'Warm network', 'In person', 'Inbound follow-up', 'Social selling'];
   const CYCLES = ['Under a week', '1 to 4 weeks', '1 to 3 months', 'Over 3 months'];
-  const PRICING = ['One-time', 'Monthly', 'Annual'];
+  const PRICING = ['One-time', 'Monthly', 'Annual', 'Build + monthly'];
   const EXPERIENCE = ['None yet', 'Under 1 year', '1 to 3 years', '3 to 5 years', 'Over 5 years'];
   const COMPANY_STAGES = ['Idea', 'Built, no revenue yet', 'Some revenue', 'Growing fast'];
   const SELLING_TODAY = ['Nobody is selling yet', 'The founders sell', 'An in-house team', 'Agencies or resellers'];
@@ -322,6 +334,9 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
     const commissionValue = amount(b.commissionValue, 'Commission');
     if (commissionValue <= 0) fail(400, 'Commission has to be more than zero.');
     if (commissionType === 'percent' && commissionValue > 100) fail(400, 'A percent commission cannot be over 100.');
+    const monthlyFee = amount(b.monthlyFee || 0, 'Monthly fee');
+    const recurringPercent = monthlyFee > 0 ? amount(b.recurringPercent || 0, 'Commission on the monthly fee') : 0;
+    if (recurringPercent > 100) fail(400, 'A percent commission cannot be over 100.');
     return {
       name: need(clean(b.name, 80), 'Product name'),
       pitch: need(clean(b.pitch, 160), 'One-line pitch'),
@@ -332,6 +347,8 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       pricing: pick(b.pricing, PRICING, 'Pricing'),
       commissionType,
       commissionValue,
+      monthlyFee,
+      recurringPercent,
       cycle: pick(b.cycle, CYCLES, 'Sales cycle'),
       motions: picks(b.motions, MOTIONS),
       territory: clean(b.territory, 120) || 'Anywhere',
@@ -345,6 +362,19 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
     if (!product) return 0;
     const c = product.commissionType === 'percent' ? (Number(value) || 0) * (product.commissionValue / 100) : product.commissionValue;
     return Math.round(c * 100) / 100;
+  }
+
+  // Ongoing commission on a monthly fee (for example 10% of maintenance, every month the client pays).
+  function monthlyCommissionFor(product, monthly) {
+    if (!product || !product.recurringPercent) return 0;
+    return Math.round((Number(monthly) || 0) * product.recurringPercent) / 100;
+  }
+
+  const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  function day(v) {
+    const s = clean(v, 10);
+    if (s && !DATE_RE.test(s)) fail(400, 'Pick a date for the next step.');
+    return s;
   }
 
   // How well a product suits a salesperson, from the two intake surveys.
@@ -390,6 +420,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
         companyWebsite: (owner && owner.survey && owner.survey.website) || '',
         repCount: reps.length,
         estCommission: commissionFor(p, p.dealSize),
+        estMonthly: monthlyCommissionFor(p, p.monthlyFee),
       });
       if (viewer && viewer.role === 'rep') {
         out.joined = reps.some((e) => e.repId === viewer.id);
@@ -408,6 +439,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
         company_producer: p ? companyOf(userById(p.producerId)) : '',
         repName: rep ? rep.name : 'Former salesperson',
         estCommission: d.stage === 'won' ? d.commission : commissionFor(p, d.value),
+        estMonthly: d.stage === 'won' && d.monthlyCommission != null ? d.monthlyCommission : monthlyCommissionFor(p, d.monthly),
         lastActivityAt: last,
         touches: acts.filter((a) => a.type !== 'stage').length,
       });
@@ -435,9 +467,11 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       if (stage === 'won') {
         d.wonAt = now();
         d.commission = commissionFor(productById(d.productId), d.value);
+        d.monthlyCommission = monthlyCommissionFor(productById(d.productId), d.monthly);
       } else {
         d.wonAt = null;
         d.commission = null;
+        d.monthlyCommission = null;
       }
       const label = (k) => STAGES.find((s) => s.key === k).label;
       log(d.id, u.id, 'stage', label(from) + ' to ' + label(stage));
@@ -462,6 +496,13 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       let role = pick(body.role, ['producer', 'rep'], 'Account type');
       if (!body.agree) fail(400, 'You need to accept the pilot terms to join.');
       const pass = await hash(password);
+      const house = db.users.find((u) => u.email === email && !u.pass);
+      if (house) {
+        // A listing account set up before its owner had a login (see addHouseListings): the owner claims it.
+        if (!body.agree) fail(400, 'You need to accept the pilot terms to join.');
+        Object.assign(house, { name, pass, agreedAt: now() });
+        return { status: 201, body: { user: me(house) }, login: house.id };
+      }
       if (db.users.some((u) => u.email === email)) fail(409, 'That email already has an account. Log in instead.');
       if (adminEmails.includes(email)) role = 'admin';
       const u = { id: id(), email, name, role, pass, survey: role === 'admin' ? {} : null, agreedAt: now(), createdAt: now() };
@@ -572,7 +613,10 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
         email: clean(b.email, 120),
         phone: clean(b.phone, 40),
         value: amount(b.value, 'Deal value'),
+        monthly: amount(b.monthly || 0, 'Monthly fee'),
         notes: clean(b.notes, 1000),
+        nextStep: clean(b.nextStep, 200),
+        nextDate: day(b.nextDate),
       };
     }
 
@@ -616,7 +660,14 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
         const fields = readDeal(body);
         checkClaim(d.productId, fields.company, user.id, d.id);
         Object.assign(d, fields);
-        if (d.stage === 'won') d.commission = commissionFor(productById(d.productId), d.value);
+        if (d.stage === 'won') {
+          d.commission = commissionFor(productById(d.productId), d.value);
+          d.monthlyCommission = monthlyCommissionFor(productById(d.productId), d.monthly);
+        }
+      } else if (body.nextStep !== undefined || body.nextDate !== undefined) {
+        // Just the follow-up: allowed even after the sale is confirmed.
+        if (body.nextStep !== undefined) d.nextStep = clean(body.nextStep, 200);
+        if (body.nextDate !== undefined) d.nextDate = day(body.nextDate);
       }
       if (body.stage !== undefined) setStage(d, pick(body.stage, STAGE_KEYS, 'Stage'), user);
       return { body: { deal: dealView(d) } };
@@ -625,7 +676,13 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
     on('POST', '/deals/:id/activities', ['rep', 'producer'], async ({ user, params, body }) => {
       const d = findDeal(params, user);
       const type = user.role === 'producer' ? 'note' : pick(body.type, ACTIVITY_TYPES, 'Activity type');
+      const nextDate = user.role === 'rep' && body.nextDate !== undefined ? day(body.nextDate) : null;
       const a = log(d.id, user.id, type, need(clean(body.note, 1000), 'A short note'));
+      // Logging a touch can also set what happens next.
+      if (user.role === 'rep' && (body.nextStep !== undefined || body.nextDate !== undefined)) {
+        d.nextStep = clean(body.nextStep, 200);
+        d.nextDate = nextDate || '';
+      }
       return { status: 201, body: { activity: a } };
     });
 
@@ -731,6 +788,90 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
     return { handle };
   }
 
+  // ---------- house listings ----------
+  // Listings added for everyone, on the live site and in the demo. Their producer account has no
+  // password until its owner signs up with that email, which claims it (see /signup).
+  const HOUSE = [
+    {
+      email: 'brett@brett-ai.com',
+      name: 'Brett Frankel',
+      survey: {
+        company: 'Brett AI',
+        website: 'https://brett-ai.com',
+        about: 'The AI person for your team. Brett works as part of a small business\'s team and handles AI for them: building tools, organizing information, and keeping them up on what is changing in AI.',
+        stage: 'Some revenue',
+        sellingToday: 'The founders sell',
+        goal: '',
+      },
+      products: [
+        {
+          key: 'brettai-single-build',
+          name: 'Single Build + Maintenance',
+          pitch: 'One custom AI tool built around a repetitive office task the business already does by hand, then kept running every month.',
+          description: 'Brett AI builds one tool for work the office repeats every week, such as tracking open quotes, permits or callbacks. It organizes, tracks or reports; it is not a chatbot and does not write content for them. After the build, the monthly fee covers upkeep, fixes and small changes, and Brett stays in the owner\'s corner on what is changing in AI.\n\nPrice: $1,200 to build, then $300 a month.',
+          category: 'Services',
+          customer: 'Owners of established small businesses, trades first (HVAC, plumbing, electrical, roofing, remodeling), who have used AI little or not at all and have no time to learn it.',
+          dealSize: 1200,
+          monthlyFee: 300,
+          pricing: 'Build + monthly',
+          commissionType: 'percent',
+          commissionValue: 30,
+          recurringPercent: 10,
+          cycle: '1 to 4 weeks',
+          motions: ['In person', 'Cold outreach', 'Warm network'],
+          territory: 'North Carolina',
+          qualified: 'Owner-run shop, not a franchise or a large group, still tracking quotes, callbacks, permits or jobs in spreadsheets, on paper or from memory. Check with Brett before contacting a business he may already know.',
+          objections: '"We don\'t need AI": the tool takes one boring office task off their plate; it never touches their craft or what they bill for. "What does it cost?": $1,200 to build, then $300 a month.',
+          materialsUrl: 'https://brett-ai.com',
+        },
+        {
+          key: 'brettai-know-your-business',
+          name: 'Get to Know Your Business + Improve Efficiencies',
+          pitch: 'Brett learns how the business runs, finds the repetitive office work worth taking off the team\'s plate, then builds and maintains the fixes.',
+          description: 'Starts with time learning how the office works today: where quotes, jobs, calls and paperwork go, and what gets done by hand every week. Brett AI then builds the tools that take that mechanical work off the team, and the monthly fee keeps them running, adjusts them as the business changes, and keeps the owner up on what is changing in AI. No chatbots and no generated content: tools that organize, track, report or research.\n\nPrice: $2,000 to start, then $500 a month.',
+          category: 'Services',
+          customer: 'Owners of established small businesses, trades first, who know their office work eats time but are not sure where AI fits.',
+          dealSize: 2000,
+          monthlyFee: 500,
+          pricing: 'Build + monthly',
+          commissionType: 'percent',
+          commissionValue: 30,
+          recurringPercent: 10,
+          cycle: '1 to 3 months',
+          motions: ['In person', 'Warm network', 'Cold outreach'],
+          territory: 'North Carolina',
+          qualified: 'Owner-run shop with office staff, several kinds of repeated paperwork, and an owner willing to spend time walking Brett through how things work. Check with Brett before contacting a business he may already know.',
+          objections: '"Where would AI even help us?": that is what the first part answers, using their own office as the example. "What does it cost?": $2,000 to start, then $500 a month.',
+          materialsUrl: 'https://brett-ai.com',
+        },
+      ],
+    },
+  ];
+
+  // Adds any house listing that is missing. Returns true if it changed the db.
+  function addHouseListings(db, at) {
+    db.seeded = db.seeded || {};
+    let changed = false;
+    const t = at || Date.now();
+    for (const h of HOUSE) {
+      let owner = db.users.find((u) => u.email === h.email);
+      if (!owner) {
+        owner = { id: db.seq++, email: h.email, name: h.name, role: 'producer', pass: null, survey: Object.assign({}, h.survey), agreedAt: null, createdAt: t };
+        db.users.push(owner);
+        changed = true;
+      }
+      for (const hp of h.products) {
+        if (db.seeded[hp.key]) continue;
+        const f = Object.assign({}, hp);
+        delete f.key;
+        db.products.push(Object.assign(f, { id: db.seq++, producerId: owner.id, status: 'active', createdAt: t }));
+        db.seeded[hp.key] = true;
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
   // ---------- demo data ----------
 
   async function seed(db, hash) {
@@ -787,7 +928,10 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
     ];
     const order = ['lead', 'contacted', 'meeting', 'proposal'];
     for (const [rep, p, company, contact, value, stage, age, confirmed, paid, touches] of rows) {
-      const d = { id: nid(), productId: p.id, repId: rep.id, company, contact, email: '', phone: '', value, notes: '', stage, createdAt: ago(age), wonAt: null, commission: null, confirmedAt: null, paidAt: null };
+      const nextIn = { lead: 1, contacted: 0, meeting: 2, proposal: -1 }[stage];
+      const nextDate = nextIn === undefined ? '' : new Date(t0 + nextIn * DAY - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+      const nextStep = { lead: 'First call', contacted: 'Follow up on the intro', meeting: 'Demo meeting', proposal: 'Check in on the proposal' }[stage] || '';
+      const d = { id: nid(), productId: p.id, repId: rep.id, company, contact, email: '', phone: '', value, monthly: 0, nextStep, nextDate, notes: '', stage, createdAt: ago(age), wonAt: null, commission: null, confirmedAt: null, paidAt: null };
       if (stage === 'won') {
         d.wonAt = ago(age * 0.4);
         d.commission = commissionFor(p, value);
@@ -804,10 +948,11 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       }
     }
     void ledgerPay;
+    addHouseListings(db, ago(3));
     return true;
   }
 
-  return { createCore, seed, emptyDb, commissionFor, matchFor, STAGES, CATEGORIES, MOTIONS, CYCLES, PRICING, EXPERIENCE, COMPANY_STAGES, SELLING_TODAY, HOURS, ACTIVITY_TYPES };
+  return { createCore, seed, emptyDb, addHouseListings, commissionFor, monthlyCommissionFor, matchFor, STAGES, CATEGORIES, MOTIONS, CYCLES, PRICING, EXPERIENCE, COMPANY_STAGES, SELLING_TODAY, HOURS, ACTIVITY_TYPES };
 });
 </script>
 <script>
@@ -835,7 +980,24 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
     if (d < 30) return d + ' days ago';
     return new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   }
-  const terms = (p) => (p.commissionType === 'percent' ? p.commissionValue + '% of each sale' : money(p.commissionValue) + ' flat per sale');
+  const terms = (p) => {
+    const up = p.commissionType === 'percent' ? p.commissionValue + '% of ' + (p.monthlyFee ? 'the build' : 'each sale') : money(p.commissionValue) + ' flat per sale';
+    return p.monthlyFee && p.recurringPercent ? up + ' + ' + p.recurringPercent + '% of the monthly fee' : up;
+  };
+  const perMonth = (n) => (n ? ' + ' + money(n) + '/mo' : '');
+  const priceLine = (p) => money(p.dealSize) + (p.monthlyFee ? ' + ' + money(p.monthlyFee) + '/mo' : '');
+  // Dates are plain YYYY-MM-DD strings in the viewer's own time zone.
+  const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+  function dueLabel(date) {
+    if (!date) return '';
+    const days = Math.round((new Date(date + 'T00:00') - new Date(today() + 'T00:00')) / 864e5);
+    if (days < 0) return days === -1 ? 'yesterday' : -days + ' days overdue';
+    if (days === 0) return 'today';
+    if (days === 1) return 'tomorrow';
+    if (days < 7) return new Date(date + 'T00:00').toLocaleDateString('en-US', { weekday: 'long' });
+    return new Date(date + 'T00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
+  const dueClass = (date) => (!date ? '' : date < today() ? 'due-late' : date === today() ? 'due-today' : 'due-later');
   const first = (name) => String(name || '').split(' ')[0];
 
   const mem = {};
@@ -980,8 +1142,10 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
     { name: 'pitch', label: 'One-line pitch', required: true, max: 160, wide: true, hint: 'This is the headline salespeople see on the products page.' },
     { name: 'description', label: 'More detail', type: 'textarea', max: 2000, placeholder: 'What it does, why customers pick it, any guarantee or trial.' },
     { name: 'customer', label: 'Who buys it?', type: 'textarea', required: true, max: 300, placeholder: 'For example: owners of dental practices with one to three locations.' },
-    { name: 'dealSize', label: 'Typical deal value', type: 'money', required: true, hint: 'What one sale is worth to you. Use the first-year value for subscriptions.' },
+    { name: 'dealSize', label: 'Typical deal value', type: 'money', required: true, hint: 'What one sale is worth to you. For build + monthly, the build or setup fee.' },
     { name: 'pricing', label: 'How is it priced?', type: 'select', options: C.PRICING, required: true },
+    { name: 'monthlyFee', label: 'Monthly fee', type: 'money', hint: 'Only for build + monthly pricing: what the customer pays each month after the build.' },
+    { name: 'recurringPercent', label: 'Commission on the monthly fee (%)', placeholder: '10', hint: 'Paid to the salesperson every month the customer keeps paying.' },
     { name: 'commissionType', label: 'Commission you will pay', type: 'select', required: true, options: [['percent', 'A percent of each sale'], ['flat', 'A flat amount per sale']] },
     { name: 'commissionValue', label: 'Commission amount', required: true, placeholder: '20', hint: 'Enter 20 for 20%, or the dollar amount if flat.' },
     { name: 'cycle', label: 'How long does a sale usually take?', type: 'select', options: C.CYCLES, required: true },
@@ -1004,7 +1168,10 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
   const dealFields = (products) => [
     ...(products ? [{ name: 'productId', label: 'Product', type: 'select', required: true, wide: true, options: products.map((p) => [p.id, p.name + ' (' + p.company + ')']) }] : []),
     { name: 'company', label: 'Company or customer', required: true, max: 100 },
-    { name: 'value', label: 'Deal value', type: 'money', required: true },
+    { name: 'value', label: 'Deal value', type: 'money', required: true, hint: 'For build + monthly products, the build fee.' },
+    { name: 'monthly', label: 'Monthly fee', type: 'money', hint: 'Leave blank if the product has no monthly fee.' },
+    { name: 'nextStep', label: 'Next step', max: 200, placeholder: 'For example: call the owner back' },
+    { name: 'nextDate', label: 'When', type: 'date' },
     { name: 'contact', label: 'Contact name', max: 80 },
     { name: 'email', label: 'Contact email', type: 'email', max: 120 },
     { name: 'phone', label: 'Contact phone', type: 'tel', max: 40 },
@@ -1039,6 +1206,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       <div class="ticket-stub">
         <div class="stub-label">You earn about</div>
         <div class="stub-amount">${money(p.estCommission)}</div>
+        ${p.estMonthly ? `<div class="stub-monthly">+ ${money(p.estMonthly)}/mo</div>` : ''}
         <div class="stub-terms"><span>per sale</span><span>${esc(terms(p))}</span></div>
       </div>
     </article>`;
@@ -1137,12 +1305,27 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
     const owed = won.filter((d) => d.confirmedAt && !d.paidAt);
     const paid = won.filter((d) => d.paidAt);
     const c = (list) => money(sum(list, (d) => d.estCommission));
+    const recurring = sum(won.filter((d) => d.confirmedAt), (d) => d.estMonthly);
+    const t = today();
+    const dated = open.filter((d) => d.nextDate).sort((a, b) => (a.nextDate < b.nextDate ? -1 : a.nextDate > b.nextDate ? 1 : 0));
+    const dueNow = dated.filter((d) => d.nextDate <= t);
+    const soon = dated.filter((d) => d.nextDate > t).slice(0, 5);
+    const noNext = open.filter((d) => !d.nextDate && !d.nextStep);
+    const fu = (d) => `<div class="line"><div><a href="#deal-${d.id}"><strong>${esc(d.company)}</strong></a><div class="muted small">${esc(d.nextStep || 'Follow up')} · ${esc(d.productName)}</div></div><span class="pill-due ${dueClass(d.nextDate)}">${esc(dueLabel(d.nextDate))}</span></div>`;
+    const followups = open.length
+      ? `<section class="card followups"><div class="section-head"><h2>Follow-ups</h2><a href="#pipeline">Pipeline</a></div>
+          ${dueNow.length ? dueNow.map(fu).join('') : '<p class="muted">Nothing due today. Nice.</p>'}
+          ${soon.length ? `<h3 class="muted small upcoming">Coming up</h3>${soon.map(fu).join('')}` : ''}
+          ${noNext.length ? `<p class="small due-none">${noNext.length} open ${noNext.length === 1 ? 'deal has' : 'deals have'} no next step: ${noNext.slice(0, 4).map((d) => `<a href="#deal-${d.id}">${esc(d.company)}</a>`).join(', ')}${noNext.length > 4 ? '…' : ''}</p>` : ''}
+        </section>`
+      : '';
     return `<h1>Hi, ${esc(first(state.user.name))}</h1>
-      <div class="stats">${stat('Open deals', open.length, money(sum(open, (d) => d.value)) + ' in play')}${stat('If they all close', c(open), 'commission on open deals')}${stat('Commission owed to you', c(owed), wait.length ? c(wait) + ' more awaiting confirmation' : 'confirmed, not yet paid')}${stat('Paid so far', c(paid), paid.length + (paid.length === 1 ? ' sale' : ' sales'))}</div>
+      <div class="stats">${stat('Open deals', open.length, money(sum(open, (d) => d.value)) + ' in play')}${stat('If they all close', c(open), 'commission on open deals')}${stat('Commission owed to you', c(owed), wait.length ? c(wait) + ' more awaiting confirmation' : 'confirmed, not yet paid')}${stat('Paid so far', c(paid), paid.length + (paid.length === 1 ? ' sale' : ' sales'))}${recurring ? stat('Monthly from maintenance', money(recurring) + '/mo', 'on confirmed sales, while customers keep paying') : ''}</div>
+      ${followups}
       <div class="split">
         <section><div class="section-head"><h2>Products you sell</h2><a href="#market">Browse more</a></div>
           ${mine.length ? mine.map((p) => `<div class="line"><div><a href="#product-${p.id}"><strong>${esc(p.name)}</strong></a><div class="muted small">${esc(p.company)} · ${esc(terms(p))}</div></div><a class="btn btn-small" href="#lead-${p.id}">Add a lead</a></div>`).join('') : empty('Pick your first product', 'Browse the board, read a playbook and start selling.', '<a class="btn btn-primary" href="#market">See products</a>')}
-          ${won.length ? `<h2 class="gap">Your sales</h2>${won.map((d) => `<div class="line"><div><a href="#deal-${d.id}"><strong>${esc(d.company)}</strong></a><div class="muted small">${esc(d.productName)} · ${money(d.estCommission)} commission</div></div>${payState(d)}</div>`).join('')}` : ''}
+          ${won.length ? `<h2 class="gap">Your sales</h2>${won.map((d) => `<div class="line"><div><a href="#deal-${d.id}"><strong>${esc(d.company)}</strong></a><div class="muted small">${esc(d.productName)} · ${money(d.estCommission)}${perMonth(d.estMonthly)} commission</div></div>${payState(d)}</div>`).join('')}` : ''}
         </section>
         <section><h2>Recent activity</h2>${feed(activity.slice(0, 8))}</section>
       </div>`;
@@ -1177,7 +1360,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       <div class="split split-side">
         <section>
           ${info('About ' + p.company, p.companyAbout)}${info('The product', p.description)}${info('Who buys it', p.customer)}${info('A good lead looks like', p.qualified)}${info('Objections you will hear', p.objections)}
-          <div class="info"><h3>How it sells</h3><p>${esc(p.pricing)} pricing, typical deal ${money(p.dealSize)}. Sales usually take ${esc(p.cycle.toLowerCase())}.${p.motions.length ? ' Mostly sold through ' + esc(p.motions.join(', ').toLowerCase()) + '.' : ''}</p></div>
+          <div class="info"><h3>How it sells</h3><p>${esc(p.pricing)} pricing, ${p.monthlyFee ? esc(priceLine(p)) : 'typical deal ' + money(p.dealSize)}.${p.estMonthly ? ' You earn ' + money(p.estCommission) + ' when it sells, then ' + money(p.estMonthly) + ' every month the customer keeps paying.' : ''} Sales usually take ${esc(p.cycle.toLowerCase())}.${p.motions.length ? ' Mostly sold through ' + esc(p.motions.join(', ').toLowerCase()) + '.' : ''}</p></div>
           ${p.materialsUrl ? `<p><a href="${esc(p.materialsUrl)}" target="_blank" rel="noopener noreferrer">Open the sales materials</a></p>` : ''}
         </section>
         <aside class="card side">${side}<p class="muted small">${p.repCount} ${p.repCount === 1 ? 'salesperson is' : 'salespeople are'} selling this.${rep ? ' Registering a lead reserves that customer for you.' : ''}</p></aside>
@@ -1190,7 +1373,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
     if (!mine.length) return empty('Pick a product first', 'You can add leads once you start selling a product.', '<a class="btn btn-primary" href="#market">See products</a>');
     const p = mine.find((x) => x.id === productId);
     return `<section class="narrow wide-form"><p class="crumb"><a href="#pipeline">Pipeline</a></p><h1>Add a lead</h1><p class="lede">Registering a lead reserves that customer for you on this product.</p>
-      <form data-form="deal-new" class="card" novalidate><div class="form-error" role="alert" hidden></div>${fields(dealFields(mine), { productId: p ? p.id : mine.length === 1 ? mine[0].id : '', value: p ? p.dealSize : mine.length === 1 ? mine[0].dealSize : '' })}<button class="btn btn-primary" type="submit">Add lead</button></form></section>`;
+      <form data-form="deal-new" class="card" novalidate><div class="form-error" role="alert" hidden></div>${fields(dealFields(mine), (() => { const d = p || (mine.length === 1 ? mine[0] : null); return { productId: d ? d.id : '', value: d ? d.dealSize : '', monthly: d && d.monthlyFee ? d.monthlyFee : '', nextStep: 'First call', nextDate: today() }; })())}<button class="btn btn-primary" type="submit">Add lead</button></form></section>`;
   }
 
   async function pipeline() {
@@ -1201,7 +1384,8 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
         ${list
           .map(
             (d) => `<article class="deal-card"><a href="#deal-${d.id}"><strong>${esc(d.company)}</strong></a><div class="muted small">${esc(d.productName)}</div>
-            <div class="deal-nums"><span>${money(d.value)}</span>${d.stage === 'lost' ? '' : `<span class="earn">${money(d.estCommission)} to you</span>`}</div>
+            <div class="deal-nums"><span>${money(d.value)}${perMonth(d.monthly)}</span>${d.stage === 'lost' ? '' : `<span class="earn">${money(d.estCommission)}${perMonth(d.estMonthly)} to you</span>`}</div>
+            ${isOpen(d) ? (d.nextDate || d.nextStep ? `<div class="small next ${dueClass(d.nextDate)}">${esc(d.nextStep || 'Next step')}${d.nextDate ? ' · ' + esc(dueLabel(d.nextDate)) : ''}</div>` : '<div class="small next due-none">No next step set</div>') : ''}
             <div class="muted small">Last touch ${esc(ago(d.lastActivityAt))}</div>
             ${NEXT[d.stage] ? `<button class="btn btn-small" data-act="stage" data-id="${d.id}" data-value="${NEXT[d.stage]}">${NEXT[d.stage] === 'won' ? 'Mark won' : 'Move to ' + esc(stageLabel(NEXT[d.stage]).toLowerCase())}</button>` : payState(d)}</article>`
           )
@@ -1225,10 +1409,11 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
     else if (producer && d.confirmedAt && !d.paidAt) action = `<div class="callout"><p>You owe ${esc(d.repName)} ${money(d.commission)} for this sale.</p><button class="btn btn-primary" data-act="paid" data-id="${d.id}">Mark commission paid</button></div>`;
     const details = state.editing
       ? `<form data-form="deal-edit" data-id="${d.id}" class="card" novalidate><div class="form-error" role="alert" hidden></div>${fields(dealFields(null), d)}<div class="row"><button class="btn btn-primary" type="submit">Save</button><button class="btn" type="button" data-act="edit">Cancel</button></div></form>`
-      : `<div class="card"><dl class="kvs">${row('Product', d.productName + ' (' + d.company_producer + ')')}${producer ? row('Salesperson', d.repName) : ''}${row('Deal value', money(d.value))}${row(d.stage === 'won' ? 'Commission' : 'Commission if won', money(d.estCommission))}${row('Contact', d.contact)}${row('Email', d.email)}${row('Phone', d.phone)}${row('Notes', d.notes)}${row('Registered', ago(d.createdAt))}</dl>${rep && !locked ? '<button class="btn btn-small" data-act="edit">Edit details</button>' : ''}</div>`;
+      : `<div class="card"><dl class="kvs">${row('Product', d.productName + ' (' + d.company_producer + ')')}${producer ? row('Salesperson', d.repName) : ''}${row('Deal value', money(d.value) + perMonth(d.monthly))}${row(d.stage === 'won' ? 'Commission' : 'Commission if won', money(d.estCommission) + (d.estMonthly ? ' + ' + money(d.estMonthly) + ' every month' : ''))}${isOpen(d) ? row('Next step', (d.nextStep || '') + (d.nextDate ? ' (' + dueLabel(d.nextDate) + ')' : '')) : ''}${row('Contact', d.contact)}${row('Email', d.email)}${row('Phone', d.phone)}${row('Notes', d.notes)}${row('Registered', ago(d.createdAt))}</dl>${rep && !locked ? '<button class="btn btn-small" data-act="edit">Edit details</button>' : ''}</div>`;
     const logForm = `<form data-form="activity" data-id="${d.id}" class="card log" novalidate><div class="form-error" role="alert" hidden></div>
         ${rep ? `<div class="chips" role="radiogroup" aria-label="Type">${C.ACTIVITY_TYPES.map((t, i) => `<label class="chip"><input type="radio" id="f-type-${t}" name="type" value="${t}"${i === 0 ? ' checked' : ''}><span>${t[0].toUpperCase() + t.slice(1)}</span></label>`).join('')}</div>` : ''}
-        <label class="sr" for="f-note">What happened?</label><textarea id="f-note" name="note" rows="2" maxlength="1000" required placeholder="${rep ? 'What happened? What is the next step?' : 'Leave a note for the salesperson'}"></textarea>
+        <label class="sr" for="f-note">What happened?</label><textarea id="f-note" name="note" rows="2" maxlength="1000" required placeholder="${rep ? 'What happened?' : 'Leave a note for the salesperson'}"></textarea>
+        ${rep && isOpen(d) ? `<div class="fields"><div class="field"><label for="f-log-next">Next step</label><input id="f-log-next" name="nextStep" maxlength="200" value="${esc(d.nextStep || '')}" placeholder="What happens next?"></div><div class="field"><label for="f-log-date">When</label><input id="f-log-date" name="nextDate" type="date" value="${esc(d.nextDate || '')}"></div></div>` : ''}
         <button class="btn btn-primary" type="submit">${rep ? 'Log it' : 'Add note'}</button></form>`;
     return `<p class="crumb"><a href="#${rep ? 'pipeline' : state.user.role === 'admin' ? 'home' : 'deals'}">${rep ? 'Pipeline' : 'Deals'}</a></p>
       <div class="section-head"><h1>${esc(d.company)}</h1><div>${pill(d.stage)} ${payState(d)}</div></div>
@@ -1488,6 +1673,8 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
     try {
       const { product } = await api('GET', '/products/' + ev.target.value);
       if (value) value.value = product.dealSize;
+      const monthly = document.getElementById('f-monthly');
+      if (monthly) monthly.value = product.monthlyFee || '';
     } catch (e) {}
   });
 

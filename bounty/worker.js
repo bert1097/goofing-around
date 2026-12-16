@@ -144,9 +144,10 @@ async function handleApi(request, env, path) {
   for (let attempt = 0; attempt < 12; attempt++) {
     if (attempt) await new Promise((r) => setTimeout(r, Math.random() * 40 * attempt + 10));
     const doc = await loadDoc(db);
+    const seeded = Core.addHouseListings(doc.data); // house listings (Brett AI), added once
     const core = Core.createCore({ db: doc.data, hash: hashPassword, verify: verifyPassword, adminEmails });
     const out = await core.handle({ method, path, body, userId: session.userId });
-    const changed = method !== 'GET' && out.status < 400 && !(path === '/login' || path === '/logout');
+    const changed = seeded || (method !== 'GET' && out.status < 400 && !(path === '/login' || path === '/logout'));
     if (changed && !(await saveDoc(db, doc.version, doc.data))) continue; // someone else saved first; redo on fresh data
 
     const headers = {};
