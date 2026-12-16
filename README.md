@@ -161,6 +161,20 @@ steps are the main gap. The raw findings and the generator live in
 
 `bounty/index.html` is a single-file commission marketplace: producers list a
 product and what they pay per sale, freelance salespeople pick products, log
-leads and track what they've earned. It runs entirely in the browser with
-sample data saved in localStorage (Salesperson, Producer and Admin views, plus
-"Start over"). Live at https://bounty.brett-ai.com (Cloudflare Pages).
+leads and track what they've earned. Live at https://bounty.brett-ai.com
+(Cloudflare Pages project `bounty`).
+
+- **Back end**: `bounty/worker.js` is a Pages worker that serves the page and
+  answers `/api/*` with the same rules the page uses (the "Bounty core" script in
+  `index.html`), against one shared marketplace stored in a D1 database bound as
+  `DB`. Passwords are hashed (PBKDF2) and sign-in uses an HttpOnly session
+  cookie. Saves use optimistic locking with retries, so simultaneous edits don't
+  overwrite each other. Optional `ADMIN_EMAILS` variable (comma-separated):
+  those emails become admin when they sign up.
+- **Without the server** (opening `index.html` directly, or no `DB` binding), the
+  page falls back to an in-browser demo with sample data.
+- **Build and deploy**: `python3 bounty/build.py` writes `bounty/dist/_worker.js`;
+  zip that folder and upload it as a new deployment of the `bounty` project.
+- **Display panel**: the "Aa Display" button in the bottom right (theme, color,
+  text size, spacing, saved per device) is temporary. To remove it, delete the
+  block between the `UI OPTIONS PANEL` comments at the end of `index.html`.
