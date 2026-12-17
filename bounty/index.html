@@ -125,6 +125,26 @@ main > h2 { margin-bottom: -8px; }
 .badge-fit { background: var(--brand); color: var(--brand-ink); }
 .badge-on { background: var(--ink); color: var(--bg); }
 
+/* points and leaderboard */
+.game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px 24px; }
+.game-level { font: 700 1.6rem/1.2 var(--display); color: var(--brand); }
+.bar { height: 8px; margin: 8px 0 4px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+.bar span { display: block; height: 100%; border-radius: inherit; background: var(--brand); }
+.bar-done span { background: var(--good); }
+.goal-form { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.badge-earned { font-size: 0.75rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--tag); color: var(--tag-ink); white-space: nowrap; }
+.lb-controls { align-items: center; justify-content: space-between; }
+.lb-product { width: auto !important; min-width: 220px; }
+table.lb tr.you td { background: var(--soft); }
+table.lb .rank { font-family: var(--mono); font-weight: 600; }
+table.lb .tags { margin-top: 2px; }
+@media (max-width: 600px) { table.lb .tags, table.lb th:nth-child(3), table.lb td:nth-child(3) { display: none; } table.lb th, table.lb td { padding: 8px 8px; } }
+.rules summary { cursor: pointer; }
+.rules[open] summary { margin-bottom: 8px; }
+.top-sellers h3 { font-size: 0.9rem; margin-bottom: 6px; }
+.top-sellers ol { margin: 0; padding-left: 20px; font-size: 0.9rem; }
+.top-sellers li span:last-child { float: right; }
+
 /* follow-ups */
 .stub-monthly { font: 600 0.85rem var(--mono); }
 .followups { gap: 4px; }
@@ -286,6 +306,44 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
   const HOURS = ['Under 5 a week', '5 to 15 a week', '15 to 30 a week', 'Full time'];
   const ACTIVITY_TYPES = ['call', 'email', 'meeting', 'note'];
 
+  // ---------- points, levels and badges ----------
+  // Everything is worked out from deals and logged activity, so nothing extra is stored
+  // and the rules can change without fixing old data.
+  const POINTS = {
+    lead: 5, // registering a lead
+    call: 2, email: 1, meeting: 5, note: 1, // logged touches, at most 3 per deal per day
+    onTime: 3, // a touch logged on or before the next-step date
+    contacted: 5, meetingStage: 10, proposal: 20, // first time a deal reaches each stage
+    won: 25, // marked won
+    confirmed: 100, // the producer confirms the sale
+    perTenDollars: 1, // plus 1 point per $10 of upfront commission on a confirmed sale
+  };
+  const TOUCH_CAP = 3;
+  const LEVELS = [
+    { name: 'Rookie', min: 0 },
+    { name: 'Rising', min: 150 },
+    { name: 'Closer', min: 500 },
+    { name: 'Pro', min: 1500 },
+    { name: 'Legend', min: 4000 },
+  ];
+  const BADGES = [
+    { key: 'first-lead', label: 'First lead', about: 'Registered a first lead' },
+    { key: 'first-sale', label: 'First sale', about: 'Won a first deal' },
+    { key: 'streak-5', label: 'On a roll', about: 'Logged touches 5 days in a row' },
+    { key: 'busy-week', label: 'Busy week', about: '20 touches in 7 days' },
+    { key: 'multi-product', label: 'Multi-product', about: 'Selling 3 or more products' },
+    { key: 'pipeline-10k', label: 'Big pipeline', about: '$10,000 or more in open deals' },
+    { key: 'confirmed-3', label: 'Proven closer', about: '3 confirmed sales' },
+  ];
+  const GOAL_METRICS = ['commission', 'won', 'points'];
+  const TZ_SHIFT = 5 * 36e5; // days and months are counted on Eastern (standard) time
+  const dayKey = (t) => new Date(t - TZ_SHIFT).toISOString().slice(0, 10);
+  const levelFor = (pts) => {
+    let i = 0;
+    while (i + 1 < LEVELS.length && pts >= LEVELS[i + 1].min) i++;
+    return { name: LEVELS[i].name, min: LEVELS[i].min, next: LEVELS[i + 1] ? LEVELS[i + 1].min : null, nextName: LEVELS[i + 1] ? LEVELS[i + 1].name : null };
+  };
+
   function emptyDb() {
     return { seq: 1, users: [], products: [], engagements: [], deals: [], activities: [] };
   }
@@ -408,7 +466,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
     const companyOf = (u) => (u && u.survey && u.survey.company) || (u && u.name) || '';
 
     function me(u) {
-      return { id: u.id, name: u.name, email: u.email, role: u.role, survey: u.survey || null, createdAt: u.createdAt };
+      return { id: u.id, name: u.name, email: u.email, role: u.role, survey: u.survey || null, goal: u.goal || null, createdAt: u.createdAt };
     }
 
     function productView(p, viewer) {
@@ -475,6 +533,158 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       }
       const label = (k) => STAGES.find((s) => s.key === k).label;
       log(d.id, u.id, 'stage', label(from) + ' to ' + label(stage));
+    }
+
+    // ---------- scoring ----------
+
+    const STAGE_ORDER = ['lead', 'contacted', 'meeting', 'proposal', 'won'];
+    const stageKeyByLabel = Object.fromEntries(STAGES.map((st) => [st.label, st.key]));
+
+    // When a deal first reached each stage, from its "X to Y" stage log. A stage passed
+    // without its own log (a jump ahead) counts from the first later stage reached.
+    function reachedTimes(d, acts) {
+      const out = {};
+      const logs = acts.filter((a) => a.type === 'stage').sort((a, b) => a.at - b.at);
+      for (const a of logs) {
+        const m = / to (\w+)$/.exec(a.note);
+        const k = m && stageKeyByLabel[m[1]];
+        const idx = STAGE_ORDER.indexOf(k);
+        if (idx < 1) continue;
+        for (let i = 1; i <= idx; i++) if (out[STAGE_ORDER[i]] == null) out[STAGE_ORDER[i]] = a.at;
+      }
+      const cur = STAGE_ORDER.indexOf(d.stage);
+      for (let i = 1; i <= cur; i++) if (out[STAGE_ORDER[i]] == null) out[STAGE_ORDER[i]] = d.wonAt || d.createdAt;
+      return out;
+    }
+
+    // Every point a salesperson earned, as dated events.
+    function pointEvents(rep, productId) {
+      const deals = db.deals.filter((d) => d.repId === rep.id && (!productId || d.productId === productId));
+      const events = [];
+      const add = (at, pts, why, dealId) => events.push({ at, pts, why, dealId });
+      for (const d of deals) {
+        const acts = db.activities.filter((a) => a.dealId === d.id);
+        add(d.createdAt, POINTS.lead, 'lead', d.id);
+        const perDay = {};
+        const bonusFor = new Set(); // the on-time bonus counts once per next-step date
+        for (const a of acts.filter((x) => x.userId === rep.id && x.type !== 'stage').sort((x, y) => x.at - y.at)) {
+          const k = dayKey(a.at);
+          perDay[k] = (perDay[k] || 0) + 1;
+          if (perDay[k] > TOUCH_CAP) continue;
+          add(a.at, POINTS[a.type] || 0, a.type, d.id);
+          if (a.onTime && !bonusFor.has(a.onTime)) {
+            bonusFor.add(a.onTime);
+            add(a.at, POINTS.onTime, 'onTime', d.id);
+          }
+        }
+        const r = reachedTimes(d, acts);
+        if (r.contacted) add(r.contacted, POINTS.contacted, 'contacted', d.id);
+        if (r.meeting) add(r.meeting, POINTS.meetingStage, 'meetingStage', d.id);
+        if (r.proposal) add(r.proposal, POINTS.proposal, 'proposal', d.id);
+        if (d.stage === 'won' && d.wonAt) add(d.wonAt, POINTS.won, 'won', d.id);
+        if (d.stage === 'won' && d.confirmedAt) add(d.confirmedAt, POINTS.confirmed + Math.floor((d.commission || 0) / 10) * POINTS.perTenDollars, 'confirmed', d.id);
+      }
+      return events;
+    }
+
+    function streaks(rep) {
+      const days = new Set(db.activities.filter((a) => a.userId === rep.id && a.type !== 'stage').map((a) => dayKey(a.at)));
+      const back = (k) => dayKey(Date.parse(k + 'T12:00:00Z') - 864e5 + TZ_SHIFT);
+      let k = dayKey(now());
+      if (!days.has(k)) k = back(k); // today not logged yet: the streak is still alive from yesterday
+      let current = 0;
+      while (days.has(k)) { current++; k = back(k); }
+      let best = 0, run = 0, prev = null;
+      for (const d of [...days].sort()) {
+        run = prev && back(d) === prev ? run + 1 : 1;
+        best = Math.max(best, run);
+        prev = d;
+      }
+      return { current, best };
+    }
+
+    function monthStart() {
+      const k = dayKey(now()).slice(0, 8) + '01';
+      return Date.parse(k + 'T00:00:00Z') + TZ_SHIFT;
+    }
+
+    // A salesperson's numbers. since: only count points from then on (all-time level and badges either way).
+    function scoreRep(rep, since, productId) {
+      const all = pointEvents(rep, productId);
+      const total = all.reduce((n, e) => n + e.pts, 0);
+      const inPeriod = since ? all.filter((e) => e.at >= since) : all;
+      const deals = db.deals.filter((d) => d.repId === rep.id && (!productId || d.productId === productId));
+      const won = deals.filter((d) => d.stage === 'won' && (!since || d.wonAt >= since));
+      const confirmed = deals.filter((d) => d.stage === 'won' && d.confirmedAt && (!since || d.confirmedAt >= since));
+      const st = streaks(rep);
+      const allDeals = db.deals.filter((d) => d.repId === rep.id);
+      const weekAgo = now() - 7 * 864e5;
+      const earned = {
+        'first-lead': allDeals.length > 0,
+        'first-sale': allDeals.some((d) => d.stage === 'won'),
+        'streak-5': st.best >= 5,
+        'busy-week': db.activities.filter((a) => a.userId === rep.id && a.type !== 'stage' && a.at >= weekAgo).length >= 20,
+        'multi-product': db.engagements.filter((e) => e.repId === rep.id).length >= 3,
+        'pipeline-10k': allDeals.filter((d) => !['won', 'lost'].includes(d.stage)).reduce((n, d) => n + d.value, 0) >= 10000,
+        'confirmed-3': allDeals.filter((d) => d.confirmedAt).length >= 3,
+      };
+      return {
+        id: rep.id,
+        points: inPeriod.reduce((n, e) => n + e.pts, 0),
+        totalPoints: total,
+        level: levelFor(total),
+        won: won.length,
+        confirmed: confirmed.length,
+        commission: confirmed.reduce((n, d) => n + (d.commission || 0), 0),
+        touches: inPeriod.filter((e) => ACTIVITY_TYPES.includes(e.why)).length,
+        streak: st.current,
+        bestStreak: st.best,
+        badges: BADGES.filter((b) => earned[b.key]).map((b) => b.key),
+      };
+    }
+
+    const shortName = (u) => {
+      const parts = String(u.name || '').trim().split(/\s+/);
+      return parts.length > 1 ? parts[0] + ' ' + parts[parts.length - 1][0] + '.' : parts[0] || 'Salesperson';
+    };
+
+    function goalView(rep) {
+      const g = rep.goal;
+      if (!g) return null;
+      const m = scoreRep(rep, monthStart());
+      const progress = g.metric === 'commission' ? m.commission : g.metric === 'won' ? m.won : m.points;
+      return { metric: g.metric, amount: g.amount, progress, done: progress >= g.amount };
+    }
+
+    const PERIODS = { week: 7, month: 30, all: 0 };
+    function leaderboard(viewer, period, productId) {
+      const since = PERIODS[period] ? now() - PERIODS[period] * 864e5 : 0;
+      let reps = db.users.filter((u) => u.role === 'rep' && u.survey);
+      if (productId) reps = reps.filter((u) => db.engagements.some((e) => e.productId === productId && e.repId === u.id) || db.deals.some((d) => d.productId === productId && d.repId === u.id));
+      const rows = reps
+        .map((u) => Object.assign(scoreRep(u, since, productId), { name: shortName(u), you: viewer.id === u.id }))
+        .sort((a, b) => b.points - a.points || b.won - a.won || b.touches - a.touches || a.name.localeCompare(b.name));
+      let rank = 0, prev = null;
+      rows.forEach((r, i) => {
+        if (!prev || r.points !== prev.points) rank = i + 1;
+        r.rank = rank;
+        prev = r;
+        // Other salespeople's commission stays private; producers and the admin see it.
+        if (!r.you && viewer.role === 'rep') delete r.commission;
+      });
+      const mine = rows.find((r) => r.you) || null;
+      if (mine) mine.goal = goalView(viewer);
+      return { period, productId: productId || null, board: rows, me: mine, of: rows.length };
+    }
+
+    // Points a request earned the salesperson making it, for the "+5 points" message.
+    async function withPoints(user, fn) {
+      if (!user || user.role !== 'rep') return fn();
+      const before = scoreRep(user).totalPoints;
+      const out = await fn();
+      const sc = scoreRep(user);
+      if (out && out.body) out.body.points = { gained: sc.totalPoints - before, total: sc.totalPoints, level: sc.level.name, leveledUp: levelFor(before).name !== sc.level.name };
+      return out;
     }
 
     // ---------- routes ----------
@@ -628,7 +838,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       if (taken) fail(409, 'Another salesperson has already registered this customer for this product.');
     }
 
-    on('POST', '/deals', ['rep'], async ({ user, body }) => {
+    on('POST', '/deals', ['rep'], async ({ user, body }) => withPoints(user, async () => {
       const productId = Number(body.productId);
       if (!db.engagements.some((e) => e.productId === productId && e.repId === user.id)) fail(403, 'Start selling this product before adding leads for it.');
       const fields = readDeal(body);
@@ -636,7 +846,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       const d = Object.assign(fields, { id: id(), productId, repId: user.id, stage: 'lead', createdAt: now(), wonAt: null, commission: null, confirmedAt: null, paidAt: null });
       db.deals.push(d);
       return { status: 201, body: { deal: dealView(d) } };
-    });
+    }));
 
     function findDeal(params, user) {
       const d = db.deals.find((x) => x.id === params.id);
@@ -653,7 +863,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       return { body: { deal: dealView(d), activities } };
     });
 
-    on('PUT', '/deals/:id', ['rep'], async ({ user, params, body }) => {
+    on('PUT', '/deals/:id', ['rep'], async ({ user, params, body }) => withPoints(user, async () => {
       const d = findDeal(params, user);
       if (body.company !== undefined) {
         if (d.confirmedAt) fail(409, 'This sale is already confirmed, so it can no longer be edited.');
@@ -671,20 +881,22 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       }
       if (body.stage !== undefined) setStage(d, pick(body.stage, STAGE_KEYS, 'Stage'), user);
       return { body: { deal: dealView(d) } };
-    });
+    }));
 
-    on('POST', '/deals/:id/activities', ['rep', 'producer'], async ({ user, params, body }) => {
+    on('POST', '/deals/:id/activities', ['rep', 'producer'], async ({ user, params, body }) => withPoints(user, async () => {
       const d = findDeal(params, user);
       const type = user.role === 'producer' ? 'note' : pick(body.type, ACTIVITY_TYPES, 'Activity type');
       const nextDate = user.role === 'rep' && body.nextDate !== undefined ? day(body.nextDate) : null;
       const a = log(d.id, user.id, type, need(clean(body.note, 1000), 'A short note'));
+      // Following up on or before the date that was set earns a bonus.
+      if (user.role === 'rep' && d.nextDate && !['won', 'lost'].includes(d.stage) && a.at <= Date.parse(d.nextDate + 'T23:59:59Z') + TZ_SHIFT) a.onTime = d.nextDate;
       // Logging a touch can also set what happens next.
       if (user.role === 'rep' && (body.nextStep !== undefined || body.nextDate !== undefined)) {
         d.nextStep = clean(body.nextStep, 200);
         d.nextDate = nextDate || '';
       }
       return { status: 201, body: { activity: a } };
-    });
+    }));
 
     // The producer signs off that the sale really happened, then that the
     // commission went out. Only confirmed sales count as commission owed.
@@ -737,6 +949,29 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       };
     }
 
+    for (const period of Object.keys(PERIODS)) {
+      on('GET', '/leaderboard/' + period, ['rep', 'admin'], async ({ user }) => ({ body: leaderboard(user, period, null) }));
+      on('GET', '/leaderboard/' + period + '/product/:id', ANY, async ({ user, params }) => {
+        const p = productById(params.id);
+        if (!p) fail(404, 'That product does not exist.');
+        if (user.role === 'producer' && p.producerId !== user.id) fail(403, 'That product belongs to another company.');
+        return { body: Object.assign(leaderboard(user, period, p.id), { productName: p.name }) };
+      });
+    }
+
+    on('GET', '/rules', ANY, async () => ({ body: { points: POINTS, touchCap: TOUCH_CAP, levels: LEVELS, badges: BADGES } }));
+
+    on('PUT', '/goal', ['rep'], async ({ user, body }) => {
+      if (!body.metric) delete user.goal;
+      else {
+        const metric = pick(body.metric, GOAL_METRICS, 'Goal');
+        const amt = amount(body.amount, 'Goal amount', 1e7);
+        if (amt <= 0) fail(400, 'Set a goal above zero.');
+        user.goal = { metric, amount: metric === 'commission' ? amt : Math.round(amt) };
+      }
+      return { body: { goal: goalView(user) } };
+    });
+
     on('GET', '/team', ['producer'], async ({ user }) => {
       const myProducts = db.products.filter((p) => p.producerId === user.id);
       const deals = visibleDeals(user);
@@ -746,7 +981,10 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
         const rep = p && userById(e.repId);
         if (!rep) continue;
         let row = team.find((t) => t.id === rep.id);
-        if (!row) team.push((row = Object.assign(repStats(rep, deals), { products: [] })));
+        if (!row) {
+          const sc = scoreRep(rep, now() - 30 * 864e5);
+          team.push((row = Object.assign(repStats(rep, deals), { products: [], points30: sc.points, level: sc.level.name, streak: sc.streak })));
+        }
         row.products.push(p.name);
       }
       return { body: { team: team.sort((a, b) => b.wonValue - a.wonValue || b.open - a.open) } };
@@ -757,7 +995,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
         users: db.users.map((u) => Object.assign(me(u), { company: u.role === 'producer' ? companyOf(u) : '' })),
         products: db.products.map((p) => productView(p, user)),
         deals: db.deals.map(dealView),
-        reps: db.users.filter((u) => u.role === 'rep').map((r) => repStats(r, db.deals)).sort((a, b) => b.wonValue - a.wonValue),
+        reps: db.users.filter((u) => u.role === 'rep').map((r) => { const sc = scoreRep(r, now() - 30 * 864e5); return Object.assign(repStats(r, db.deals), { points30: sc.points, level: sc.level.name, streak: sc.streak }); }).sort((a, b) => b.points30 - a.points30 || b.wonValue - a.wonValue),
       },
     }));
 
@@ -914,14 +1152,14 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       [maya, ledger, 'Torres Roofing', 'Luis Torres', 1800, 'won', 24, true, true, [['call', 'Walked Luis through job costing on his phone.', 23], ['meeting', 'Set up his first three jobs together.', 19]]],
       [maya, ledger, 'Hollis Plumbing', 'Dana Hollis', 1800, 'won', 16, true, false, [['email', 'Sent the deck and the free month link.', 15], ['call', 'Dana wants the payroll add-on later.', 9]]],
       [maya, ledger, 'Bright Spark Electric', 'Aiden Cole', 3600, 'proposal', 11, false, false, [['call', 'Two crews, wants both on one account.', 10], ['email', 'Sent pricing for two crews.', 3]]],
-      [maya, ledger, 'Keystone Drywall', 'Marta Reyes', 1800, 'meeting', 8, false, false, [['call', 'Booked a demo for Thursday.', 2]]],
+      [maya, ledger, 'Keystone Drywall', 'Marta Reyes', 1800, 'meeting', 8, false, false, [['call', 'Booked a demo for Thursday.', 2], ['call', 'Confirmed Thursday with Marta.', 1]]],
       [maya, ledger, 'Greenline Landscaping', 'Owen Park', 1800, 'contacted', 6, false, false, [['email', 'Intro through my uncle.', 5]]],
       [maya, front, 'Lakeview Dental', 'Dr. Amara Singh', 3600, 'contacted', 5, false, false, [['call', 'Left a voicemail with the office manager.', 4]]],
       [maya, front, 'Wicker Park Smiles', '', 3600, 'lead', 1, false, false, []],
       [maya, ledger, 'Northside Painting', 'Jo Lin', 1800, 'lost', 20, false, false, [['call', 'Happy with their bookkeeper for now.', 14]]],
       [devon, front, 'Barton Creek Dental', 'Dr. Lee Vance', 7200, 'won', 22, true, true, [['meeting', 'Demo with both locations.', 18]]],
       [devon, front, 'South Lamar Family Dentistry', 'Rae Kim', 3600, 'won', 12, false, false, [['call', 'Signed after the live demo line.', 2]]],
-      [devon, front, 'Hill Country Orthodontics', 'Sam Ortiz', 3600, 'proposal', 9, false, false, [['email', 'Sent the 60 day guarantee terms.', 1]]],
+      [devon, front, 'Hill Country Orthodontics', 'Sam Ortiz', 3600, 'proposal', 9, false, false, [['email', 'Sent the 60 day guarantee terms.', 1], ['call', 'Asked about their front desk hours.', 0.1]]],
       [devon, ledger, 'Lone Star Fencing', 'Beth Howe', 1800, 'meeting', 7, false, false, [['call', 'Demo booked for next week.', 3]]],
       [priya, coffee, 'Harbor Analytics', 'Nell Ford', 6500, 'meeting', 10, false, false, [['meeting', 'Tasting in their kitchen went well.', 4]]],
       [priya, coffee, 'Fulton Design Studio', 'Kai Brooks', 6500, 'contacted', 6, false, false, [['email', 'Sent the lease one-pager.', 6]]],
@@ -948,11 +1186,12 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       }
     }
     void ledgerPay;
+    maya.goal = { metric: 'commission', amount: 1000 };
     addHouseListings(db, ago(3));
     return true;
   }
 
-  return { createCore, seed, emptyDb, addHouseListings, commissionFor, monthlyCommissionFor, matchFor, STAGES, CATEGORIES, MOTIONS, CYCLES, PRICING, EXPERIENCE, COMPANY_STAGES, SELLING_TODAY, HOURS, ACTIVITY_TYPES };
+  return { createCore, seed, emptyDb, addHouseListings, POINTS, LEVELS, BADGES, levelFor, commissionFor, monthlyCommissionFor, matchFor, STAGES, CATEGORIES, MOTIONS, CYCLES, PRICING, EXPERIENCE, COMPANY_STAGES, SELLING_TODAY, HOURS, ACTIVITY_TYPES };
 });
 </script>
 <script>
@@ -996,6 +1235,20 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
     if (days === 1) return 'tomorrow';
     if (days < 7) return new Date(date + 'T00:00').toLocaleDateString('en-US', { weekday: 'long' });
     return new Date(date + 'T00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
+  const pts = (r) => {
+    const g = r && r.points;
+    if (!g || !g.gained) return '';
+    return ' +' + g.gained + (g.gained === 1 ? ' point.' : ' points.') + (g.leveledUp ? ' You reached ' + g.level + '!' : '');
+  };
+  const BADGE_LABEL = Object.fromEntries(C.BADGES.map((b) => [b.key, b]));
+  const badgeChips = (keys) => keys.map((k) => `<span class="badge-earned" title="${esc(BADGE_LABEL[k].about)}">${esc(BADGE_LABEL[k].label)}</span>`).join('');
+  const GOAL_TEXT = { commission: (n) => money(n) + ' in confirmed commission', won: (n) => n + (n === 1 ? ' sale won' : ' sales won'), points: (n) => n + ' points' };
+  const goalNum = (g, n) => (g.metric === 'commission' ? money(n) : String(n));
+  function levelBar(lv, total) {
+    if (!lv.next) return `<div class="bar"><span style="width:100%"></span></div><div class="muted small">Top level</div>`;
+    const pct = Math.min(100, Math.round(((total - lv.min) / (lv.next - lv.min)) * 100));
+    return `<div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress to ${esc(lv.nextName)}"><span style="width:${pct}%"></span></div><div class="muted small">${lv.next - total} points to ${esc(lv.nextName)}</div>`;
   }
   const dueClass = (date) => (!date ? '' : date < today() ? 'due-late' : date === today() ? 'due-today' : 'due-later');
   const first = (name) => String(name || '').split(' ')[0];
@@ -1297,7 +1550,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
   // ---------- salesperson views ----------
 
   async function repHome() {
-    const [{ deals }, { products }, { activity }] = await Promise.all([api('GET', '/deals'), api('GET', '/products'), api('GET', '/activity')]);
+    const [{ deals }, { products }, { activity }, lb] = await Promise.all([api('GET', '/deals'), api('GET', '/products'), api('GET', '/activity'), api('GET', '/leaderboard/week')]);
     const mine = products.filter((p) => p.joined);
     const open = deals.filter(isOpen);
     const won = deals.filter((d) => d.stage === 'won');
@@ -1321,6 +1574,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       : '';
     return `<h1>Hi, ${esc(first(state.user.name))}</h1>
       <div class="stats">${stat('Open deals', open.length, money(sum(open, (d) => d.value)) + ' in play')}${stat('If they all close', c(open), 'commission on open deals')}${stat('Commission owed to you', c(owed), wait.length ? c(wait) + ' more awaiting confirmation' : 'confirmed, not yet paid')}${stat('Paid so far', c(paid), paid.length + (paid.length === 1 ? ' sale' : ' sales'))}${recurring ? stat('Monthly from maintenance', money(recurring) + '/mo', 'on confirmed sales, while customers keep paying') : ''}</div>
+      ${gameCard(lb)}
       ${followups}
       <div class="split">
         <section><div class="section-head"><h2>Products you sell</h2><a href="#market">Browse more</a></div>
@@ -1329,6 +1583,69 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
         </section>
         <section><h2>Recent activity</h2>${feed(activity.slice(0, 8))}</section>
       </div>`;
+  }
+
+  function gameCard(lb) {
+    const m = lb.me;
+    if (!m) return '';
+    const g = m.goal;
+    const goal = g
+      ? `<div class="game-goal"><div class="stat-label">This month's goal: ${esc(GOAL_TEXT[g.metric](g.amount))}</div>
+          <div class="bar${g.done ? ' bar-done' : ''}"><span style="width:${Math.min(100, Math.round((g.progress / g.amount) * 100))}%"></span></div>
+          <div class="muted small">${g.done ? 'Goal reached. Nice work.' : esc(goalNum(g, g.progress)) + ' so far'} · <button class="link-btn" data-act="goal-edit">Change</button></div></div>`
+      : `<div class="game-goal"><div class="stat-label">Monthly goal</div><button class="btn btn-small" data-act="goal-edit">Set a goal for this month</button></div>`;
+    const form = state.goalEditing
+      ? `<form data-form="goal" class="goal-form" novalidate><div class="form-error" role="alert" hidden></div>
+          <div class="fields"><div class="field"><label for="f-goal-metric">Goal</label><select id="f-goal-metric" name="metric"><option value="commission"${g && g.metric === 'commission' ? ' selected' : ''}>Confirmed commission ($)</option><option value="won"${g && g.metric === 'won' ? ' selected' : ''}>Sales won</option><option value="points"${g && g.metric === 'points' ? ' selected' : ''}>Points</option></select></div>
+          <div class="field"><label for="f-goal-amount">Amount</label><input id="f-goal-amount" name="amount" inputmode="decimal" value="${g ? esc(g.amount) : ''}" required></div></div>
+          <div class="row"><button class="btn btn-primary btn-small" type="submit">Save goal</button><button class="btn btn-small" type="button" data-act="goal-edit">Cancel</button>${g ? '<button class="link-btn" type="button" data-act="goal-clear">Remove goal</button>' : ''}</div></form>`
+      : '';
+    return `<section class="card game">
+      <div class="game-grid">
+        <div><div class="stat-label">Level</div><div class="game-level">${esc(m.level.name)}</div><div class="muted small">${m.totalPoints} points all time</div>${levelBar(m.level, m.totalPoints)}</div>
+        <div><div class="stat-label">This week</div><div class="stat-value">${m.points} pts</div><div class="muted small"><a href="#leaderboard">#${m.rank} of ${lb.of} on the leaderboard</a></div></div>
+        <div><div class="stat-label">Streak</div><div class="stat-value">${m.streak} ${m.streak === 1 ? 'day' : 'days'}</div><div class="muted small">${m.streak ? 'Log a touch today to keep it going' : 'Log a touch to start one'}${m.bestStreak > m.streak ? ' · best ' + m.bestStreak : ''}</div></div>
+        ${goal}
+      </div>
+      ${form}
+      ${m.badges.length ? `<div class="tags">${badgeChips(m.badges)}</div>` : ''}
+    </section>`;
+  }
+
+  async function leaderboardPage() {
+    const period = state.lbPeriod || 'week';
+    const [{ products }, rules] = await Promise.all([api('GET', '/products'), api('GET', '/rules')]);
+    const pid = state.lbProduct && products.some((p) => p.id === state.lbProduct) ? state.lbProduct : null;
+    const lb = await api('GET', '/leaderboard/' + period + (pid ? '/product/' + pid : ''));
+    const P = rules.points;
+    const labels = { week: 'Last 7 days', month: 'Last 30 days', all: 'All time' };
+    const rows = lb.board.length
+      ? lb.board.map((r) => `<tr class="${r.you ? 'you' : ''}"><td class="num rank">${r.rank <= 3 && r.points ? ['', '1st', '2nd', '3rd'][r.rank] : '#' + r.rank}</td><td><strong>${esc(r.name)}</strong>${r.you ? ' <span class="badge badge-on">You</span>' : ''}<div class="tags">${badgeChips(r.badges.slice(0, 3))}</div></td><td>${esc(r.level.name)}</td><td class="num"><strong>${r.points}</strong></td><td class="num">${r.won}</td><td class="num">${r.touches}</td><td class="num">${r.streak ? r.streak + 'd' : '-'}</td></tr>`).join('')
+      : '<tr><td colspan="7" class="muted">No salespeople yet.</td></tr>';
+    return `<div class="section-head"><h1>Leaderboard</h1></div>
+      <p class="lede">Points for the work that moves deals: leads, calls, follow-ups on time, and most of all confirmed sales.</p>
+      <div class="row lb-controls">
+        <div class="chips" role="group" aria-label="Period">${Object.keys(labels).map((k) => `<button class="chip-btn${k === period ? ' on' : ''}" data-act="lb-period" data-value="${k}">${labels[k]}</button>`).join('')}</div>
+        <label class="sr" for="f-lb-product">Product</label>
+        <select id="f-lb-product" class="lb-product"><option value="">All products</option>${products.map((p) => `<option value="${p.id}"${p.id === pid ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+      </div>
+      ${lb.me ? `<div class="stats">${stat('Your rank', '#' + lb.me.rank + ' of ' + lb.of, labels[period].toLowerCase() + (pid ? ', this product' : ''))}${stat('Your points', lb.me.points, lb.me.level.name + ' · ' + lb.me.totalPoints + ' all time')}${stat('Sales won', lb.me.won, money(lb.me.commission || 0) + ' confirmed commission')}${stat('Streak', lb.me.streak + (lb.me.streak === 1 ? ' day' : ' days'), 'best ' + lb.me.bestStreak)}</div>` : ''}
+      <div class="table-wrap"><table class="lb"><thead><tr><th class="num">Rank</th><th>Salesperson</th><th>Level</th><th class="num">Points</th><th class="num">Won</th><th class="num">Touches</th><th class="num">Streak</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <details class="card rules"><summary><strong>How points work</strong></summary>
+        <div class="split">
+          <dl class="kvs">
+            <div class="kv"><dt>Register a lead</dt><dd>${P.lead}</dd></div>
+            <div class="kv"><dt>Call / email / meeting / note</dt><dd>${P.call} / ${P.email} / ${P.meeting} / ${P.note} (up to ${rules.touchCap} per deal per day)</dd></div>
+            <div class="kv"><dt>Follow up on time</dt><dd>+${P.onTime}, once per next-step date, when you log a touch on or before it</dd></div>
+            <div class="kv"><dt>Reach contacted / meeting / proposal</dt><dd>${P.contacted} / ${P.meetingStage} / ${P.proposal}, once per deal</dd></div>
+            <div class="kv"><dt>Mark won</dt><dd>${P.won}</dd></div>
+            <div class="kv"><dt>Producer confirms the sale</dt><dd>${P.confirmed}, plus ${P.perTenDollars} per $10 of commission</dd></div>
+          </dl>
+          <div><h3>Levels</h3><p class="muted">${rules.levels.map((l) => esc(l.name) + ' ' + l.min).join(' · ')}</p>
+            <h3 class="gap">Badges</h3><ul class="reasons">${rules.badges.map((b) => `<li><strong>${esc(b.label)}</strong>: ${esc(b.about)}</li>`).join('')}</ul>
+            <p class="muted small gap">Other salespeople see your name, level, points, wins and streak, never your customers or commission.</p></div>
+        </div>
+      </details>`;
   }
 
   async function market() {
@@ -1345,6 +1662,12 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
 
   async function productPage(id) {
     const { product: p } = await api('GET', '/products/' + id);
+    let top = '';
+    try {
+      const lb = await api('GET', '/leaderboard/month/product/' + p.id);
+      const best = lb.board.filter((r) => r.points > 0).slice(0, 5);
+      if (best.length) top = `<div class="top-sellers"><h3>Top sellers, last 30 days</h3><ol>${best.map((r) => `<li><span>${esc(r.name)}${r.you ? ' (you)' : ''}</span><span class="muted">${r.points} pts</span></li>`).join('')}</ol></div>`;
+    } catch (e) {}
     const rep = state.user.role === 'rep';
     const owner = state.user.role === 'producer';
     let side = '';
@@ -1363,7 +1686,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
           <div class="info"><h3>How it sells</h3><p>${esc(p.pricing)} pricing, ${p.monthlyFee ? esc(priceLine(p)) : 'typical deal ' + money(p.dealSize)}.${p.estMonthly ? ' You earn ' + money(p.estCommission) + ' when it sells, then ' + money(p.estMonthly) + ' every month the customer keeps paying.' : ''} Sales usually take ${esc(p.cycle.toLowerCase())}.${p.motions.length ? ' Mostly sold through ' + esc(p.motions.join(', ').toLowerCase()) + '.' : ''}</p></div>
           ${p.materialsUrl ? `<p><a href="${esc(p.materialsUrl)}" target="_blank" rel="noopener noreferrer">Open the sales materials</a></p>` : ''}
         </section>
-        <aside class="card side">${side}<p class="muted small">${p.repCount} ${p.repCount === 1 ? 'salesperson is' : 'salespeople are'} selling this.${rep ? ' Registering a lead reserves that customer for you.' : ''}</p></aside>
+        <aside class="card side">${side}${top}<p class="muted small">${p.repCount} ${p.repCount === 1 ? 'salesperson is' : 'salespeople are'} selling this.${rep ? ' Registering a lead reserves that customer for you.' : ''}</p></aside>
       </div>`;
   }
 
@@ -1464,8 +1787,8 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
 
   function teamTable(team, withProducts) {
     if (!team.length) return '<p class="muted">No salespeople yet. They will show up here as soon as one starts selling a product.</p>';
-    return `<div class="table-wrap"><table><thead><tr><th>Salesperson</th><th>Based in</th><th>Experience</th>${withProducts ? '<th>Selling</th>' : ''}<th class="num">Open deals</th><th class="num">Won</th><th class="num">Sales</th><th class="num">Touches this week</th></tr></thead><tbody>
-      ${team.map((t) => `<tr><td><strong>${esc(t.name)}</strong><div class="muted small">${esc(t.email)}</div></td><td>${esc((t.survey && t.survey.location) || '')}</td><td>${esc((t.survey && t.survey.experience) || '')}</td>${withProducts ? `<td>${esc(t.products.join(', '))}</td>` : ''}<td class="num">${t.open}</td><td class="num">${t.won}</td><td class="num">${money(t.wonValue)}</td><td class="num">${t.touchesThisWeek}</td></tr>`).join('')}
+    return `<div class="table-wrap"><table><thead><tr><th>Salesperson</th><th>Based in</th><th>Experience</th>${withProducts ? '<th>Selling</th>' : ''}<th class="num">Open deals</th><th class="num">Won</th><th class="num">Sales</th><th class="num">Touches this week</th><th>Level</th><th class="num">Points (30 days)</th></tr></thead><tbody>
+      ${team.map((t) => `<tr><td><strong>${esc(t.name)}</strong><div class="muted small">${esc(t.email)}</div></td><td>${esc((t.survey && t.survey.location) || '')}</td><td>${esc((t.survey && t.survey.experience) || '')}</td>${withProducts ? `<td>${esc(t.products.join(', '))}</td>` : ''}<td class="num">${t.open}</td><td class="num">${t.won}</td><td class="num">${money(t.wonValue)}</td><td class="num">${t.touchesThisWeek}</td><td>${esc(t.level || '')}</td><td class="num">${t.points30 || 0}</td></tr>`).join('')}
     </tbody></table></div>`;
   }
 
@@ -1491,7 +1814,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
   // ---------- shell and render ----------
 
   const NAV = {
-    rep: [['home', 'Home'], ['market', 'Products'], ['pipeline', 'Pipeline']],
+    rep: [['home', 'Home'], ['market', 'Products'], ['pipeline', 'Pipeline'], ['leaderboard', 'Leaderboard']],
     producer: [['home', 'Home'], ['products', 'Products'], ['deals', 'Deals'], ['reps', 'Salespeople']],
     admin: [['home', 'Overview']],
   };
@@ -1518,7 +1841,7 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
     else if (!u.survey) view = surveyView;
     else if (name === 'product' && id) view = () => productPage(id);
     else if (name === 'deal' && id) view = () => dealPage(id);
-    else if (u.role === 'rep') view = { market, pipeline, lead: () => leadForm(id) }[name] || repHome;
+    else if (u.role === 'rep') view = { market, pipeline, leaderboard: leaderboardPage, lead: () => leadForm(id) }[name] || repHome;
     else if (u.role === 'producer') view = { products: producerProducts, deals: producerDeals, reps: producerReps, 'new-product': () => productForm(null), edit: () => productForm(id) }[name] || producerHome;
     else view = adminHome;
     let html;
@@ -1556,6 +1879,20 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       state.user = null;
       go('');
     },
+    'goal-edit'() {
+      state.goalEditing = !state.goalEditing;
+      render();
+    },
+    async 'goal-clear'() {
+      await api('PUT', '/goal', {});
+      state.goalEditing = false;
+      toast('Goal removed.');
+      render();
+    },
+    'lb-period'(el) {
+      state.lbPeriod = el.dataset.value;
+      render();
+    },
     filter(el) {
       state.filter = el.dataset.value;
       render();
@@ -1580,8 +1917,8 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       render();
     },
     async stage(el) {
-      await api('PUT', '/deals/' + el.dataset.id, { stage: el.dataset.value });
-      toast('Moved to ' + stageLabel(el.dataset.value).toLowerCase() + '.');
+      const r = await api('PUT', '/deals/' + el.dataset.id, { stage: el.dataset.value });
+      toast('Moved to ' + stageLabel(el.dataset.value).toLowerCase() + '.' + pts(r));
       render();
     },
     async confirm(el) {
@@ -1618,8 +1955,9 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       go('product-' + product.id);
     },
     async 'deal-new'(v) {
-      const { deal } = await api('POST', '/deals', v);
-      toast('Lead registered.');
+      const r = await api('POST', '/deals', v);
+      const deal = r.deal;
+      toast('Lead registered.' + pts(r));
       go('deal-' + deal.id);
     },
     async 'deal-edit'(v, form) {
@@ -1629,7 +1967,14 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       render();
     },
     async activity(v, form) {
-      await api('POST', '/deals/' + form.dataset.id + '/activities', v);
+      const r = await api('POST', '/deals/' + form.dataset.id + '/activities', v);
+      if (state.user.role === 'rep') toast('Logged.' + pts(r));
+      render();
+    },
+    async goal(v) {
+      await api('PUT', '/goal', v);
+      state.goalEditing = false;
+      toast('Goal saved.');
       render();
     },
   };
@@ -1664,6 +2009,12 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       err.scrollIntoView({ block: 'nearest' });
       btn.disabled = false;
     }
+  });
+
+  document.addEventListener('change', (ev) => {
+    if (ev.target.id !== 'f-lb-product') return;
+    state.lbProduct = ev.target.value ? Number(ev.target.value) : null;
+    render();
   });
 
   // Picking a product on the lead form fills in its typical deal value.

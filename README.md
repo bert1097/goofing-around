@@ -175,6 +175,16 @@ leads and track what they've earned. Live at https://bounty.brett-ai.com
   the lead, when logging a call, or by editing). Home opens with a Follow-ups list
   (overdue, today, coming up, and open deals with no next step), and pipeline cards
   show the next step in color by due date.
+- **Points and leaderboard**: salespeople earn points for leads, logged touches
+  (capped at 3 per deal per day), following up on time (once per next-step date),
+  moving deals forward, wins, and most of all producer-confirmed sales (100 + 1 per
+  $10 of commission). Points set a level (Rookie, Rising, Closer, Pro, Legend), and
+  there are badges, a daily streak, and an optional monthly goal (commission, sales
+  won or points). The Leaderboard tab ranks salespeople for the last 7 days, 30
+  days or all time, overall or per product. Other salespeople see name, level,
+  points, wins and streak only; producers see their own products' boards. Scores
+  are worked out from deals and activity, so changing the rules (`POINTS` in the
+  core) needs no data migration.
 - **Build + monthly pricing**: a product can have a build fee plus a monthly fee,
   with one commission rate on the build and another on every monthly payment.
 - **House listings**: Brett AI's two services (Single Build + Maintenance, $1,200 +
