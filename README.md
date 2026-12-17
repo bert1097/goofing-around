@@ -199,10 +199,11 @@ leads and track what they've earned. Live at https://bounty.brett-ai.com
   never included).
 - **Without the server** (opening `index.html` directly, or no `DB` binding), the
   page falls back to an in-browser demo with sample data.
-- **Deploy**: the Cloudflare Pages project `bounty` is linked to this repo and
-  builds the `bounty-site` branch on every push (build command
-  `python3 bounty/build.py`, output `bounty/dist`). `bounty/deploy.sh` is the
-  manual fallback from a Claude Code session. Don't use the dashboard's
+- **Deploy**: run `bounty/deploy.sh` from a Claude Code session. Or link the
+  Cloudflare Pages project `bounty` to this repo (Settings > Build > Git
+  repository; Cloudflare's GitHub app needs access to goofing-around first), with
+  production branch `bounty-site`, build command `python3 bounty/build.py` and
+  output directory `bounty/dist`, so every push deploys. Don't use the dashboard's
   drag-and-drop upload for the back end: it stores `_worker.js` as a plain file and
   the site 404s. The D1 database `bounty` is bound as `DB`; admin emails are in
   the `ADMIN_EMAILS` variable.
