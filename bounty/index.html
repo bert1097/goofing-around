@@ -990,6 +990,18 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       return { body: { team: team.sort((a, b) => b.wonValue - a.wonValue || b.open - a.open) } };
     });
 
+    // Everything in the marketplace, for the admin to download. Passwords are never included.
+    on('GET', '/export', ['admin'], async () => ({
+      body: {
+        exportedAt: new Date(now()).toISOString(),
+        users: db.users.map((u) => Object.assign(me(u), { hasLogin: !!u.pass, agreedAt: u.agreedAt || null })),
+        products: db.products,
+        engagements: db.engagements,
+        deals: db.deals,
+        activities: db.activities,
+      },
+    }));
+
     on('GET', '/admin', ['admin'], async ({ user }) => ({
       body: {
         users: db.users.map((u) => Object.assign(me(u), { company: u.role === 'producer' ? companyOf(u) : '' })),
@@ -1803,7 +1815,8 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
     const a = await api('GET', '/admin');
     const won = a.deals.filter((d) => d.stage === 'won');
     const count = (role) => a.users.filter((u) => u.role === role).length;
-    return `<h1>Marketplace overview</h1>
+    return `<div class="section-head"><h1>Marketplace overview</h1><div class="row"><button class="btn btn-small" data-act="export" data-kind="csv">Download as spreadsheets (CSV)</button><button class="btn btn-small" data-act="export" data-kind="json">Download everything (JSON)</button></div></div>
+      <p class="muted small">Everything people enter (accounts, intake surveys, products, leads, deals and activity) is saved in one database. These downloads are the full copy, minus passwords.</p>
       <div class="stats">${stat('Producers', count('producer'), a.products.length + ' products listed')}${stat('Salespeople', count('rep'), a.users.filter((u) => u.role === 'rep' && !u.survey).length + ' still in intake')}${stat('Open pipeline', money(sum(a.deals.filter(isOpen), (d) => d.value)), a.deals.filter(isOpen).length + ' deals')}${stat('Sales won', money(sum(won, (d) => d.value)), money(sum(won, (d) => d.commission)) + ' in commission')}</div>
       <h2>Salespeople</h2>${teamTable(a.reps, false)}
       <h2 class="gap">Products</h2><div class="table-wrap"><table><thead><tr><th>Product</th><th>Producer</th><th>Category</th><th>Commission</th><th class="num">Salespeople</th><th>Status</th></tr></thead><tbody>${a.products.map((p) => `<tr><td><a href="#product-${p.id}">${esc(p.name)}</a></td><td>${esc(p.company)}</td><td>${esc(p.category)}</td><td>${esc(terms(p))}</td><td class="num">${p.repCount}</td><td>${esc(p.status)}</td></tr>`).join('')}</tbody></table></div>
@@ -1878,6 +1891,43 @@ td.num { font-family: var(--mono); font-size: 0.85rem; }
       await startLocal(true);
       state.user = null;
       go('');
+    },
+    async export(el) {
+      const data = await api('GET', '/export');
+      const stamp = data.exportedAt.slice(0, 10);
+      const save = (name, text, type) => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([text], { type }));
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      };
+      if (el.dataset.kind === 'json') {
+        save('bounty-data-' + stamp + '.json', JSON.stringify(data, null, 2), 'application/json');
+      } else {
+        // One CSV per table; nested fields (intake surveys, goals, lists) are flattened.
+        const flat = (o, pre, out) => {
+          for (const [k, v] of Object.entries(o || {})) {
+            const key = pre ? pre + '.' + k : k;
+            if (v && typeof v === 'object' && !Array.isArray(v)) flat(v, key, out);
+            else out[key] = Array.isArray(v) ? v.join('; ') : v;
+          }
+          return out;
+        };
+        const cell = (v) => {
+          const t = v == null ? '' : typeof v === 'number' && v > 1e12 ? new Date(v).toISOString() : String(v);
+          return /[",\n\r]/.test(t) || /^[=+\-@]/.test(t) ? '"' + (/^[=+\-@]/.test(t) ? "'" : '') + t.replace(/"/g, '""') + '"' : t;
+        };
+        for (const table of ['users', 'products', 'deals', 'activities', 'engagements']) {
+          const rows = data[table].map((r) => flat(r, '', {}));
+          const cols = [...new Set(rows.flatMap((r) => Object.keys(r)))];
+          const csv = [cols.join(','), ...rows.map((r) => cols.map((c) => cell(r[c])).join(','))].join('\r\n');
+          save('bounty-' + table + '-' + stamp + '.csv', '\ufeff' + csv, 'text/csv');
+        }
+      }
+      toast('Download started.');
+      render();
     },
     'goal-edit'() {
       state.goalEditing = !state.goalEditing;

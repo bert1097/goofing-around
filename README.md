@@ -193,12 +193,19 @@ leads and track what they've earned. Live at https://bounty.brett-ai.com
   under a Brett AI producer account with no password. Signing up with
   brett@brett-ai.com claims that account and its listings, so do that right after
   the back end goes live.
+- **Where the data lives**: everything people enter (accounts, intake surveys,
+  products, leads, deals, activity) is in the D1 database `bounty`. The admin's
+  overview page downloads it all as CSV spreadsheets or one JSON file (passwords
+  never included).
 - **Without the server** (opening `index.html` directly, or no `DB` binding), the
   page falls back to an in-browser demo with sample data.
-- **Deploy**: run `bounty/deploy.sh` from a Claude Code session (it builds
-  `bounty/dist/_worker.js` and publishes it through the Cloudflare API). Don't use
-  the dashboard's drag-and-drop upload for the back end: it stores `_worker.js` as
-  a plain file and the site 404s. The D1 database `bounty` is already bound as `DB`.
+- **Deploy**: the Cloudflare Pages project `bounty` is linked to this repo and
+  builds the `bounty-site` branch on every push (build command
+  `python3 bounty/build.py`, output `bounty/dist`). `bounty/deploy.sh` is the
+  manual fallback from a Claude Code session. Don't use the dashboard's
+  drag-and-drop upload for the back end: it stores `_worker.js` as a plain file and
+  the site 404s. The D1 database `bounty` is bound as `DB`; admin emails are in
+  the `ADMIN_EMAILS` variable.
 - **Display panel**: the "Aa Display" button in the bottom right (theme, color,
   text size, spacing, saved per device) is temporary. To remove it, delete the
   block between the `UI OPTIONS PANEL` comments at the end of `index.html`.
