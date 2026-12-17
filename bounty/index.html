@@ -1,0 +1,2208 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Bounty</title></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one centered column, summary tiles first, then two-column working
+   areas that stack on phones. Products are drawn as commission tickets. */
+:root {
+  --bg: #eef1ed;
+  --surface: #fbfcfa;
+  --soft: #e2e8e3;
+  --ink: #13211b;
+  --muted: #56665e;
+  --line: #d3dbd5;
+  --brand: #0f4c3a;
+  --brand-ink: #f3f8f5;
+  --tag: #f5b82e;
+  --tag-ink: #2a1e00;
+  --good: #1b7448;
+  --warn: #8f5600;
+  --bad: #ad3628;
+  --display: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', sans-serif;
+  --body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0d1411; --surface: #151e1a; --soft: #1e2924; --ink: #e6ede8; --muted: #97a79e; --line: #2a3731;
+    --brand: #72d8aa; --brand-ink: #06200f; --tag: #f5b82e; --tag-ink: #2a1e00; --good: #63cd91; --warn: #e6a94c; --bad: #f08273;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0d1411; --surface: #151e1a; --soft: #1e2924; --ink: #e6ede8; --muted: #97a79e; --line: #2a3731;
+  --brand: #72d8aa; --brand-ink: #06200f; --tag: #f5b82e; --tag-ink: #2a1e00; --good: #63cd91; --warn: #e6a94c; --bad: #f08273;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.5 var(--body); -webkit-text-size-adjust: 100%; }
+#app { max-width: 1120px; margin: 0 auto; padding-block: 0 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.2rem; font-weight: 600; margin-bottom: 12px; }
+h3 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--brand); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.lede { color: var(--muted); max-width: 62ch; margin-top: 8px; }
+.gap { margin-top: 32px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.loading { padding: 48px 0; color: var(--muted); }
+main { display: flex; flex-direction: column; gap: 20px; padding-top: 28px; }
+main > h2 { margin-bottom: -8px; }
+
+/* header */
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; padding: 16px 0 12px; border-bottom: 1px solid var(--line); }
+.brand { font: 700 1.35rem var(--display); color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+.brand::after { content: ''; display: inline-block; width: 0.5em; height: 0.5em; margin-left: 3px; border-radius: 50%; background: var(--tag); }
+.nav { display: flex; gap: 4px; flex: 1; min-width: 0; overflow-x: auto; }
+.nav a { padding: 6px 12px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 500; white-space: nowrap; }
+.nav a[aria-current] { background: var(--ink); color: var(--bg); }
+.who { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+@media (max-width: 560px) { .nav { order: 3; flex-basis: 100%; } }
+.demo-bar { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; padding: 8px 0; font-size: 0.85rem; color: var(--muted); border-bottom: 1px dashed var(--line); }
+.demo-bar .on { color: var(--ink); font-weight: 600; text-decoration: none; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 600 0.95rem var(--body); text-decoration: none; cursor: pointer; }
+.btn:hover { border-color: var(--ink); }
+.btn-primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.btn-primary:hover { filter: brightness(1.1); border-color: var(--brand); }
+.btn-small { min-height: 36px; padding: 4px 14px; font-size: 0.85rem; }
+.btn[disabled] { opacity: 0.55; cursor: default; }
+.block { display: flex; width: 100%; }
+.link-btn { background: none; border: 0; padding: 4px 0; color: var(--brand); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* landing */
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 40px; align-items: center; padding: 28px 0 12px; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.3rem); }
+.hero-copy { display: flex; flex-direction: column; gap: 18px; }
+.hero-ticket { transform: rotate(-1.5deg); }
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; padding-top: 12px; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 14px; }
+.steps li { counter-increment: s; position: relative; padding-left: 30px; color: var(--muted); }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 2px; font: 600 0.9rem var(--mono); color: var(--ink); }
+.steps li > strong { color: var(--ink); }
+.demo-box { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px dashed var(--muted); border-radius: var(--r); }
+.demo-box h2 { margin: 0; }
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; } .hero-ticket { transform: none; } }
+
+/* ticket */
+.ticket { display: grid; grid-template-columns: minmax(0, 1fr) 168px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.ticket-main { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; min-width: 0; }
+.ticket-main h3 { font-size: 1.2rem; }
+.ticket-main p { color: var(--muted); }
+.ticket-link { color: inherit; text-decoration: none; }
+.ticket-link:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.ticket-by { font: 600 0.75rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.ticket-stub { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 16px 16px 16px 22px; background: var(--tag); color: var(--tag-ink); border-left: 2px dashed var(--surface); }
+.ticket-stub::before, .ticket-stub::after { content: ''; position: absolute; left: -9px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); }
+.ticket-stub::before { top: -8px; }
+.ticket-stub::after { bottom: -8px; }
+.stub-label { font: 600 0.7rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.stub-amount { font: 600 1.9rem/1.1 var(--mono); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.stub-terms { font-size: 0.8rem; line-height: 1.35; display: flex; flex-direction: column; }
+.tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 16px; }
+@media (max-width: 520px) {
+  .ticket { grid-template-columns: minmax(0, 1fr); }
+  .ticket-stub { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: baseline; gap: 4px 10px; padding: 14px 20px; border-left: 0; border-top: 2px dashed var(--surface); }
+  .ticket-stub::before { top: -9px; left: -8px; }
+  .ticket-stub::after { top: -9px; bottom: auto; left: auto; right: -8px; }
+  .stub-label { flex-basis: 100%; }
+  .stub-terms { flex-direction: row; gap: 0 6px; flex-wrap: wrap; }
+  .stub-terms span + span::before { content: "\00b7\00a0"; }
+  .stub-amount { font-size: 1.6rem; }
+}
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tag, .badge { font-size: 0.78rem; padding: 2px 9px; border-radius: 999px; background: var(--soft); color: var(--muted); white-space: nowrap; }
+.badge { font-weight: 600; color: var(--ink); }
+.badge-fit { background: var(--brand); color: var(--brand-ink); }
+.badge-on { background: var(--ink); color: var(--bg); }
+
+/* points and leaderboard */
+.game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px 24px; }
+.game-level { font: 700 1.6rem/1.2 var(--display); color: var(--brand); }
+.bar { height: 8px; margin: 8px 0 4px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+.bar span { display: block; height: 100%; border-radius: inherit; background: var(--brand); }
+.bar-done span { background: var(--good); }
+.goal-form { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.badge-earned { font-size: 0.75rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--tag); color: var(--tag-ink); white-space: nowrap; }
+.lb-controls { align-items: center; justify-content: space-between; }
+.lb-product { width: auto !important; min-width: 220px; }
+table.lb tr.you td { background: var(--soft); }
+table.lb .rank { font-family: var(--mono); font-weight: 600; }
+table.lb .tags { margin-top: 2px; }
+@media (max-width: 600px) { table.lb .tags, table.lb th:nth-child(3), table.lb td:nth-child(3) { display: none; } table.lb th, table.lb td { padding: 8px 8px; } }
+.rules summary { cursor: pointer; }
+.rules[open] summary { margin-bottom: 8px; }
+.top-sellers h3 { font-size: 0.9rem; margin-bottom: 6px; }
+.top-sellers ol { margin: 0; padding-left: 20px; font-size: 0.9rem; }
+.top-sellers li span:last-child { float: right; }
+
+/* follow-ups */
+.stub-monthly { font: 600 0.85rem var(--mono); }
+.followups { gap: 4px; }
+.followups .line:first-of-type { border-top: 0; }
+.upcoming { margin-top: 8px; font-family: var(--body); }
+.pill-due, .next { font-weight: 600; }
+.pill-due { font-size: 0.8rem; white-space: nowrap; }
+.due-late { color: var(--bad); }
+.due-today { color: var(--warn); }
+.due-later { color: var(--muted); }
+.due-none { color: var(--muted); font-style: italic; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); overflow: hidden; }
+.stat { padding: 16px 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; min-width: 0; }
+.stat-label { font-size: 0.82rem; color: var(--muted); }
+.stat-value { font: 600 1.6rem/1.25 var(--mono); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.stat-sub { font-size: 0.8rem; color: var(--muted); }
+
+/* layout pieces */
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; }
+.split-side { grid-template-columns: minmax(0, 1fr) 300px; }
+.split > section { min-width: 0; }
+@media (max-width: 820px) { .split, .split-side { grid-template-columns: minmax(0, 1fr); } }
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.section-head h2 { margin: 0; }
+.section-head + .line, .section-head + .empty { margin-top: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.side { gap: 10px; }
+.line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.line > div { min-width: 0; flex: 1 1 200px; }
+.empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px; border: 1px dashed var(--muted); border-radius: var(--r); color: var(--muted); }
+.empty h3 { color: var(--ink); }
+.crumb { font-size: 0.9rem; margin-bottom: -8px; }
+.crumb a::before { content: '\2190\00a0'; }
+.info { margin-bottom: 20px; }
+.info h3 { margin-bottom: 4px; }
+.info p { color: var(--muted); max-width: 65ch; white-space: pre-line; }
+.reasons { margin: 0; padding-left: 18px; font-size: 0.9rem; color: var(--muted); }
+.callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-radius: var(--r); background: var(--tag); color: var(--tag-ink); }
+
+/* forms */
+.narrow { max-width: 460px; display: flex; flex-direction: column; gap: 16px; }
+.wide-form { max-width: 760px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fields.one { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 600px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.field.wide { grid-column: 1 / -1; }
+label, legend { font-weight: 600; font-size: 0.92rem; padding: 0; }
+.optional { font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+.hint { font-size: 0.82rem; color: var(--muted); }
+input:not([type='checkbox']):not([type='radio']), select, textarea { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+textarea { resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--brand); outline-offset: 0; border-color: var(--brand); }
+.money { display: flex; align-items: center; gap: 8px; }
+.money span { font-family: var(--mono); color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span, .chip-btn { display: inline-block; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: 500 0.9rem var(--body); cursor: pointer; }
+.chip input:checked + span, .chip-btn.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.chip input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 0.88rem; color: var(--muted); }
+.check input { width: 20px; height: 20px; margin-top: 1px; flex: none; accent-color: var(--brand); }
+.form-error { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--bad); color: var(--bad); font-weight: 500; }
+form h2 { margin: 8px 0 -4px; }
+form > .btn { align-self: flex-start; }
+
+/* pipeline */
+.board { display: grid; grid-template-columns: repeat(6, minmax(158px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 8px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 12px; border-radius: var(--r); background: var(--soft); }
+.col header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.col h2 { font-size: 0.95rem; margin: 0; }
+.count { font: 500 0.75rem var(--mono); color: var(--muted); white-space: nowrap; }
+.deal-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); }
+.deal-card a { color: var(--ink); overflow-wrap: anywhere; }
+.deal-card .btn { margin-top: 6px; }
+.deal-nums { display: flex; flex-wrap: wrap; gap: 2px 10px; font: 500 0.85rem var(--mono); font-variant-numeric: tabular-nums; }
+.earn { color: var(--good); }
+@media (max-width: 820px) {
+  .board { grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  .col-empty { padding-block: 8px; opacity: 0.7; }
+}
+.stage-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+.stage-btn { flex: 1 1 auto; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 500 0.88rem var(--body); cursor: pointer; }
+.stage-btn.on { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
+.stage-btn[disabled]:not(.on) { opacity: 0.5; cursor: default; }
+
+/* status */
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; background: var(--soft); color: var(--ink); white-space: nowrap; }
+.pill-won { background: var(--good); color: var(--surface); }
+.pill-lost { background: transparent; border: 1px solid var(--bad); color: var(--bad); }
+.pill-proposal { background: var(--tag); color: var(--tag-ink); }
+.pay { font-size: 0.82rem; font-weight: 600; }
+.pay-paid { color: var(--good); }
+.pay-owed { color: var(--warn); }
+.pay-wait { color: var(--muted); }
+
+/* activity */
+.feed { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.feed li { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.kind { font: 500 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding-top: 4px; }
+.kind-meeting, .kind-call { color: var(--good); }
+.log { margin-bottom: 8px; gap: 12px; }
+.kvs { margin: 0; display: flex; flex-direction: column; }
+.kv { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.kv:last-child { border-bottom: 0; }
+.kv dt { color: var(--muted); font-size: 0.9rem; }
+.kv dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.card > .btn-small { align-self: flex-start; }
+
+/* tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.78rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.num { font-family: var(--mono); font-size: 0.85rem; }
+
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 32px); padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 500; font-size: 0.92rem; z-index: 20; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .toast { animation: rise 0.2s ease-out; } }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 8px); } }
+</style>
+<div id="app"><p class="loading">Loading Bounty…</p></div>
+<script>
+/* Bounty core: every business rule lives here.
+ *
+ * The same file runs in two places:
+ *   - on the server (server.js), with the data kept in a JSON file
+ *   - in the browser, as a no-server demo with the data kept in localStorage
+ *
+ * It works on a plain object (`db`) and answers API-shaped requests through
+ * `handle({ method, path, body, userId })`.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.BountyCore = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const STAGES = [
+    { key: 'lead', label: 'Lead' },
+    { key: 'contacted', label: 'Contacted' },
+    { key: 'meeting', label: 'Meeting' },
+    { key: 'proposal', label: 'Proposal' },
+    { key: 'won', label: 'Won' },
+    { key: 'lost', label: 'Lost' },
+  ];
+  const STAGE_KEYS = STAGES.map((s) => s.key);
+  const CATEGORIES = ['Software', 'Physical product', 'Services', 'Financial', 'Health & wellness', 'Other'];
+  const MOTIONS = ['Cold outreach', 'Warm network', 'In person', 'Inbound follow-up', 'Social selling'];
+  const CYCLES = ['Under a week', '1 to 4 weeks', '1 to 3 months', 'Over 3 months'];
+  const PRICING = ['One-time', 'Monthly', 'Annual', 'Build + monthly'];
+  const EXPERIENCE = ['None yet', 'Under 1 year', '1 to 3 years', '3 to 5 years', 'Over 5 years'];
+  const COMPANY_STAGES = ['Idea', 'Built, no revenue yet', 'Some revenue', 'Growing fast'];
+  const SELLING_TODAY = ['Nobody is selling yet', 'The founders sell', 'An in-house team', 'Agencies or resellers'];
+  const HOURS = ['Under 5 a week', '5 to 15 a week', '15 to 30 a week', 'Full time'];
+  const ACTIVITY_TYPES = ['call', 'email', 'meeting', 'note'];
+
+  // ---------- points, levels and badges ----------
+  // Everything is worked out from deals and logged activity, so nothing extra is stored
+  // and the rules can change without fixing old data.
+  const POINTS = {
+    lead: 5, // registering a lead
+    call: 2, email: 1, meeting: 5, note: 1, // logged touches, at most 3 per deal per day
+    onTime: 3, // a touch logged on or before the next-step date
+    contacted: 5, meetingStage: 10, proposal: 20, // first time a deal reaches each stage
+    won: 25, // marked won
+    confirmed: 100, // the producer confirms the sale
+    perTenDollars: 1, // plus 1 point per $10 of upfront commission on a confirmed sale
+  };
+  const TOUCH_CAP = 3;
+  const LEVELS = [
+    { name: 'Rookie', min: 0 },
+    { name: 'Rising', min: 150 },
+    { name: 'Closer', min: 500 },
+    { name: 'Pro', min: 1500 },
+    { name: 'Legend', min: 4000 },
+  ];
+  const BADGES = [
+    { key: 'first-lead', label: 'First lead', about: 'Registered a first lead' },
+    { key: 'first-sale', label: 'First sale', about: 'Won a first deal' },
+    { key: 'streak-5', label: 'On a roll', about: 'Logged touches 5 days in a row' },
+    { key: 'busy-week', label: 'Busy week', about: '20 touches in 7 days' },
+    { key: 'multi-product', label: 'Multi-product', about: 'Selling 3 or more products' },
+    { key: 'pipeline-10k', label: 'Big pipeline', about: '$10,000 or more in open deals' },
+    { key: 'confirmed-3', label: 'Proven closer', about: '3 confirmed sales' },
+  ];
+  const GOAL_METRICS = ['commission', 'won', 'points'];
+  const TZ_SHIFT = 5 * 36e5; // days and months are counted on Eastern (standard) time
+  const dayKey = (t) => new Date(t - TZ_SHIFT).toISOString().slice(0, 10);
+  const levelFor = (pts) => {
+    let i = 0;
+    while (i + 1 < LEVELS.length && pts >= LEVELS[i + 1].min) i++;
+    return { name: LEVELS[i].name, min: LEVELS[i].min, next: LEVELS[i + 1] ? LEVELS[i + 1].min : null, nextName: LEVELS[i + 1] ? LEVELS[i + 1].name : null };
+  };
+
+  function emptyDb() {
+    return { seq: 1, users: [], products: [], engagements: [], deals: [], activities: [] };
+  }
+
+  // ---------- input cleaning ----------
+
+  function fail(status, error) {
+    const e = new Error(error);
+    e.status = status;
+    throw e;
+  }
+  const clean = (v, max) => String(v == null ? '' : v).trim().slice(0, max || 200);
+  function need(v, label) {
+    if (!v) fail(400, label + ' is required.');
+    return v;
+  }
+  function pick(v, options, label) {
+    if (!options.includes(v)) fail(400, 'Choose an option for ' + label.toLowerCase() + '.');
+    return v;
+  }
+  function picks(v, options) {
+    const list = Array.isArray(v) ? v : v ? [v] : [];
+    return options.filter((o) => list.includes(o));
+  }
+  function amount(v, label, max) {
+    const n = Number(String(v == null ? '' : v).replace(/[$,\s]/g, ''));
+    if (!isFinite(n) || n < 0) fail(400, label + ' needs to be a number.');
+    if (n > (max || 1e9)) fail(400, label + ' is too large.');
+    return Math.round(n * 100) / 100;
+  }
+  function link(v) {
+    let s = clean(v, 300);
+    if (!s) return '';
+    if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+    if (/\s|["'<>`]/.test(s) || !/^https?:\/\/[^/]+\.[^/]+/i.test(s)) fail(400, 'That link does not look right.');
+    return s;
+  }
+  const normCompany = (s) =>
+    String(s || '')
+      .toLowerCase()
+      .replace(/\b(inc|llc|ltd|co|corp|company)\b\.?/g, '')
+      .replace(/[^a-z0-9]/g, '');
+
+  function readProduct(b) {
+    const commissionType = pick(b.commissionType, ['percent', 'flat'], 'Commission type');
+    const commissionValue = amount(b.commissionValue, 'Commission');
+    if (commissionValue <= 0) fail(400, 'Commission has to be more than zero.');
+    if (commissionType === 'percent' && commissionValue > 100) fail(400, 'A percent commission cannot be over 100.');
+    const monthlyFee = amount(b.monthlyFee || 0, 'Monthly fee');
+    const recurringPercent = monthlyFee > 0 ? amount(b.recurringPercent || 0, 'Commission on the monthly fee') : 0;
+    if (recurringPercent > 100) fail(400, 'A percent commission cannot be over 100.');
+    return {
+      name: need(clean(b.name, 80), 'Product name'),
+      pitch: need(clean(b.pitch, 160), 'One-line pitch'),
+      description: clean(b.description, 2000),
+      category: pick(b.category, CATEGORIES, 'Category'),
+      customer: need(clean(b.customer, 300), 'Who buys it'),
+      dealSize: amount(b.dealSize, 'Typical deal value'),
+      pricing: pick(b.pricing, PRICING, 'Pricing'),
+      commissionType,
+      commissionValue,
+      monthlyFee,
+      recurringPercent,
+      cycle: pick(b.cycle, CYCLES, 'Sales cycle'),
+      motions: picks(b.motions, MOTIONS),
+      territory: clean(b.territory, 120) || 'Anywhere',
+      materialsUrl: link(b.materialsUrl),
+      qualified: clean(b.qualified, 600),
+      objections: clean(b.objections, 600),
+    };
+  }
+
+  function commissionFor(product, value) {
+    if (!product) return 0;
+    const c = product.commissionType === 'percent' ? (Number(value) || 0) * (product.commissionValue / 100) : product.commissionValue;
+    return Math.round(c * 100) / 100;
+  }
+
+  // Ongoing commission on a monthly fee (for example 10% of maintenance, every month the client pays).
+  function monthlyCommissionFor(product, monthly) {
+    if (!product || !product.recurringPercent) return 0;
+    return Math.round((Number(monthly) || 0) * product.recurringPercent) / 100;
+  }
+
+  const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  function day(v) {
+    const s = clean(v, 10);
+    if (s && !DATE_RE.test(s)) fail(400, 'Pick a date for the next step.');
+    return s;
+  }
+
+  // How well a product suits a salesperson, from the two intake surveys.
+  function matchFor(product, rep) {
+    const s = rep && rep.survey;
+    if (!s) return { score: 0, reasons: [] };
+    const reasons = [];
+    let score = 0;
+    if ((s.categories || []).includes(product.category)) {
+      score += 2;
+      reasons.push('You have sold ' + product.category.toLowerCase() + ' before');
+    }
+    const shared = (product.motions || []).filter((m) => (s.motions || []).includes(m));
+    if (shared.length) {
+      score += shared.length;
+      reasons.push('Sells the way you like: ' + shared.join(', ').toLowerCase());
+    }
+    return { score, reasons };
+  }
+
+  function createCore(opts) {
+    const db = opts.db;
+    const hash = opts.hash || (async (p) => 'plain:' + p);
+    const verify = opts.verify || (async (p, h) => h === 'plain:' + p);
+    const now = opts.now || (() => Date.now());
+    const adminEmails = (opts.adminEmails || []).map((e) => e.toLowerCase());
+
+    const id = () => db.seq++;
+    const userById = (uid) => db.users.find((u) => u.id === uid);
+    const productById = (pid) => db.products.find((p) => p.id === pid);
+    const companyOf = (u) => (u && u.survey && u.survey.company) || (u && u.name) || '';
+
+    function me(u) {
+      return { id: u.id, name: u.name, email: u.email, role: u.role, survey: u.survey || null, goal: u.goal || null, createdAt: u.createdAt };
+    }
+
+    function productView(p, viewer) {
+      const owner = userById(p.producerId);
+      const reps = db.engagements.filter((e) => e.productId === p.id);
+      const out = Object.assign({}, p, {
+        company: companyOf(owner),
+        companyAbout: (owner && owner.survey && owner.survey.about) || '',
+        companyWebsite: (owner && owner.survey && owner.survey.website) || '',
+        repCount: reps.length,
+        estCommission: commissionFor(p, p.dealSize),
+        estMonthly: monthlyCommissionFor(p, p.monthlyFee),
+      });
+      if (viewer && viewer.role === 'rep') {
+        out.joined = reps.some((e) => e.repId === viewer.id);
+        out.match = matchFor(p, viewer);
+      }
+      return out;
+    }
+
+    function dealView(d) {
+      const p = productById(d.productId);
+      const rep = userById(d.repId);
+      const acts = db.activities.filter((a) => a.dealId === d.id);
+      const last = acts.reduce((m, a) => Math.max(m, a.at), d.createdAt);
+      return Object.assign({}, d, {
+        productName: p ? p.name : 'Removed product',
+        company_producer: p ? companyOf(userById(p.producerId)) : '',
+        repName: rep ? rep.name : 'Former salesperson',
+        estCommission: d.stage === 'won' ? d.commission : commissionFor(p, d.value),
+        estMonthly: d.stage === 'won' && d.monthlyCommission != null ? d.monthlyCommission : monthlyCommissionFor(p, d.monthly),
+        lastActivityAt: last,
+        touches: acts.filter((a) => a.type !== 'stage').length,
+      });
+    }
+
+    function canSeeDeal(u, d) {
+      if (u.role === 'admin') return true;
+      if (u.role === 'rep') return d.repId === u.id;
+      const p = productById(d.productId);
+      return !!p && p.producerId === u.id;
+    }
+    const visibleDeals = (u) => db.deals.filter((d) => canSeeDeal(u, d));
+
+    function log(dealId, userId, type, note) {
+      const a = { id: id(), dealId, userId, type, note: clean(note, 1000), at: now() };
+      db.activities.push(a);
+      return a;
+    }
+
+    function setStage(d, stage, u) {
+      if (stage === d.stage) return;
+      if (d.confirmedAt) fail(409, 'This sale is already confirmed, so its stage is locked.');
+      const from = d.stage;
+      d.stage = stage;
+      if (stage === 'won') {
+        d.wonAt = now();
+        d.commission = commissionFor(productById(d.productId), d.value);
+        d.monthlyCommission = monthlyCommissionFor(productById(d.productId), d.monthly);
+      } else {
+        d.wonAt = null;
+        d.commission = null;
+        d.monthlyCommission = null;
+      }
+      const label = (k) => STAGES.find((s) => s.key === k).label;
+      log(d.id, u.id, 'stage', label(from) + ' to ' + label(stage));
+    }
+
+    // ---------- scoring ----------
+
+    const STAGE_ORDER = ['lead', 'contacted', 'meeting', 'proposal', 'won'];
+    const stageKeyByLabel = Object.fromEntries(STAGES.map((st) => [st.label, st.key]));
+
+    // When a deal first reached each stage, from its "X to Y" stage log. A stage passed
+    // without its own log (a jump ahead) counts from the first later stage reached.
+    function reachedTimes(d, acts) {
+      const out = {};
+      const logs = acts.filter((a) => a.type === 'stage').sort((a, b) => a.at - b.at);
+      for (const a of logs) {
+        const m = / to (\w+)$/.exec(a.note);
+        const k = m && stageKeyByLabel[m[1]];
+        const idx = STAGE_ORDER.indexOf(k);
+        if (idx < 1) continue;
+        for (let i = 1; i <= idx; i++) if (out[STAGE_ORDER[i]] == null) out[STAGE_ORDER[i]] = a.at;
+      }
+      const cur = STAGE_ORDER.indexOf(d.stage);
+      for (let i = 1; i <= cur; i++) if (out[STAGE_ORDER[i]] == null) out[STAGE_ORDER[i]] = d.wonAt || d.createdAt;
+      return out;
+    }
+
+    // Every point a salesperson earned, as dated events.
+    function pointEvents(rep, productId) {
+      const deals = db.deals.filter((d) => d.repId === rep.id && (!productId || d.productId === productId));
+      const events = [];
+      const add = (at, pts, why, dealId) => events.push({ at, pts, why, dealId });
+      for (const d of deals) {
+        const acts = db.activities.filter((a) => a.dealId === d.id);
+        add(d.createdAt, POINTS.lead, 'lead', d.id);
+        const perDay = {};
+        const bonusFor = new Set(); // the on-time bonus counts once per next-step date
+        for (const a of acts.filter((x) => x.userId === rep.id && x.type !== 'stage').sort((x, y) => x.at - y.at)) {
+          const k = dayKey(a.at);
+          perDay[k] = (perDay[k] || 0) + 1;
+          if (perDay[k] > TOUCH_CAP) continue;
+          add(a.at, POINTS[a.type] || 0, a.type, d.id);
+          if (a.onTime && !bonusFor.has(a.onTime)) {
+            bonusFor.add(a.onTime);
+            add(a.at, POINTS.onTime, 'onTime', d.id);
+          }
+        }
+        const r = reachedTimes(d, acts);
+        if (r.contacted) add(r.contacted, POINTS.contacted, 'contacted', d.id);
+        if (r.meeting) add(r.meeting, POINTS.meetingStage, 'meetingStage', d.id);
+        if (r.proposal) add(r.proposal, POINTS.proposal, 'proposal', d.id);
+        if (d.stage === 'won' && d.wonAt) add(d.wonAt, POINTS.won, 'won', d.id);
+        if (d.stage === 'won' && d.confirmedAt) add(d.confirmedAt, POINTS.confirmed + Math.floor((d.commission || 0) / 10) * POINTS.perTenDollars, 'confirmed', d.id);
+      }
+      return events;
+    }
+
+    function streaks(rep) {
+      const days = new Set(db.activities.filter((a) => a.userId === rep.id && a.type !== 'stage').map((a) => dayKey(a.at)));
+      const back = (k) => dayKey(Date.parse(k + 'T12:00:00Z') - 864e5 + TZ_SHIFT);
+      let k = dayKey(now());
+      if (!days.has(k)) k = back(k); // today not logged yet: the streak is still alive from yesterday
+      let current = 0;
+      while (days.has(k)) { current++; k = back(k); }
+      let best = 0, run = 0, prev = null;
+      for (const d of [...days].sort()) {
+        run = prev && back(d) === prev ? run + 1 : 1;
+        best = Math.max(best, run);
+        prev = d;
+      }
+      return { current, best };
+    }
+
+    function monthStart() {
+      const k = dayKey(now()).slice(0, 8) + '01';
+      return Date.parse(k + 'T00:00:00Z') + TZ_SHIFT;
+    }
+
+    // A salesperson's numbers. since: only count points from then on (all-time level and badges either way).
+    function scoreRep(rep, since, productId) {
+      const all = pointEvents(rep, productId);
+      const total = all.reduce((n, e) => n + e.pts, 0);
+      const inPeriod = since ? all.filter((e) => e.at >= since) : all;
+      const deals = db.deals.filter((d) => d.repId === rep.id && (!productId || d.productId === productId));
+      const won = deals.filter((d) => d.stage === 'won' && (!since || d.wonAt >= since));
+      const confirmed = deals.filter((d) => d.stage === 'won' && d.confirmedAt && (!since || d.confirmedAt >= since));
+      const st = streaks(rep);
+      const allDeals = db.deals.filter((d) => d.repId === rep.id);
+      const weekAgo = now() - 7 * 864e5;
+      const earned = {
+        'first-lead': allDeals.length > 0,
+        'first-sale': allDeals.some((d) => d.stage === 'won'),
+        'streak-5': st.best >= 5,
+        'busy-week': db.activities.filter((a) => a.userId === rep.id && a.type !== 'stage' && a.at >= weekAgo).length >= 20,
+        'multi-product': db.engagements.filter((e) => e.repId === rep.id).length >= 3,
+        'pipeline-10k': allDeals.filter((d) => !['won', 'lost'].includes(d.stage)).reduce((n, d) => n + d.value, 0) >= 10000,
+        'confirmed-3': allDeals.filter((d) => d.confirmedAt).length >= 3,
+      };
+      return {
+        id: rep.id,
+        points: inPeriod.reduce((n, e) => n + e.pts, 0),
+        totalPoints: total,
+        level: levelFor(total),
+        won: won.length,
+        confirmed: confirmed.length,
+        commission: confirmed.reduce((n, d) => n + (d.commission || 0), 0),
+        touches: inPeriod.filter((e) => ACTIVITY_TYPES.includes(e.why)).length,
+        streak: st.current,
+        bestStreak: st.best,
+        badges: BADGES.filter((b) => earned[b.key]).map((b) => b.key),
+      };
+    }
+
+    const shortName = (u) => {
+      const parts = String(u.name || '').trim().split(/\s+/);
+      return parts.length > 1 ? parts[0] + ' ' + parts[parts.length - 1][0] + '.' : parts[0] || 'Salesperson';
+    };
+
+    function goalView(rep) {
+      const g = rep.goal;
+      if (!g) return null;
+      const m = scoreRep(rep, monthStart());
+      const progress = g.metric === 'commission' ? m.commission : g.metric === 'won' ? m.won : m.points;
+      return { metric: g.metric, amount: g.amount, progress, done: progress >= g.amount };
+    }
+
+    const PERIODS = { week: 7, month: 30, all: 0 };
+    function leaderboard(viewer, period, productId) {
+      const since = PERIODS[period] ? now() - PERIODS[period] * 864e5 : 0;
+      let reps = db.users.filter((u) => u.role === 'rep' && u.survey);
+      if (productId) reps = reps.filter((u) => db.engagements.some((e) => e.productId === productId && e.repId === u.id) || db.deals.some((d) => d.productId === productId && d.repId === u.id));
+      const rows = reps
+        .map((u) => Object.assign(scoreRep(u, since, productId), { name: shortName(u), you: viewer.id === u.id }))
+        .sort((a, b) => b.points - a.points || b.won - a.won || b.touches - a.touches || a.name.localeCompare(b.name));
+      let rank = 0, prev = null;
+      rows.forEach((r, i) => {
+        if (!prev || r.points !== prev.points) rank = i + 1;
+        r.rank = rank;
+        prev = r;
+        // Other salespeople's commission stays private; producers and the admin see it.
+        if (!r.you && viewer.role === 'rep') delete r.commission;
+      });
+      const mine = rows.find((r) => r.you) || null;
+      if (mine) mine.goal = goalView(viewer);
+      return { period, productId: productId || null, board: rows, me: mine, of: rows.length };
+    }
+
+    // Points a request earned the salesperson making it, for the "+5 points" message.
+    async function withPoints(user, fn) {
+      if (!user || user.role !== 'rep') return fn();
+      const before = scoreRep(user).totalPoints;
+      const out = await fn();
+      const sc = scoreRep(user);
+      if (out && out.body) out.body.points = { gained: sc.totalPoints - before, total: sc.totalPoints, level: sc.level.name, leveledUp: levelFor(before).name !== sc.level.name };
+      return out;
+    }
+
+    // ---------- routes ----------
+
+    const routes = [];
+    const on = (method, pattern, roles, fn) => {
+      const keys = [];
+      const re = new RegExp('^' + pattern.replace(/:(\w+)/g, (_, k) => (keys.push(k), '(\\d+)')) + '$');
+      routes.push({ method, re, keys, roles, fn });
+    };
+    const ANY = ['producer', 'rep', 'admin'];
+
+    on('POST', '/signup', null, async ({ body }) => {
+      const email = clean(body.email, 120).toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) fail(400, 'Enter a valid email address.');
+      const name = need(clean(body.name, 80), 'Your name');
+      const password = String(body.password || '');
+      if (password.length < 8) fail(400, 'Use a password of at least 8 characters.');
+      let role = pick(body.role, ['producer', 'rep'], 'Account type');
+      if (!body.agree) fail(400, 'You need to accept the pilot terms to join.');
+      const pass = await hash(password);
+      const house = db.users.find((u) => u.email === email && !u.pass);
+      if (house) {
+        // A listing account set up before its owner had a login (see addHouseListings): the owner claims it.
+        if (!body.agree) fail(400, 'You need to accept the pilot terms to join.');
+        Object.assign(house, { name, pass, agreedAt: now() });
+        return { status: 201, body: { user: me(house) }, login: house.id };
+      }
+      if (db.users.some((u) => u.email === email)) fail(409, 'That email already has an account. Log in instead.');
+      if (adminEmails.includes(email)) role = 'admin';
+      const u = { id: id(), email, name, role, pass, survey: role === 'admin' ? {} : null, agreedAt: now(), createdAt: now() };
+      db.users.push(u);
+      return { status: 201, body: { user: me(u) }, login: u.id };
+    });
+
+    on('POST', '/login', null, async ({ body }) => {
+      const email = clean(body.email, 120).toLowerCase();
+      const u = db.users.find((x) => x.email === email);
+      const ok = u ? await verify(String(body.password || ''), u.pass) : false;
+      if (!ok) fail(401, 'That email and password do not match.');
+      return { body: { user: me(u) }, login: u.id };
+    });
+
+    on('POST', '/logout', null, async () => ({ body: { ok: true }, logout: true }));
+
+    on('GET', '/me', null, async ({ user }) => ({ body: { user: user ? me(user) : null } }));
+
+    // The intake survey. A producer's survey also lists their first product,
+    // which goes straight onto the marketplace.
+    on('POST', '/survey', ['producer', 'rep'], async ({ user, body }) => {
+      if (user.role === 'producer') {
+        const survey = {
+          company: need(clean(body.company, 80), 'Company name'),
+          website: link(body.website),
+          about: need(clean(body.about, 300), 'What the company does'),
+          stage: pick(body.stage, COMPANY_STAGES, 'Company stage'),
+          sellingToday: pick(body.sellingToday, SELLING_TODAY, 'How you sell today'),
+          goal: clean(body.goal, 400),
+        };
+        const first = !user.survey;
+        const product = first ? readProduct(body) : null;
+        user.survey = survey;
+        if (product) db.products.push(Object.assign(product, { id: id(), producerId: user.id, status: 'active', createdAt: now() }));
+      } else {
+        user.survey = {
+          location: need(clean(body.location, 80), 'Where you are based'),
+          experience: pick(body.experience, EXPERIENCE, 'Sales experience'),
+          categories: picks(body.categories, CATEGORIES),
+          motions: picks(body.motions, MOTIONS),
+          hours: pick(body.hours, HOURS, 'Hours you can put in'),
+          network: clean(body.network, 400),
+          linkedin: link(body.linkedin),
+          why: clean(body.why, 400),
+        };
+      }
+      return { body: { user: me(user) } };
+    });
+
+    on('GET', '/products', ANY, async ({ user }) => {
+      let list = db.products;
+      if (user.role === 'producer') list = list.filter((p) => p.producerId === user.id);
+      if (user.role === 'rep') list = list.filter((p) => p.status === 'active' || db.engagements.some((e) => e.productId === p.id && e.repId === user.id));
+      const out = list.map((p) => productView(p, user));
+      if (user.role === 'rep') out.sort((a, b) => b.match.score - a.match.score || b.estCommission - a.estCommission);
+      return { body: { products: out } };
+    });
+
+    function findProduct(params, user, ownOnly) {
+      const p = productById(params.id);
+      if (!p) fail(404, 'That product does not exist.');
+      if ((ownOnly || user.role === 'producer') && user.role !== 'admin' && p.producerId !== user.id) fail(403, 'That product belongs to another company.');
+      return p;
+    }
+
+    on('GET', '/products/:id', ANY, async ({ user, params }) => ({ body: { product: productView(findProduct(params, user), user) } }));
+
+    on('POST', '/products', ['producer'], async ({ user, body }) => {
+      if (!user.survey) fail(409, 'Finish your intake survey first.');
+      const p = Object.assign(readProduct(body), { id: id(), producerId: user.id, status: 'active', createdAt: now() });
+      db.products.push(p);
+      return { status: 201, body: { product: productView(p, user) } };
+    });
+
+    on('PUT', '/products/:id', ['producer', 'admin'], async ({ user, params, body }) => {
+      const p = findProduct(params, user, true);
+      if (body.status && Object.keys(body).length === 1) p.status = pick(body.status, ['active', 'paused'], 'Status');
+      else Object.assign(p, readProduct(body));
+      return { body: { product: productView(p, user) } };
+    });
+
+    on('POST', '/products/:id/join', ['rep'], async ({ user, params }) => {
+      const p = findProduct(params, user);
+      if (!user.survey) fail(409, 'Finish your intake survey first.');
+      if (p.status !== 'active') fail(409, 'This product is not taking new salespeople right now.');
+      if (!db.engagements.some((e) => e.productId === p.id && e.repId === user.id)) {
+        db.engagements.push({ id: id(), productId: p.id, repId: user.id, createdAt: now() });
+      }
+      return { body: { product: productView(p, user) } };
+    });
+
+    on('DELETE', '/products/:id/join', ['rep'], async ({ user, params }) => {
+      const open = db.deals.some((d) => d.productId === params.id && d.repId === user.id && !['won', 'lost'].includes(d.stage));
+      if (open) fail(409, 'Close or mark lost your open deals on this product first.');
+      db.engagements = db.engagements.filter((e) => !(e.productId === params.id && e.repId === user.id));
+      return { body: { ok: true } };
+    });
+
+    on('GET', '/deals', ANY, async ({ user }) => ({
+      body: { deals: visibleDeals(user).map(dealView).sort((a, b) => b.lastActivityAt - a.lastActivityAt) },
+    }));
+
+    function readDeal(b) {
+      return {
+        company: need(clean(b.company, 100), 'Company or customer name'),
+        contact: clean(b.contact, 80),
+        email: clean(b.email, 120),
+        phone: clean(b.phone, 40),
+        value: amount(b.value, 'Deal value'),
+        monthly: amount(b.monthly || 0, 'Monthly fee'),
+        notes: clean(b.notes, 1000),
+        nextStep: clean(b.nextStep, 200),
+        nextDate: day(b.nextDate),
+      };
+    }
+
+    // Registering a lead claims it: no second salesperson can work the same
+    // customer for the same product while the first deal is still alive.
+    function checkClaim(productId, company, repId, exceptId) {
+      const key = normCompany(company);
+      const taken = db.deals.some((d) => d.productId === productId && d.id !== exceptId && d.repId !== repId && d.stage !== 'lost' && normCompany(d.company) === key);
+      if (taken) fail(409, 'Another salesperson has already registered this customer for this product.');
+    }
+
+    on('POST', '/deals', ['rep'], async ({ user, body }) => withPoints(user, async () => {
+      const productId = Number(body.productId);
+      if (!db.engagements.some((e) => e.productId === productId && e.repId === user.id)) fail(403, 'Start selling this product before adding leads for it.');
+      const fields = readDeal(body);
+      checkClaim(productId, fields.company, user.id);
+      const d = Object.assign(fields, { id: id(), productId, repId: user.id, stage: 'lead', createdAt: now(), wonAt: null, commission: null, confirmedAt: null, paidAt: null });
+      db.deals.push(d);
+      return { status: 201, body: { deal: dealView(d) } };
+    }));
+
+    function findDeal(params, user) {
+      const d = db.deals.find((x) => x.id === params.id);
+      if (!d || !canSeeDeal(user, d)) fail(404, 'That deal does not exist.');
+      return d;
+    }
+
+    on('GET', '/deals/:id', ANY, async ({ user, params }) => {
+      const d = findDeal(params, user);
+      const activities = db.activities
+        .filter((a) => a.dealId === d.id)
+        .sort((a, b) => b.at - a.at)
+        .map((a) => Object.assign({}, a, { userName: (userById(a.userId) || {}).name || '' }));
+      return { body: { deal: dealView(d), activities } };
+    });
+
+    on('PUT', '/deals/:id', ['rep'], async ({ user, params, body }) => withPoints(user, async () => {
+      const d = findDeal(params, user);
+      if (body.company !== undefined) {
+        if (d.confirmedAt) fail(409, 'This sale is already confirmed, so it can no longer be edited.');
+        const fields = readDeal(body);
+        checkClaim(d.productId, fields.company, user.id, d.id);
+        Object.assign(d, fields);
+        if (d.stage === 'won') {
+          d.commission = commissionFor(productById(d.productId), d.value);
+          d.monthlyCommission = monthlyCommissionFor(productById(d.productId), d.monthly);
+        }
+      } else if (body.nextStep !== undefined || body.nextDate !== undefined) {
+        // Just the follow-up: allowed even after the sale is confirmed.
+        if (body.nextStep !== undefined) d.nextStep = clean(body.nextStep, 200);
+        if (body.nextDate !== undefined) d.nextDate = day(body.nextDate);
+      }
+      if (body.stage !== undefined) setStage(d, pick(body.stage, STAGE_KEYS, 'Stage'), user);
+      return { body: { deal: dealView(d) } };
+    }));
+
+    on('POST', '/deals/:id/activities', ['rep', 'producer'], async ({ user, params, body }) => withPoints(user, async () => {
+      const d = findDeal(params, user);
+      const type = user.role === 'producer' ? 'note' : pick(body.type, ACTIVITY_TYPES, 'Activity type');
+      const nextDate = user.role === 'rep' && body.nextDate !== undefined ? day(body.nextDate) : null;
+      const a = log(d.id, user.id, type, need(clean(body.note, 1000), 'A short note'));
+      // Following up on or before the date that was set earns a bonus.
+      if (user.role === 'rep' && d.nextDate && !['won', 'lost'].includes(d.stage) && a.at <= Date.parse(d.nextDate + 'T23:59:59Z') + TZ_SHIFT) a.onTime = d.nextDate;
+      // Logging a touch can also set what happens next.
+      if (user.role === 'rep' && (body.nextStep !== undefined || body.nextDate !== undefined)) {
+        d.nextStep = clean(body.nextStep, 200);
+        d.nextDate = nextDate || '';
+      }
+      return { status: 201, body: { activity: a } };
+    }));
+
+    // The producer signs off that the sale really happened, then that the
+    // commission went out. Only confirmed sales count as commission owed.
+    on('POST', '/deals/:id/confirm', ['producer', 'admin'], async ({ user, params }) => {
+      const d = findDeal(params, user);
+      if (d.stage !== 'won') fail(409, 'Only a won deal can be confirmed.');
+      if (!d.confirmedAt) {
+        d.confirmedAt = now();
+        log(d.id, user.id, 'stage', 'Sale confirmed by ' + (companyOf(user) || 'the producer'));
+      }
+      return { body: { deal: dealView(d) } };
+    });
+
+    on('POST', '/deals/:id/paid', ['producer', 'admin'], async ({ user, params }) => {
+      const d = findDeal(params, user);
+      if (!d.confirmedAt) fail(409, 'Confirm the sale before marking the commission paid.');
+      if (!d.paidAt) {
+        d.paidAt = now();
+        log(d.id, user.id, 'stage', 'Commission marked paid');
+      }
+      return { body: { deal: dealView(d) } };
+    });
+
+    on('GET', '/activity', ANY, async ({ user }) => {
+      const mine = new Map(visibleDeals(user).map((d) => [d.id, d]));
+      const items = db.activities
+        .filter((a) => mine.has(a.dealId))
+        .sort((a, b) => b.at - a.at)
+        .slice(0, 40)
+        .map((a) => {
+          const d = mine.get(a.dealId);
+          return Object.assign({}, a, { userName: (userById(a.userId) || {}).name || '', company: d.company, productName: (productById(d.productId) || {}).name || '' });
+        });
+      return { body: { activity: items } };
+    });
+
+    function repStats(rep, deals) {
+      const mine = deals.filter((d) => d.repId === rep.id);
+      const won = mine.filter((d) => d.stage === 'won');
+      const weekAgo = now() - 7 * 864e5;
+      return {
+        id: rep.id,
+        name: rep.name,
+        email: rep.email,
+        survey: rep.survey,
+        open: mine.filter((d) => !['won', 'lost'].includes(d.stage)).length,
+        won: won.length,
+        wonValue: won.reduce((s, d) => s + d.value, 0),
+        touchesThisWeek: db.activities.filter((a) => a.userId === rep.id && a.type !== 'stage' && a.at >= weekAgo && mine.some((d) => d.id === a.dealId)).length,
+      };
+    }
+
+    for (const period of Object.keys(PERIODS)) {
+      on('GET', '/leaderboard/' + period, ['rep', 'admin'], async ({ user }) => ({ body: leaderboard(user, period, null) }));
+      on('GET', '/leaderboard/' + period + '/product/:id', ANY, async ({ user, params }) => {
+        const p = productById(params.id);
+        if (!p) fail(404, 'That product does not exist.');
+        if (user.role === 'producer' && p.producerId !== user.id) fail(403, 'That product belongs to another company.');
+        return { body: Object.assign(leaderboard(user, period, p.id), { productName: p.name }) };
+      });
+    }
+
+    on('GET', '/rules', ANY, async () => ({ body: { points: POINTS, touchCap: TOUCH_CAP, levels: LEVELS, badges: BADGES } }));
+
+    on('PUT', '/goal', ['rep'], async ({ user, body }) => {
+      if (!body.metric) delete user.goal;
+      else {
+        const metric = pick(body.metric, GOAL_METRICS, 'Goal');
+        const amt = amount(body.amount, 'Goal amount', 1e7);
+        if (amt <= 0) fail(400, 'Set a goal above zero.');
+        user.goal = { metric, amount: metric === 'commission' ? amt : Math.round(amt) };
+      }
+      return { body: { goal: goalView(user) } };
+    });
+
+    on('GET', '/team', ['producer'], async ({ user }) => {
+      const myProducts = db.products.filter((p) => p.producerId === user.id);
+      const deals = visibleDeals(user);
+      const team = [];
+      for (const e of db.engagements) {
+        const p = myProducts.find((x) => x.id === e.productId);
+        const rep = p && userById(e.repId);
+        if (!rep) continue;
+        let row = team.find((t) => t.id === rep.id);
+        if (!row) {
+          const sc = scoreRep(rep, now() - 30 * 864e5);
+          team.push((row = Object.assign(repStats(rep, deals), { products: [], points30: sc.points, level: sc.level.name, streak: sc.streak })));
+        }
+        row.products.push(p.name);
+      }
+      return { body: { team: team.sort((a, b) => b.wonValue - a.wonValue || b.open - a.open) } };
+    });
+
+    // Everything in the marketplace, for the admin to download. Passwords are never included.
+    on('GET', '/export', ['admin'], async () => ({
+      body: {
+        exportedAt: new Date(now()).toISOString(),
+        users: db.users.map((u) => Object.assign(me(u), { hasLogin: !!u.pass, agreedAt: u.agreedAt || null })),
+        products: db.products,
+        engagements: db.engagements,
+        deals: db.deals,
+        activities: db.activities,
+      },
+    }));
+
+    on('GET', '/admin', ['admin'], async ({ user }) => ({
+      body: {
+        users: db.users.map((u) => Object.assign(me(u), { company: u.role === 'producer' ? companyOf(u) : '' })),
+        products: db.products.map((p) => productView(p, user)),
+        deals: db.deals.map(dealView),
+        reps: db.users.filter((u) => u.role === 'rep').map((r) => { const sc = scoreRep(r, now() - 30 * 864e5); return Object.assign(repStats(r, db.deals), { points30: sc.points, level: sc.level.name, streak: sc.streak }); }).sort((a, b) => b.points30 - a.points30 || b.wonValue - a.wonValue),
+      },
+    }));
+
+    async function handle(req) {
+      try {
+        const user = req.userId ? userById(req.userId) : null;
+        for (const r of routes) {
+          if (r.method !== req.method) continue;
+          const m = r.re.exec(req.path);
+          if (!m) continue;
+          if (r.roles) {
+            if (!user) fail(401, 'Log in to continue.');
+            if (!r.roles.includes(user.role)) fail(403, 'Your account cannot do that.');
+          }
+          const params = {};
+          r.keys.forEach((k, i) => (params[k] = Number(m[i + 1])));
+          const body = req.body && typeof req.body === 'object' ? req.body : {};
+          const res = await r.fn({ user, body, params });
+          return Object.assign({ status: 200 }, res);
+        }
+        fail(404, 'Not found.');
+      } catch (e) {
+        if (e.status) return { status: e.status, body: { error: e.message } };
+        throw e;
+      }
+    }
+
+    return { handle };
+  }
+
+  // ---------- house listings ----------
+  // Listings added for everyone, on the live site and in the demo. Their producer account has no
+  // password until its owner signs up with that email, which claims it (see /signup).
+  const HOUSE = [
+    {
+      email: 'brett@brett-ai.com',
+      name: 'Brett Frankel',
+      survey: {
+        company: 'Brett AI',
+        website: 'https://brett-ai.com',
+        about: 'The AI person for your team. Brett works as part of a small business\'s team and handles AI for them: building tools, organizing information, and keeping them up on what is changing in AI.',
+        stage: 'Some revenue',
+        sellingToday: 'The founders sell',
+        goal: '',
+      },
+      products: [
+        {
+          key: 'brettai-single-build',
+          name: 'Single Build + Maintenance',
+          pitch: 'One custom AI tool built around a repetitive office task the business already does by hand, then kept running every month.',
+          description: 'Brett AI builds one tool for work the office repeats every week, such as tracking open quotes, permits or callbacks. It organizes, tracks or reports; it is not a chatbot and does not write content for them. After the build, the monthly fee covers upkeep, fixes and small changes, and Brett stays in the owner\'s corner on what is changing in AI.\n\nPrice: $1,200 to build, then $300 a month.',
+          category: 'Services',
+          customer: 'Owners of established small businesses, trades first (HVAC, plumbing, electrical, roofing, remodeling), who have used AI little or not at all and have no time to learn it.',
+          dealSize: 1200,
+          monthlyFee: 300,
+          pricing: 'Build + monthly',
+          commissionType: 'percent',
+          commissionValue: 30,
+          recurringPercent: 10,
+          cycle: '1 to 4 weeks',
+          motions: ['In person', 'Cold outreach', 'Warm network'],
+          territory: 'North Carolina',
+          qualified: 'Owner-run shop, not a franchise or a large group, still tracking quotes, callbacks, permits or jobs in spreadsheets, on paper or from memory. Check with Brett before contacting a business he may already know.',
+          objections: '"We don\'t need AI": the tool takes one boring office task off their plate; it never touches their craft or what they bill for. "What does it cost?": $1,200 to build, then $300 a month.',
+          materialsUrl: 'https://brett-ai.com',
+        },
+        {
+          key: 'brettai-know-your-business',
+          name: 'Get to Know Your Business + Improve Efficiencies',
+          pitch: 'Brett learns how the business runs, finds the repetitive office work worth taking off the team\'s plate, then builds and maintains the fixes.',
+          description: 'Starts with time learning how the office works today: where quotes, jobs, calls and paperwork go, and what gets done by hand every week. Brett AI then builds the tools that take that mechanical work off the team, and the monthly fee keeps them running, adjusts them as the business changes, and keeps the owner up on what is changing in AI. No chatbots and no generated content: tools that organize, track, report or research.\n\nPrice: $2,000 to start, then $500 a month.',
+          category: 'Services',
+          customer: 'Owners of established small businesses, trades first, who know their office work eats time but are not sure where AI fits.',
+          dealSize: 2000,
+          monthlyFee: 500,
+          pricing: 'Build + monthly',
+          commissionType: 'percent',
+          commissionValue: 30,
+          recurringPercent: 10,
+          cycle: '1 to 3 months',
+          motions: ['In person', 'Warm network', 'Cold outreach'],
+          territory: 'North Carolina',
+          qualified: 'Owner-run shop with office staff, several kinds of repeated paperwork, and an owner willing to spend time walking Brett through how things work. Check with Brett before contacting a business he may already know.',
+          objections: '"Where would AI even help us?": that is what the first part answers, using their own office as the example. "What does it cost?": $2,000 to start, then $500 a month.',
+          materialsUrl: 'https://brett-ai.com',
+        },
+      ],
+    },
+  ];
+
+  // Adds any house listing that is missing. Returns true if it changed the db.
+  function addHouseListings(db, at) {
+    db.seeded = db.seeded || {};
+    let changed = false;
+    const t = at || Date.now();
+    for (const h of HOUSE) {
+      let owner = db.users.find((u) => u.email === h.email);
+      if (!owner) {
+        owner = { id: db.seq++, email: h.email, name: h.name, role: 'producer', pass: null, survey: Object.assign({}, h.survey), agreedAt: null, createdAt: t };
+        db.users.push(owner);
+        changed = true;
+      }
+      for (const hp of h.products) {
+        if (db.seeded[hp.key]) continue;
+        const f = Object.assign({}, hp);
+        delete f.key;
+        db.products.push(Object.assign(f, { id: db.seq++, producerId: owner.id, status: 'active', createdAt: t }));
+        db.seeded[hp.key] = true;
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
+  // ---------- demo data ----------
+
+  async function seed(db, hash) {
+    if (db.users.length) return false;
+    const DAY = 864e5;
+    const t0 = Date.now();
+    const pass = await hash('demo1234');
+    const ago = (days) => Math.round(t0 - days * DAY);
+    const nid = () => db.seq++;
+    const user = (name, email, role, survey, days) => {
+      const u = { id: nid(), name, email, role, pass, survey, agreedAt: ago(days), createdAt: ago(days) };
+      db.users.push(u);
+      return u;
+    };
+    const product = (owner, days, f) => {
+      const p = Object.assign({ id: nid(), producerId: owner.id, status: 'active', createdAt: ago(days), description: '', objections: '', materialsUrl: '', territory: 'Anywhere' }, f);
+      db.products.push(p);
+      return p;
+    };
+
+    user('Bounty Admin', 'admin@example.com', 'admin', {}, 40);
+    const sam = user('Sam Whitaker', 'producer@example.com', 'producer', { company: 'Ledgerleaf', website: 'https://example.com', about: 'Bookkeeping software built for small contractors and trades.', stage: 'Some revenue', sellingToday: 'The founders sell', goal: 'Reach 200 paying crews without hiring a sales team.' }, 34);
+    const ines = user('Ines Okafor', 'ines@example.com', 'producer', { company: 'Frontdesk AI', website: 'https://example.com', about: 'An AI receptionist that answers and books calls for dental offices.', stage: 'Growing fast', sellingToday: 'An in-house team', goal: 'Cover cities our two reps cannot reach.' }, 30);
+    const cal = user('Cal Brandt', 'cal@example.com', 'producer', { company: 'Second Shot Coffee', website: 'https://example.com', about: 'Leases commercial espresso machines to offices, with beans on subscription.', stage: 'Some revenue', sellingToday: 'Nobody is selling yet', goal: 'Land the first 25 office accounts.' }, 21);
+
+    const ledger = product(sam, 33, { name: 'Ledgerleaf Crew Plan', pitch: 'Bookkeeping that a five-person contracting crew can run from a phone.', description: 'Job costing, receipt capture and quarterly tax estimates in one app. Most crews are set up inside a week, and the first month is free so the owner can see their real numbers before paying.', category: 'Software', customer: 'Owners of contracting and trades businesses with 2 to 15 people who still do the books in a spreadsheet or a shoebox.', dealSize: 1800, pricing: 'Annual', commissionType: 'percent', commissionValue: 20, cycle: '1 to 4 weeks', motions: ['Warm network', 'Cold outreach', 'In person'], qualified: 'Owner-operator, at least two employees, no bookkeeper on staff.', objections: 'Most say their accountant handles it. Ask how long it takes to learn whether a job made money.', materialsUrl: 'https://example.com/ledgerleaf-deck' });
+    const ledgerPay = product(sam, 12, { name: 'Ledgerleaf Payroll Add-on', pitch: 'Run payroll for hourly crews straight from the timesheets they already fill in.', category: 'Software', customer: 'Existing Ledgerleaf customers and crews with hourly staff.', dealSize: 900, pricing: 'Annual', commissionType: 'flat', commissionValue: 150, cycle: 'Under a week', motions: ['Inbound follow-up', 'Warm network'], qualified: 'Has hourly employees and pays them weekly or every two weeks.' });
+    const front = product(ines, 29, { name: 'Frontdesk AI Receptionist', pitch: 'Answers every call to a dental office and books the appointment, day or night.', description: 'Plugs into the practice calendar. Offices typically recover 30 or more missed calls a month. Setup is done for them and there is a 60 day money-back guarantee.', category: 'Software', customer: 'Independent dental practices with one to three locations.', dealSize: 3600, pricing: 'Annual', commissionType: 'percent', commissionValue: 25, cycle: '1 to 4 weeks', motions: ['Cold outreach', 'In person', 'Social selling'], qualified: 'Practice owner or office manager, misses calls at lunch or after hours.', objections: 'Worry that patients dislike talking to AI. Offer the live demo line.', territory: 'United States' });
+    const coffee = product(cal, 20, { name: 'Office Espresso Lease', pitch: 'A cafe-grade espresso machine for the office, serviced and stocked for a flat monthly fee.', description: 'We install, maintain and restock. The office gets a 12 month lease and never thinks about coffee again.', category: 'Physical product', customer: 'Offices of 20 to 150 people with a kitchen and an office manager.', dealSize: 6500, pricing: 'Monthly', commissionType: 'percent', commissionValue: 12, cycle: '1 to 3 months', motions: ['In person', 'Warm network'], qualified: 'At least 20 people in the office three days a week.', territory: 'Chicago area' });
+
+    const maya = user('Maya Torres', 'rep@example.com', 'rep', { location: 'Chicago, IL', experience: '1 to 3 years', categories: ['Software', 'Services'], motions: ['Warm network', 'Cold outreach'], hours: '5 to 15 a week', network: 'Family runs a roofing company; I know a lot of trades owners.', linkedin: '', why: 'Side income while I finish school.' }, 28);
+    const devon = user('Devon Park', 'devon@example.com', 'rep', { location: 'Austin, TX', experience: '3 to 5 years', categories: ['Software', 'Health & wellness'], motions: ['Cold outreach', 'Social selling'], hours: '15 to 30 a week', network: 'Former dental supply rep.', linkedin: '', why: 'Want to pick my own products.' }, 26);
+    const priya = user('Priya Shah', 'priya@example.com', 'rep', { location: 'Chicago, IL', experience: 'Under 1 year', categories: ['Physical product'], motions: ['In person'], hours: 'Under 5 a week', network: 'Office managers from my last job.', linkedin: '', why: 'Trying sales out.' }, 15);
+
+    const join = (rep, p, days) => db.engagements.push({ id: nid(), productId: p.id, repId: rep.id, createdAt: ago(days) });
+    join(maya, ledger, 27); join(maya, front, 20); join(devon, front, 25); join(devon, ledger, 18); join(priya, coffee, 14);
+
+    // [rep, product, company, contact, value, stage, ageDays, confirmed, paid, touches]
+    const rows = [
+      [maya, ledger, 'Torres Roofing', 'Luis Torres', 1800, 'won', 24, true, true, [['call', 'Walked Luis through job costing on his phone.', 23], ['meeting', 'Set up his first three jobs together.', 19]]],
+      [maya, ledger, 'Hollis Plumbing', 'Dana Hollis', 1800, 'won', 16, true, false, [['email', 'Sent the deck and the free month link.', 15], ['call', 'Dana wants the payroll add-on later.', 9]]],
+      [maya, ledger, 'Bright Spark Electric', 'Aiden Cole', 3600, 'proposal', 11, false, false, [['call', 'Two crews, wants both on one account.', 10], ['email', 'Sent pricing for two crews.', 3]]],
+      [maya, ledger, 'Keystone Drywall', 'Marta Reyes', 1800, 'meeting', 8, false, false, [['call', 'Booked a demo for Thursday.', 2], ['call', 'Confirmed Thursday with Marta.', 1]]],
+      [maya, ledger, 'Greenline Landscaping', 'Owen Park', 1800, 'contacted', 6, false, false, [['email', 'Intro through my uncle.', 5]]],
+      [maya, front, 'Lakeview Dental', 'Dr. Amara Singh', 3600, 'contacted', 5, false, false, [['call', 'Left a voicemail with the office manager.', 4]]],
+      [maya, front, 'Wicker Park Smiles', '', 3600, 'lead', 1, false, false, []],
+      [maya, ledger, 'Northside Painting', 'Jo Lin', 1800, 'lost', 20, false, false, [['call', 'Happy with their bookkeeper for now.', 14]]],
+      [devon, front, 'Barton Creek Dental', 'Dr. Lee Vance', 7200, 'won', 22, true, true, [['meeting', 'Demo with both locations.', 18]]],
+      [devon, front, 'South Lamar Family Dentistry', 'Rae Kim', 3600, 'won', 12, false, false, [['call', 'Signed after the live demo line.', 2]]],
+      [devon, front, 'Hill Country Orthodontics', 'Sam Ortiz', 3600, 'proposal', 9, false, false, [['email', 'Sent the 60 day guarantee terms.', 1], ['call', 'Asked about their front desk hours.', 0.1]]],
+      [devon, ledger, 'Lone Star Fencing', 'Beth Howe', 1800, 'meeting', 7, false, false, [['call', 'Demo booked for next week.', 3]]],
+      [priya, coffee, 'Harbor Analytics', 'Nell Ford', 6500, 'meeting', 10, false, false, [['meeting', 'Tasting in their kitchen went well.', 4]]],
+      [priya, coffee, 'Fulton Design Studio', 'Kai Brooks', 6500, 'contacted', 6, false, false, [['email', 'Sent the lease one-pager.', 6]]],
+    ];
+    const order = ['lead', 'contacted', 'meeting', 'proposal'];
+    for (const [rep, p, company, contact, value, stage, age, confirmed, paid, touches] of rows) {
+      const nextIn = { lead: 1, contacted: 0, meeting: 2, proposal: -1 }[stage];
+      const nextDate = nextIn === undefined ? '' : new Date(t0 + nextIn * DAY - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+      const nextStep = { lead: 'First call', contacted: 'Follow up on the intro', meeting: 'Demo meeting', proposal: 'Check in on the proposal' }[stage] || '';
+      const d = { id: nid(), productId: p.id, repId: rep.id, company, contact, email: '', phone: '', value, monthly: 0, nextStep, nextDate, notes: '', stage, createdAt: ago(age), wonAt: null, commission: null, confirmedAt: null, paidAt: null };
+      if (stage === 'won') {
+        d.wonAt = ago(age * 0.4);
+        d.commission = commissionFor(p, value);
+        if (confirmed) d.confirmedAt = ago(age * 0.3);
+        if (paid) d.paidAt = ago(age * 0.15);
+      }
+      db.deals.push(d);
+      for (const [type, note, days] of touches) db.activities.push({ id: nid(), dealId: d.id, userId: rep.id, type, note, at: ago(days) });
+      if (stage !== 'lead') {
+        const to = STAGES.find((s) => s.key === stage).label;
+        const prev = order.includes(stage) ? order[order.indexOf(stage) - 1] : 'proposal';
+        const from = STAGES.find((s) => s.key === prev).label;
+        db.activities.push({ id: nid(), dealId: d.id, userId: rep.id, type: 'stage', note: from + ' to ' + to, at: d.wonAt || ago(Math.max(age * 0.5, 0.5)) });
+      }
+    }
+    void ledgerPay;
+    maya.goal = { metric: 'commission', amount: 1000 };
+    addHouseListings(db, ago(3));
+    return true;
+  }
+
+  return { createCore, seed, emptyDb, addHouseListings, POINTS, LEVELS, BADGES, levelFor, commissionFor, monthlyCommissionFor, matchFor, STAGES, CATEGORIES, MOTIONS, CYCLES, PRICING, EXPERIENCE, COMPANY_STAGES, SELLING_TODAY, HOURS, ACTIVITY_TYPES };
+});
+</script>
+<script>
+/* Bounty front end: a small hash-routed app with no build step.
+ * Talks to /api when the server is there; otherwise runs the same core logic
+ * in the browser against localStorage (demo mode). */
+(function () {
+  'use strict';
+  const C = window.BountyCore;
+  const $app = document.getElementById('app');
+  const state = { user: null, demo: false, local: false, toast: '', filter: 'All', editing: false };
+
+  // ---------- small helpers ----------
+
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const money = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('en-US');
+  const sum = (list, f) => list.reduce((s, x) => s + (Number(f(x)) || 0), 0);
+  const stageLabel = (k) => (C.STAGES.find((s) => s.key === k) || {}).label || k;
+  const isOpen = (d) => d.stage !== 'won' && d.stage !== 'lost';
+  const NEXT = { lead: 'contacted', contacted: 'meeting', meeting: 'proposal', proposal: 'won' };
+  function ago(t) {
+    const d = Math.floor((Date.now() - t) / 864e5);
+    if (d <= 0) return 'today';
+    if (d === 1) return 'yesterday';
+    if (d < 30) return d + ' days ago';
+    return new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
+  const terms = (p) => {
+    const up = p.commissionType === 'percent' ? p.commissionValue + '% of ' + (p.monthlyFee ? 'the build' : 'each sale') : money(p.commissionValue) + ' flat per sale';
+    return p.monthlyFee && p.recurringPercent ? up + ' + ' + p.recurringPercent + '% of the monthly fee' : up;
+  };
+  const perMonth = (n) => (n ? ' + ' + money(n) + '/mo' : '');
+  const priceLine = (p) => money(p.dealSize) + (p.monthlyFee ? ' + ' + money(p.monthlyFee) + '/mo' : '');
+  // Dates are plain YYYY-MM-DD strings in the viewer's own time zone.
+  const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+  function dueLabel(date) {
+    if (!date) return '';
+    const days = Math.round((new Date(date + 'T00:00') - new Date(today() + 'T00:00')) / 864e5);
+    if (days < 0) return days === -1 ? 'yesterday' : -days + ' days overdue';
+    if (days === 0) return 'today';
+    if (days === 1) return 'tomorrow';
+    if (days < 7) return new Date(date + 'T00:00').toLocaleDateString('en-US', { weekday: 'long' });
+    return new Date(date + 'T00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
+  const pts = (r) => {
+    const g = r && r.points;
+    if (!g || !g.gained) return '';
+    return ' +' + g.gained + (g.gained === 1 ? ' point.' : ' points.') + (g.leveledUp ? ' You reached ' + g.level + '!' : '');
+  };
+  const BADGE_LABEL = Object.fromEntries(C.BADGES.map((b) => [b.key, b]));
+  const badgeChips = (keys) => keys.map((k) => `<span class="badge-earned" title="${esc(BADGE_LABEL[k].about)}">${esc(BADGE_LABEL[k].label)}</span>`).join('');
+  const GOAL_TEXT = { commission: (n) => money(n) + ' in confirmed commission', won: (n) => n + (n === 1 ? ' sale won' : ' sales won'), points: (n) => n + ' points' };
+  const goalNum = (g, n) => (g.metric === 'commission' ? money(n) : String(n));
+  function levelBar(lv, total) {
+    if (!lv.next) return `<div class="bar"><span style="width:100%"></span></div><div class="muted small">Top level</div>`;
+    const pct = Math.min(100, Math.round(((total - lv.min) / (lv.next - lv.min)) * 100));
+    return `<div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress to ${esc(lv.nextName)}"><span style="width:${pct}%"></span></div><div class="muted small">${lv.next - total} points to ${esc(lv.nextName)}</div>`;
+  }
+  const dueClass = (date) => (!date ? '' : date < today() ? 'due-late' : date === today() ? 'due-today' : 'due-later');
+  const first = (name) => String(name || '').split(' ')[0];
+
+  const mem = {};
+  const store = {
+    get(k) {
+      try {
+        const v = localStorage.getItem('bounty.' + k);
+        return v == null ? mem[k] : JSON.parse(v);
+      } catch (e) {
+        return mem[k];
+      }
+    },
+    set(k, v) {
+      mem[k] = v;
+      try {
+        localStorage.setItem('bounty.' + k, JSON.stringify(v));
+      } catch (e) {}
+    },
+    del(k) {
+      delete mem[k];
+      try {
+        localStorage.removeItem('bounty.' + k);
+      } catch (e) {}
+    },
+  };
+
+  // ---------- api ----------
+
+  let localCore = null;
+  let localDb = null;
+
+  async function startLocal(reset) {
+    localDb = (!reset && store.get('db')) || C.emptyDb();
+    if (!localDb.users || !localDb.users.length) {
+      localDb = C.emptyDb();
+      await C.seed(localDb, async (p) => 'plain:' + p);
+      store.set('db', localDb);
+    }
+    localCore = C.createCore({ db: localDb });
+  }
+
+  async function api(method, path, body) {
+    if (state.local) {
+      const out = await localCore.handle({ method, path, body, userId: store.get('uid') || null });
+      if (out.login) store.set('uid', out.login);
+      if (out.logout) store.del('uid');
+      if (method !== 'GET') store.set('db', localDb);
+      if (out.status >= 400) throw Object.assign(new Error(out.body.error), { status: out.status });
+      return JSON.parse(JSON.stringify(out.body));
+    }
+    let res;
+    try {
+      res = await fetch('api' + path, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin' });
+    } catch (e) {
+      throw new Error('Could not reach the server. Check your connection and try again.');
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(data.error || 'Something went wrong. Try again.'), { status: res.status });
+    return data;
+  }
+
+  // ---------- routing ----------
+
+  function parseHash() {
+    const m = /^([a-z-]+?)(?:-(\d+))?$/.exec(location.hash.slice(1));
+    return m ? { name: m[1], id: m[2] ? Number(m[2]) : null } : { name: '', id: null };
+  }
+  function go(name) {
+    state.editing = false;
+    if (location.hash.slice(1) === name) render();
+    else location.hash = name;
+    window.scrollTo(0, 0);
+  }
+  function toast(msg) {
+    state.toast = msg;
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => {
+      state.toast = '';
+      const el = document.querySelector('.toast');
+      if (el) el.remove();
+    }, 3500);
+  }
+
+  // ---------- forms ----------
+
+  const opt = (o) => (Array.isArray(o) ? o : [o, o]);
+
+  function field(f, values) {
+    const v = values && values[f.name] != null ? values[f.name] : f.value != null ? f.value : '';
+    const id = 'f-' + f.name;
+    const req = f.required ? ' required' : '';
+    const hint = f.hint ? `<span class="hint">${esc(f.hint)}</span>` : '';
+    const label = `<label for="${id}">${esc(f.label)}${f.required ? '' : ' <span class="optional">optional</span>'}</label>`;
+    let control;
+    if (f.type === 'textarea') {
+      control = `<textarea id="${id}" name="${f.name}" rows="3" maxlength="${f.max || 600}"${req} placeholder="${esc(f.placeholder || '')}">${esc(v)}</textarea>`;
+    } else if (f.type === 'select') {
+      control = `<select id="${id}" name="${f.name}"${req}><option value="">Choose one</option>${f.options
+        .map(opt)
+        .map(([val, text]) => `<option value="${esc(val)}"${String(v) === String(val) ? ' selected' : ''}>${esc(text)}</option>`)
+        .join('')}</select>`;
+    } else if (f.type === 'multi') {
+      const chosen = Array.isArray(v) ? v : [];
+      return `<fieldset class="field wide"><legend>${esc(f.label)}</legend>${hint}<div class="chips">${f.options
+        .map((o, i) => `<label class="chip"><input type="checkbox" id="${id}-${i}" name="${f.name}" value="${esc(o)}"${chosen.includes(o) ? ' checked' : ''}><span>${esc(o)}</span></label>`)
+        .join('')}</div></fieldset>`;
+    } else if (f.type === 'money') {
+      control = `<div class="money"><span>$</span><input id="${id}" name="${f.name}" inputmode="decimal" value="${esc(v)}"${req} placeholder="${esc(f.placeholder || '')}"></div>`;
+    } else {
+      control = `<input id="${id}" name="${f.name}" type="${f.type || 'text'}" value="${esc(v)}"${req} maxlength="${f.max || 200}" placeholder="${esc(f.placeholder || '')}"${f.auto ? ` autocomplete="${f.auto}"` : ''}>`;
+    }
+    return `<div class="field${f.wide || f.type === 'textarea' ? ' wide' : ''}">${label}${control}${hint}</div>`;
+  }
+  const fields = (list, values) => `<div class="fields">${list.map((f) => field(f, values)).join('')}</div>`;
+
+  function formValues(form) {
+    const out = {};
+    for (const el of form.elements) {
+      if (!el.name || (el.type === 'radio' && !el.checked)) continue;
+      if (el.type === 'checkbox') {
+        if (el.dataset.single) out[el.name] = el.checked;
+        else {
+          out[el.name] = out[el.name] || [];
+          if (el.checked) out[el.name].push(el.value);
+        }
+      } else out[el.name] = el.value;
+    }
+    return out;
+  }
+
+  const COMPANY_FIELDS = [
+    { name: 'company', label: 'Company name', required: true, max: 80 },
+    { name: 'website', label: 'Website', placeholder: 'yourcompany.com' },
+    { name: 'about', label: 'What does the company do?', type: 'textarea', required: true, max: 300, hint: 'A sentence or two a salesperson could repeat to a customer.' },
+    { name: 'stage', label: 'Where is the company today?', type: 'select', options: C.COMPANY_STAGES, required: true },
+    { name: 'sellingToday', label: 'Who sells for you today?', type: 'select', options: C.SELLING_TODAY, required: true },
+    { name: 'goal', label: 'What would make this a win in six months?', type: 'textarea', max: 400 },
+  ];
+  const PRODUCT_FIELDS = [
+    { name: 'name', label: 'Product name', required: true, max: 80 },
+    { name: 'category', label: 'Category', type: 'select', options: C.CATEGORIES, required: true },
+    { name: 'pitch', label: 'One-line pitch', required: true, max: 160, wide: true, hint: 'This is the headline salespeople see on the products page.' },
+    { name: 'description', label: 'More detail', type: 'textarea', max: 2000, placeholder: 'What it does, why customers pick it, any guarantee or trial.' },
+    { name: 'customer', label: 'Who buys it?', type: 'textarea', required: true, max: 300, placeholder: 'For example: owners of dental practices with one to three locations.' },
+    { name: 'dealSize', label: 'Typical deal value', type: 'money', required: true, hint: 'What one sale is worth to you. For build + monthly, the build or setup fee.' },
+    { name: 'pricing', label: 'How is it priced?', type: 'select', options: C.PRICING, required: true },
+    { name: 'monthlyFee', label: 'Monthly fee', type: 'money', hint: 'Only for build + monthly pricing: what the customer pays each month after the build.' },
+    { name: 'recurringPercent', label: 'Commission on the monthly fee (%)', placeholder: '10', hint: 'Paid to the salesperson every month the customer keeps paying.' },
+    { name: 'commissionType', label: 'Commission you will pay', type: 'select', required: true, options: [['percent', 'A percent of each sale'], ['flat', 'A flat amount per sale']] },
+    { name: 'commissionValue', label: 'Commission amount', required: true, placeholder: '20', hint: 'Enter 20 for 20%, or the dollar amount if flat.' },
+    { name: 'cycle', label: 'How long does a sale usually take?', type: 'select', options: C.CYCLES, required: true },
+    { name: 'territory', label: 'Where can it be sold?', placeholder: 'Anywhere' },
+    { name: 'motions', label: 'How does it usually get sold?', type: 'multi', options: C.MOTIONS, hint: 'We use this to match you with salespeople who work the same way.' },
+    { name: 'qualified', label: 'What does a good lead look like?', type: 'textarea', max: 600 },
+    { name: 'objections', label: 'Common objections and how to answer them', type: 'textarea', max: 600 },
+    { name: 'materialsUrl', label: 'Link to a deck, demo or one-pager', placeholder: 'https://', wide: true, max: 300 },
+  ];
+  const REP_FIELDS = [
+    { name: 'location', label: 'Where are you based?', required: true, placeholder: 'City, state', max: 80 },
+    { name: 'experience', label: 'How much sales experience do you have?', type: 'select', options: C.EXPERIENCE, required: true },
+    { name: 'categories', label: 'What have you sold, or want to sell?', type: 'multi', options: C.CATEGORIES, hint: 'Products in these categories show up first for you.' },
+    { name: 'motions', label: 'How do you like to sell?', type: 'multi', options: C.MOTIONS },
+    { name: 'hours', label: 'How much time can you put in?', type: 'select', options: C.HOURS, required: true },
+    { name: 'linkedin', label: 'LinkedIn or personal site', placeholder: 'linkedin.com/in/you', max: 300 },
+    { name: 'network', label: 'Who do you already know?', type: 'textarea', max: 400, placeholder: 'Industries, communities or kinds of business owners you can reach without a cold call.' },
+    { name: 'why', label: 'What are you hoping to get out of this?', type: 'textarea', max: 400 },
+  ];
+  const dealFields = (products) => [
+    ...(products ? [{ name: 'productId', label: 'Product', type: 'select', required: true, wide: true, options: products.map((p) => [p.id, p.name + ' (' + p.company + ')']) }] : []),
+    { name: 'company', label: 'Company or customer', required: true, max: 100 },
+    { name: 'value', label: 'Deal value', type: 'money', required: true, hint: 'For build + monthly products, the build fee.' },
+    { name: 'monthly', label: 'Monthly fee', type: 'money', hint: 'Leave blank if the product has no monthly fee.' },
+    { name: 'nextStep', label: 'Next step', max: 200, placeholder: 'For example: call the owner back' },
+    { name: 'nextDate', label: 'When', type: 'date' },
+    { name: 'contact', label: 'Contact name', max: 80 },
+    { name: 'email', label: 'Contact email', type: 'email', max: 120 },
+    { name: 'phone', label: 'Contact phone', type: 'tel', max: 40 },
+    { name: 'notes', label: 'Notes', type: 'textarea', max: 1000 },
+  ];
+
+  // ---------- shared pieces ----------
+
+  const stat = (label, value, sub) => `<div class="stat"><div class="stat-label">${esc(label)}</div><div class="stat-value">${esc(value)}</div>${sub ? `<div class="stat-sub">${esc(sub)}</div>` : ''}</div>`;
+  const pill = (stage) => `<span class="pill pill-${esc(stage)}">${esc(stageLabel(stage))}</span>`;
+  const empty = (title, text, link) => `<div class="empty"><h3>${esc(title)}</h3><p>${esc(text)}</p>${link || ''}</div>`;
+
+  function payState(d) {
+    if (d.stage !== 'won') return '';
+    if (d.paidAt) return `<span class="pay pay-paid">Commission paid ${esc(ago(d.paidAt))}</span>`;
+    if (d.confirmedAt) return '<span class="pay pay-owed">Sale confirmed, commission owed</span>';
+    return '<span class="pay pay-wait">Waiting for the producer to confirm</span>';
+  }
+
+  // The commission ticket: the one thing every salesperson looks at first.
+  function ticket(p, link) {
+    const fit = p.match && p.match.score >= 3 ? '<span class="badge badge-fit">Strong fit</span>' : p.match && p.match.score > 0 ? '<span class="badge badge-fit">Good fit</span>' : '';
+    const selling = p.joined ? '<span class="badge badge-on">You sell this</span>' : '';
+    const paused = p.status === 'paused' ? '<span class="badge">Paused</span>' : '';
+    const head = `<div class="ticket-by">${esc(p.company)}</div><h3>${esc(p.name)}</h3>`;
+    return `<article class="ticket">
+      <div class="ticket-main">
+        ${link ? `<a class="ticket-link" href="#product-${p.id}">${head}</a>` : head}
+        <p>${esc(p.pitch)}</p>
+        <div class="tags">${fit}${selling}${paused}<span class="tag">${esc(p.category)}</span><span class="tag">${esc(p.cycle)}</span><span class="tag">${esc(p.territory)}</span></div>
+      </div>
+      <div class="ticket-stub">
+        <div class="stub-label">You earn about</div>
+        <div class="stub-amount">${money(p.estCommission)}</div>
+        ${p.estMonthly ? `<div class="stub-monthly">+ ${money(p.estMonthly)}/mo</div>` : ''}
+        <div class="stub-terms"><span>per sale</span><span>${esc(terms(p))}</span></div>
+      </div>
+    </article>`;
+  }
+
+  function feed(items) {
+    if (!items.length) return '<p class="muted">Nothing logged yet.</p>';
+    return `<ol class="feed">${items
+      .map(
+        (a) => `<li><span class="kind kind-${esc(a.type)}">${esc(a.type === 'stage' ? 'update' : a.type)}</span>
+        <div><div>${esc(a.note)}</div><div class="muted small">${a.company ? `<a href="#deal-${a.dealId}">${esc(a.company)}</a> · ` : ''}${esc(a.userName)} · ${esc(ago(a.at))}</div></div></li>`
+      )
+      .join('')}</ol>`;
+  }
+
+  function dealTable(deals, cols) {
+    if (!deals.length) return '<p class="muted">No deals yet.</p>';
+    const has = (c) => cols.includes(c);
+    return `<div class="table-wrap"><table>
+      <thead><tr><th>Customer</th><th>Product</th>${has('rep') ? '<th>Salesperson</th>' : ''}<th>Stage</th><th class="num">Value</th><th class="num">Commission</th><th>Last touch</th></tr></thead>
+      <tbody>${deals
+        .map(
+          (d) => `<tr><td><a href="#deal-${d.id}">${esc(d.company)}</a></td><td>${esc(d.productName)}</td>${has('rep') ? `<td>${esc(d.repName)}</td>` : ''}<td>${pill(d.stage)}</td><td class="num">${money(d.value)}</td><td class="num">${money(d.estCommission)}</td><td>${esc(ago(d.lastActivityAt))}</td></tr>`
+        )
+        .join('')}</tbody></table></div>`;
+  }
+
+  // ---------- public views ----------
+
+  const SAMPLE = { company: 'Frontdesk AI', name: 'AI Receptionist for dental offices', pitch: 'Answers every call and books the appointment, day or night.', category: 'Software', cycle: '1 to 4 weeks', territory: 'United States', estCommission: 900, commissionType: 'percent', commissionValue: 25 };
+
+  function landing() {
+    const demo = state.demo
+      ? `<section class="demo-box"><h2>Look around with sample data</h2><p>Each login opens a different side of the same marketplace.</p>
+          <div class="row"><button class="btn" data-act="demo" data-email="rep@example.com">Open as a salesperson</button><button class="btn" data-act="demo" data-email="producer@example.com">Open as a producer</button><button class="btn" data-act="demo" data-email="admin@example.com">Open as the admin</button></div></section>`
+      : '';
+    return `<section class="hero">
+        <div class="hero-copy">
+          <h1>Put a bounty on your product. Let freelance salespeople close it.</h1>
+          <p class="lede">Producers list what they sell and what they pay per sale. Salespeople pick the products they believe in, work their own leads and get paid on every deal they close.</p>
+          <div class="row"><a class="btn btn-primary" href="#join-producer">I have a product to sell</a><a class="btn btn-primary" href="#join-rep">I want to sell</a></div>
+          <p class="muted small">Already have an account? <a href="#login">Log in</a></p>
+        </div>
+        <div class="hero-ticket">${ticket(SAMPLE)}</div>
+      </section>
+      ${demo}
+      <section class="how">
+        <div><h2>For producers</h2><ol class="steps"><li><strong>Answer the intake survey.</strong> Tell us about the company, the product, who buys it and what you pay per sale.</li><li><strong>Your product goes on the board.</strong> Salespeople who match see it first, with your pitch, playbook and commission.</li><li><strong>Watch the pipeline.</strong> See every lead and every call your salespeople log, confirm the sales and pay commission.</li></ol></div>
+        <div><h2>For salespeople</h2><ol class="steps"><li><strong>Answer the intake survey.</strong> What you have sold, how you like to sell and who you know.</li><li><strong>Pick your products.</strong> Browse the board, read the playbook and start selling in one tap.</li><li><strong>Work your pipeline.</strong> Register leads, log calls and meetings, and track what you have earned.</li></ol></div>
+      </section>`;
+  }
+
+  function authView(kind) {
+    const join = kind !== 'login';
+    const rep = kind === 'join-rep';
+    const title = !join ? 'Log in' : rep ? 'Join as a salesperson' : 'List your product';
+    const sub = !join ? '' : rep ? 'Create your account, then tell us how you sell.' : 'Create your account, then tell us about your company and first product.';
+    const list = [
+      ...(join ? [{ name: 'name', label: 'Your name', required: true, auto: 'name', max: 80 }] : []),
+      { name: 'email', label: 'Email', type: 'email', required: true, auto: 'email', max: 120 },
+      { name: 'password', label: 'Password', type: 'password', required: true, auto: join ? 'new-password' : 'current-password', hint: join ? 'At least 8 characters.' : '' },
+    ];
+    return `<section class="narrow"><h1>${title}</h1>${sub ? `<p class="lede">${sub}</p>` : ''}
+      <form data-form="${join ? 'signup' : 'login'}" class="card" novalidate>
+        <div class="form-error" role="alert" hidden></div>
+        ${join ? `<input type="hidden" name="role" value="${rep ? 'rep' : 'producer'}">` : ''}
+        <div class="fields one">${list.map((f) => field(f)).join('')}</div>
+        ${join ? `<label class="check"><input type="checkbox" id="f-agree" name="agree" data-single="1"><span>I agree to the pilot terms: this is an early test, the ${rep ? 'commission on each product is set by its producer' : 'commission I list is what I will pay on confirmed sales'}, and a full contract will follow before any money moves.</span></label>` : ''}
+        <button class="btn btn-primary" type="submit">${join ? 'Create account' : 'Log in'}</button>
+      </form>
+      <p class="muted">${join ? `Already have an account? <a href="#login">Log in</a>. ${rep ? 'Selling a product instead? <a href="#join-producer">Join as a producer</a>.' : 'Here to sell? <a href="#join-rep">Join as a salesperson</a>.'}` : 'New here? <a href="#join-producer">List a product</a> or <a href="#join-rep">join as a salesperson</a>.'}</p>
+    </section>`;
+  }
+
+  function surveyView() {
+    const u = state.user;
+    if (u.role === 'rep') {
+      return `<section class="narrow wide-form"><h1>Welcome, ${esc(first(u.name))}. How do you sell?</h1><p class="lede">Eight questions. Your answers decide which products we show you first, and producers see them when you sell for them.</p>
+        <form data-form="survey" class="card" novalidate><div class="form-error" role="alert" hidden></div>${fields(REP_FIELDS)}<button class="btn btn-primary" type="submit">Save and see products</button></form></section>`;
+    }
+    return `<section class="narrow wide-form"><h1>Welcome, ${esc(first(u.name))}. Tell us what you sell.</h1><p class="lede">Your answers become your listing on the products page, so write them for the salesperson who will read them.</p>
+      <form data-form="survey" class="card" novalidate><div class="form-error" role="alert" hidden></div>
+        <h2>Your company</h2>${fields(COMPANY_FIELDS)}
+        <h2>Your first product</h2>${fields(PRODUCT_FIELDS)}
+        <button class="btn btn-primary" type="submit">Save and list my product</button></form></section>`;
+  }
+
+  // ---------- salesperson views ----------
+
+  async function repHome() {
+    const [{ deals }, { products }, { activity }, lb] = await Promise.all([api('GET', '/deals'), api('GET', '/products'), api('GET', '/activity'), api('GET', '/leaderboard/week')]);
+    const mine = products.filter((p) => p.joined);
+    const open = deals.filter(isOpen);
+    const won = deals.filter((d) => d.stage === 'won');
+    const wait = won.filter((d) => !d.confirmedAt);
+    const owed = won.filter((d) => d.confirmedAt && !d.paidAt);
+    const paid = won.filter((d) => d.paidAt);
+    const c = (list) => money(sum(list, (d) => d.estCommission));
+    const recurring = sum(won.filter((d) => d.confirmedAt), (d) => d.estMonthly);
+    const t = today();
+    const dated = open.filter((d) => d.nextDate).sort((a, b) => (a.nextDate < b.nextDate ? -1 : a.nextDate > b.nextDate ? 1 : 0));
+    const dueNow = dated.filter((d) => d.nextDate <= t);
+    const soon = dated.filter((d) => d.nextDate > t).slice(0, 5);
+    const noNext = open.filter((d) => !d.nextDate && !d.nextStep);
+    const fu = (d) => `<div class="line"><div><a href="#deal-${d.id}"><strong>${esc(d.company)}</strong></a><div class="muted small">${esc(d.nextStep || 'Follow up')} · ${esc(d.productName)}</div></div><span class="pill-due ${dueClass(d.nextDate)}">${esc(dueLabel(d.nextDate))}</span></div>`;
+    const followups = open.length
+      ? `<section class="card followups"><div class="section-head"><h2>Follow-ups</h2><a href="#pipeline">Pipeline</a></div>
+          ${dueNow.length ? dueNow.map(fu).join('') : '<p class="muted">Nothing due today. Nice.</p>'}
+          ${soon.length ? `<h3 class="muted small upcoming">Coming up</h3>${soon.map(fu).join('')}` : ''}
+          ${noNext.length ? `<p class="small due-none">${noNext.length} open ${noNext.length === 1 ? 'deal has' : 'deals have'} no next step: ${noNext.slice(0, 4).map((d) => `<a href="#deal-${d.id}">${esc(d.company)}</a>`).join(', ')}${noNext.length > 4 ? '…' : ''}</p>` : ''}
+        </section>`
+      : '';
+    return `<h1>Hi, ${esc(first(state.user.name))}</h1>
+      <div class="stats">${stat('Open deals', open.length, money(sum(open, (d) => d.value)) + ' in play')}${stat('If they all close', c(open), 'commission on open deals')}${stat('Commission owed to you', c(owed), wait.length ? c(wait) + ' more awaiting confirmation' : 'confirmed, not yet paid')}${stat('Paid so far', c(paid), paid.length + (paid.length === 1 ? ' sale' : ' sales'))}${recurring ? stat('Monthly from maintenance', money(recurring) + '/mo', 'on confirmed sales, while customers keep paying') : ''}</div>
+      ${gameCard(lb)}
+      ${followups}
+      <div class="split">
+        <section><div class="section-head"><h2>Products you sell</h2><a href="#market">Browse more</a></div>
+          ${mine.length ? mine.map((p) => `<div class="line"><div><a href="#product-${p.id}"><strong>${esc(p.name)}</strong></a><div class="muted small">${esc(p.company)} · ${esc(terms(p))}</div></div><a class="btn btn-small" href="#lead-${p.id}">Add a lead</a></div>`).join('') : empty('Pick your first product', 'Browse the board, read a playbook and start selling.', '<a class="btn btn-primary" href="#market">See products</a>')}
+          ${won.length ? `<h2 class="gap">Your sales</h2>${won.map((d) => `<div class="line"><div><a href="#deal-${d.id}"><strong>${esc(d.company)}</strong></a><div class="muted small">${esc(d.productName)} · ${money(d.estCommission)}${perMonth(d.estMonthly)} commission</div></div>${payState(d)}</div>`).join('')}` : ''}
+        </section>
+        <section><h2>Recent activity</h2>${feed(activity.slice(0, 8))}</section>
+      </div>`;
+  }
+
+  function gameCard(lb) {
+    const m = lb.me;
+    if (!m) return '';
+    const g = m.goal;
+    const goal = g
+      ? `<div class="game-goal"><div class="stat-label">This month's goal: ${esc(GOAL_TEXT[g.metric](g.amount))}</div>
+          <div class="bar${g.done ? ' bar-done' : ''}"><span style="width:${Math.min(100, Math.round((g.progress / g.amount) * 100))}%"></span></div>
+          <div class="muted small">${g.done ? 'Goal reached. Nice work.' : esc(goalNum(g, g.progress)) + ' so far'} · <button class="link-btn" data-act="goal-edit">Change</button></div></div>`
+      : `<div class="game-goal"><div class="stat-label">Monthly goal</div><button class="btn btn-small" data-act="goal-edit">Set a goal for this month</button></div>`;
+    const form = state.goalEditing
+      ? `<form data-form="goal" class="goal-form" novalidate><div class="form-error" role="alert" hidden></div>
+          <div class="fields"><div class="field"><label for="f-goal-metric">Goal</label><select id="f-goal-metric" name="metric"><option value="commission"${g && g.metric === 'commission' ? ' selected' : ''}>Confirmed commission ($)</option><option value="won"${g && g.metric === 'won' ? ' selected' : ''}>Sales won</option><option value="points"${g && g.metric === 'points' ? ' selected' : ''}>Points</option></select></div>
+          <div class="field"><label for="f-goal-amount">Amount</label><input id="f-goal-amount" name="amount" inputmode="decimal" value="${g ? esc(g.amount) : ''}" required></div></div>
+          <div class="row"><button class="btn btn-primary btn-small" type="submit">Save goal</button><button class="btn btn-small" type="button" data-act="goal-edit">Cancel</button>${g ? '<button class="link-btn" type="button" data-act="goal-clear">Remove goal</button>' : ''}</div></form>`
+      : '';
+    return `<section class="card game">
+      <div class="game-grid">
+        <div><div class="stat-label">Level</div><div class="game-level">${esc(m.level.name)}</div><div class="muted small">${m.totalPoints} points all time</div>${levelBar(m.level, m.totalPoints)}</div>
+        <div><div class="stat-label">This week</div><div class="stat-value">${m.points} pts</div><div class="muted small"><a href="#leaderboard">#${m.rank} of ${lb.of} on the leaderboard</a></div></div>
+        <div><div class="stat-label">Streak</div><div class="stat-value">${m.streak} ${m.streak === 1 ? 'day' : 'days'}</div><div class="muted small">${m.streak ? 'Log a touch today to keep it going' : 'Log a touch to start one'}${m.bestStreak > m.streak ? ' · best ' + m.bestStreak : ''}</div></div>
+        ${goal}
+      </div>
+      ${form}
+      ${m.badges.length ? `<div class="tags">${badgeChips(m.badges)}</div>` : ''}
+    </section>`;
+  }
+
+  async function leaderboardPage() {
+    const period = state.lbPeriod || 'week';
+    const [{ products }, rules] = await Promise.all([api('GET', '/products'), api('GET', '/rules')]);
+    const pid = state.lbProduct && products.some((p) => p.id === state.lbProduct) ? state.lbProduct : null;
+    const lb = await api('GET', '/leaderboard/' + period + (pid ? '/product/' + pid : ''));
+    const P = rules.points;
+    const labels = { week: 'Last 7 days', month: 'Last 30 days', all: 'All time' };
+    const rows = lb.board.length
+      ? lb.board.map((r) => `<tr class="${r.you ? 'you' : ''}"><td class="num rank">${r.rank <= 3 && r.points ? ['', '1st', '2nd', '3rd'][r.rank] : '#' + r.rank}</td><td><strong>${esc(r.name)}</strong>${r.you ? ' <span class="badge badge-on">You</span>' : ''}<div class="tags">${badgeChips(r.badges.slice(0, 3))}</div></td><td>${esc(r.level.name)}</td><td class="num"><strong>${r.points}</strong></td><td class="num">${r.won}</td><td class="num">${r.touches}</td><td class="num">${r.streak ? r.streak + 'd' : '-'}</td></tr>`).join('')
+      : '<tr><td colspan="7" class="muted">No salespeople yet.</td></tr>';
+    return `<div class="section-head"><h1>Leaderboard</h1></div>
+      <p class="lede">Points for the work that moves deals: leads, calls, follow-ups on time, and most of all confirmed sales.</p>
+      <div class="row lb-controls">
+        <div class="chips" role="group" aria-label="Period">${Object.keys(labels).map((k) => `<button class="chip-btn${k === period ? ' on' : ''}" data-act="lb-period" data-value="${k}">${labels[k]}</button>`).join('')}</div>
+        <label class="sr" for="f-lb-product">Product</label>
+        <select id="f-lb-product" class="lb-product"><option value="">All products</option>${products.map((p) => `<option value="${p.id}"${p.id === pid ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+      </div>
+      ${lb.me ? `<div class="stats">${stat('Your rank', '#' + lb.me.rank + ' of ' + lb.of, labels[period].toLowerCase() + (pid ? ', this product' : ''))}${stat('Your points', lb.me.points, lb.me.level.name + ' · ' + lb.me.totalPoints + ' all time')}${stat('Sales won', lb.me.won, money(lb.me.commission || 0) + ' confirmed commission')}${stat('Streak', lb.me.streak + (lb.me.streak === 1 ? ' day' : ' days'), 'best ' + lb.me.bestStreak)}</div>` : ''}
+      <div class="table-wrap"><table class="lb"><thead><tr><th class="num">Rank</th><th>Salesperson</th><th>Level</th><th class="num">Points</th><th class="num">Won</th><th class="num">Touches</th><th class="num">Streak</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <details class="card rules"><summary><strong>How points work</strong></summary>
+        <div class="split">
+          <dl class="kvs">
+            <div class="kv"><dt>Register a lead</dt><dd>${P.lead}</dd></div>
+            <div class="kv"><dt>Call / email / meeting / note</dt><dd>${P.call} / ${P.email} / ${P.meeting} / ${P.note} (up to ${rules.touchCap} per deal per day)</dd></div>
+            <div class="kv"><dt>Follow up on time</dt><dd>+${P.onTime}, once per next-step date, when you log a touch on or before it</dd></div>
+            <div class="kv"><dt>Reach contacted / meeting / proposal</dt><dd>${P.contacted} / ${P.meetingStage} / ${P.proposal}, once per deal</dd></div>
+            <div class="kv"><dt>Mark won</dt><dd>${P.won}</dd></div>
+            <div class="kv"><dt>Producer confirms the sale</dt><dd>${P.confirmed}, plus ${P.perTenDollars} per $10 of commission</dd></div>
+          </dl>
+          <div><h3>Levels</h3><p class="muted">${rules.levels.map((l) => esc(l.name) + ' ' + l.min).join(' · ')}</p>
+            <h3 class="gap">Badges</h3><ul class="reasons">${rules.badges.map((b) => `<li><strong>${esc(b.label)}</strong>: ${esc(b.about)}</li>`).join('')}</ul>
+            <p class="muted small gap">Other salespeople see your name, level, points, wins and streak, never your customers or commission.</p></div>
+        </div>
+      </details>`;
+  }
+
+  async function market() {
+    const { products } = await api('GET', '/products');
+    const cats = ['All', ...C.CATEGORIES.filter((c) => products.some((p) => p.category === c))];
+    if (!cats.includes(state.filter)) state.filter = 'All';
+    const shown = products.filter((p) => state.filter === 'All' || p.category === state.filter);
+    return `<h1>Products</h1><p class="lede">Every product here is looking for salespeople. Best matches for your survey come first.</p>
+      <div class="chips filter">${cats.map((c) => `<button class="chip-btn${c === state.filter ? ' on' : ''}" data-act="filter" data-value="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+      <div class="tickets">${shown.length ? shown.map((p) => ticket(p, true)).join('') : empty('No products yet', 'Check back soon. New products are listed as producers join.')}</div>`;
+  }
+
+  const info = (label, text) => (text ? `<div class="info"><h3>${esc(label)}</h3><p>${esc(text)}</p></div>` : '');
+
+  async function productPage(id) {
+    const { product: p } = await api('GET', '/products/' + id);
+    let top = '';
+    try {
+      const lb = await api('GET', '/leaderboard/month/product/' + p.id);
+      const best = lb.board.filter((r) => r.points > 0).slice(0, 5);
+      if (best.length) top = `<div class="top-sellers"><h3>Top sellers, last 30 days</h3><ol>${best.map((r) => `<li><span>${esc(r.name)}${r.you ? ' (you)' : ''}</span><span class="muted">${r.points} pts</span></li>`).join('')}</ol></div>`;
+    } catch (e) {}
+    const rep = state.user.role === 'rep';
+    const owner = state.user.role === 'producer';
+    let side = '';
+    if (rep && p.joined) {
+      side = `<a class="btn btn-primary block" href="#lead-${p.id}">Add a lead</a><a class="btn block" href="#pipeline">Open my pipeline</a><button class="link-btn" data-act="leave" data-id="${p.id}">Stop selling this product</button>`;
+    } else if (rep) {
+      side = `<button class="btn btn-primary block" data-act="join" data-id="${p.id}">Start selling this</button>${p.match && p.match.reasons.length ? `<ul class="reasons">${p.match.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}`;
+    } else if (owner) {
+      side = `<a class="btn btn-primary block" href="#edit-${p.id}">Edit listing</a><button class="btn block" data-act="status" data-id="${p.id}" data-value="${p.status === 'active' ? 'paused' : 'active'}">${p.status === 'active' ? 'Pause listing' : 'Resume listing'}</button>`;
+    }
+    return `<p class="crumb"><a href="#${rep ? 'market' : owner ? 'products' : 'home'}">Products</a></p>
+      ${ticket(p)}
+      <div class="split split-side">
+        <section>
+          ${info('About ' + p.company, p.companyAbout)}${info('The product', p.description)}${info('Who buys it', p.customer)}${info('A good lead looks like', p.qualified)}${info('Objections you will hear', p.objections)}
+          <div class="info"><h3>How it sells</h3><p>${esc(p.pricing)} pricing, ${p.monthlyFee ? esc(priceLine(p)) : 'typical deal ' + money(p.dealSize)}.${p.estMonthly ? ' You earn ' + money(p.estCommission) + ' when it sells, then ' + money(p.estMonthly) + ' every month the customer keeps paying.' : ''} Sales usually take ${esc(p.cycle.toLowerCase())}.${p.motions.length ? ' Mostly sold through ' + esc(p.motions.join(', ').toLowerCase()) + '.' : ''}</p></div>
+          ${p.materialsUrl ? `<p><a href="${esc(p.materialsUrl)}" target="_blank" rel="noopener noreferrer">Open the sales materials</a></p>` : ''}
+        </section>
+        <aside class="card side">${side}${top}<p class="muted small">${p.repCount} ${p.repCount === 1 ? 'salesperson is' : 'salespeople are'} selling this.${rep ? ' Registering a lead reserves that customer for you.' : ''}</p></aside>
+      </div>`;
+  }
+
+  async function leadForm(productId) {
+    const { products } = await api('GET', '/products');
+    const mine = products.filter((p) => p.joined);
+    if (!mine.length) return empty('Pick a product first', 'You can add leads once you start selling a product.', '<a class="btn btn-primary" href="#market">See products</a>');
+    const p = mine.find((x) => x.id === productId);
+    return `<section class="narrow wide-form"><p class="crumb"><a href="#pipeline">Pipeline</a></p><h1>Add a lead</h1><p class="lede">Registering a lead reserves that customer for you on this product.</p>
+      <form data-form="deal-new" class="card" novalidate><div class="form-error" role="alert" hidden></div>${fields(dealFields(mine), (() => { const d = p || (mine.length === 1 ? mine[0] : null); return { productId: d ? d.id : '', value: d ? d.dealSize : '', monthly: d && d.monthlyFee ? d.monthlyFee : '', nextStep: 'First call', nextDate: today() }; })())}<button class="btn btn-primary" type="submit">Add lead</button></form></section>`;
+  }
+
+  async function pipeline() {
+    const { deals } = await api('GET', '/deals');
+    const col = (s) => {
+      const list = deals.filter((d) => d.stage === s.key);
+      return `<section class="col${list.length ? '' : ' col-empty'}"><header><h2>${esc(s.label)}</h2><span class="count">${list.length}${list.length ? ' · ' + money(sum(list, (d) => d.value)) : ''}</span></header>
+        ${list
+          .map(
+            (d) => `<article class="deal-card"><a href="#deal-${d.id}"><strong>${esc(d.company)}</strong></a><div class="muted small">${esc(d.productName)}</div>
+            <div class="deal-nums"><span>${money(d.value)}${perMonth(d.monthly)}</span>${d.stage === 'lost' ? '' : `<span class="earn">${money(d.estCommission)}${perMonth(d.estMonthly)} to you</span>`}</div>
+            ${isOpen(d) ? (d.nextDate || d.nextStep ? `<div class="small next ${dueClass(d.nextDate)}">${esc(d.nextStep || 'Next step')}${d.nextDate ? ' · ' + esc(dueLabel(d.nextDate)) : ''}</div>` : '<div class="small next due-none">No next step set</div>') : ''}
+            <div class="muted small">Last touch ${esc(ago(d.lastActivityAt))}</div>
+            ${NEXT[d.stage] ? `<button class="btn btn-small" data-act="stage" data-id="${d.id}" data-value="${NEXT[d.stage]}">${NEXT[d.stage] === 'won' ? 'Mark won' : 'Move to ' + esc(stageLabel(NEXT[d.stage]).toLowerCase())}</button>` : payState(d)}</article>`
+          )
+          .join('')}</section>`;
+    };
+    return `<div class="section-head"><h1>Pipeline</h1><a class="btn btn-primary" href="#lead">Add a lead</a></div>
+      ${deals.length ? `<div class="board">${C.STAGES.map(col).join('')}</div>` : empty('No leads yet', 'Add the first customer you plan to talk to and track every call and meeting here.', '<a class="btn btn-primary" href="#lead">Add a lead</a>')}`;
+  }
+
+  async function dealPage(id) {
+    const { deal: d, activities } = await api('GET', '/deals/' + id);
+    const rep = state.user.role === 'rep';
+    const producer = state.user.role === 'producer' || state.user.role === 'admin';
+    const locked = !!d.confirmedAt;
+    const row = (k, v) => (v ? `<div class="kv"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : '');
+    const stages = rep
+      ? `<div class="stage-bar" role="group" aria-label="Deal stage">${C.STAGES.map((s) => `<button class="stage-btn${s.key === d.stage ? ' on' : ''} stage-${s.key}" data-act="stage" data-id="${d.id}" data-value="${s.key}"${locked || s.key === d.stage ? ' disabled' : ''}>${esc(s.label)}</button>`).join('')}</div>`
+      : '';
+    let action = '';
+    if (producer && d.stage === 'won' && !d.confirmedAt) action = `<div class="callout"><p>${esc(d.repName)} marked this sale won. Confirm it once the customer has signed or paid.</p><button class="btn btn-primary" data-act="confirm" data-id="${d.id}">Confirm sale</button></div>`;
+    else if (producer && d.confirmedAt && !d.paidAt) action = `<div class="callout"><p>You owe ${esc(d.repName)} ${money(d.commission)} for this sale.</p><button class="btn btn-primary" data-act="paid" data-id="${d.id}">Mark commission paid</button></div>`;
+    const details = state.editing
+      ? `<form data-form="deal-edit" data-id="${d.id}" class="card" novalidate><div class="form-error" role="alert" hidden></div>${fields(dealFields(null), d)}<div class="row"><button class="btn btn-primary" type="submit">Save</button><button class="btn" type="button" data-act="edit">Cancel</button></div></form>`
+      : `<div class="card"><dl class="kvs">${row('Product', d.productName + ' (' + d.company_producer + ')')}${producer ? row('Salesperson', d.repName) : ''}${row('Deal value', money(d.value) + perMonth(d.monthly))}${row(d.stage === 'won' ? 'Commission' : 'Commission if won', money(d.estCommission) + (d.estMonthly ? ' + ' + money(d.estMonthly) + ' every month' : ''))}${isOpen(d) ? row('Next step', (d.nextStep || '') + (d.nextDate ? ' (' + dueLabel(d.nextDate) + ')' : '')) : ''}${row('Contact', d.contact)}${row('Email', d.email)}${row('Phone', d.phone)}${row('Notes', d.notes)}${row('Registered', ago(d.createdAt))}</dl>${rep && !locked ? '<button class="btn btn-small" data-act="edit">Edit details</button>' : ''}</div>`;
+    const logForm = `<form data-form="activity" data-id="${d.id}" class="card log" novalidate><div class="form-error" role="alert" hidden></div>
+        ${rep ? `<div class="chips" role="radiogroup" aria-label="Type">${C.ACTIVITY_TYPES.map((t, i) => `<label class="chip"><input type="radio" id="f-type-${t}" name="type" value="${t}"${i === 0 ? ' checked' : ''}><span>${t[0].toUpperCase() + t.slice(1)}</span></label>`).join('')}</div>` : ''}
+        <label class="sr" for="f-note">What happened?</label><textarea id="f-note" name="note" rows="2" maxlength="1000" required placeholder="${rep ? 'What happened?' : 'Leave a note for the salesperson'}"></textarea>
+        ${rep && isOpen(d) ? `<div class="fields"><div class="field"><label for="f-log-next">Next step</label><input id="f-log-next" name="nextStep" maxlength="200" value="${esc(d.nextStep || '')}" placeholder="What happens next?"></div><div class="field"><label for="f-log-date">When</label><input id="f-log-date" name="nextDate" type="date" value="${esc(d.nextDate || '')}"></div></div>` : ''}
+        <button class="btn btn-primary" type="submit">${rep ? 'Log it' : 'Add note'}</button></form>`;
+    return `<p class="crumb"><a href="#${rep ? 'pipeline' : state.user.role === 'admin' ? 'home' : 'deals'}">${rep ? 'Pipeline' : 'Deals'}</a></p>
+      <div class="section-head"><h1>${esc(d.company)}</h1><div>${pill(d.stage)} ${payState(d)}</div></div>
+      ${stages}${action}
+      <div class="split"><section><h2>Details</h2>${details}</section><section><h2>Activity</h2>${state.user.role === 'admin' ? '' : logForm}${feed(activities)}</section></div>`;
+  }
+
+  // ---------- producer views ----------
+
+  async function producerHome() {
+    const [{ deals }, { products }, { activity }, { team }] = await Promise.all([api('GET', '/deals'), api('GET', '/products'), api('GET', '/activity'), api('GET', '/team')]);
+    const open = deals.filter(isOpen);
+    const won = deals.filter((d) => d.stage === 'won');
+    const toConfirm = won.filter((d) => !d.confirmedAt);
+    const toPay = won.filter((d) => d.confirmedAt && !d.paidAt);
+    const needs = [
+      ...toConfirm.map((d) => `<div class="line"><div><a href="#deal-${d.id}"><strong>${esc(d.company)}</strong></a><div class="muted small">${esc(d.productName)} · sold by ${esc(d.repName)} · ${money(d.value)}</div></div><button class="btn btn-small btn-primary" data-act="confirm" data-id="${d.id}">Confirm sale</button></div>`),
+      ...toPay.map((d) => `<div class="line"><div><a href="#deal-${d.id}"><strong>${esc(d.company)}</strong></a><div class="muted small">You owe ${esc(d.repName)} ${money(d.commission)}</div></div><button class="btn btn-small" data-act="paid" data-id="${d.id}">Mark paid</button></div>`),
+    ];
+    return `<h1>${esc(state.user.survey.company)}</h1>
+      <div class="stats">${stat('Salespeople', team.length, products.length + (products.length === 1 ? ' product listed' : ' products listed'))}${stat('Open pipeline', money(sum(open, (d) => d.value)), open.length + ' deals in progress')}${stat('Sales won', money(sum(won, (d) => d.value)), won.length + (won.length === 1 ? ' deal' : ' deals'))}${stat('Commission owed', money(sum(toPay, (d) => d.commission)), toConfirm.length ? toConfirm.length + ' to confirm first' : 'on confirmed sales')}</div>
+      <div class="split">
+        <section><h2>Needs you</h2>${needs.length ? needs.join('') : '<p class="muted">Nothing to confirm or pay right now.</p>'}
+          <div class="section-head gap"><h2>Your products</h2><a href="#products">Manage</a></div>
+          ${products.map((p) => `<div class="line"><div><a href="#product-${p.id}"><strong>${esc(p.name)}</strong></a><div class="muted small">${p.repCount} selling · ${deals.filter((d) => d.productId === p.id && isOpen(d)).length} open deals · ${esc(terms(p))}</div></div>${p.status === 'paused' ? '<span class="badge">Paused</span>' : ''}</div>`).join('')}
+        </section>
+        <section><h2>What your salespeople are doing</h2>${feed(activity.slice(0, 10))}</section>
+      </div>`;
+  }
+
+  async function producerProducts() {
+    const { products } = await api('GET', '/products');
+    return `<div class="section-head"><h1>Your products</h1><a class="btn btn-primary" href="#new-product">Add a product</a></div>
+      <p class="lede">This is how each listing looks to salespeople.</p>
+      <div class="tickets">${products.map((p) => ticket(p, true)).join('')}</div>`;
+  }
+
+  async function productForm(id) {
+    const p = id ? (await api('GET', '/products/' + id)).product : null;
+    return `<section class="narrow wide-form"><p class="crumb"><a href="#products">Products</a></p><h1>${p ? 'Edit ' + esc(p.name) : 'Add a product'}</h1>
+      <form data-form="product" data-id="${p ? p.id : ''}" class="card" novalidate><div class="form-error" role="alert" hidden></div>${fields(PRODUCT_FIELDS, p || {})}<button class="btn btn-primary" type="submit">${p ? 'Save changes' : 'List product'}</button></form></section>`;
+  }
+
+  async function producerDeals() {
+    const { deals } = await api('GET', '/deals');
+    return `<h1>Deals</h1><p class="lede">Every lead your salespeople have registered, most recently touched first.</p>${dealTable(deals, ['rep'])}`;
+  }
+
+  function teamTable(team, withProducts) {
+    if (!team.length) return '<p class="muted">No salespeople yet. They will show up here as soon as one starts selling a product.</p>';
+    return `<div class="table-wrap"><table><thead><tr><th>Salesperson</th><th>Based in</th><th>Experience</th>${withProducts ? '<th>Selling</th>' : ''}<th class="num">Open deals</th><th class="num">Won</th><th class="num">Sales</th><th class="num">Touches this week</th><th>Level</th><th class="num">Points (30 days)</th></tr></thead><tbody>
+      ${team.map((t) => `<tr><td><strong>${esc(t.name)}</strong><div class="muted small">${esc(t.email)}</div></td><td>${esc((t.survey && t.survey.location) || '')}</td><td>${esc((t.survey && t.survey.experience) || '')}</td>${withProducts ? `<td>${esc(t.products.join(', '))}</td>` : ''}<td class="num">${t.open}</td><td class="num">${t.won}</td><td class="num">${money(t.wonValue)}</td><td class="num">${t.touchesThisWeek}</td><td>${esc(t.level || '')}</td><td class="num">${t.points30 || 0}</td></tr>`).join('')}
+    </tbody></table></div>`;
+  }
+
+  async function producerReps() {
+    const { team } = await api('GET', '/team');
+    return `<h1>Salespeople</h1><p class="lede">Everyone selling your products and what they have done. Touches are calls, emails, meetings and notes logged in the last seven days.</p>${teamTable(team, true)}`;
+  }
+
+  // ---------- admin ----------
+
+  async function adminHome() {
+    const a = await api('GET', '/admin');
+    const won = a.deals.filter((d) => d.stage === 'won');
+    const count = (role) => a.users.filter((u) => u.role === role).length;
+    return `<div class="section-head"><h1>Marketplace overview</h1><div class="row"><button class="btn btn-small" data-act="export" data-kind="csv">Download as spreadsheets (CSV)</button><button class="btn btn-small" data-act="export" data-kind="json">Download everything (JSON)</button></div></div>
+      <p class="muted small">Everything people enter (accounts, intake surveys, products, leads, deals and activity) is saved in one database. These downloads are the full copy, minus passwords.</p>
+      <div class="stats">${stat('Producers', count('producer'), a.products.length + ' products listed')}${stat('Salespeople', count('rep'), a.users.filter((u) => u.role === 'rep' && !u.survey).length + ' still in intake')}${stat('Open pipeline', money(sum(a.deals.filter(isOpen), (d) => d.value)), a.deals.filter(isOpen).length + ' deals')}${stat('Sales won', money(sum(won, (d) => d.value)), money(sum(won, (d) => d.commission)) + ' in commission')}</div>
+      <h2>Salespeople</h2>${teamTable(a.reps, false)}
+      <h2 class="gap">Products</h2><div class="table-wrap"><table><thead><tr><th>Product</th><th>Producer</th><th>Category</th><th>Commission</th><th class="num">Salespeople</th><th>Status</th></tr></thead><tbody>${a.products.map((p) => `<tr><td><a href="#product-${p.id}">${esc(p.name)}</a></td><td>${esc(p.company)}</td><td>${esc(p.category)}</td><td>${esc(terms(p))}</td><td class="num">${p.repCount}</td><td>${esc(p.status)}</td></tr>`).join('')}</tbody></table></div>
+      <h2 class="gap">All deals</h2>${dealTable(a.deals.sort((x, y) => y.lastActivityAt - x.lastActivityAt), ['rep'])}
+      <h2 class="gap">Accounts</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Type</th><th>Company</th><th>Intake</th><th>Joined</th></tr></thead><tbody>${a.users.map((u) => `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.role === 'rep' ? 'salesperson' : u.role)}</td><td>${esc(u.company)}</td><td>${u.survey ? 'Done' : 'Not finished'}</td><td>${esc(ago(u.createdAt))}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+
+  // ---------- shell and render ----------
+
+  const NAV = {
+    rep: [['home', 'Home'], ['market', 'Products'], ['pipeline', 'Pipeline'], ['leaderboard', 'Leaderboard']],
+    producer: [['home', 'Home'], ['products', 'Products'], ['deals', 'Deals'], ['reps', 'Salespeople']],
+    admin: [['home', 'Overview']],
+  };
+  const SECTION = { product: { rep: 'market', producer: 'products' }, lead: { rep: 'pipeline' }, deal: { rep: 'pipeline', producer: 'deals' }, edit: { producer: 'products' }, 'new-product': { producer: 'products' } };
+
+  function shell(content, name) {
+    const u = state.user;
+    const active = u ? (SECTION[name] && SECTION[name][u.role]) || name : '';
+    const nav = u && u.survey ? `<nav class="nav" aria-label="Main">${NAV[u.role].map(([h, l]) => `<a href="#${h}"${h === active ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>` : '';
+    const who = u ? `<div class="who"><span class="muted small">${esc(u.name)}</span><button class="link-btn" data-act="logout">Log out</button></div>` : '<div class="who"><a href="#login">Log in</a></div>';
+    const demoBar = state.demo && u
+      ? `<div class="demo-bar"><span>Sample data${state.local ? ', saved only in this browser' : ''}. View as:</span>${[['rep@example.com', 'Salesperson'], ['producer@example.com', 'Producer'], ['admin@example.com', 'Admin']].map(([e, l]) => `<button class="link-btn${u.email === e ? ' on' : ''}" data-act="demo" data-email="${e}">${l}</button>`).join('')}${state.local ? '<button class="link-btn" data-act="reset">Start over</button>' : ''}</div>`
+      : '';
+    return `${demoBar}<header class="top"><a class="brand" href="#${u ? 'home' : ''}">Bounty</a>${nav}${who}</header><main>${content}</main>${state.toast ? `<div class="toast" role="status">${esc(state.toast)}</div>` : ''}`;
+  }
+
+  let renderCount = 0;
+  async function render() {
+    const mine = ++renderCount;
+    const { name, id } = parseHash();
+    const u = state.user;
+    let view;
+    if (!u) view = name === 'login' || name === 'join-rep' || name === 'join-producer' ? () => authView(name) : landing;
+    else if (!u.survey) view = surveyView;
+    else if (name === 'product' && id) view = () => productPage(id);
+    else if (name === 'deal' && id) view = () => dealPage(id);
+    else if (u.role === 'rep') view = { market, pipeline, leaderboard: leaderboardPage, lead: () => leadForm(id) }[name] || repHome;
+    else if (u.role === 'producer') view = { products: producerProducts, deals: producerDeals, reps: producerReps, 'new-product': () => productForm(null), edit: () => productForm(id) }[name] || producerHome;
+    else view = adminHome;
+    let html;
+    try {
+      html = await view();
+    } catch (e) {
+      if (e.status === 401) {
+        state.user = null;
+        return render();
+      }
+      html = empty('That did not load', e.message, '<a class="btn" href="#home">Back to home</a>');
+    }
+    if (mine !== renderCount) return;
+    $app.innerHTML = shell(html, name);
+  }
+
+  // ---------- events ----------
+
+  async function setUser(email) {
+    const { user } = await api('POST', '/login', { email, password: 'demo1234' });
+    state.user = user;
+    go('home');
+  }
+
+  const actions = {
+    async logout() {
+      await api('POST', '/logout', {});
+      state.user = null;
+      go('');
+    },
+    demo: (el) => setUser(el.dataset.email),
+    async reset() {
+      store.del('uid');
+      await startLocal(true);
+      state.user = null;
+      go('');
+    },
+    async export(el) {
+      const data = await api('GET', '/export');
+      const stamp = data.exportedAt.slice(0, 10);
+      const save = (name, text, type) => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([text], { type }));
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      };
+      if (el.dataset.kind === 'json') {
+        save('bounty-data-' + stamp + '.json', JSON.stringify(data, null, 2), 'application/json');
+      } else {
+        // One CSV per table; nested fields (intake surveys, goals, lists) are flattened.
+        const flat = (o, pre, out) => {
+          for (const [k, v] of Object.entries(o || {})) {
+            const key = pre ? pre + '.' + k : k;
+            if (v && typeof v === 'object' && !Array.isArray(v)) flat(v, key, out);
+            else out[key] = Array.isArray(v) ? v.join('; ') : v;
+          }
+          return out;
+        };
+        const cell = (v) => {
+          const t = v == null ? '' : typeof v === 'number' && v > 1e12 ? new Date(v).toISOString() : String(v);
+          return /[",\n\r]/.test(t) || /^[=+\-@]/.test(t) ? '"' + (/^[=+\-@]/.test(t) ? "'" : '') + t.replace(/"/g, '""') + '"' : t;
+        };
+        for (const table of ['users', 'products', 'deals', 'activities', 'engagements']) {
+          const rows = data[table].map((r) => flat(r, '', {}));
+          const cols = [...new Set(rows.flatMap((r) => Object.keys(r)))];
+          const csv = [cols.join(','), ...rows.map((r) => cols.map((c) => cell(r[c])).join(','))].join('\r\n');
+          save('bounty-' + table + '-' + stamp + '.csv', '\ufeff' + csv, 'text/csv');
+        }
+      }
+      toast('Download started.');
+      render();
+    },
+    'goal-edit'() {
+      state.goalEditing = !state.goalEditing;
+      render();
+    },
+    async 'goal-clear'() {
+      await api('PUT', '/goal', {});
+      state.goalEditing = false;
+      toast('Goal removed.');
+      render();
+    },
+    'lb-period'(el) {
+      state.lbPeriod = el.dataset.value;
+      render();
+    },
+    filter(el) {
+      state.filter = el.dataset.value;
+      render();
+    },
+    edit() {
+      state.editing = !state.editing;
+      render();
+    },
+    async join(el) {
+      await api('POST', '/products/' + el.dataset.id + '/join', {});
+      toast('You are selling this now. Add your first lead.');
+      render();
+    },
+    async leave(el) {
+      await api('DELETE', '/products/' + el.dataset.id + '/join', {});
+      toast('You stopped selling this product.');
+      render();
+    },
+    async status(el) {
+      await api('PUT', '/products/' + el.dataset.id, { status: el.dataset.value });
+      toast(el.dataset.value === 'paused' ? 'Listing paused. New salespeople cannot join.' : 'Listing is live again.');
+      render();
+    },
+    async stage(el) {
+      const r = await api('PUT', '/deals/' + el.dataset.id, { stage: el.dataset.value });
+      toast('Moved to ' + stageLabel(el.dataset.value).toLowerCase() + '.' + pts(r));
+      render();
+    },
+    async confirm(el) {
+      await api('POST', '/deals/' + el.dataset.id + '/confirm', {});
+      toast('Sale confirmed.');
+      render();
+    },
+    async paid(el) {
+      await api('POST', '/deals/' + el.dataset.id + '/paid', {});
+      toast('Commission marked paid.');
+      render();
+    },
+  };
+
+  const forms = {
+    async signup(v) {
+      state.user = (await api('POST', '/signup', v)).user;
+      go('home');
+    },
+    async login(v) {
+      state.user = (await api('POST', '/login', v)).user;
+      go('home');
+    },
+    async survey(v) {
+      const producer = state.user.role === 'producer';
+      state.user = (await api('POST', '/survey', v)).user;
+      toast(producer ? 'Your product is listed.' : 'You are in. Here are your best matches.');
+      go(producer ? 'home' : 'market');
+    },
+    async product(v, form) {
+      const id = form.dataset.id;
+      const { product } = await api(id ? 'PUT' : 'POST', '/products' + (id ? '/' + id : ''), v);
+      toast(id ? 'Listing saved.' : 'Product listed.');
+      go('product-' + product.id);
+    },
+    async 'deal-new'(v) {
+      const r = await api('POST', '/deals', v);
+      const deal = r.deal;
+      toast('Lead registered.' + pts(r));
+      go('deal-' + deal.id);
+    },
+    async 'deal-edit'(v, form) {
+      await api('PUT', '/deals/' + form.dataset.id, v);
+      state.editing = false;
+      toast('Saved.');
+      render();
+    },
+    async activity(v, form) {
+      const r = await api('POST', '/deals/' + form.dataset.id + '/activities', v);
+      if (state.user.role === 'rep') toast('Logged.' + pts(r));
+      render();
+    },
+    async goal(v) {
+      await api('PUT', '/goal', v);
+      state.goalEditing = false;
+      toast('Goal saved.');
+      render();
+    },
+  };
+
+  document.addEventListener('click', async (ev) => {
+    const el = ev.target.closest('[data-act]');
+    if (!el || el.disabled) return;
+    ev.preventDefault();
+    el.disabled = true;
+    try {
+      await actions[el.dataset.act](el);
+    } catch (e) {
+      el.disabled = false;
+      toast(e.message);
+      render();
+    }
+  });
+
+  document.addEventListener('submit', async (ev) => {
+    const form = ev.target.closest('form[data-form]');
+    if (!form) return;
+    ev.preventDefault();
+    const btn = form.querySelector('button[type=submit]');
+    const err = form.querySelector('.form-error');
+    btn.disabled = true;
+    err.hidden = true;
+    try {
+      await forms[form.dataset.form](formValues(form), form);
+    } catch (e) {
+      err.textContent = e.message;
+      err.hidden = false;
+      err.scrollIntoView({ block: 'nearest' });
+      btn.disabled = false;
+    }
+  });
+
+  document.addEventListener('change', (ev) => {
+    if (ev.target.id !== 'f-lb-product') return;
+    state.lbProduct = ev.target.value ? Number(ev.target.value) : null;
+    render();
+  });
+
+  // Picking a product on the lead form fills in its typical deal value.
+  document.addEventListener('change', async (ev) => {
+    if (ev.target.id !== 'f-productId' || !ev.target.value) return;
+    const value = document.getElementById('f-value');
+    try {
+      const { product } = await api('GET', '/products/' + ev.target.value);
+      if (value) value.value = product.dealSize;
+      const monthly = document.getElementById('f-monthly');
+      if (monthly) monthly.value = product.monthlyFee || '';
+    } catch (e) {}
+  });
+
+  window.addEventListener('hashchange', () => {
+    state.editing = false;
+    render();
+    window.scrollTo(0, 0);
+  });
+
+  (async function boot() {
+    let config = null;
+    if (!window.BOUNTY_LOCAL) {
+      try {
+        const res = await fetch('api/config');
+        const data = await res.json();
+        if (data && data.ok) config = data;
+      } catch (e) {}
+    }
+    if (config) state.demo = !!config.demo;
+    else {
+      state.local = true;
+      state.demo = true;
+      await startLocal(false);
+    }
+    try {
+      state.user = (await api('GET', '/me')).user;
+    } catch (e) {}
+    render();
+  })();
+})();
+</script>
+
+<!-- ===== UI OPTIONS PANEL (temporary): delete from here to "END UI OPTIONS PANEL" to remove it ===== -->
+<style>
+:root[data-palette='navy'] { --brand: #1e2761; --brand-ink: #f3f5fb; }
+:root[data-palette='teal'] { --brand: #0f6470; --brand-ink: #effafb; }
+:root[data-palette='plum'] { --brand: #5b2a86; --brand-ink: #f7f1fc; }
+:root[data-palette='rust'] { --brand: #9a3b16; --brand-ink: #fff4ee; }
+:root[data-theme='dark'][data-palette='navy'] { --brand: #a9b6ff; --brand-ink: #0b1030; }
+:root[data-theme='dark'][data-palette='teal'] { --brand: #6fd3dd; --brand-ink: #03252a; }
+:root[data-theme='dark'][data-palette='plum'] { --brand: #cfa8f5; --brand-ink: #22093a; }
+:root[data-theme='dark'][data-palette='rust'] { --brand: #f2a27c; --brand-ink: #2e0e02; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light'])[data-palette='navy'] { --brand: #a9b6ff; --brand-ink: #0b1030; }
+  :root:not([data-theme='light'])[data-palette='teal'] { --brand: #6fd3dd; --brand-ink: #03252a; }
+  :root:not([data-theme='light'])[data-palette='plum'] { --brand: #cfa8f5; --brand-ink: #22093a; }
+  :root:not([data-theme='light'])[data-palette='rust'] { --brand: #f2a27c; --brand-ink: #2e0e02; }
+}
+:root[data-text='small'] { font-size: 14px; }
+:root[data-text='large'] { font-size: 18px; }
+:root[data-density='compact'] main { gap: 12px; padding-top: 16px; }
+:root[data-density='compact'] .card { padding: 14px; gap: 10px; }
+:root[data-density='compact'] .line { padding: 7px 0; }
+:root[data-density='compact'] .stat { padding: 10px 14px; }
+:root[data-density='compact'] .stat-value { font-size: 1.35rem; }
+:root[data-density='compact'] th, :root[data-density='compact'] td { padding: 6px 10px; }
+:root[data-density='compact'] .ticket-main { padding: 12px 16px; }
+:root[data-density='compact'] .feed li { padding: 6px 0; }
+:root[data-density='compact'] .btn { min-height: 38px; padding: 6px 14px; }
+
+.uio-btn { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 600 0.9rem var(--body); box-shadow: 0 4px 16px rgba(0,0,0,0.12); cursor: pointer; }
+.uio-btn:hover { border-color: var(--ink); }
+.uio-panel { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(72px + env(safe-area-inset-bottom, 0px)); z-index: 30; width: min(320px, calc(100vw - 32px)); max-height: calc(100vh - 100px); overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); box-shadow: 0 10px 32px rgba(0,0,0,0.18); }
+.uio-panel h2 { margin: 0; font-size: 1rem; }
+.uio-group { display: flex; flex-direction: column; gap: 6px; }
+.uio-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.uio-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.uio-seg button { flex: 1 1 auto; min-height: 36px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: 500 0.85rem var(--body); cursor: pointer; }
+.uio-seg button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
+.uio-swatch { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; vertical-align: 0; }
+.uio-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--muted); }
+@media print { .uio-btn, .uio-panel { display: none; } }
+</style>
+<button class="uio-btn" type="button" aria-expanded="false" aria-controls="uio-panel"><span aria-hidden="true">Aa</span> Display</button>
+<section class="uio-panel" id="uio-panel" role="dialog" aria-label="Display options" hidden></section>
+<script>
+(function () {
+  'use strict';
+  const KEY = 'bounty.ui';
+  const OPTIONS = {
+    theme: { label: 'Theme', attr: 'data-theme', choices: [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']] },
+    palette: { label: 'Color', attr: 'data-palette', choices: [['forest', 'Forest', '#0f4c3a'], ['navy', 'Navy', '#1e2761'], ['teal', 'Teal', '#0f6470'], ['plum', 'Plum', '#5b2a86'], ['rust', 'Rust', '#9a3b16']] },
+    text: { label: 'Text size', attr: 'data-text', choices: [['small', 'Small'], ['normal', 'Normal'], ['large', 'Large']] },
+    density: { label: 'Spacing', attr: 'data-density', choices: [['comfortable', 'Comfortable'], ['compact', 'Compact']] },
+  };
+  const DEFAULTS = { theme: 'system', palette: 'forest', text: 'normal', density: 'comfortable' };
+  let prefs = Object.assign({}, DEFAULTS);
+  try { prefs = Object.assign(prefs, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+
+  const root = document.documentElement;
+  function apply() {
+    for (const [k, o] of Object.entries(OPTIONS)) {
+      const v = prefs[k];
+      if (!o.choices.some((c) => c[0] === v) || v === DEFAULTS[k]) root.removeAttribute(o.attr);
+      else root.setAttribute(o.attr, v);
+    }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) {} }
+  apply();
+
+  const btn = document.querySelector('.uio-btn');
+  const panel = document.getElementById('uio-panel');
+  function draw() {
+    panel.innerHTML = '<h2>Display</h2>' + Object.entries(OPTIONS).map(([k, o]) =>
+      `<div class="uio-group" role="group" aria-label="${o.label}"><span class="uio-label">${o.label}</span><div class="uio-seg">${o.choices.map(([v, t, sw]) =>
+        `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${prefs[k] === v}">${sw ? `<span class="uio-swatch" style="background:${sw}"></span>` : ''}${t}</button>`).join('')}</div></div>`).join('') +
+      '<div class="uio-foot"><span>Saved on this device</span><button type="button" class="link-btn" data-reset>Reset</button></div>';
+  }
+  function toggle(open) {
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) { draw(); const f = panel.querySelector('[aria-pressed="true"]'); if (f) f.focus(); }
+  }
+  btn.addEventListener('click', () => toggle(panel.hidden));
+  panel.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-reset')) prefs = Object.assign({}, DEFAULTS);
+    else prefs[b.dataset.k] = b.dataset.v;
+    apply(); save(); draw();
+    const again = panel.querySelector(b.dataset.k ? `[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]` : '[data-reset]');
+    if (again) again.focus();
+  });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !panel.hidden) { toggle(false); btn.focus(); } });
+  document.addEventListener('click', (ev) => { if (!panel.hidden && ev.target.isConnected && !panel.contains(ev.target) && !btn.contains(ev.target)) toggle(false); });
+})();
+</script>
+<!-- ===== END UI OPTIONS PANEL ===== -->
+
+</body></html>
