@@ -154,3 +154,24 @@ S15's required steel mag catch, large-pin and commercial-tube versions, and
 more. It attached 119 sources. About 60% of rules are sourced so far; install
 steps are the main gap. The raw findings and the generator live in
 `parts-bin/research/`. No retailer prices are included; those are yours to log.
+
+---
+
+# Defensive Matchup Patterns
+
+`defense-matchups/` asks whether NFL defenses change what they do based on the
+offense they face (stacking the box against run-heavy teams, rolling safeties
+toward a star receiver), and whether it works. Built with Tommy.
+
+- `hypotheses.md` lists the hypotheses, written and dated before any team-level
+  results were computed.
+- `pipeline/` is the Python analysis: situation-adjusted rates, game bootstrap
+  intervals, permutation tests, false discovery control, shrinkage and
+  opponent-adjusted EPA.
+- `site/index.html` is the explorer page, with filters for defense, seasons,
+  offense type, down, distance, field zone, win probability and personnel.
+  Serve `site/` with `python -m http.server` and open it.
+
+First pass: defenses adapt league-wide, but a single team-season is too small a
+sample to show it. Data from nflverse; participation data from 2023 on is from
+FTN Data (CC-BY-SA 4.0).

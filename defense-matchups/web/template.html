@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defensive Matchup Patterns</title>
+<style>
+  :root { --bg:#fff; --fg:#1a1a1a; --muted:#666; --line:#e2e2e2; --soft:#f6f6f4; --pos:#1f6f43; --neg:#a33a2a; --accent:#2f5d8a; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16171a; --fg:#ececec; --muted:#9a9a9a; --line:#33353a; --soft:#202226; --pos:#6fc497; --neg:#e68a7a; --accent:#8db6e0; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:18px 20px 0; max-width:1100px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 12px; }
+  nav { display:flex; gap:4px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  nav button { border:0; background:none; padding:8px 12px; font:inherit; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; }
+  nav button.on { color:var(--fg); border-bottom-color:var(--accent); }
+  main { max-width:1100px; margin:0 auto; padding:16px 20px 40px; }
+  section { display:none; } section.on { display:block; }
+  .filters { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px 14px; background:var(--soft); padding:14px; border-radius:8px; }
+  .filters label { display:block; font-size:12px; color:var(--muted); margin-bottom:3px; }
+  select, input[type=number] { width:100%; padding:6px; font:inherit; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:6px; }
+  .row { display:flex; gap:6px; align-items:center; }
+  .checks { display:flex; flex-wrap:wrap; gap:4px 10px; font-size:14px; }
+  .checks label { display:inline; color:var(--fg); font-size:14px; }
+  input[type=range] { width:100%; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+  th, td { text-align:right; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  th { font-weight:600; color:var(--muted); font-size:12px; }
+  .wrap { overflow-x:auto; }
+  .pos { color:var(--pos); } .neg { color:var(--neg); } .dim { color:var(--muted); }
+  .warn { color:var(--neg); font-size:12px; }
+  .note { color:var(--muted); font-size:13px; margin:6px 0; }
+  .verdict { border-left:3px solid var(--line); padding:6px 12px; margin:10px 0; }
+  .verdict b { display:block; }
+  h2 { font-size:17px; margin:22px 0 6px; }
+  .methods p, .methods li { max-width:760px; }
+  #status { color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Defensive Matchup Patterns</h1>
+  <p class="sub">Do NFL defenses change what they do based on the offense they face, and does it work? Working draft by Brett and Tommy. <span id="status">Loading data…</span></p>
+  <nav>
+    <button data-tab="explore" class="on">Explore</button>
+    <button data-tab="model">Model results</button>
+    <button data-tab="hyp">Hypotheses</button>
+    <button data-tab="methods">Methods</button>
+  </nav>
+</header>
+<main>
+
+<section id="explore" class="on">
+  <div class="filters">
+    <div><label for="f-def">Defense</label><select id="f-def"></select></div>
+    <div><label>Seasons</label><div class="row"><select id="f-s0"></select><span>to</span><select id="f-s1"></select></div></div>
+    <div><label for="f-type">Compare games against</label><select id="f-type">
+      <option value="run_heavy">Run-heavy offenses</option>
+      <option value="wr1_dependent">WR1-dependent offenses</option>
+      <option value="te_heavy">TE-heavy offenses</option>
+      <option value="elite_qb">Elite QB offenses</option>
+      <option value="opponent">One specific opponent</option>
+    </select></div>
+    <div id="cut-box"><label for="f-cut">Offense type cutoff: top <span id="cut-val">33</span>% of league that season</label><input id="f-cut" type="range" min="10" max="50" step="1" value="33"></div>
+    <div id="opp-box" style="display:none"><label for="f-opp">Opponent</label><select id="f-opp"></select></div>
+    <div><label>Down</label><div class="checks" id="f-down"></div></div>
+    <div><label>Distance to go</label><div class="checks" id="f-dist"></div></div>
+    <div><label>Field zone</label><div class="checks" id="f-zone"></div></div>
+    <div><label>Win probability (%)</label><div class="row"><input id="f-wp0" type="number" min="0" max="100" value="20"><span>to</span><input id="f-wp1" type="number" min="0" max="100" value="80"></div></div>
+    <div><label for="f-pers">Offensive personnel</label><select id="f-pers"></select></div>
+    <div><label>Other</label><div class="checks">
+      <label><input type="checkbox" id="f-reg" checked> Regular season only</label>
+      <label><input type="checkbox" id="f-2min" checked> Drop last 2 min of each half</label>
+    </div></div>
+  </div>
+  <p class="note" id="ex-summary"></p>
+  <div class="wrap"><table id="ex-table"></table></div>
+  <p class="note">The adjusted shift compares the defense's rate against the chosen offenses with its rate against everyone else, after removing what down, distance, field position, score, win probability and the clock predict. The interval comes from resampling whole games 500 times. "League" is the same comparison for all 32 defenses under the same filters, so you can see whether a team does more than everyone does. Numbers here are not shrunk and not corrected for testing many things at once; the Model results tab is.</p>
+</section>
+
+<section id="model">
+  <div class="filters">
+    <div><label for="m-def">Defense</label><select id="m-def"></select></div>
+    <div><label for="m-season">Season</label><select id="m-season"></select></div>
+  </div>
+  <p class="note" id="m-adapt"></p>
+  <h2>Shifts by offense type</h2>
+  <div class="wrap"><table id="m-shifts"></table></div>
+  <p class="note">Shift is in percentage points, against that offense type versus all other opponents, using the default neutral-play filters. "Shrunk" pulls noisy estimates toward zero based on how uncertain they are. p comes from shuffling which games count as that type 2,000 times. q adjusts p for running thousands of tests; q under 0.10 would count as a discovery.</p>
+  <h2>Did it work?</h2>
+  <div class="wrap"><table id="m-out"></table></div>
+  <p class="note">Offense EPA per play in those games minus what both teams' season strength predicts. Negative means the offense did worse than expected, which is good for the defense.</p>
+  <h2>WR1 target share</h2>
+  <div class="wrap"><table id="m-wr1"></table></div>
+  <h2>League-wide pattern</h2>
+  <div class="wrap"><table id="m-league"></table></div>
+  <p class="note">Average shift across all 256 defense-seasons, 2018 to 2025. This is the check that the method can see adaptation at all.</p>
+</section>
+
+<section id="hyp"><div id="hyp-body"></div></section>
+
+<section id="methods" class="methods">
+  <h2>Data</h2>
+  <p>Play-by-play from nflverse (nflfastR), joined to nflverse participation data. Coverage and shell labels exist from 2018 on. Participation data from 2023 on comes from FTN Data and is used under CC-BY-SA 4.0, credit FTN Data via nflverse. Earlier seasons come from NFL Next Gen Stats.</p>
+  <p>The source change in 2023 matters. League man coverage jumps from about 29% in 2022 to about 42% in 2023 because the two sources label plays differently. Every comparison is made within a season, so the change cancels out, but rates from different eras should not be compared directly.</p>
+  <h2>Definitions</h2>
+  <ul>
+    <li><b>Neutral play:</b> regular season, downs 1 to 3, win probability 20% to 80%, outside the last two minutes of each half, run or pass, no kneels, spikes or two-point tries.</li>
+    <li><b>Man coverage</b> and <b>two-high shell</b> (Cover 2, 2-Man, Cover 4, Cover 6) are measured on dropbacks with a coverage label. <b>Stacked box</b> is 8 or more in the box, on all plays. <b>Blitz</b> is 5 or more rushers on dropbacks. <b>Pressure</b> is shown but treated as an outcome, since the offense affects it.</li>
+    <li><b>Offense types</b> are set per offense-season: run-heavy is lowest in pass rate over expected, WR1-dependent is highest in the top receiver's share of targets, TE-heavy is highest in share of plays with 2+ tight ends, elite QB is highest in EPA per dropback. The default is the top third of the league.</li>
+  </ul>
+  <h2>Steps</h2>
+  <ol>
+    <li>Hypotheses were written and dated before any team-level results were computed.</li>
+    <li>Expected rates for each behavior come from a league logistic regression on pre-snap situation only: down, distance, field zone and score. Post-snap facts like run or pass are never used as controls.</li>
+    <li>A shift is the defense's situation-adjusted rate against an offense type minus its rate against all other opponents, in the same season.</li>
+    <li>Intervals come from a bootstrap that resamples whole games. p-values come from shuffling the offense-type label across the defense's games. q-values use Benjamini-Hochberg within each era.</li>
+    <li>Estimates are shrunk toward zero with empirical Bayes, so a big shift from three games doesn't outrank a steady one.</li>
+    <li>On the Explore tab, win probability is rounded to the nearest percent, so counts can differ by about 1% from the pipeline's exact filter.</li>
+    <li>Opponent-adjusted EPA comes from a ridge regression per season with a term for each offense, each defense and home field.</li>
+    <li>Eras: exploration 2018 to 2021, holdout 2022, replication 2023 to 2025 on the new data source.</li>
+  </ol>
+  <h2>Changes from the pre-registered plan</h2>
+  <ul>
+    <li>Pressure was dropped from the adaptiveness score and from H5. It was first counted as a defensive choice, but pressure lowers offense EPA on its own, which made H5 look significant. Without it, H5's effect disappears.</li>
+    <li>H4 compares coverage with the defense's own season norm, not the league's, so man-heavy teams don't qualify for every game.</li>
+  </ul>
+  <h2>Known limits</h2>
+  <ul>
+    <li>About 17 games a season means each team sees an offense type only 4 to 7 times. A typical defense-season shift has a standard error of about 6 points, while real league-wide shifts are 1 to 4 points. Single team-seasons can't show most real adaptation. Pooling seasons under the same coordinator is the next step.</li>
+    <li>Offense types use the full season, including the game being measured.</li>
+    <li>Coordinators aren't in the data yet, only head coaches.</li>
+    <li>Double teams aren't in free data.</li>
+    <li>This is observational. Defenses choose when to shift, so results are associations, not causes.</li>
+  </ul>
+</section>
+</main>
+
+<script>
+(async () => {
+let D;
+try {
+  const res = await fetch('data/web_data.json');
+  D = await res.json();
+} catch (e) {
+  document.getElementById('status').textContent = 'Could not load the data file.';
+  return;
+}
+const $ = id => document.getElementById(id);
+const BEH = [['man','Man coverage'],['two_high','Two-high shell'],['stacked_box','Stacked box (8+)'],['blitz','Blitz (5+ rushers)'],['pressure','Pressure (outcome)']];
+const TYPE_NAMES = {run_heavy:'Run-heavy', wr1_dependent:'WR1-dependent', te_heavy:'TE-heavy', elite_qb:'Elite QB'};
+const SEASONS = [...new Set(D.offense_types.map(r => r.season))].sort();
+
+// ---- decode packed plays into columns ----
+const bin = Uint8Array.from(atob(D.plays_b64), c => c.charCodeAt(0));
+const dv = new DataView(bin.buffer);
+const N = D.rows, W = D.row_bytes;
+const col = (T) => new T(N);
+const P = { season:col(Uint16Array), def:col(Uint8Array), off:col(Uint8Array), game:col(Uint16Array), down:col(Uint8Array),
+  togo:col(Uint8Array), yl:col(Uint8Array), wp:col(Uint8Array), flags:col(Uint8Array), pers:col(Uint8Array),
+  beh:col(Uint16Array), epa:col(Float32Array), x:[0,1,2,3,4].map(() => col(Float32Array)) };
+for (let i = 0, o = 0; i < N; i++, o += W) {
+  P.season[i] = dv.getUint8(o) + D.first_season; P.def[i] = dv.getUint8(o+1); P.off[i] = dv.getUint8(o+2);
+  P.game[i] = dv.getUint16(o+3, true); P.down[i] = dv.getUint8(o+5); P.togo[i] = dv.getUint8(o+6);
+  P.yl[i] = dv.getUint8(o+7); P.wp[i] = dv.getUint8(o+8); P.flags[i] = dv.getUint8(o+9); P.pers[i] = dv.getUint8(o+10);
+  P.beh[i] = dv.getUint16(o+11, true); P.epa[i] = dv.getInt16(o+13, true) / 100;
+  for (let k = 0; k < 5; k++) P.x[k][i] = dv.getUint8(o+15+k) / 250;
+}
+
+// offense-season percentile lookup
+const OT = new Map(D.offense_types.map(r => [r.season + '|' + r.offense, r]));
+const tIdx = Object.fromEntries(D.teams.map((t, i) => [t, i]));
+
+// ---- controls ----
+const opt = (sel, items, val) => { sel.innerHTML = items.map(([v, l]) => `<option value="${v}">${l}</option>`).join(''); if (val !== undefined) sel.value = val; };
+opt($('f-def'), [['all','All defenses (league)'], ...D.teams.map(t => [t, t])], 'NE');
+opt($('f-opp'), D.teams.map(t => [t, t]));
+opt($('f-s0'), SEASONS.map(s => [s, s]), 2018);
+opt($('f-s1'), SEASONS.map(s => [s, s]), 2023);
+opt($('f-pers'), [['all','All'], ...D.personnel.filter(p => p !== 'na').map((p, i) => [D.personnel.indexOf(p), p + ' personnel'])]);
+const checks = (id, items) => { $(id).innerHTML = items.map(([v, l]) => `<label><input type="checkbox" value="${v}" checked> ${l}</label>`).join(''); };
+checks('f-down', [[1,'1st'],[2,'2nd'],[3,'3rd'],[4,'4th']]);
+$('f-down').querySelector('input[value="4"]').checked = false;
+checks('f-dist', [['short','1-3'],['medium','4-7'],['long','8+']]);
+checks('f-zone', [['own','Own territory'],['mid','Midfield'],['red','Red zone']]);
+opt($('m-def'), D.teams.map(t => [t, t]), 'NE');
+opt($('m-season'), SEASONS.map(s => [s, s]), 2019);
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+});
+
+const vals = id => [...$(id).querySelectorAll('input:checked')].map(i => i.value);
+const fmtPct = v => (v == null || isNaN(v)) ? '—' : (v * 100).toFixed(1) + '%';
+const fmtPts = v => (v == null || isNaN(v)) ? '—' : (v >= 0 ? '+' : '') + (v * 100).toFixed(1);
+const cls = (lo, hi) => (lo > 0 ? 'pos' : hi < 0 ? 'neg' : '');
+
+// ---- explore ----
+function isType(season, off, type, cut, opp) {
+  if (type === 'opponent') return off === opp;
+  const r = OT.get(season + '|' + D.teams[off]);
+  return r ? r['pct_' + type] > 1 - cut : false;
+}
+
+function aggregate(f) {
+  // returns per-group game maps for each behavior + epa
+  const groups = { team: [], league: [] };
+  const mk = () => ({ games: new Map() });
+  const acc = { team: Array.from({length: 6}, mk), league: Array.from({length: 6}, mk) };
+  let nTeam = 0;
+  for (let i = 0; i < N; i++) {
+    const s = P.season[i]; if (s < f.s0 || s > f.s1) continue;
+    const fl = P.flags[i];
+    if (f.reg && !(fl & 1)) continue;
+    if (f.no2 && !(fl & 2)) continue;
+    if (!f.down.has(P.down[i])) continue;
+    const tg = P.togo[i]; const dist = tg <= 3 ? 'short' : tg <= 7 ? 'medium' : 'long'; if (!f.dist.has(dist)) continue;
+    const y = P.yl[i]; const zone = y <= 20 ? 'red' : y <= 60 ? 'mid' : 'own'; if (!f.zone.has(zone)) continue;
+    const wp = P.wp[i]; if (wp < f.wp0 || wp > f.wp1) continue;
+    if (f.pers !== 'all' && P.pers[i] !== f.pers) continue;
+    const isT = isType(s, P.off[i], f.type, f.cut, f.opp) ? 1 : 0;
+    const key = P.game[i] * 64 + P.def[i];
+    const mine = f.def === -1 || P.def[i] === f.def;
+    if (mine) nTeam++;
+    const targets = mine ? [acc.team, acc.league] : [acc.league];
+    const b = P.beh[i];
+    for (let k = 0; k < 6; k++) {
+      let obs, res;
+      if (k < 5) { const c = (b >> (2 * k)) & 3; if (!c) continue; obs = c - 1; res = obs - P.x[k][i]; }
+      else { obs = P.epa[i]; res = obs; }
+      for (const A of targets) {
+        let g = A[k].games.get(key);
+        if (!g) { g = { t: isT, n: 0, o: 0, r: 0 }; A[k].games.set(key, g); }
+        g.n++; g.o += obs; g.r += res;
+      }
+    }
+  }
+  return { acc, nTeam };
+}
+
+// seeded random numbers so the same filters always give the same interval
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function summarize(A, boot) {
+  const rand = rng(20261205);
+  const gs = [...A.games.values()];
+  const T = gs.filter(g => g.t), O = gs.filter(g => !g.t);
+  const sum = (arr, k) => arr.reduce((a, g) => a + g[k], 0);
+  const nT = sum(T, 'n'), nO = sum(O, 'n');
+  const out = { gT: T.length, gO: O.length, nT, nO,
+    rT: nT ? sum(T, 'o') / nT : NaN, rO: nO ? sum(O, 'o') / nO : NaN,
+    adj: (nT && nO) ? sum(T, 'r') / nT - sum(O, 'r') / nO : NaN };
+  if (boot && T.length && O.length) {
+    const bs = [];
+    for (let b = 0; b < 500; b++) {
+      let tr = 0, tn = 0, orr = 0, on = 0;
+      for (let j = 0; j < T.length; j++) { const g = T[(rand() * T.length) | 0]; tr += g.r; tn += g.n; }
+      for (let j = 0; j < O.length; j++) { const g = O[(rand() * O.length) | 0]; orr += g.r; on += g.n; }
+      bs.push(tr / tn - orr / on);
+    }
+    bs.sort((a, b) => a - b); out.lo = bs[12]; out.hi = bs[487];
+  }
+  return out;
+}
+
+function runExplore() {
+  const f = {
+    def: $('f-def').value === 'all' ? -1 : tIdx[$('f-def').value],
+    s0: +$('f-s0').value, s1: +$('f-s1').value, type: $('f-type').value,
+    cut: +$('f-cut').value / 100, opp: tIdx[$('f-opp').value],
+    down: new Set(vals('f-down').map(Number)), dist: new Set(vals('f-dist')), zone: new Set(vals('f-zone')),
+    wp0: +$('f-wp0').value, wp1: +$('f-wp1').value,
+    pers: $('f-pers').value === 'all' ? 'all' : +$('f-pers').value,
+    reg: $('f-reg').checked, no2: $('f-2min').checked };
+  $('cut-box').style.display = f.type === 'opponent' ? 'none' : '';
+  $('opp-box').style.display = f.type === 'opponent' ? '' : 'none';
+  $('cut-val').textContent = $('f-cut').value;
+  const { acc, nTeam } = aggregate(f);
+  const head = `<tr><th>Behavior</th><th>Plays vs type</th><th>Games vs type</th><th>Rate vs type</th><th>Rate vs others</th><th>Adjusted shift (pts)</th><th>95% interval</th><th>League shift</th></tr>`;
+  const rows = [...BEH, ['epa', 'Offense EPA per play']].map(([key, label], k) => {
+    const t = summarize(acc.team[k], true), l = summarize(acc.league[k], false);
+    const isEpa = key === 'epa';
+    const warn = (t.gT < 3 || t.nT < 100) ? ' <span class="warn">small sample</span>' : '';
+    const r = v => isEpa ? (isNaN(v) ? '—' : v.toFixed(3)) : fmtPct(v);
+    const d = v => isEpa ? (isNaN(v) ? '—' : (v >= 0 ? '+' : '') + v.toFixed(3)) : fmtPts(v);
+    const c = isEpa ? cls(-t.hi, -t.lo) : cls(t.lo, t.hi);
+    return `<tr><td>${label}${warn}</td><td>${t.nT.toLocaleString()}</td><td>${t.gT}</td><td>${r(t.rT)}</td><td>${r(t.rO)}</td>
+      <td class="${c}">${d(t.adj)}</td><td class="dim">${t.lo == null ? '—' : d(t.lo) + ' to ' + d(t.hi)}</td><td class="dim">${d(l.adj)}</td></tr>`;
+  });
+  $('ex-table').innerHTML = head + rows.join('');
+  const who = f.def === -1 ? 'All defenses' : $('f-def').value;
+  const what = f.type === 'opponent' ? `against ${$('f-opp').value}` : `against ${TYPE_NAMES[f.type].toLowerCase()} offenses (top ${$('f-cut').value}%)`;
+  $('ex-summary').textContent = `${who}, ${f.s0}–${f.s1}, ${what} versus all other opponents. ${nTeam.toLocaleString()} plays match the filters. EPA shift is not situation-adjusted; for EPA, negative is good for the defense.`;
+}
+let timer;
+document.querySelectorAll('#explore input, #explore select').forEach(el => el.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(runExplore, 120); }));
+
+// ---- model tab ----
+function runModel() {
+  const def = $('m-def').value, season = +$('m-season').value;
+  const a = D.adaptiveness.find(r => r.defense === def && r.season === season);
+  $('m-adapt').textContent = a ? `${def} ${season}: adaptiveness score ${(a.adaptiveness * 100).toFixed(1)} points (average absolute shrunk shift, pressure excluded), rank ${a.rank} of 32 that season.` : '';
+  const sh = D.shifts.filter(r => r.defense === def && r.season === season);
+  let h = `<tr><th>Behavior</th><th>Offense type</th><th>Games</th><th>Shift</th><th>95% interval</th><th>Shrunk</th><th>p</th><th>q</th></tr>`;
+  for (const [b, bl] of BEH) for (const t of Object.keys(TYPE_NAMES)) {
+    const r = sh.find(x => x.behavior === b && x.offense_type === t); if (!r) continue;
+    const warn = r.n_type_games < 3 ? ' <span class="warn">under 3 games</span>' : '';
+    h += `<tr><td>${bl}</td><td>${TYPE_NAMES[t]}${warn}</td><td>${r.n_type_games}</td><td class="${cls(r.lo, r.hi)}">${fmtPts(r.shift)}</td>
+      <td class="dim">${fmtPts(r.lo)} to ${fmtPts(r.hi)}</td><td>${fmtPts(r.shrunk)}</td><td>${r.p.toFixed(3)}</td><td>${r.q.toFixed(2)}</td></tr>`;
+  }
+  $('m-shifts').innerHTML = h;
+  const oc = D.outcomes.filter(r => r.defense === def && r.season === season);
+  $('m-out').innerHTML = `<tr><th>Offense type</th><th>Games</th><th>EPA gap per play</th><th>95% interval</th></tr>` +
+    oc.map(r => `<tr><td>${TYPE_NAMES[r.offense_type]}</td><td>${r.games}</td><td class="${cls(-r.hi, -r.lo)}">${(r.epa_gap >= 0 ? '+' : '') + r.epa_gap.toFixed(3)}</td><td class="dim">${r.lo.toFixed(3)} to ${r.hi.toFixed(3)}</td></tr>`).join('');
+  const w = D.wr1.find(r => r.defense === def && r.season === season);
+  $('m-wr1').innerHTML = w ? `<tr><th>Games vs WR1-dependent teams</th><th>WR1 target share vs his norm</th><th>95% interval</th></tr>
+    <tr><td>${w.games}</td><td class="${cls(-w.hi, -w.lo)}">${fmtPts(w.share_gap)}</td><td class="dim">${fmtPts(w.lo)} to ${fmtPts(w.hi)}</td></tr>
+    <tr><td colspan="3" class="dim" style="white-space:normal;text-align:left">${w.opponents.replace(/</g, '&lt;')}</td></tr>` : '<tr><td>No WR1-dependent opponents this season.</td></tr>';
+  $('m-league').innerHTML = `<tr><th>Behavior</th>${Object.values(TYPE_NAMES).map(t => `<th>${t}</th>`).join('')}</tr>` +
+    BEH.map(([b, bl]) => `<tr><td>${bl}</td>${Object.keys(TYPE_NAMES).map(t => {
+      const r = D.league.find(x => x.behavior === b && x.offense_type === t);
+      return `<td class="${cls(r.lo, r.hi)}" title="95% interval ${fmtPts(r.lo)} to ${fmtPts(r.hi)}">${fmtPts(r.mean)}</td>`; }).join('')}</tr>`).join('');
+}
+$('m-def').oninput = runModel; $('m-season').oninput = runModel;
+
+// ---- hypotheses ----
+function runHyp() {
+  const H = D.hypotheses, pct = v => (v * 100).toFixed(1) + '%';
+  const e = H.H1.exploration, ho = H.H1.holdout, re = H.H1.replication;
+  const items = [
+    ['H1. Individual defenses adapt more than chance would produce', 'Not supported at the team-season level',
+     `In exploration seasons, ${pct(e.share_p_under_05)} of ${e.tests.toLocaleString()} shift tests had p under 0.05, against 5% expected by chance. Holdout: ${pct(ho.share_p_under_05)}. Replication: ${pct(re.share_p_under_05)}. No single shift survives the false discovery correction. League-wide, though, the shifts are clear (Model results, league table), so adaptation is real but too small to pin on one team in one season.`],
+    ['H2. Belichick\'s Patriots adapt more than the average defense', 'Not supported',
+     `The Patriots rank ${H.H2.ne_rank} of ${H.H2.teams} in average adaptiveness for 2018 to 2023 (${(H.H2.ne_mean * 100).toFixed(2)} points against a league median of ${(H.H2.league_median * 100).toFixed(2)}). The bar was the top quarter.`],
+    ['H3. Adaptation is a stable trait', 'Weak, below the pre-set bar',
+     `Year-to-year correlation of a team's adaptiveness score is ${H.H3.r} (95% interval ${H.H3.lo} to ${H.H3.hi}, ${H.H3.pairs} team pairs). The bar was 0.2 with an interval above zero. There may be a small persistent signal.`],
+    ['H4. Heavy coverage lowers the WR1\'s target share', 'Not supported',
+     `In ${H.H4.heavy_coverage_games} games where the defense played man or two-high at least 10 points above its own norm against a WR1-dependent offense, the WR1's target share moved ${fmtPts(H.H4.heavy_share_gap)} points (${fmtPts(H.H4.heavy_lo)} to ${fmtPts(H.H4.heavy_hi)}). In the other ${H.H4.other_games} games: ${fmtPts(H.H4.other_share_gap)}.`],
+    ['H5. Adapting works', 'Not supported',
+     `Each 1 standard deviation of game-level change in a defense's behavior goes with ${H.H5.all.slope} EPA per play for the offense (95% interval ${H.H5.all.lo} to ${H.H5.all.hi}, ${H.H5.all.games.toLocaleString()} games). An early version that counted pressure as a choice found a significant effect, which came from pressure itself lowering EPA.`],
+  ];
+  $('hyp-body').innerHTML = `<p class="note">Hypotheses were written on 2026-12-05 before team results were computed. Each has a pre-set bar for a yes.</p>` +
+    items.map(([t, v, d]) => `<div class="verdict"><b>${t}</b><span class="dim">${v}.</span> ${d}</div>`).join('');
+}
+
+runExplore(); runModel(); runHyp();
+$('status').textContent = `${N.toLocaleString()} plays, ${SEASONS[0]}–${SEASONS[SEASONS.length - 1]}.`;
+})();
+</script>
+</body>
+</html>
