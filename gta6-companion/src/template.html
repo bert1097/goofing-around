@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leonida Log</title>
+<style>
+:root{--bg:#120d1c;--panel:#1d1530;--panel2:#251b3d;--line:#33284d;--ink:#f3eefc;--dim:#a99cc4;--pink:#ff4fa3;--teal:#2fd6c8;--sun:#ffb347;--water:#16324a;--land:#2b4a3a;--gold:#ffd166;--silver:#c9d1e0;--bronze:#d08a5a;--plat:#9fe8ff}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,sans-serif}
+header{position:sticky;top:0;z-index:5;padding:10px 16px;background:linear-gradient(90deg,#3a1630,#14303a);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+body.nospoil .sp:not(.shown){filter:blur(6px);cursor:pointer;user-select:none}
+body.nospoil .sp:not(.shown) *{pointer-events:none}
+#spoilbtn{font-size:13px;padding:4px 10px}
+#spoilbtn.on{border-color:var(--sun);color:var(--sun)}
+details.extras{margin-top:4px;font-size:14px}
+details.extras summary{cursor:pointer;color:var(--teal);font-size:13px}
+ul.items.sub{padding:2px 0 0 4px}
+ul.items.sub li{padding:5px 0;border-top:1px dotted var(--line)}
+h2{font-size:17px;margin:22px 0 6px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:12px;margin-bottom:10px}
+.card.past{border-left-color:#7ee06b;opacity:.75}
+.card.next{border-left-color:var(--sun);box-shadow:0 0 0 1px var(--sun)}
+.card h3{margin:0 0 4px;font-size:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card .lose{margin:6px 0;padding-left:18px;color:#ffb3c9;font-size:14px}
+.card .keep{margin:6px 0;padding-left:18px;color:#a8f0c0;font-size:14px}
+.card ul.items{padding:0}
+.warn{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;background:#ff4fa333;border:1px solid var(--pink);color:#ffc2dd;margin-left:6px;cursor:pointer}
+.banner{background:linear-gradient(90deg,#4a2a10,#3a1630);border:1px solid var(--sun);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px;cursor:pointer}
+.banner b{color:var(--sun)}
+.choice{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:6px}
+.choice .q{font-weight:600}
+h1{margin:0;font-size:20px;letter-spacing:.5px}h1 span{color:var(--pink)}
+.tot{font-size:13px;color:var(--dim);display:flex;gap:8px;align-items:center}.tot b{color:var(--ink);font-size:16px}
+.tot .bar{width:90px}
+nav{margin-left:auto;display:flex;gap:6px}
+button,select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.hidden{display:none!important}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;flex:none}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--sun))}
+.subnav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.subnav button{white-space:nowrap;font-size:14px}
+.subnav button small{opacity:.75;margin-left:4px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tools input[type=search]{flex:1;min-width:160px}
+.tools label{font-size:14px;color:var(--dim);display:flex;gap:6px;align-items:center}
+details.grp{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details.grp summary{cursor:pointer;padding:10px 12px;display:flex;gap:10px;align-items:center;list-style:none}
+details.grp summary::-webkit-details-marker{display:none}
+details.grp summary .t{flex:1;font-weight:600}
+details.grp summary .c{color:var(--dim);font-size:13px}
+details.grp summary .bar{width:80px}
+ul.items{list-style:none;margin:0;padding:0 12px 8px}
+ul.items li{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line);align-items:flex-start}
+ul.items li input{margin-top:3px;width:18px;height:18px;accent-color:var(--pink);flex:none}
+ul.items li .b{flex:1;min-width:0}
+ul.items li.done .n{text-decoration:line-through;color:var(--dim)}
+.n{font-weight:500}
+.note{display:block;color:var(--dim);font-size:13px}
+.chip{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--teal);margin-left:6px;cursor:pointer}
+.chip.sf{color:var(--sun)}
+.x{background:none;border:0;color:var(--dim);padding:0 4px}
+form.add{display:flex;gap:6px;margin:10px 0}form.add input{flex:1;min-width:0}
+#mapwrap{position:relative;background:var(--water);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#mapsvg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+.area{cursor:pointer}
+.area text{pointer-events:none}
+#areapanel{margin-top:12px}
+.hint{color:var(--dim);font-size:13px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--dim);margin:8px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.tier{font-size:12px;font-weight:700;padding:1px 7px;border-radius:10px;color:#111;margin-right:6px}
+.prog{display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;color:var(--dim)}.prog .bar{width:120px}
+.tip{display:block;font-size:13px;color:var(--teal);margin-top:2px}
+footer{color:var(--dim);font-size:12px;text-align:center;padding:20px 16px}
+footer a{color:var(--dim)}
+@media (max-width:600px){nav{margin-left:0;width:100%}nav button{flex:1}.tot .bar{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Leonida <span>Log</span></h1>
+  <div class="tot"><b id="pct">0%</b><div class="bar"><i id="pbar"></i></div><span id="cnt"></span><span id="sync" class="hint"></span></div>
+  <button id="spoilbtn" title="Blur story details you haven't reached yet"></button>
+  <nav><button data-tab="list" class="on">Checklist</button><button data-tab="miss">Missables</button><button data-tab="map">Map</button><button data-tab="troph">Trophies</button></nav>
+</header>
+<main>
+<section id="list">
+  <div id="banner"></div>
+  <div class="subnav" id="cattabs"></div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search names, areas, notes…">
+    <label><input type="checkbox" id="hidedone"> Hide done</label>
+  </div>
+  <div id="groups"></div>
+</section>
+<section id="miss" class="hidden">
+  <div id="missnext"></div>
+  <h2>Story points of no return</h2>
+  <p class="hint">In story order. Each card lists what you lose and what to do first. Cards turn green once you check off that mission.</p>
+  <div id="ponr"></div>
+  <h2>Side-quest traps</h2>
+  <div id="sideponr"></div>
+  <h2>Missable collectibles</h2>
+  <div id="misscoll"></div>
+  <h2>Best ending checklist</h2>
+  <div id="ending"></div>
+  <h2>Key choices</h2>
+  <p class="hint">★ marks choices with a lasting payoff (money, vehicles, relationship or criminal profile).</p>
+  <div id="choices"></div>
+</section>
+<section id="map" class="hidden">
+  <div class="tools">
+    <label>Show <select id="mfilter"></select></label>
+    <span class="hint">Circles are areas, sized by what's left there. Tap one to see its checklist. Drag a circle to move it.</span>
+  </div>
+  <div id="mapwrap"><svg id="mapsvg" viewBox="0 0 1000 720"></svg></div>
+  <div class="legend"><span><i style="background:var(--pink)"></i>Things left</span><span><i style="background:#7ee06b"></i>Area cleared</span><span>Area positions are approximate. “Ch N story” circles hold story missions whose exact spot isn't known</span></div>
+  <div id="areapanel"></div>
+</section>
+<section id="troph" class="hidden">
+  <div class="tools"><label><input type="checkbox" id="hidedoneT"> Hide earned</label><span class="hint">Progress bars fill from your checklist. Mission trophies tick themselves when you check the mission.</span></div>
+  <div id="trophs"></div>
+</section>
+</main>
+<footer>Fan-made tracker. Extra missables from GameRant, ScreenRant, Power Up Gaming, gta6collectiblesmap.com, KeenGamer, Beebom, Metaforge, Vice and others. Mission, collectible, robbery, missable, choice and trophy info from <a href="https://game8.co/games/GTA-6" target="_blank" rel="noopener">Game8's GTA 6 wiki</a> (Nov 2026, still a work in progress there). Map is a sketch, not the in-game map. Progress saves to your claude.ai account.</footer>
+<script>
+const DATA=/*DATA*/;
+/*MISS*/
+// ---------- spoilers ----------
+function firstOpen(){const i=ITEMS.main.findIndex(x=>!isDone(x));return i<0?ITEMS.main.length:i}
+function curCh(){const it=ITEMS.main[firstOpen()];return it?+it.group.split(' ')[1]:6}
+const spoilOn=()=>S.spoilers===false;
+const sp=(hide,html)=>hide&&spoilOn()?`<span class="sp" title="Spoiler: tap to reveal">${html}</span>`:html;
+function renderSpoilBtn(){document.body.classList.toggle('nospoil',spoilOn());const b=document.getElementById('spoilbtn');b.textContent=spoilOn()?'🙈 Spoilers hidden':'👁 Spoilers shown';b.classList.toggle('on',spoilOn())}
+const CATS=[
+ {id:'main',name:'Story',grp:'Chapter'},
+ {id:'optional',name:'Side missions'},
+ {id:'robberies',name:'Robberies'},
+ {id:'collectibles',name:'Collectibles'},
+ {id:'custom',name:'My list'}];
+const KEY='leonida-log-v2';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+S.done||={};S.custom||=[];S.pos||={};S.troph||={};
+let cloud=null,cloudT=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(cloud){clearTimeout(cloudT);cloudT=setTimeout(()=>cloud.set({state:JSON.stringify(S),at:Date.now()}).then(()=>setSync('Saved to your account')).catch(()=>setSync('Not saved to account (saved in this browser)')),800)}};
+function setSync(m){const el=document.getElementById('sync');if(el)el.textContent=m}
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const key=(c,x)=>c+'|'+x.group+'|'+x.name+'|'+(x.area||'');
+// build items
+const ITEMS={};
+for(const c of CATS){ if(c.id==='custom')continue; ITEMS[c.id]=DATA[c.id].map(x=>({...x,cat:c.id,k:key(c.id,x)})); }
+const customItems=()=>S.custom.map((x,i)=>({name:x.name,group:'My list',cat:'custom',k:'custom|'+i,i}));
+const allItems=()=>[...Object.values(ITEMS).flat(),...customItems()];
+const isDone=it=>!!S.done[it.k];
+const stat=arr=>{const d=arr.filter(isDone).length;return{d,t:arr.length,p:arr.length?Math.round(d/arr.length*100):0}};
+
+let cat='main', openGroups=new Set(['Chapter 1']);
+function renderTabs(){
+  $('#cattabs').innerHTML=CATS.map(c=>{const s=stat(c.id==='custom'?customItems():ITEMS[c.id]);return `<button data-cat="${c.id}" class="${c.id===cat?'on':''}">${c.name}<small>${s.d}/${s.t}</small></button>`}).join('');
+  const s=stat(allItems());$('#pct').textContent=s.p+'%';$('#pbar').style.width=s.p+'%';$('#cnt').textContent=`${s.d} / ${s.t}`;
+}
+function renderList(){
+  renderTabs();
+  const q=$('#q').value.trim().toLowerCase(), hide=$('#hidedone').checked;
+  const items=cat==='custom'?customItems():ITEMS[cat];
+  const groups=[];const gm={};
+  for(const it of items){(gm[it.group]||(groups.push(it.group),gm[it.group]=[])).push(it)}
+  let h='';
+  for(const g of groups){
+    const all=gm[g],s=stat(all);
+    const vis=all.filter(it=>(!hide||!isDone(it))&&(!q||(it.name+' '+(it.area||'')+' '+(it.loc||'')+' '+(it.obj||'')+' '+(it.note||'')).toLowerCase().includes(q)));
+    if(!vis.length&&(q||hide))continue;
+    const open=q||openGroups.has(g)||groups.length===1;
+    h+=`<details class="grp" data-g="${esc(g)}" ${open?'open':''}><summary><span class="t">${esc(g)}</span><span class="c">${s.d}/${s.t}</span><span class="bar"><i style="width:${s.p}%"></i></span></summary><ul class="items">`+
+      vis.map(it=>`<li class="${isDone(it)?'done':''}"><input type="checkbox" data-k="${esc(it.k)}" ${isDone(it)?'checked':''}><span class="b">${sp(it.cat==='main'&&+it.group.split(' ')[1]>curCh(),`<span class="n">${esc(it.name)}</span>`)}${it.area?`<span class="chip" data-area="${esc(it.area)}">${esc(it.area)}</span>`:''}${it.cat==='main'&&it.loc?`<span class="chip" data-area="${esc(it.loc)}">${it.approx?'~ ':''}${esc(it.approx?({1:'Keys',2:'Port Gellhorn'}[it.loc[3]]||'Vice City'):it.loc)}</span>`:''}${it.cat==='main'&&it.obj?`<span class="note">On the map: “${esc(it.obj)}”</span>`:''}${it.cat==='main'&&MY_NOTES[it.name]?`<span class="tip">${esc(MY_NOTES[it.name])}</span>`:''}${sp(it.cat==='main'&&+it.group.split(' ')[1]>curCh(),extrasHtml(it))}${it.cat==='optional'&&it.note?`<span class="chip sf">${esc(it.note)}</span>`:''}${sp(it.cat==='main'&&+it.group.split(' ')[1]>curCh(),warnChip(it)+(it.note&&it.cat!=='optional'?`<span class="note">${esc(it.note)}</span>`:''))}</span>${it.cat==='custom'?`<button class="x" data-rm="${it.i}">✕</button>`:''}</li>`).join('')+`</ul></details>`;
+  }
+  if(cat==='custom')h+=`<form class="add" id="addc"><input placeholder="Add your own goal" required><button>Add</button></form>`;
+  $('#groups').innerHTML=h||'<p class="hint">Nothing matches.</p>';
+}
+$('#cattabs').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;openGroups=new Set([ (cat==='main'?'Chapter 1':'') ]);renderList()};
+$('#q').oninput=renderList;$('#hidedone').onchange=renderList;
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.ex!=null){d.open?OPEN_EX.add(d.dataset.ex):OPEN_EX.delete(d.dataset.ex);return}if(d.dataset&&d.dataset.g!=null){d.open?openGroups.add(d.dataset.g):openGroups.delete(d.dataset.g)}},true);
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.k==null)return;if(t.checked)S.done[t.dataset.k]=1;else delete S.done[t.dataset.k];save();refresh()});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-area]');if(a){e.preventDefault();showTab('map');selectArea(a.dataset.area);return}
+  const r=e.target.closest('[data-rm]');if(r){S.custom.splice(+r.dataset.rm,1);const nd={};for(const k in S.done)if(!k.startsWith('custom|'))nd[k]=1;S.done=nd;save();refresh()}
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='addc')return;e.preventDefault();const v=e.target[0].value.trim();if(v){S.custom.push({name:v});save();renderList();$('#addc input').focus()}});
+
+// tabs
+function showTab(t){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));['list','miss','map','troph'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==t));window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+// ---------- map ----------
+const REGIONS=[
+ {n:'Mount Kalaga',x:600,y:70,d:'M470 30 L770 20 L790 120 L640 125 L400 130Z',c:'#45503a'},
+ {n:'Port Gellhorn',x:260,y:150,d:'M150 140 L400 130 L430 260 L330 310 L170 285Z',c:'#4a4a3a'},
+ {n:'Ambrosia',x:530,y:170,d:'M400 130 L640 125 L660 310 L480 370 L430 260Z',c:'#3a4f30'},
+ {n:'Leonida',x:330,y:390,d:'M170 285 L330 310 L430 260 L480 370 L470 550 L330 520 L230 420Z',c:'#355238'},
+ {n:'Grassrivers',x:560,y:520,d:'M480 370 L640 340 L660 460 L690 540 L600 590 L470 550Z',c:'#2f5a3a'},
+ {n:'Vice City',x:760,y:340,d:'M640 340 L660 310 L790 120 L860 300 L850 440 L800 540 L690 540 L660 460Z',c:'#3f3a5c'},
+ {n:'Leonida Keys',x:470,y:665,d:'M260 640 q60 -20 120 0 q60 15 120 -5 q70 -15 140 0 q40 10 70 0 l0 25 q-40 10 -80 -3 q-60 -12 -130 5 q-60 12 -120 0 q-60 -12 -120 5Z',c:'#3a5a48'}];
+const AREA_REGION={};
+const R={ 'Vice City':['Ocean Beach','Little Cuba','Downtown','Vespucci Island','Washington Beach','Vinewood Beach','Belville','Bayside','Capri','Decor District','Southside','La Perle','Rialto Islands','Tequesta','VCIA','Peacock Bay','Southwind','Belpoint','T.H. Power Station'],
+ 'Leonida Keys':['Key Lento','Abismo Key','Bobcat Key','Catalan Key','Corsair Key','Gloriana Key','Goose Key','Maroon Key','Permit Keys','Riquezas Keys','Shoeless Keys','Sandbars','Dalton Island','Little Hardin Island','Featherstone Islands'],
+ 'Grassrivers':['Grassrivers','Buckskin Swamp','Tallaloko','Wild Hog Point'],
+ 'Port Gellhorn':['Port Gellhorn','Watson Bay','Millport'],
+ 'Ambrosia':['Ambrosia','Thrillbilly Mud Club','Salton'],
+ 'Mount Kalaga':['Mount Kalaga National Park','Manifest Canyon','Dawson Dam','Emerald River','Emerald Springs']};
+R['Leonida Keys'].push('Ch 1 story');R['Port Gellhorn'].push('Ch 2 story');R['Vice City'].push('Ch 3 story','Ch 4 story','Ch 5 story');
+for(const r in R)for(const a of R[r])AREA_REGION[a]=r;
+function areaItems(){const m={};for(const it of [...ITEMS.main,...ITEMS.collectibles,...ITEMS.optional]){const a=it.cat==='main'?it.loc:it.area;if(!a)continue;(m[a]||=[]).push(it)}return m}
+const AREAS=Object.keys(areaItems()).sort();
+// default positions: spiral around region label
+const DEF={};
+(function(){const per={};for(const a of AREAS){const r=REGIONS.find(x=>x.n===(AREA_REGION[a]||'Leonida'));const i=per[r.n]=(per[r.n]||0)+1;
+  if(r.n==='Leonida Keys'){const n=AREAS.filter(z=>AREA_REGION[z]===r.n).length;DEF[a]=[Math.round(240+(i-.5)*(600/n)),i%2?628:676];continue}
+  const ang=i*2.4,rad=(r.n==='Leonida Keys'?0:28)+Math.sqrt(i)*30;
+  let x=r.x+Math.cos(ang)*rad*(r.n==='Leonida Keys'?3:1),y=r.y+Math.sin(ang)*rad*(r.n==='Leonida Keys'?.25:1)+(r.n==='Leonida Keys'?-5:28);
+  DEF[a]=[Math.round(Math.max(20,Math.min(980,x))),Math.round(Math.max(20,Math.min(700,y)))]}})();
+const posOf=a=>S.pos[a]||DEF[a];
+const TYPES=['All','Story missions','Side missions',...new Set(ITEMS.collectibles.map(x=>x.group))];
+$('#mfilter').innerHTML=TYPES.map(t=>`<option>${t}</option>`).join('');
+$('#mfilter').onchange=()=>{renderMap();if(selArea)selectArea(selArea)};
+const fitsFilter=it=>{const f=$('#mfilter').value;return f==='All'||(f==='Story missions'?it.cat==='main':f==='Side missions'?it.cat==='optional':it.group===f&&it.cat==='collectibles')};
+let selArea=null;
+const svg=$('#mapsvg');
+function renderMap(){
+  const am=areaItems();
+  let h=`<path d="M150 140 L400 130 L470 30 L770 20 L860 300 L850 440 L800 540 L690 540 L600 590 L470 550 L330 520 L230 420 L170 285Z" fill="var(--land)" stroke="#5c8a6e" stroke-width="2"/>`;
+  h+=REGIONS.map(r=>`<path d="${r.d}" fill="${r.c}" stroke="#ffffff22"/><text x="${r.x}" y="${r.y}" fill="#ffffff55" font-size="22" font-weight="700" text-anchor="middle" pointer-events="none">${r.n.toUpperCase()}</text>`).join('');
+  for(const a of AREAS){
+    const its=am[a].filter(fitsFilter);if(!its.length)continue;
+    const left=its.filter(x=>!isDone(x)).length,[x,y]=posOf(a),r=6+Math.min(12,Math.sqrt(its.length)*3);
+    const sel=a===selArea;
+    h+=`<g class="area" data-a="${esc(a)}" transform="translate(${x} ${y})"><circle r="${r}" fill="${left?'#ff4fa3':'#7ee06b'}" fill-opacity="${left?.85:.6}" stroke="${sel?'#fff':'#000'}" stroke-width="${sel?3:1.5}"/><text y="4" font-size="11" font-weight="700" text-anchor="middle" fill="#111">${left||'✓'}</text><text y="${r+13}" font-size="12" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${esc(a)}</text></g>`;
+  }
+  svg.innerHTML=h;
+}
+function selectArea(a){
+  selArea=a;renderMap();
+  const its=(areaItems()[a]||[]).filter(fitsFilter),s=stat(its);
+  const g={};for(const it of its)(g[it.cat==='optional'?'Side mission':it.cat==='main'?'Story · '+it.group:it.group]||=[]).push(it);
+  $('#areapanel').innerHTML=`<details class="grp" open><summary><span class="t">${esc(a)} <span class="hint">· ${AREA_REGION[a]||'region unknown'}</span></span><span class="c">${s.d}/${s.t}</span><span class="bar"><i style="width:${s.p}%"></i></span></summary><ul class="items">`+
+    Object.entries(g).map(([t,arr])=>arr.map(it=>`<li class="${isDone(it)?'done':''}"><input type="checkbox" data-k="${esc(it.k)}" ${isDone(it)?'checked':''}><span class="b"><span class="n">${esc(it.name)}</span><span class="chip">${esc(t)}</span>${it.obj?`<span class="note">On the map: “${esc(it.obj)}”</span>`:''}${it.cat==='main'&&MY_NOTES[it.name]?`<span class="tip">${esc(MY_NOTES[it.name])}</span>`:''}${it.note&&it.cat!=='optional'?`<span class="note">${esc(it.note)}</span>`:''}</span></li>`).join('')).join('')+`</ul></details>`;
+  $('#areapanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+// drag + tap
+let drag=null;
+const toSvg=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.area');if(!g)return;drag={a:g.dataset.a,g,start:toSvg(e),moved:false};svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const p=toSvg(e);if(Math.hypot(p.x-drag.start.x,p.y-drag.start.y)>6)drag.moved=true;if(drag.moved){drag.g.setAttribute('transform',`translate(${p.x} ${p.y})`);drag.p=[Math.round(p.x),Math.round(p.y)]}});
+svg.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;if(d.moved&&d.p){S.pos[d.a]=d.p;save();renderMap()}else selectArea(d.a)});
+
+// ---------- trophies ----------
+const C=ITEMS.collectibles, byGroup=g=>C.filter(x=>x.group===g);
+const mission=n=>[...ITEMS.main,...ITEMS.optional].find(x=>x.name===n);
+const chapter=n=>ITEMS.main.filter(x=>x.group==='Chapter '+n);
+const GUIDE={
+ 'Just Like Paradise':{items:()=>[mission('Gone Fishing')]},
+ 'Paradise Lost':{items:()=>chapter(1)},
+ 'T⁎⁎s Ass Drug Money':{items:()=>chapter(2)},
+ 'Vice City, Baby!':{items:()=>chapter(3)},
+ 'Top Of The World, Ma':{items:()=>chapter(4)},
+ 'You Gotta Know When to Get Off':{items:()=>[mission('The End of the Road')]},
+ 'Trust':{items:()=>[mission('Breakfast Run')]},
+ 'Break the Bank':{items:()=>[mission('The Cartel Heist')],tip:'Plant all 3 bombs in Hidden Charges for more vault time.'},
+ 'Family Matters':{items:()=>[mission("Child's Play")]},
+ 'DWNFALL':{items:()=>[mission('Headliners')]},
+ 'Hi-Jacked':{items:()=>[mission('VCIA Takedown')]},
+ 'Snow Storm':{items:()=>[mission('Operation Savage Glory')]},
+ 'Strangers & Freaks':{items:()=>ITEMS.optional.filter(x=>x.note),need:8,tip:'Side missions tagged Strangers & Freaks count toward this.'},
+ "Don't Touch My Deck":{items:()=>byGroup('Collectible Card'),tip:'Need 3 full card sets. Check the Collectible Card list for set names.'},
+ 'You WAiNKer!':{items:()=>[...byGroup('Landmarks'),...byGroup('Curiosities'),...byGroup('Sculptures')],need:100,tip:'Scan landmarks, curiosities and sculptures with the WAiNK app.'},
+ 'Positive Mental Attitude':{items:()=>byGroup('Meditation Spot')},
+ 'Pest Control':{items:()=>ITEMS.robberies,gangs:true,tip:'One robbery per gang is enough.'},
+ 'Cunning Stunts':{tip:'Stunt jumps, bridges, knife flights and base jumps on the Collectibles tab help here.'},
+ 'A Long Road':{items:()=>allItems().filter(x=>x.cat!=='custom'),tip:'Rough proxy: everything on this checklist.'},
+ 'Baited My Tackle':{tip:'Unlocked through Recalibration in Chapter 1.'},
+ 'Little Boxes':{tip:'Garages unlock with Daily Driver in Chapter 2.'},
+ 'On the Spot':{tip:'Register vehicles once Moses unlocks in Chapter 2.'},
+};
+const TIERCOL={Platinum:'var(--plat)',Gold:'var(--gold)',Silver:'var(--silver)',Bronze:'var(--bronze)'};
+function trophyState(t){
+  const g=GUIDE[t.name.replace(/ \(Hidden\)$/,'')]||{};
+  let auto=null,prog='';
+  if(g.items){const its=g.items().filter(Boolean);
+    if(g.gangs){const gs=[...new Set(its.map(x=>x.group))].filter(x=>x!=='Other Criminals'&&x!=='Final Chapter');const d=gs.filter(gg=>its.some(x=>x.group===gg&&isDone(x))).length;auto=d>=gs.length;prog=[d,gs.length,'gangs']}
+    else{const d=its.filter(isDone).length,need=g.need||its.length;auto=need>0&&d>=need;prog=[Math.min(d,need),need,'']}}
+  return{g,auto,prog,earned:auto||!!S.troph[t.name]};
+}
+function renderTroph(){
+  const hide=$('#hidedoneT').checked;let h='';
+  for(const tier of ['Platinum','Gold','Silver','Bronze']){
+    const ts=DATA.trophies.filter(t=>t.group===tier),st=ts.map(trophyState),d=st.filter(s=>s.earned).length;
+    h+=`<details class="grp" open><summary><span class="t"><span class="tier" style="background:${TIERCOL[tier]}">${tier}</span></span><span class="c">${d}/${ts.length}</span><span class="bar"><i style="width:${Math.round(d/ts.length*100)}%"></i></span></summary><ul class="items">`;
+    ts.forEach((t,i)=>{const s=st[i];if(hide&&s.earned)return;
+      h+=`<li class="${s.earned?'done':''}"><input type="checkbox" data-t="${esc(t.name)}" ${s.earned?'checked':''} ${s.auto?'disabled title="Earned from your checklist"':''}><span class="b">${sp(/\(Hidden\)/.test(t.name)&&!s.earned,`<span class="n">${esc(t.name)}</span><span class="note">${esc(t.note)}</span>`)}${s.prog?`<span class="prog"><span class="bar"><i style="width:${Math.round(s.prog[0]/s.prog[1]*100)}%"></i></span>${s.prog[0]}/${s.prog[1]} ${s.prog[2]}</span>`:''}${s.g.tip?`<span class="tip">${esc(s.g.tip)}</span>`:''}</span></li>`});
+    h+='</ul></details>';
+  }
+  $('#trophs').innerHTML=h;
+}
+$('#trophs').addEventListener('change',e=>{const t=e.target.dataset.t;if(t==null)return;if(e.target.checked)S.troph[t]=1;else delete S.troph[t];save();renderTroph()});
+$('#hidedoneT').onchange=renderTroph;
+
+function refresh(){renderMiss();renderList();renderMap();if(selArea)selectArea(selArea);renderTroph()}
+// ---------- missables ----------
+const mainIdx=n=>ITEMS.main.findIndex(x=>x.name===n);
+function locItems(L){return L.items.map(i=>{if(i.t)return {name:i.t,k:'missloc|'+L.place+'|'+i.t};
+  const it=ITEMS.collectibles.find(x=>x.name===i.c&&(!i.note||i.note.test(x.note))&&(!i.area||x.area===i.area));return it?{...it,extra:i.extra,_loc:L}:null}).filter(Boolean)}
+const MISS_COLL=()=>MISS_LOCS.flatMap(locItems).filter(x=>x.cat==='collectibles');
+const MC_KEYS=new Set();
+const PONR_BY_MISSION={};PONR.forEach(p=>(PONR_BY_MISSION[p.mission]||=[]).push(p));
+SIDE_PONR.forEach(p=>(PONR_BY_MISSION[p.mission]||=[]).push(p));
+const todoItem=(p,t)=>({name:t,k:'miss|'+p.mission+'|'+t});
+function ponrTodos(p){const a=p.todo.map(t=>todoItem(p,t));if(p.coll!=null)a.push(...locItems(MISS_LOCS[p.coll]));return a}
+function ponrPassed(p){const it=ITEMS.main.find(x=>x.name===p.mission)||ITEMS.optional.find(x=>x.name===p.mission);return it&&isDone(it)}
+function nextPonr(){return PONR.find(p=>!ponrPassed(p))}
+const OPEN_EX=new Set();
+function extrasFor(name){return (EXTRAS[name]||[]).map(e=>{let k='extra|'+name+'|'+e.t;
+  if(e.same)for(const p of PONR){const hit=p.todo.find(x=>x.includes(e.same));if(hit){k=todoItem(p,hit).k;break}}
+  return {name:e.t,note:e.n||'',k}})}
+function extrasHtml(it){if(it.cat!=='main')return '';const ex=extrasFor(it.name);if(!ex.length)return '';
+  const d=ex.filter(isDone).length;
+  return `<details class="extras" data-ex="${esc(it.name)}" ${OPEN_EX.has(it.name)?'open':''}><summary>Optional bits for this mission · ${d}/${ex.length}</summary><ul class="items sub">${ex.map(e=>`<li class="${isDone(e)?'done':''}"><input type="checkbox" data-k="${esc(e.k)}" ${isDone(e)?'checked':''}><span class="b"><span class="n">${esc(e.name)}</span>${e.note?`<span class="note">${esc(e.note)}</span>`:''}</span></li>`).join('')}</ul></details>`}
+function warnChip(it){
+  if(it.cat==='collectibles'){const m=MISS_COLL().find(x=>x.k===it.k);if(m)return `<span class="warn" data-goto="miss">⚠ Missable: before ${esc(m._loc.before)}</span>`}
+  const ps=(it.cat==='main'||it.cat==='optional')&&PONR_BY_MISSION[it.name];
+  if(!ps)return '';
+  const left=ps.reduce((n,p)=>n+ponrTodos(p).filter(x=>!isDone(x)).length,0);
+  return `<span class="warn" data-goto="miss">⚠ ${ps[0].during?'Missable inside':ps[0].after?'Missable after':'Point of no return'}${left?` · ${left} to do first`:''}</span>`;
+}
+const liItem=it=>`<li class="${isDone(it)?'done':''}"><input type="checkbox" data-k="${esc(it.k)}" ${isDone(it)?'checked':''}><span class="b"><span class="n">${esc(it.name)}</span>${it.area?`<span class="chip" data-area="${esc(it.area)}">${esc(it.area)}</span>`:''}${it.cat==='collectibles'&&it.note?`<span class="note">${esc(it.note)}</span>`:''}${it.extra?`<span class="tip">${esc(it.extra)}</span>`:''}</span></li>`;
+function ponrCard(p,cls,hide){
+  const todos=ponrTodos(p),d=todos.filter(isDone).length;
+  const when=p.during?'During':p.after?'Right after':'Before starting';
+  return `<div class="card ${cls}"><h3>${sp(hide,esc(p.title))} <span class="chip">${p.ch?'Chapter '+p.ch+' · ':''}${when} ${esc(p.mission)}</span><span class="hint">${d}/${todos.length} done</span></h3>
+  ${sp(hide,`<span style="display:block"><ul class="lose">${p.lose.map(x=>`<li>Lose: ${esc(x)}</li>`).join('')}</ul>${p.keep?`<ul class="keep">${p.keep.map(x=>`<li>Keep: ${esc(x)}</li>`).join('')}</ul>`:''}
+  <ul class="items">${todos.map(liItem).join('')}</ul></span>`)}</div>`;
+}
+function renderMiss(){
+  const nx=nextPonr();
+  if(nx){const left=ponrTodos(nx).filter(x=>!isDone(x)).length;
+    const html=`<div class="banner" data-goto="miss">⚠ Next point of no return: <b>${esc(nx.title)}</b> (${nx.during?'during':nx.after?'right after':'before'} <b>${esc(nx.mission)}</b>)${left?` · ${left} thing${left>1?'s':''} to do first`:' · all clear'}</div>`;
+    $('#banner').innerHTML=html;$('#missnext').innerHTML=html.replace('data-goto="miss"','');
+  }else{$('#banner').innerHTML='';$('#missnext').innerHTML='<div class="banner">All story points of no return passed.</div>'}
+  const fo=firstOpen();$('#ponr').innerHTML=PONR.map(p=>ponrCard(p,ponrPassed(p)?'past':p===nx?'next':'',p!==nx&&!ponrPassed(p)&&mainIdx(p.mission)>fo)).join('');
+  $('#sideponr').innerHTML=SIDE_PONR.map((p,i)=>ponrCard(p,ponrPassed(p)?'past':'',i>0&&!ponrPassed(p))).join('');
+  $('#misscoll').innerHTML=MISS_LOCS.map(L=>{const its=locItems(L),d=its.filter(isDone).length;const past=ponrPassed(PONR.find(p=>p.mission===L.before));
+   return `<div class="card ${past?'past':''}"><h3>${esc(L.place)} <span class="chip">Chapter ${L.ch} · Before ${esc(L.before)}</span><span class="hint">${d}/${its.length} done</span></h3>${sp(!past&&L.ch>curCh(),`<ul class="items">${its.map(liItem).join('')}</ul>${L.tip?`<p class="tip">${esc(L.tip)}</p>`:''}`)}</div>`}).join('')+'<p class="hint">Some titles have extra copies elsewhere in Leonida, so a missed one may not be gone for good. Magazines, books and comics count toward 100%.</p>';
+  $('#ending').innerHTML=`<div class="card">${sp(curCh()<5,`<ul class="items">${ENDING.map(t=>liItem({name:t,k:'end|'+t})).join('')}</ul>`)}<p class="hint">Missing a step can mean a worse ending. Save before Meet Abe so you can replay the finale.</p></div>`;
+  $('#choices').innerHTML=CHOICES.map(c=>`<div class="choice"><span class="q">${c.star?'★ ':''}${esc(c.q)}</span> <span class="chip">${c.ch?'Ch '+c.ch+' · ':''}${esc(c.m)}</span>${sp(!c.ch||c.ch>curCh()?(c.ch?true:false):false,`<span class="note">${esc(c.a)}</span>`)}</div>`).join('');
+}
+document.addEventListener('click',e=>{const s=e.target.closest('body.nospoil .sp:not(.shown)');if(s){e.preventDefault();e.stopPropagation();s.classList.add('shown');}},true);
+document.getElementById('spoilbtn').onclick=()=>{S.spoilers=spoilOn();save();renderSpoilBtn();refresh()};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)showTab(g.dataset.goto)});
+
+renderSpoilBtn();renderMiss();renderList();renderMap();renderTroph();
+// account sync: per-person private doc
+(async()=>{try{
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(!db||!user){setSync('Saved in this browser');return}
+  const id=await user.id();if(!id){setSync('Saved in this browser');return}
+  const ref=db.collection('data/users/'+id).doc('progress');
+  const timer=setTimeout(()=>setSync('Saved in this browser'),10000);
+  const snap=await ref.get();clearTimeout(timer);cloud=ref;
+  if(snap.exists&&snap.data().state){const c=JSON.parse(snap.data().state);
+    // merge: union of ticks, cloud wins on settings
+    c.done={...(S.done||{}),...(c.done||{})};c.troph={...(S.troph||{}),...(c.troph||{})};c.pos={...(S.pos||{}),...(c.pos||{})};
+    if(!(c.custom&&c.custom.length))c.custom=S.custom||[];
+    S=c;S.done||={};S.custom||=[];S.pos||={};S.troph||={};
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    renderSpoilBtn();refresh();setSync('Synced to your account');
+    if(Object.keys(S.done).length>Object.keys(JSON.parse(snap.data().state).done||{}).length)save();
+  }else{save()}
+}catch(e){setSync('Saved in this browser')}})();
+</script>
+</body>
+</html>
