@@ -86,6 +86,69 @@ def test_unsupported_form_is_rejected() -> None:
         sections.extract_sections("text", "8-K")
 
 
+PROSE = "We face many risks that could harm our business and our results of operations. " * 12
+
+
+def filing_10k(*body: str, contents: tuple[str, ...] = ()) -> str:
+    tail = ("Item 1B. Unresolved Staff Comments", "None.")
+    return "\n".join([*contents, *body, *tail])
+
+
+def risk(text: str, form: str = "10-K") -> sections.Section:
+    return sections.find_sections(text, form)[sections.RISK_FACTORS]
+
+
+def test_repeated_page_headers_do_not_cut_a_section_short() -> None:
+    pages = [line for n in range(1, 7) for line in ("PART I", "Item 1A. Risk Factors", f"{PROSE}Page {n} text.", str(n))]
+    found = risk(filing_10k(*pages))
+    assert found.text.count("Page") == 6 and "PART I" not in found.text
+    assert found.confidence == "high"
+
+
+def test_sentence_split_by_a_page_break_is_rejoined() -> None:
+    found = risk(filing_10k("Item 1A. Risk Factors", PROSE + "Our suppliers", "12", "may stop shipping parts."))
+    assert "Our suppliers may stop shipping parts." in found.text
+
+
+def test_line_that_cites_another_item_does_not_end_the_section() -> None:
+    cite = "Item 7, \u201cManagement\u2019s Discussion and Analysis,\u201d describes these trends."
+    found = sections.find_sections(filing_10k("Item 1A. Risk Factors", PROSE, cite, "Last risk. " + PROSE), "10-K")
+    assert "Last risk." in found[sections.RISK_FACTORS].text
+    assert sections.MDNA not in found
+
+
+@pytest.mark.parametrize(
+    "heading",
+    [
+        "PART I. ITEM 2. MANAGEMENT\u2019S DISCUSSION AND ANALYSIS",
+        "Items 2 and 3. Management's Discussion and Analysis; Market Risk",
+        "Item 2: MD&A",
+        "Management's Discussion and Analysis of Financial Condition and Results of Operations",
+    ],
+)
+def test_mdna_heading_variants(heading: str) -> None:
+    text = "\n".join([heading, PROSE, "Item 4. Controls and Procedures", "Effective."])
+    assert sections.find_sections(text, "10-Q")[sections.MDNA].text == PROSE
+
+
+@pytest.mark.parametrize("heading", ["Item 1 A. Risk Factors", "Item 1ARisk Factors", "Item 1(A) - Risk Factors", "RISK FACTORS"])
+def test_risk_factor_heading_variants(heading: str) -> None:
+    found = risk(filing_10k(heading, PROSE.strip()))
+    assert found.text == PROSE.strip()
+    assert found.confidence == ("low" if heading == "RISK FACTORS" else "high")
+
+
+def test_contents_entry_alone_is_not_a_section() -> None:
+    text = "\n".join(["Item 1A. Risk Factors", "12", "Item 1B. Unresolved Staff Comments", "30"])
+    assert sections.find_sections(text, "10-K") == {}
+
+
+def test_short_or_referenced_sections_are_low_confidence() -> None:
+    assert risk(filing_10k("Item 1A. Risk Factors", "Our business faces many risks.")).confidence == "low"
+    elsewhere = "The information in our Annual Report is incorporated herein by reference."
+    assert "another document" in risk(filing_10k("Item 1A. Risk Factors", elsewhere)).doubts[0]
+
+
 # -- diff accuracy ----------------------------------------------------------------
 
 

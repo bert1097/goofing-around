@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import urllib.error
 from datetime import date
 from pathlib import Path
 from typing import Mapping
@@ -9,9 +10,11 @@ from typing import Mapping
 import pytest
 
 from edgar_catalyst.client import (
+    EdgarBlockedError,
     EdgarClient,
     EdgarError,
     EdgarHTTPError,
+    EdgarNetworkError,
     HttpResponse,
     OfflineMissError,
     RateLimiter,
@@ -40,14 +43,17 @@ class FakeClock:
 
 
 class FakeTransport:
-    def __init__(self, responses: list[HttpResponse] | None = None) -> None:
+    def __init__(self, responses: list[HttpResponse | Exception] | None = None) -> None:
         self.responses = responses or []
         self.calls: list[tuple[str, dict[str, str]]] = []
 
     def __call__(self, url: str, headers: Mapping[str, str]) -> HttpResponse:
         self.calls.append((url, dict(headers)))
         if self.responses:
-            return self.responses.pop(0)
+            response = self.responses.pop(0)
+            if isinstance(response, Exception):
+                raise response
+            return response
         return HttpResponse(200, json.dumps({"url": url}).encode(), {})
 
 
@@ -193,12 +199,64 @@ def test_gives_up_after_max_retries_and_does_not_cache_errors(tmp_path: Path) ->
     assert not list(tmp_path.rglob("*.json"))
 
 
-def test_403_and_404_are_not_retried(tmp_path: Path) -> None:
-    for status in (403, 404):
-        transport = FakeTransport([HttpResponse(status, b"", {})])
+def test_a_missing_document_is_not_retried_and_does_not_stop_the_run(tmp_path: Path) -> None:
+    denied = HttpResponse(403, b"<Error><Code>AccessDenied</Code></Error>", {})
+    for response in (denied, HttpResponse(404, b"", {})):
+        transport = FakeTransport([response])
+        client = make_client(tmp_path / str(response.status), transport, FakeClock())
         with pytest.raises(EdgarHTTPError):
-            make_client(tmp_path, transport, FakeClock()).fetch(FACTS_URL)
+            client.fetch(FACTS_URL)
         assert len(transport.calls) == 1
+        client.fetch(FACTS_URL)
+
+
+@pytest.mark.parametrize(
+    "responses",
+    [
+        [HttpResponse(403, b"", {})],
+        [HttpResponse(200, b"<html>Your Request Originates from an Undeclared Automated Tool</html>", {})],
+        [HttpResponse(429, b"", {"retry-after": "600"})],
+        [HttpResponse(429, b"", {})] * 4,
+    ],
+)
+def test_no_more_requests_once_sec_blocks_us(tmp_path: Path, responses: list[HttpResponse | Exception]) -> None:
+    transport = FakeTransport(list(responses))
+    client = make_client(tmp_path, transport, FakeClock())
+    with pytest.raises(EdgarBlockedError):
+        client.fetch(FACTS_URL)
+    with pytest.raises(EdgarBlockedError):
+        client.submissions(CIK)
+    assert len(transport.calls) == len(responses)
+    assert not list(tmp_path.rglob("*.json"))
+
+
+def test_network_errors_are_retried_then_reported(tmp_path: Path) -> None:
+    flaky = FakeTransport([urllib.error.URLError("reset"), TimeoutError(), HttpResponse(200, b"{}", {})])
+    assert make_client(tmp_path / "a", flaky, FakeClock()).fetch(FACTS_URL) == b"{}"
+    down = FakeTransport([ConnectionResetError()] * 4)
+    with pytest.raises(EdgarNetworkError):
+        make_client(tmp_path / "b", down, FakeClock()).fetch(FACTS_URL)
+    assert len(down.calls) == 4
+
+
+def test_retry_after_may_be_a_date(tmp_path: Path) -> None:
+    clock = FakeClock()
+    busy = HttpResponse(503, b"", {"retry-after": "Thu, 01 Jan 1970 00:00:30 GMT"})
+    client = make_client(tmp_path, FakeTransport([busy]), clock, wall_clock=lambda: 10.0)
+    client.fetch(FACTS_URL)
+    assert 20.0 in clock.sleeps
+
+
+def test_a_page_that_is_not_json_is_neither_cached_nor_reused(tmp_path: Path) -> None:
+    transport = FakeTransport([HttpResponse(200, b"<html>maintenance</html>", {})])
+    client = make_client(tmp_path, transport, FakeClock())
+    with pytest.raises(EdgarError):
+        client.company_facts(CIK)
+    assert not list(tmp_path.rglob("*.json"))
+    client.company_facts(CIK)
+    (cached,) = tmp_path.rglob("*.json")
+    cached.write_bytes(b"{trunc")
+    assert client.company_facts(CIK)["url"] == FACTS_URL
 
 
 @pytest.mark.parametrize(

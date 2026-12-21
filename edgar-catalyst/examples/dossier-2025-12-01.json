@@ -65,6 +65,7 @@
               }
             ],
             "added_count": 1,
+            "confidence": "high",
             "label": "Risk Factors (Item 1A)",
             "modified": [
               {
@@ -215,6 +216,7 @@
               }
             ],
             "added_count": 1,
+            "confidence": "high",
             "label": "MD&A",
             "modified": [
               {
@@ -424,7 +426,7 @@
         "diluted_shares": 52500000.0,
         "diluted_shares_basis": "quarter",
         "entity_name": "Northwind Robotics Corp",
-        "fcf_margin_ttm": 0.107143,
+        "fcf_margin_ttm": 0.106952,
         "free_cash_flow": 19000000.0,
         "free_cash_flow_ttm": 60000000.0,
         "gross_margin": 0.45,
@@ -490,14 +492,14 @@
           {
             "capex": 7000000.0,
             "free_cash_flow": 14000000.0,
-            "gross_margin": 0.423077,
-            "gross_profit": 55000000.0,
+            "gross_margin": 0.427481,
+            "gross_profit": 56000000.0,
             "operating_cash_flow": 21000000.0,
             "operating_income": 18000000.0,
-            "operating_margin": 0.138462,
+            "operating_margin": 0.137405,
             "period_end": "2024-12-31",
-            "revenue": 130000000.0,
-            "revenue_qoq": 0.083333,
+            "revenue": 131000000.0,
+            "revenue_qoq": 0.091667,
             "revenue_yoy": null
           },
           {
@@ -510,7 +512,7 @@
             "operating_margin": 0.12,
             "period_end": "2025-03-31",
             "revenue": 125000000.0,
-            "revenue_qoq": -0.038462,
+            "revenue_qoq": -0.045802,
             "revenue_yoy": 0.25
           },
           {
@@ -542,8 +544,10 @@
         ],
         "revenue_qoq": 0.132867,
         "revenue_yoy": 0.35,
-        "share_dilution_yoy": 0.05
+        "share_dilution_yoy": 0.05,
+        "stale": false
       },
+      "gaps": [],
       "insiders": {
         "buy_clusters": [
           {
@@ -563,6 +567,7 @@
             "transaction_count": 4
           }
         ],
+        "filings_failed": 0,
         "filings_parsed": 8,
         "lookback_days": 180,
         "summary": {
@@ -612,6 +617,9 @@
             "kind": "open_market_buy",
             "officer_title": "",
             "owner_cik": 1999103,
+            "owner_ciks": [
+              1999103
+            ],
             "owner_name": "Okafor Daniel",
             "ownership": "I",
             "plan_evidence": "",
@@ -637,6 +645,9 @@
             "kind": "open_market_buy",
             "officer_title": "",
             "owner_cik": 1999103,
+            "owner_ciks": [
+              1999103
+            ],
             "owner_name": "Okafor Daniel",
             "ownership": "I",
             "plan_evidence": "",
@@ -649,7 +660,7 @@
             "value": 71700.0
           },
           {
-            "accession": "0001999001-25-000045",
+            "accession": "0001999001-25-000047",
             "acquired_disposed": "A",
             "code": "P",
             "footnotes": [],
@@ -662,6 +673,9 @@
             "kind": "open_market_buy",
             "officer_title": "Chief Financial Officer",
             "owner_cik": 1999102,
+            "owner_ciks": [
+              1999102
+            ],
             "owner_name": "Lindqvist Erik",
             "ownership": "D",
             "plan_evidence": "",
@@ -687,6 +701,9 @@
             "kind": "open_market_buy",
             "officer_title": "Chief Executive Officer",
             "owner_cik": 1999101,
+            "owner_ciks": [
+              1999101
+            ],
             "owner_name": "Castellanos Maria",
             "ownership": "D",
             "plan_evidence": "",
@@ -712,6 +729,9 @@
             "kind": "option_exercise",
             "officer_title": "VP, Manufacturing",
             "owner_cik": 1999106,
+            "owner_ciks": [
+              1999106
+            ],
             "owner_name": "Tanaka Kenji",
             "ownership": "D",
             "plan_evidence": "",
@@ -739,6 +759,9 @@
             "kind": "open_market_sale",
             "officer_title": "VP, Manufacturing",
             "owner_cik": 1999106,
+            "owner_ciks": [
+              1999106
+            ],
             "owner_name": "Tanaka Kenji",
             "ownership": "D",
             "plan_evidence": "",
@@ -766,6 +789,9 @@
             "kind": "option_exercise",
             "officer_title": "VP, Manufacturing",
             "owner_cik": 1999106,
+            "owner_ciks": [
+              1999106
+            ],
             "owner_name": "Tanaka Kenji",
             "ownership": "D",
             "plan_evidence": "",
@@ -793,6 +819,9 @@
             "kind": "grant_award",
             "officer_title": "Chief Executive Officer",
             "owner_cik": 1999101,
+            "owner_ciks": [
+              1999101
+            ],
             "owner_name": "Castellanos Maria",
             "ownership": "D",
             "plan_evidence": "",
@@ -820,6 +849,9 @@
             "kind": "tax_withholding",
             "officer_title": "Chief Executive Officer",
             "owner_cik": 1999101,
+            "owner_ciks": [
+              1999101
+            ],
             "owner_name": "Castellanos Maria",
             "ownership": "D",
             "plan_evidence": "",
@@ -847,6 +879,9 @@
             "kind": "planned_sale_10b5_1",
             "officer_title": "",
             "owner_cik": 1999105,
+            "owner_ciks": [
+              1999105
+            ],
             "owner_name": "Brandt Helen",
             "ownership": "D",
             "plan_evidence": "footnote",
@@ -872,6 +907,9 @@
             "kind": "planned_sale_10b5_1",
             "officer_title": "Chief Technology Officer",
             "owner_cik": 1999104,
+            "owner_ciks": [
+              1999104
+            ],
             "owner_name": "Rao Priya",
             "ownership": "D",
             "plan_evidence": "checkbox",
@@ -886,7 +924,9 @@
         ]
       },
       "name": "Northwind Robotics Corp",
-      "notes": [],
+      "notes": [
+        "Form 4/A 0001999001-25-000047 replaced 1 trade(s) from 0001999001-25-000045."
+      ],
       "recent_8k": [
         {
           "accession": "0001999001-25-000039",
@@ -924,7 +964,7 @@
         },
         {
           "category": "insider_open_market_sales",
-          "text": "1 discretionary open-market sale(s) totalling $560,000 (10b5-1 plan sales excluded)."
+          "text": "1 discretionary open-market sale(s) totalling $560,000 (10b5-1 plan, sell-to-cover and private sales excluded)."
         },
         {
           "category": "risk_factors_changes",
@@ -936,26 +976,27 @@
         },
         {
           "category": "revenue_growth",
-          "text": "Revenue +35.0% year over year."
+          "text": "Revenue +35.0% year over year (quarter ended 2025-09-30)."
         },
         {
           "category": "margin_trend",
-          "text": "Gross margin expanding +3.3 pp year over year."
+          "text": "Gross margin expanding +3.3 pp year over year (quarter ended 2025-09-30)."
         },
         {
           "category": "margin_trend",
-          "text": "Operating margin expanding +2.5 pp year over year."
+          "text": "Operating margin expanding +2.5 pp year over year (quarter ended 2025-09-30)."
         },
         {
           "category": "share_count",
-          "text": "Diluted share count +5.0% year over year."
+          "text": "Diluted share count +5.0% year over year (quarter ended 2025-09-30)."
         }
       ],
       "ticker": "NWRB"
     }
   ],
+  "complete": true,
   "disclaimer": "Research only. Deterministic extraction from public SEC EDGAR filings; no orders are placed and nothing here is investment advice.",
   "errors": [],
   "research_only": true,
-  "schema_version": 1
+  "schema_version": 2
 }

@@ -22,15 +22,18 @@ python -m edgar_catalyst NWRB --offline --fixtures tests/fixtures/edgar --as-of 
 used, so a past date reproduces what was knowable then. Other flags: `--rps` (default 8, refused
 above 10), `--cache-dir`, `--lookback-days`, `--cluster-window-days`, `--cluster-min-insiders`.
 
+The exit code is 1 if any company or document could not be loaded. Each company's `gaps` list (a
+box at the top of its section in the HTML) says what is missing, old or doubtful.
+
 ## What it does
 
 | Module | Job |
 | --- | --- |
-| `client.py` | Fetches from `data.sec.gov` / `www.sec.gov` only. Validated User-Agent, evenly spaced requests (<= 8/s), retry with `Retry-After`, disk cache (filings kept forever, indexes and facts for 24h), fixture/offline mode. |
-| `sections.py` | HTML to text; extracts Item 1A (Risk Factors) and MD&A (Item 7 in a 10-K, Part I Item 2 in a 10-Q), skipping the table of contents. |
+| `client.py` | Fetches from `data.sec.gov` / `www.sec.gov` only. Validated User-Agent, evenly spaced requests (<= 8/s), retries network errors and busy responses (honouring `Retry-After`), stops all requests once SEC blocks the client, disk cache (filings kept forever, indexes and facts for 6h), fixture/offline mode. |
+| `sections.py` | HTML to text; extracts Item 1A (Risk Factors) and MD&A (Item 7 in a 10-K, Part I Item 2 in a 10-Q), skipping the table of contents and page headers. Lists any reason to doubt the result. |
 | `textdiff.py` | Compares the latest 10-Q/10-K with the previous filing of the same form: added, removed and reworded paragraphs, changed figures, new vocabulary. |
-| `form4.py` | Parses Form 4 XML; separates open-market buys/sales from 10b5-1 plan trades (checkbox or footnote), option exercises, tax withholding, grants and gifts; finds multi-insider open-market buy clusters. |
-| `financials.py` | From XBRL `companyfacts`: revenue growth, gross/operating margin and trend, free cash flow (quarter and trailing twelve months), diluted share change, net debt. |
+| `form4.py` | Parses Form 4 XML; separates open-market buys/sales from 10b5-1 plan trades (checkbox, footnote or remarks, decided per trade), sell-to-cover sales, private and offering trades, option exercises, tax withholding, grants and gifts; applies 4/A corrections; finds multi-insider open-market buy clusters. |
+| `financials.py` | From XBRL `companyfacts`: revenue growth, gross/operating margin and trend, free cash flow (quarter and trailing twelve months), diluted share change, net debt. Figures are only combined when they are on the same reporting basis. |
 | `pipeline.py`, `dossier.py` | Assemble and render the JSON and HTML. |
 
 ### Novelty score
@@ -42,11 +45,17 @@ high. A paragraph where only a figure moved scores low but lists the change (`38
 
 ### Known limits
 
-- US-GAAP filers only (no IFRS / 20-F). Net debt excludes leases.
+- US-GAAP filers only (no IFRS / 20-F). Net debt excludes operating leases; finance leases are
+  included when the company reports them in one figure with its debt.
 - Only the `recent` block of the submissions index is read (about the last 1,000 filings).
-- A joint Form 4 counts as one insider (the first reporting owner).
-- Section extraction relies on "Item N." headings; filings with unusual layouts are reported in
-  the dossier's data notes rather than guessed at.
+- Owners who file together count as one insider. A trade reported by related filers separately is
+  merged only when the trade and the resulting holding match exactly.
+- Off-market and sell-to-cover trades are recognised from footnote wording; a trade without a
+  footnote counts as an open-market trade.
+- When a company recasts old periods (a spin-off, say), affected quarters show as unknown.
+- Net debt is unknown, not zero, when no long-term debt tag is found, and is skipped for banks.
+- Section extraction depends on headings. Doubtful extractions are marked low confidence, and
+  sections that cannot be found are reported as missing.
 
 ## Test
 
