@@ -294,3 +294,22 @@ knowledge and is entirely **unsourced**. Check fitment with the maker before you
 
 `pregnancy-compare/` is a proof-of-concept page that lines up two pregnancies
 week by week, using invented sample data only. See `pregnancy-compare/README.md`.
+
+---
+
+# Sunday Edge Concepts
+
+`sunday-edge/index.html` is a concept sheet: five ideas for a fantasy football
+or betting tool, each with a small working demo on made-up numbers.
+
+- **Parlay X-Ray**: the true chance of a parlay and how much the book keeps.
+- **Floor or Ceiling**: start/sit based on how many points your matchup needs.
+- **Rooting Guide**: one list of what to cheer for across fantasy, bets and pools.
+- **Vig Check**: each book's cut and the best price on each side.
+- **Receipts**: a bet journal that compares results with closing-line value.
+
+Nothing here uses real odds or projections yet.
+
+`sunday-edge/probe_apis.py` checks about 70 free NFL, fantasy and betting data
+endpoints (Sleeper, ESPN, Next Gen Stats, nflverse files, Bovada, Polymarket
+and more) and prints which ones respond. Run `python3 sunday-edge/probe_apis.py`.
