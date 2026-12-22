@@ -1,0 +1,1263 @@
+[
+  {
+    "season": 2024,
+    "team": "ARI",
+    "official_dc": "Nick Rallis",
+    "segments": [
+      {
+        "caller": "Nick Rallis",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jonathan-gannon-confirms-nick-rallis-will-call-the-defense",
+        "publisher": "NBC Sports / ProFootballTalk",
+        "date_published": "2023",
+        "quote": ""
+      }
+    ],
+    "notes": "Gannon confirmed Rallis as caller when hired in 2023; no change found for 2024/2025."
+  },
+  {
+    "season": 2024,
+    "team": "ATL",
+    "official_dc": "Jimmy Lake",
+    "segments": [
+      {
+        "caller": "Jimmy Lake",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.si.com/nfl/falcons/news/atlanta-falcons-raheem-morris-reveals-defensive-playcaller-jimmy-lake",
+        "publisher": "Sports Illustrated (Falcon Report)",
+        "date_published": "2024",
+        "quote": "Morris revealed in his introductory press conference on Monday that defensive coordinator Jimmy Lake would be calling the plays on defense."
+      }
+    ],
+    "notes": "Morris declined to remove Lake's play-calling midseason; Lake fired Jan 11, 2025. Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2024,
+    "team": "BAL",
+    "official_dc": "Zachary Orr",
+    "segments": [
+      {
+        "caller": "Zachary Orr",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "BUF",
+    "official_dc": "Bobby Babich",
+    "segments": [
+      {
+        "caller": "Bobby Babich",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bobby-babich-will-call-the-bills-defensive-plays",
+        "publisher": "NBC Sports / ProFootballTalk",
+        "date_published": "2024",
+        "quote": ""
+      }
+    ],
+    "notes": "McDermott called plays in 2023 and handed them to first-year DC Babich for 2024. Quote left blank: excerpts paraphrased. Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2024,
+    "team": "CAR",
+    "official_dc": "Ejiro Evero",
+    "segments": [
+      {
+        "caller": "Ejiro Evero",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "CHI",
+    "official_dc": "Eric Washington",
+    "segments": [
+      {
+        "caller": "Matt Eberflus",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 13
+      },
+      {
+        "caller": "Eric Washington",
+        "role": "DC",
+        "first_week": 14,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/matt-eberflus-will-call-bears-defensive-plays-in-2024",
+        "publisher": "NBC Sports / ProFootballTalk",
+        "date_published": "2024",
+        "quote": "Bears head coach Matt Eberflus confirmed today that he will be the defensive play caller in Chicago during the 2024 season."
+      },
+      {
+        "url": "https://www.chicagobears.com/news/washington-aims-to-bring-decisiveness-clarity-to-play-calling-quick-hits",
+        "publisher": "ChicagoBears.com",
+        "date_published": "2024-12",
+        "quote": ""
+      }
+    ],
+    "notes": "Eberflus fired Nov 29 after week 13 Thanksgiving loss at DET; Washington took over calls under interim HC Thomas Brown, first game Dec 8 at SF (week 14). Search excerpts: 'Eric Washington, the team's defensive coordinator, will now take over playcalling responsibilities on the defensive side of the ball after Eberflus' firing' (source page not pinned down). Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2024,
+    "team": "CIN",
+    "official_dc": "Lou Anarumo",
+    "segments": [
+      {
+        "caller": "Lou Anarumo",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "CLE",
+    "official_dc": "Jim Schwartz",
+    "segments": [
+      {
+        "caller": "Jim Schwartz",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "DAL",
+    "official_dc": "Mike Zimmer",
+    "segments": [
+      {
+        "caller": "Mike Zimmer",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "DEN",
+    "official_dc": "Vance Joseph",
+    "segments": [
+      {
+        "caller": "Vance Joseph",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "DET",
+    "official_dc": "Aaron Glenn",
+    "segments": [
+      {
+        "caller": "Aaron Glenn",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "GB",
+    "official_dc": "Jeff Hafley",
+    "segments": [
+      {
+        "caller": "Jeff Hafley",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "HOU",
+    "official_dc": "Matt Burke",
+    "segments": [
+      {
+        "caller": "DeMeco Ryans",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.foxsports.com/articles/nfl/demeco-ryans-takes-over-defensive-playcalling-for-the-04-texans",
+        "publisher": "Fox Sports (AP)",
+        "date_published": "2026-10",
+        "quote": "The coach last called defensive plays in 2023 and 2024 before relinquishing those duties to fourth-year defensive coordinator Matt Burke."
+      }
+    ],
+    "notes": "Ryans called the defense in 2023 and 2024. Quote attribution to this AP page is probable (several AP-syndicated pages appeared in the same results). Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2024,
+    "team": "IND",
+    "official_dc": "Gus Bradley",
+    "segments": [
+      {
+        "caller": "Gus Bradley",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "JAX",
+    "official_dc": "Ryan Nielsen",
+    "segments": [
+      {
+        "caller": "Ryan Nielsen",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "KC",
+    "official_dc": "Steve Spagnuolo",
+    "segments": [
+      {
+        "caller": "Steve Spagnuolo",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "LA",
+    "official_dc": "Chris Shula",
+    "segments": [
+      {
+        "caller": "Chris Shula",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "LAC",
+    "official_dc": "Jesse Minter",
+    "segments": [
+      {
+        "caller": "Jesse Minter",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "LV",
+    "official_dc": "Patrick Graham",
+    "segments": [
+      {
+        "caller": "Patrick Graham",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "MIA",
+    "official_dc": "Anthony Weaver",
+    "segments": [
+      {
+        "caller": "Anthony Weaver",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "MIN",
+    "official_dc": "Brian Flores",
+    "segments": [
+      {
+        "caller": "Brian Flores",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "NE",
+    "official_dc": "DeMarcus Covington",
+    "segments": [
+      {
+        "caller": "DeMarcus Covington",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.si.com/nfl/patriots/news/new-england-patriots-demarcus-covington-defensive-coordinator-coach-jerod-mayo-call-calling-plays-playcalling",
+        "publisher": "Sports Illustrated (Patriots on SI)",
+        "date_published": "2024",
+        "quote": "I do plan on calling plays."
+      }
+    ],
+    "notes": "Covington's own statement; Mayo leaned on DC during games. Quote seen in search excerpt; page attribution probable. Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2024,
+    "team": "NO",
+    "official_dc": "Joe Woods",
+    "segments": [
+      {
+        "caller": "Dennis Allen",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 9
+      },
+      {
+        "caller": "Joe Woods",
+        "role": "DC",
+        "first_week": 10,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.inkl.com/news/joe-woods-will-call-defensive-plays-after-dennis-allen-s-firing",
+        "publisher": "inkl (syndicated)",
+        "date_published": "2024-11",
+        "quote": ""
+      }
+    ],
+    "notes": "Allen called the defense as HC; fired Nov 4 after week 9 loss at CAR. Interim HC Darren Rizzi said Woods would call defensive plays; first game Nov 10 vs ATL (week 10). Quote left blank: search excerpts were paraphrased. Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2024,
+    "team": "NYG",
+    "official_dc": "Shane Bowen",
+    "segments": [
+      {
+        "caller": "Shane Bowen",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "NYJ",
+    "official_dc": "Jeff Ulbrich",
+    "segments": [
+      {
+        "caller": "Jeff Ulbrich",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.nfl.com/news/falcons-dc-jeff-ulbrich-on-regrets-from-stint-as-jets-interim-i-learned-the-value-of-truth-tellers-on-your-staff",
+        "publisher": "NFL.com",
+        "date_published": "",
+        "quote": "Ulbrich didn't relinquish defensive play-calling duties following his promotion"
+      },
+      {
+        "url": "https://www.profootballrumors.com/2024/11/jets-jeff-ulbrich-could-delegate-play-calling-duties",
+        "publisher": "Pro Football Rumors",
+        "date_published": "2024-11",
+        "quote": ""
+      }
+    ],
+    "notes": "Ulbrich was DC and play-caller under Saleh; Saleh fired Oct 8 after week 5, Ulbrich became interim HC and kept defensive play-calling (role listed as DC; from week 6 he was interim HC and DC). Marquand Manuel was given an interim DC title per Wikipedia, but no source found that Manuel took over calls. Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2024,
+    "team": "PHI",
+    "official_dc": "Vic Fangio",
+    "segments": [
+      {
+        "caller": "Vic Fangio",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "PIT",
+    "official_dc": "Teryl Austin",
+    "segments": [
+      {
+        "caller": "Teryl Austin",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "SEA",
+    "official_dc": "Aden Durde",
+    "segments": [
+      {
+        "caller": "Mike Macdonald",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/mike-macdonald-will-call-the-defensive-plays-for-the-seahawks",
+        "publisher": "NBC Sports / ProFootballTalk",
+        "date_published": "2024",
+        "quote": "Right now, the plan is that I'll be calling all the plays."
+      }
+    ],
+    "notes": "Macdonald called the defense; Durde called preseason games and assisted. Quote is a Macdonald statement seen in search excerpts; exact page attribution likely but not verified. Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2024,
+    "team": "SF",
+    "official_dc": "Nick Sorensen",
+    "segments": [
+      {
+        "caller": "Nick Sorensen",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "TB",
+    "official_dc": "",
+    "segments": [
+      {
+        "caller": "Todd Bowles",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.foxsports.com/articles/nfl/bowles-says-fixing-bucs-defense-wont-involve-him-giving-up-calling-plays",
+        "publisher": "Fox Sports",
+        "date_published": "2024-10",
+        "quote": ""
+      }
+    ],
+    "notes": "No DC title; Bowles calls the defense. Quote left blank: excerpts were paraphrased. Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2024,
+    "team": "TEN",
+    "official_dc": "Dennard Wilson",
+    "segments": [
+      {
+        "caller": "Dennard Wilson",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2024,
+    "team": "WAS",
+    "official_dc": "Joe Whitt Jr.",
+    "segments": [
+      {
+        "caller": "Joe Whitt Jr.",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://m.washingtontimes.com/news/2024/feb/5/joe-whitt-jr-set-call-defensive-plays-commanders/",
+        "publisher": "Washington Times",
+        "date_published": "2024-02-05",
+        "quote": ""
+      }
+    ],
+    "notes": "Preseason report that Whitt would call defensive plays in 2024; no in-season change found (Quinn's takeover was in 2025). Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2025,
+    "team": "ARI",
+    "official_dc": "Nick Rallis",
+    "segments": [
+      {
+        "caller": "Nick Rallis",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jonathan-gannon-confirms-nick-rallis-will-call-the-defense",
+        "publisher": "NBC Sports / ProFootballTalk",
+        "date_published": "2023",
+        "quote": ""
+      }
+    ],
+    "notes": "Gannon confirmed Rallis as caller when hired in 2023; no change found for 2024/2025."
+  },
+  {
+    "season": 2025,
+    "team": "ATL",
+    "official_dc": "Jeff Ulbrich",
+    "segments": [
+      {
+        "caller": "Jeff Ulbrich",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.si.com/nfl/falcons/news/atlanta-falcons-defensive-coordinator-call-plays-jeff-ulbrich-raheem-morris-01jjm7qxp9zz",
+        "publisher": "Sports Illustrated (Falcon Report)",
+        "date_published": "2025",
+        "quote": "Atlanta Falcons defensive coordinator Jeff Ulbrich will handle play-calling duties"
+      }
+    ],
+    "notes": "Offseason statement; no in-season change found. Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2025,
+    "team": "BAL",
+    "official_dc": "Zachary Orr",
+    "segments": [
+      {
+        "caller": "Zachary Orr",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "BUF",
+    "official_dc": "Bobby Babich",
+    "segments": [
+      {
+        "caller": "Bobby Babich",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 7
+      },
+      {
+        "caller": "Sean McDermott and Bobby Babich",
+        "role": "other",
+        "first_week": 8,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.si.com/nfl/bills/onsi/buffalo-bills-underwent-play-calling-change-during-week-8-win-over-carolina-panthers",
+        "publisher": "Sports Illustrated (Bills on SI)",
+        "date_published": "2025-10",
+        "quote": ""
+      }
+    ],
+    "notes": "After the week 8 win over CAR (Oct 26; week 7 was the bye), McDermott said he and Babich called the defense together and would continue: 'We've done it together and we will continue to do it together.' (McDermott quote as shown in search excerpt). Role 'other' = HC and DC sharing calls. Continuation through week 18 assumed. Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2025,
+    "team": "CAR",
+    "official_dc": "Ejiro Evero",
+    "segments": [
+      {
+        "caller": "Ejiro Evero",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "CHI",
+    "official_dc": "Dennis Allen",
+    "segments": [
+      {
+        "caller": "Dennis Allen",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [],
+    "notes": "Coverage describes Allen calling the defense under offensive HC Ben Johnson (Johnson praised Allen's third-down calls); no change found. No verbatim quote captured."
+  },
+  {
+    "season": 2025,
+    "team": "CIN",
+    "official_dc": "Al Golden",
+    "segments": [
+      {
+        "caller": "Al Golden",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "CLE",
+    "official_dc": "Jim Schwartz",
+    "segments": [
+      {
+        "caller": "Jim Schwartz",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "DAL",
+    "official_dc": "Matt Eberflus",
+    "segments": [
+      {
+        "caller": "Matt Eberflus",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "DEN",
+    "official_dc": "Vance Joseph",
+    "segments": [
+      {
+        "caller": "Vance Joseph",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "DET",
+    "official_dc": "Kelvin Sheppard",
+    "segments": [
+      {
+        "caller": "Kelvin Sheppard",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "GB",
+    "official_dc": "Jeff Hafley",
+    "segments": [
+      {
+        "caller": "Jeff Hafley",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "HOU",
+    "official_dc": "Matt Burke",
+    "segments": [
+      {
+        "caller": "DeMeco Ryans",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 3
+      },
+      {
+        "caller": "Matt Burke",
+        "role": "DC",
+        "first_week": 4,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/matt-burke-took-over-defensive-play-calling-before-texans-shutout-win",
+        "publisher": "NBC Sports / ProFootballTalk",
+        "date_published": "2025-09",
+        "quote": ""
+      },
+      {
+        "url": "https://www.click2houston.com/sports/2025/09/30/how-texans-defense-pitched-a-shutout-with-matt-burke-calling-the-plays-did-a-really-nice-job/",
+        "publisher": "KPRC Click2Houston",
+        "date_published": "2025-09-30",
+        "quote": ""
+      }
+    ],
+    "notes": "Ryans handed calls to Burke for the Sept 28, 2025 26-0 win over TEN (week 4), Burke's first regular-season calls. 2026 reports of Ryans taking calls back from Burke imply Burke kept them through the rest of 2025. Quotes left blank: excerpts were paraphrased. Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2025,
+    "team": "IND",
+    "official_dc": "Lou Anarumo",
+    "segments": [
+      {
+        "caller": "Lou Anarumo",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "JAX",
+    "official_dc": "Anthony Campanile",
+    "segments": [
+      {
+        "caller": "Anthony Campanile",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "KC",
+    "official_dc": "Steve Spagnuolo",
+    "segments": [
+      {
+        "caller": "Steve Spagnuolo",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "LA",
+    "official_dc": "Chris Shula",
+    "segments": [
+      {
+        "caller": "Chris Shula",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "LAC",
+    "official_dc": "Jesse Minter",
+    "segments": [
+      {
+        "caller": "Jesse Minter",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "LV",
+    "official_dc": "Patrick Graham",
+    "segments": [
+      {
+        "caller": "Patrick Graham",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [],
+    "notes": "Graham retained by Pete Carroll and called from the sideline; opinion pieces say Carroll heavily shaped the calls, but no report that Carroll took over play-calling. No verbatim quote captured."
+  },
+  {
+    "season": 2025,
+    "team": "MIA",
+    "official_dc": "Anthony Weaver",
+    "segments": [
+      {
+        "caller": "Anthony Weaver",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "MIN",
+    "official_dc": "Brian Flores",
+    "segments": [
+      {
+        "caller": "Brian Flores",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "NE",
+    "official_dc": "Terrell Williams",
+    "segments": [
+      {
+        "caller": "Terrell Williams",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 1
+      },
+      {
+        "caller": "Zak Kuhr",
+        "role": "other",
+        "first_week": 2,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.cbsnews.com/boston/news/zak-kuhr-patriots-defense-dolphins-nfl-week-2-terrell-williams",
+        "publisher": "CBS News Boston",
+        "date_published": "2025-09",
+        "quote": ""
+      },
+      {
+        "url": "https://www.foxsports.com/articles/nfl/zak-kuhr-has-thrived-leading-patriots-defense-after-stepping-in-for-an-ill-terrell-williams",
+        "publisher": "Fox Sports (AP)",
+        "date_published": "2026",
+        "quote": ""
+      }
+    ],
+    "notes": "Williams left the team for health reasons (prostate cancer) after week 1; ILB coach Kuhr called plays from week 2 at MIA and reportedly for the final 20 games including playoffs (role other: ILB coach). Week 1 caller assumed Williams (medium). Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2025,
+    "team": "NO",
+    "official_dc": "Brandon Staley",
+    "segments": [
+      {
+        "caller": "Brandon Staley",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "NYG",
+    "official_dc": "Shane Bowen",
+    "segments": [
+      {
+        "caller": "Shane Bowen",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 12
+      },
+      {
+        "caller": "Charlie Bullen",
+        "role": "other",
+        "first_week": 13,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.nfl.com/news/giants-fire-defensive-coordinator-shane-bowen",
+        "publisher": "NFL.com",
+        "date_published": "2025-11-24",
+        "quote": ""
+      },
+      {
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/giants-name-outside-linebackers-coach-charlie-bullen-their-interim-defensive-coordinator",
+        "publisher": "NBC Sports / ProFootballTalk",
+        "date_published": "2025-11",
+        "quote": ""
+      }
+    ],
+    "notes": "Bowen fired by interim HC Mike Kafka after week 12 OT loss at DET (Nov 23); OLB coach Bullen named interim DC (role other: interim DC/OLB coach), first game Dec 1 at NE (week 13). Daboll's Nov 10 firing did not change defensive calls. Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2025,
+    "team": "NYJ",
+    "official_dc": "Steve Wilks",
+    "segments": [
+      {
+        "caller": "Steve Wilks",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 15
+      },
+      {
+        "caller": "Chris Harris",
+        "role": "other",
+        "first_week": 16,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.cbssports.com/nfl/news/jets-fire-dc-steve-wilks-aaron-glenn",
+        "publisher": "CBS Sports",
+        "date_published": "2025-12-15",
+        "quote": ""
+      },
+      {
+        "url": "https://www.foxsports.com/articles/nfl/jets-defensive-coordinator-steve-wilks-fired-by-coach-aaron-glenn-after-4820-loss-to-jaguars",
+        "publisher": "Fox Sports (AP)",
+        "date_published": "2025-12-15",
+        "quote": ""
+      }
+    ],
+    "notes": "Wilks fired Dec 15 after week 15 48-20 loss to JAX; DB coach/pass game coordinator Harris called plays for the final three games (role other: interim DC), first Dec 21 at NO (week 16), with Glenn assisting in game-planning. Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2025,
+    "team": "PHI",
+    "official_dc": "Vic Fangio",
+    "segments": [
+      {
+        "caller": "Vic Fangio",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "PIT",
+    "official_dc": "Teryl Austin",
+    "segments": [
+      {
+        "caller": "Teryl Austin",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "SEA",
+    "official_dc": "Aden Durde",
+    "segments": [
+      {
+        "caller": "Mike Macdonald",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.espn.com/nfl/story/_/id/47831363/seattle-seahawks-defense-mike-macdonald-defensive-scheme-keys-super-bowl",
+        "publisher": "ESPN",
+        "date_published": "2026-02",
+        "quote": "Macdonald, 38, is the architect and playcaller of the Seahawks defense that enters Sunday's championship game against the New England Patriots (6:30 p.m. ET, NBC) allowing a league-low 17.2 points per game."
+      }
+    ],
+    "notes": "Macdonald called defense all season; Durde assists. Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2025,
+    "team": "SF",
+    "official_dc": "Robert Saleh",
+    "segments": [
+      {
+        "caller": "Robert Saleh",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: official DC assumed to call plays all season; quick search found nothing contradicting."
+  },
+  {
+    "season": 2025,
+    "team": "TB",
+    "official_dc": "",
+    "segments": [
+      {
+        "caller": "Todd Bowles",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://nbcsports.com/nfl/profootballtalk/rumor-mill/news/todd-bowles-will-continue-calling-defensive-plays-for-the-buccaneers",
+        "publisher": "NBC Sports / ProFootballTalk",
+        "date_published": "2025",
+        "quote": ""
+      }
+    ],
+    "notes": "No DC title; Bowles calls the defense. Quote left blank: excerpts were paraphrased. Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  },
+  {
+    "season": 2025,
+    "team": "TEN",
+    "official_dc": "Dennard Wilson",
+    "segments": [
+      {
+        "caller": "Dennard Wilson",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 18
+      }
+    ],
+    "confidence": "medium",
+    "sources": [],
+    "notes": "Callahan (offensive HC) fired Oct 13; interim HC Mike McCoy is an offensive coach. Search coverage describes Wilson as the defensive play caller with no change found; no verbatim quote captured."
+  },
+  {
+    "season": 2025,
+    "team": "WAS",
+    "official_dc": "Joe Whitt Jr.",
+    "segments": [
+      {
+        "caller": "Joe Whitt Jr.",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 10
+      },
+      {
+        "caller": "Dan Quinn",
+        "role": "HC",
+        "first_week": 11,
+        "last_week": 18
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.nfl.com/news/commanders-hc-dan-quinn-take-over-defensive-coordinator-role-joe-whitt-jr",
+        "publisher": "NFL.com",
+        "date_published": "2025-11-10",
+        "quote": "I'll take over the role as the defensive coordinator and all that entails."
+      },
+      {
+        "url": "https://m.washingtontimes.com/news/2025/nov/10/dan-quinn-take-defensive-play-calling-commanders-replacing/",
+        "publisher": "Washington Times",
+        "date_published": "2025-11-10",
+        "quote": ""
+      }
+    ],
+    "notes": "Announced Nov 10 after week 10 44-22 loss to DET; first game Nov 16 vs MIA in Madrid (week 11). Whitt kept title. Quinn quote as shown in search excerpt; page attribution probable. Quote taken from a WebSearch result excerpt; WebFetch to news sites was blocked in this session, so the page itself was not fetched."
+  }
+]

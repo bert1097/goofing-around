@@ -2,6 +2,9 @@
 
 > Personal side project for goofing around. It is **not** part of Brett AI and
 > should not be picked up by any Brett AI tooling, scanners, or indexes.
+>
+> Projects start here as folders. When one grows up, `python3 tools/graduate.py <folder>`
+> moves it to its own repo with its history (dry run by default; see CLAUDE.md).
 
 A tiny falling-sand toy in a single HTML file. Open `index.html` in a browser.
 
@@ -60,6 +63,206 @@ seconds). There's also a random late-game deficit mode.
 
 Situations and lineups are approximations from public game accounts; a few
 depth-chart spots and jersey numbers may be off.
+
+---
+
+# Leonida Log
+
+`gta6-companion/index.html` is a single-file GTA VI completion companion.
+
+- **Checklist**: all 94 story missions by chapter, 30 side missions (Strangers &
+  Freaks ones tagged), 26 robbery opportunities by gang, and 238 collectibles
+  (cards, books, WAiNK landmarks/curiosities/sculptures, meditation spots,
+  flamingos, stunts and more) with where to find each. Search, hide done, and a
+  "My list" tab for your own goals.
+- **Missables**: every story point of no return in order, with what you lose,
+  what you keep and a do-first checklist; side-quest soft-locks; missable
+  collectibles; a best-ending checklist and key choices. A banner on the
+  checklist always shows the next point of no return, and those missions are
+  flagged in the story list.
+- **Spoiler toggle**: in the header. When hidden, anything past your story
+  progress (later chapters' missions, upcoming points of no return, later
+  choices, hidden trophies, the ending checklist) is blurred until you tap it.
+- **Map**: a sketch of Leonida with every named area as a circle showing what's
+  left there. Tap an area for its checklist; drag circles to fix positions.
+- **Trophies**: all 55 trophies by tier. Mission and collectible trophies fill
+  from your checklist, with tips.
+
+Lists come from Game8's GTA 6 wiki (Nov 2026, still a work in progress there).
+Area positions are approximate. Progress saves to your claude.ai account.
+
+---
+
+# Parts Bin
+
+`parts-bin/index.html` is a single-file aftermarket firearm parts catalog with a
+product-customizer front end, the way sneaker sites let you build your own shoe.
+
+- **Build**: pick a firearm and set it up (Gen 3/4/5, MOS or standard slide,
+  rail or no rail; for an AR the upper, handguard, barrel length, thread,
+  trigger pins and buffer tube). It appears on a studio stage as a generic
+  silhouette. Numbered hotspots walk you through each slot, and your picks
+  show up on the drawing. A Finish step recolors the slide and frame. The
+  running total uses the best retailer price you've logged, or the estimate.
+- **Fit check**: every part is checked against the firearm *and* the other
+  parts in the build. Firearms resolve to interfaces (optic cut, light mount,
+  gas block, buffer tube...); parts say what they need, what they provide and
+  what space they take. When something doesn't fit, the app searches the
+  catalog for the parts that bridge the gap, chaining up to three deep (a light
+  on a polymer handguard → low-profile gas block + M-LOK handguard + rail
+  section), and adds them in one click. It also flags clashes (two forend
+  replacements), soft "works, but" notes (co-witness sight height, steel mag
+  catch) and parts nothing needs any more.
+- **Install plan**: the steps from every part, in a sensible order (shop work,
+  then gas and barrel work, internals, optics, lights, holster), starting with
+  an unload check and ending with a function check and zero. It shows the
+  overall difficulty (DIY → gunsmith), tools, hands-on time, and checkboxes to
+  track progress, and flags legal points like pinning a muzzle device on a
+  14.5" barrel or 922(r) on imported AKs. Copy it as text.
+- **Catalog**: search and filter every part by firearm, category and brand, and
+  sort by price. Open a part to log what retailers charge (with date, link and
+  stock). It shows the best current price, the change since your last check at
+  that store, and the older history.
+- **Firearms**: add your own platforms, optionally copying another one's fit
+  setup (and which parts fit) as a starting point.
+- **Data**: everything saves in the browser. Back up to JSON or copy parts and
+  prices as CSV (both shown for copying, since artifact pages can't download),
+  restore by pasting a backup or choosing a file, or reset to the starter data.
+
+**Footer:** the page ends with the "Powered by Brett AI" footer, copied from
+`bai-project-repository/viewer/shared/powered-by-footer.html`.
+
+**Sharing:** the Share button copies a link that carries the whole build, so opening it loads that
+build. The live demo is at https://parts-bin-demo.pages.dev and `parts-bin/deploy.sh` republishes it.
+Tests live in `parts-bin/tests/` (`node parts-bin/tests/run.js`).
+
+The page also runs as a claude.ai artifact: `python3 parts-bin/build-artifact.py out.html`
+strips the document wrapper the viewer adds itself.
+
+- **Sources**: every rule (which firearms a part fits, each need, what it
+  provides, what it replaces, its install steps) and every firearm setup fact
+  can cite sources: link, publisher, type (maker / retailer / reference), a
+  verbatim quote, the date checked, and whether it supports, partly supports or
+  contradicts the rule. A part is *Sourced* only when every rule has a
+  supporting source; *Disputed* if any source contradicts it. The fit check
+  and install plan show the source next to each verdict and step, a coverage
+  bar shows how much of a build's check is backed, and the catalog can filter
+  to Unsourced parts as a to-do list.
+
+The starter data (64 parts across 17 platforms) was drafted from general
+knowledge, then checked against maker, retailer and reference pages. That pass
+corrected about 40 rules: the RMSc vs. Holosun K footprint, separate RMR plates
+for each optic system, the P320's ROMEO1PRO cut, SIG and Hellcat rails, the
+S15's required steel mag catch, large-pin and commercial-tube versions, and
+more. It attached 119 sources. About 60% of rules are sourced so far; install
+steps are the main gap. The raw findings and the generator live in
+`parts-bin/research/`. No retailer prices are included; those are yours to log.
+
+---
+
+# Sun Times
+
+`sun-times/index.html` is a single-file sunrise/sunset calculator. Pick a city (or a custom latitude, longitude and
+time zone) and a date to see sunrise, sunset, daylight and solar noon in local time. Below that is a chart of daylight
+hours across the year. It uses NOAA's solar equations; `sun-times/PLAN.md` has the design and the USNO test cases.
+
+---
+
+# Perfect Season
+
+`perfect-season/index.html` is a single-file football draft game. Spin a random
+franchise and season (1970–2025), read the roster's stat lines and draft one
+player into an open spot. Fill twelve spots (QB, RB, 2 WR, TE, flex, OL, DL,
+LB, CB, S, K), then the season simulates: 17 games and the playoffs. Goal: 20-0.
+
+- Ratings are hidden; stats are generated from them per era (14/16/17-game
+  seasons, lower passing numbers in older years), so you judge per game.
+- "Stats only" mode hides Pro Bowl / All-Pro tags. Three rerolls per draft.
+- Tuned so a drafter who could see true ratings goes 20-0 about 16% of the time;
+  random picks about 0.5%.
+- Every franchise and player is made up. Records save in the browser.
+
+---
+
+# 20-0
+
+`twenty-oh/index.html` is a single-file football trivia game played as a season.
+Pick a team; every game is one multiple-choice question on a 20-second clock.
+Right answer, you win (faster answers win bigger); wrong or too slow, you lose.
+
+- **Season**: 17 regular-season games, then the playoffs. 15+ wins earns the
+  bye, 10-14 a wild card, fewer and you're out. Going 17-0 and winning three
+  playoff games is the perfect 20-0.
+- **Difficulty**: Rookie questions in weeks 1-6, Starter in 7-12, Pro Bowl in
+  13-17 and the early playoff rounds, Hall of Fame for the Conference title and
+  the Super Bowl. 161 questions: rules, nicknames, famous plays, records,
+  Super Bowls, college, franchise history.
+- **Lifelines**: one Audible (drops two wrong answers) and one Challenge (swaps
+  the question), refreshed for the playoffs.
+- **Perfect or bust** mode ends the season at the first loss.
+- Best record, titles and seen questions save in the browser, so new seasons
+  favor questions you haven't had. Copy result gives a shareable W/L line.
+
+Facts were checked against the record book through the 2025 season; records
+that could fall (single-season sacks, longest field goal) are left out.
+
+---
+
+# Build Sheet
+
+`gta6-builds/index.html` is a single-file GTA VI car build planner. Live copy:
+https://claude.ai/artifact/Syeu3scnPoG1VQQ6arswtZ
+
+- **Cars**: 56 cars and bikes across every class (muscle, super, lowrider, donk,
+  hot rod, off-road, sports bikes, dirt bikes, choppers), each with where to find it, what it costs to register, its
+  stock stats and its specialist mod shop (Moses' Sultan, Andrew Node's Thrax,
+  the Truth & Justice Caracara, the Black Moth Kamacho, the Contender and others).
+- **Will it fit?**: pick a car and a protection part (reinforced, bash-bar or
+  off-road bumpers, roll cage) to see whether guides name that car for it, list
+  it for that kind of car, or don't confirm it. It also shows where to buy the
+  part and what to fit instead. The mod tabs show the same tags on every option.
+- **The plan, in order**: get the car, then one stop per shop, starting with the
+  specialist, where you repair first and buy any Pro Build kit before single
+  parts. Vice Vinyl comes last for wraps. Each part has a checkbox, a price and a
+  running total, and parts nobody confirms are flagged before you drive out.
+- **Parts**: protection parts, turbo, lift kits and portal suspension, snorkel,
+  off-road tire types, cosmetic calipers and exhaust, and Pro Build kits by
+  shop (Retro, Street Racing, Off-Road, Muscle, Lowrider, Luxury), each limited
+  to the cars it fits. One guide says no shop sells armor or bulletproof parts.
+- **Example builds**: max speed (Node's Thrax), max strength (T&J Caracara),
+  best off-road (Black Moth Kamacho), a Sultan brawler, top muscle (Devil's
+  Rope Gauntlet), a lowrider, a street tuner and a cheap Ganado.
+- **Spoiler toggle**: blurs car locations and notes tied to story missions until
+  tapped.
+- A side-view drawing follows paint, finish, livery, wheels, stance, bumpers,
+  cage, tint, underglow and nitrous. Stat bars show stock against estimated or
+  typed-in post-mod numbers. There are also shopping challenge progress bars and
+  build codes to copy and paste.
+
+All facts come from fan guides (Dec 2026), which often disagree. Builds save to
+the user's claude.ai account through the artifact database.
+
+---
+
+# Defensive Matchup Patterns
+
+`defense-matchups/` asks whether NFL defenses change what they do based on the
+offense they face (stacking the box against run-heavy teams, rolling safeties
+toward a star receiver), and whether it works. Built with Tommy.
+
+- `hypotheses.md` lists the hypotheses, written and dated before any team-level
+  results were computed.
+- `pipeline/` is the Python analysis: situation-adjusted rates, game bootstrap
+  intervals, permutation tests, false discovery control, shrinkage and
+  opponent-adjusted EPA.
+- `site/index.html` is the explorer page, with filters for defense, seasons,
+  offense type, down, distance, field zone, win probability and personnel.
+  Serve `site/` with `python -m http.server` and open it.
+
+First pass: defenses adapt league-wide, but a single team-season is too small a
+sample to show it. Second pass (H6 to H8): the moves defenses make don't show
+any payoff in offense EPA, and no team stands out at it yet. Data from nflverse; participation data from 2023 on is from
+FTN Data (CC-BY-SA 4.0).
 
 ---
 
