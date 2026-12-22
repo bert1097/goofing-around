@@ -157,6 +157,30 @@ steps are the main gap. The raw findings and the generator live in
 
 ---
 
+# Sun Times
+
+`sun-times/index.html` is a single-file sunrise/sunset calculator. Pick a city (or a custom latitude, longitude and
+time zone) and a date to see sunrise, sunset, daylight and solar noon in local time. Below that is a chart of daylight
+hours across the year. It uses NOAA's solar equations; `sun-times/PLAN.md` has the design and the USNO test cases.
+
+---
+
+# Perfect Season
+
+`perfect-season/index.html` is a single-file football draft game. Spin a random
+franchise and season (1970–2025), read the roster's stat lines and draft one
+player into an open spot. Fill twelve spots (QB, RB, 2 WR, TE, flex, OL, DL,
+LB, CB, S, K), then the season simulates: 17 games and the playoffs. Goal: 20-0.
+
+- Ratings are hidden; stats are generated from them per era (14/16/17-game
+  seasons, lower passing numbers in older years), so you judge per game.
+- "Stats only" mode hides Pro Bowl / All-Pro tags. Three rerolls per draft.
+- Tuned so a drafter who could see true ratings goes 20-0 about 16% of the time;
+  random picks about 0.5%.
+- Every franchise and player is made up. Records save in the browser.
+
+---
+
 # 20-0
 
 `twenty-oh/index.html` is a single-file football trivia game played as a season.
