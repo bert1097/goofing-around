@@ -287,3 +287,10 @@ Open it in a browser.
 
 The starter data (11 vehicles, about 70 parts) was drafted from general
 knowledge and is entirely **unsourced**. Check fitment with the maker before you buy.
+
+---
+
+# Week by Week
+
+`pregnancy-compare/` is a proof-of-concept page that lines up two pregnancies
+week by week, using invented sample data only. See `pregnancy-compare/README.md`.
