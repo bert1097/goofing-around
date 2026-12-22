@@ -1,0 +1,1271 @@
+[
+  {
+    "season": 2018,
+    "team": "ARI",
+    "official_dc": "Al Holcomb",
+    "segments": [
+      {
+        "caller": "Al Holcomb",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://azcardinals.com/news/new-dc-al-holcomb-has-steve-wilks-trust-20318912",
+        "publisher": "Arizona Cardinals",
+        "date_published": "2018-01",
+        "quote": "Al is going to call the defense,"
+      }
+    ],
+    "notes": "HC Steve Wilks (defensive background) said at hiring that Holcomb would call the defense. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2018,
+    "team": "ATL",
+    "official_dc": "Marquand Manuel",
+    "segments": [
+      {
+        "caller": "Marquand Manuel",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.atlantafalcons.com/video/quinn-manuel-will-call-defensive-plays-18602040",
+        "publisher": "Atlanta Falcons",
+        "date_published": "",
+        "quote": "Quinn: Manuel Will Call Defensive Plays"
+      }
+    ],
+    "notes": "Video headline; Quinn took over calls only after Manuel was let go after the season. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2018,
+    "team": "BAL",
+    "official_dc": "Don Martindale",
+    "segments": [
+      {
+        "caller": "Don Martindale",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2018,
+    "team": "BUF",
+    "official_dc": "Leslie Frazier",
+    "segments": [
+      {
+        "caller": "Leslie Frazier",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://buffalonews.com/2018/09/16/jay-skurskis-observations-defense-puts-on-another-lackluster-performance/",
+        "publisher": "The Buffalo News",
+        "date_published": "2018-09-16",
+        "quote": "The Buffalo Bills' coach took over play-calling duties from defensive coordinator Leslie Frazier in the second half of Sunday's 31-20 loss to the Los Angeles Chargers"
+      },
+      {
+        "url": "https://buffalonews.com/2018/09/17/bills-notebook-defensive-play-calling-will-be-a-collaborative-effort-between-sean-mcdermott-leslie-frazier/",
+        "publisher": "The Buffalo News",
+        "date_published": "2018-09-17",
+        "quote": "Bills Notebook: McDermott, Frazier will collaborate on defensive play-calling"
+      }
+    ],
+    "notes": "Sean McDermott (HC) called the 2nd half of week 2 vs LAC and the week 3 calls were described as collaborative; later-season reporting credits Frazier as the sideline caller. Recorded as Frazier all season; weeks 2-3 are partly McDermott. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2018,
+    "team": "CAR",
+    "official_dc": "Eric Washington",
+    "segments": [
+      {
+        "caller": "Eric Washington",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 13
+      },
+      {
+        "caller": "Ron Rivera",
+        "role": "HC",
+        "first_week": 14,
+        "last_week": 17
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.cbssports.com/nfl/news/panthers-fire-two-defensive-assistants-after-bucs-loss-ron-rivera-to-handle-play-calling-duties",
+        "publisher": "CBS Sports",
+        "date_published": "2018-12-03",
+        "quote": "Panthers fire two defensive assistants after Bucs loss, Ron Rivera to handle play-calling duties"
+      },
+      {
+        "url": "https://www.washingtontimes.com/news/2018/dec/3/ron-rivera-takes-over-defensive-play-calling-for-p/",
+        "publisher": "Associated Press (Washington Times)",
+        "date_published": "2018-12-03",
+        "quote": "Desperate to shake things up amid a four-game losing streak, Panthers coach Ron Rivera announced Monday he is taking over defensive playing calling duties."
+      }
+    ],
+    "notes": "Announced Mon 2018-12-03 after week 13 loss at TB; first game called was week 14 at CLE (2018-12-09). Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2018,
+    "team": "CHI",
+    "official_dc": "Vic Fangio",
+    "segments": [
+      {
+        "caller": "Vic Fangio",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2018,
+    "team": "CIN",
+    "official_dc": "Teryl Austin",
+    "segments": [
+      {
+        "caller": "Teryl Austin",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 10
+      },
+      {
+        "caller": "Marvin Lewis",
+        "role": "HC",
+        "first_week": 11,
+        "last_week": 17
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.bengals.com/news/bengals-defensive-coordinator-teryl-austin-relieve-of-duties",
+        "publisher": "Cincinnati Bengals",
+        "date_published": "2018-11-12",
+        "quote": "Head coach Marvin Lewis will coordinate the defense moving forward."
+      }
+    ],
+    "notes": "Austin fired 2018-11-12 after week 10 loss to NO; Lewis's first game was week 11 at BAL (2018-11-18). wiki_staff lists Lewis as end-of-season HC/DC. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2018,
+    "team": "CLE",
+    "official_dc": "Gregg Williams",
+    "segments": [
+      {
+        "caller": "Gregg Williams",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Hue Jackson fired 2018-10-29 after week 8; Gregg Williams became interim HC from week 9 and kept the DC role (Blake Williams given interim DC/LB title). Reporting says Gregg kept calling the defense, but no verbatim quote was captured, so default kept."
+  },
+  {
+    "season": 2018,
+    "team": "DAL",
+    "official_dc": "Rod Marinelli",
+    "segments": [
+      {
+        "caller": "Kris Richard",
+        "role": "other",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://dallasnews.com/sports/cowboys/2018/09/20/why-cowboys-dc-rod-marinelli-is-just-fine-leaving-the-play-calling-to-kris-richard",
+        "publisher": "The Dallas Morning News",
+        "date_published": "2018-09-20",
+        "quote": "Marinelli said secondary coach Kris Richard handled the defensive play-calls in Sunday night's win over the Giants, similar to the setup Dallas used last year with linebackers coach Matt Eberflus."
+      }
+    ],
+    "notes": "Kris Richard was defensive passing game coordinator/DBs coach. Reporting says Richard also primarily called the week 1 opener at CAR, with Marinelli input. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2018,
+    "team": "DEN",
+    "official_dc": "Joe Woods",
+    "segments": [
+      {
+        "caller": "Joe Woods",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://nfl.com/_amp/broncos-joseph-faces-critical-stretch-of-the-season-0ap3000000973195",
+        "publisher": "NFL.com",
+        "date_published": "2018-10",
+        "quote": "defensive coordinator Joe Woods will remain the primary play-caller"
+      }
+    ],
+    "notes": "HC Vance Joseph shared some first-half calls and took a more hands-on role after the week 5 loss to NYJ, but Woods remained primary caller. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2018,
+    "team": "DET",
+    "official_dc": "Paul Pasqualoni",
+    "segments": [
+      {
+        "caller": "Paul Pasqualoni",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.profootballrumors.com/2018/04/paul-pasqualoni-to-call-lions-defensive-plays",
+        "publisher": "Pro Football Rumors",
+        "date_published": "2018-04",
+        "quote": "Paul Pasqualoni To Call Lions' Defensive Plays"
+      }
+    ],
+    "notes": "Matt Patricia (HC) ceded calls to Pasqualoni for 2018 but stayed heavily involved; quote is the page headline. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2018,
+    "team": "GB",
+    "official_dc": "Mike Pettine",
+    "segments": [
+      {
+        "caller": "Mike Pettine",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Mike McCarthy fired 2018-12-02 after week 13; Joe Philbin interim HC. No evidence the defensive caller changed."
+  },
+  {
+    "season": 2018,
+    "team": "HOU",
+    "official_dc": "Romeo Crennel",
+    "segments": [
+      {
+        "caller": "Romeo Crennel",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2018,
+    "team": "IND",
+    "official_dc": "Matt Eberflus",
+    "segments": [
+      {
+        "caller": "Matt Eberflus",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2018,
+    "team": "JAX",
+    "official_dc": "Todd Wash",
+    "segments": [
+      {
+        "caller": "Todd Wash",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2018,
+    "team": "KC",
+    "official_dc": "Bob Sutton",
+    "segments": [
+      {
+        "caller": "Bob Sutton",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2018,
+    "team": "LA",
+    "official_dc": "Wade Phillips",
+    "segments": [
+      {
+        "caller": "Wade Phillips",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2018,
+    "team": "LAC",
+    "official_dc": "Gus Bradley",
+    "segments": [
+      {
+        "caller": "Gus Bradley",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2018,
+    "team": "LV",
+    "official_dc": "Paul Guenther",
+    "segments": [
+      {
+        "caller": "Paul Guenther",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2018,
+    "team": "MIA",
+    "official_dc": "Matt Burke",
+    "segments": [
+      {
+        "caller": "Matt Burke",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2018,
+    "team": "MIN",
+    "official_dc": "George Edwards",
+    "segments": [
+      {
+        "caller": "Mike Zimmer",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.startribune.com/could-mike-zimmer-ever-give-up-his-defensive-play-calling-duties/494045741/",
+        "publisher": "Star Tribune",
+        "date_published": "2018",
+        "quote": "[Edwards] really does everything for me, other than I call the plays on Sunday,"
+      }
+    ],
+    "notes": "Zimmer said this of Edwards; Zimmer kept calling in 2018 after considering handing it off. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2018,
+    "team": "NE",
+    "official_dc": "",
+    "segments": [
+      {
+        "caller": "Brian Flores",
+        "role": "other",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://profootballtalk.nbcsports.com/2018/03/06/report-brian-flores-wont-get-title-but-will-call-defensive-plays-for-patriots/",
+        "publisher": "ProFootballTalk (NBC Sports)",
+        "date_published": "2018-03-06",
+        "quote": "Report: Brian Flores won’t get title but will call defensive plays for Patriots"
+      }
+    ],
+    "notes": "No DC title; Flores was linebackers coach and de facto DC. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2018,
+    "team": "NO",
+    "official_dc": "Dennis Allen",
+    "segments": [
+      {
+        "caller": "Dennis Allen",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2018,
+    "team": "NYG",
+    "official_dc": "James Bettcher",
+    "segments": [
+      {
+        "caller": "James Bettcher",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2018,
+    "team": "NYJ",
+    "official_dc": "Kacy Rodgers",
+    "segments": [
+      {
+        "caller": "Kacy Rodgers",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 4
+      },
+      {
+        "caller": "Todd Bowles",
+        "role": "HC",
+        "first_week": 5,
+        "last_week": 6
+      },
+      {
+        "caller": "Kacy Rodgers",
+        "role": "DC",
+        "first_week": 7,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://profootballtalk.nbcsports.com/2018/10/07/kacy-rodgers-not-coaching-with-jets-today-may-have-extended-absence/",
+        "publisher": "ProFootballTalk (NBC Sports)",
+        "date_published": "2018-10-07",
+        "quote": "Kacy Rodgers not coaching with Jets today, may have extended absence"
+      },
+      {
+        "url": "https://www.newyorkjets.com/news/defensive-coordinator-kacy-rodgers-returns-to-jets-after-health-scare",
+        "publisher": "New York Jets",
+        "date_published": "2018-10",
+        "quote": "Defensive Coordinator Kacy Rodgers Returns to Jets After Health Scare"
+      }
+    ],
+    "notes": "Rodgers missed weeks 5 (DEN) and 6 (IND) with an illness; Bowles called the defense in both (Jets coverage: Bowles called the defensive signals vs DEN; AP said he called the plays in both wins). Rodgers returned for week 7 vs MIN; whether he resumed calling immediately was not confirmed. A Sept 2018 report that Bowles would take some calls was denied by Bowles. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2018,
+    "team": "PHI",
+    "official_dc": "Jim Schwartz",
+    "segments": [
+      {
+        "caller": "Jim Schwartz",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2018,
+    "team": "PIT",
+    "official_dc": "Keith Butler",
+    "segments": [
+      {
+        "caller": "Mike Tomlin",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://steelersdepot.com/2022/01/keith-butler-confirms-mike-tomlin-handled-defensive-playcalling",
+        "publisher": "Steelers Depot",
+        "date_published": "2022-01",
+        "quote": "Keith Butler Confirms Mike Tomlin Handled Defensive Playcalling"
+      },
+      {
+        "url": "https://www.audacy.com/kdkaradio/sports/butler-confirms-tomlin-called-all-the-plays-on-defense",
+        "publisher": "KDKA Radio (Audacy)",
+        "date_published": "2022-01",
+        "quote": "Butler confirms Tomlin called all the plays on defense"
+      }
+    ],
+    "notes": "Butler said on retiring that Tomlin called the defensive plays throughout his 2015-2021 tenure. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2018,
+    "team": "SEA",
+    "official_dc": "Ken Norton Jr.",
+    "segments": [
+      {
+        "caller": "Ken Norton Jr.",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.seahawks.com/news/seahawks-mailbag-part-ii-defensive-philosophy-rookie-receivers-sleeping-in-socks",
+        "publisher": "Seattle Seahawks",
+        "date_published": "",
+        "quote": "Kenny calls the game, for the most part, and then I'll add stuff in as we're going."
+      }
+    ],
+    "notes": "Pete Carroll quote; mailbag date not confirmed (appears to be 2018). Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2018,
+    "team": "SF",
+    "official_dc": "Robert Saleh",
+    "segments": [
+      {
+        "caller": "Robert Saleh",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2018,
+    "team": "TB",
+    "official_dc": "Mike Smith",
+    "segments": [
+      {
+        "caller": "Mike Smith",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 6
+      },
+      {
+        "caller": "Mark Duffner",
+        "role": "DC",
+        "first_week": 7,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.buccaneers.com/news/mark-duffner-replaces-mike-smith-as-buccaneers-defensive-coordinator",
+        "publisher": "Tampa Bay Buccaneers",
+        "date_published": "2018-10-15",
+        "quote": "The Tampa Bay Buccaneers have chosen to make a major change on their coaching staff, elevating linebackers coach Mark Duffner to defensive coordinator. Duffner replaces Mike Smith, who had served in that role since 2016."
+      }
+    ],
+    "notes": "Smith fired 2018-10-15 after week 6 loss to ATL (TB bye week 5); Duffner's first game week 7 vs CLE (2018-10-21). Source names him DC, play-calling assumed. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2018,
+    "team": "TEN",
+    "official_dc": "Dean Pees",
+    "segments": [
+      {
+        "caller": "Dean Pees",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2018,
+    "team": "WAS",
+    "official_dc": "Greg Manusky",
+    "segments": [
+      {
+        "caller": "Greg Manusky",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "ARI",
+    "official_dc": "Vance Joseph",
+    "segments": [
+      {
+        "caller": "Vance Joseph",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "ATL",
+    "official_dc": "",
+    "segments": [
+      {
+        "caller": "Dan Quinn",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 5
+      },
+      {
+        "caller": "Jeff Ulbrich",
+        "role": "other",
+        "first_week": 6,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.atlantafalcons.com/video/hc-dan-quinn-will-take-on-play-calling-duties-for-falcons-d",
+        "publisher": "Atlanta Falcons",
+        "date_published": "2019",
+        "quote": "HC Dan Quinn will take on play-calling duties for Falcons' D"
+      },
+      {
+        "url": "https://www.ajc.com/sports/football/falcons-defensive-play-calling-has-been-split-for-last-four-games/ikGIo7YtNrTne5k8Eer6NJ",
+        "publisher": "Atlanta Journal-Constitution",
+        "date_published": "2019-11",
+        "quote": "Linebackers coach Jeff Ulbrich has been calling part of the defense since head coach Dan Quinn gave up the play-calling for the Arizona game on Oct. 13."
+      }
+    ],
+    "notes": "No DC title (Quinn). Quinn handed off from week 6 at ARI (2019-10-13). Weeks 6-8 calls were shared among assistants (Ulbrich credited). After the week 9 bye, Ulbrich called 1st/2nd down and Raheem Morris (moved to secondary coach) called 3rd down, two-minute and red zone from week 10 at NO. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2019,
+    "team": "BAL",
+    "official_dc": "Don Martindale",
+    "segments": [
+      {
+        "caller": "Don Martindale",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "BUF",
+    "official_dc": "Leslie Frazier",
+    "segments": [
+      {
+        "caller": "Leslie Frazier",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "CAR",
+    "official_dc": "Eric Washington",
+    "segments": [
+      {
+        "caller": "Ron Rivera",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 13
+      },
+      {
+        "caller": "Perry Fewell",
+        "role": "HC",
+        "first_week": 14,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.panthers.com/news/ron-rivera-among-growing-list-of-head-coaches-calling-plays",
+        "publisher": "Carolina Panthers",
+        "date_published": "",
+        "quote": "When head coach Ron Rivera took over as defensive play-caller for the final month of the 2018 season, there was a sense he would continue in that role into 2019."
+      },
+      {
+        "url": "https://cbssports.com/nfl/news/panthers-donte-jackson-criticizes-play-calling-in-first-game-without-ron-rivera-as-head-coach",
+        "publisher": "CBS Sports",
+        "date_published": "2019-12",
+        "quote": "Jackson criticized the play-calling of Panthers interim head coach Perry Fewell, who has taken over the defensive play-calling duties after Rivera's ouster."
+      }
+    ],
+    "notes": "Rivera fired 2019-12-03 after week 13; Fewell (secondary coach) interim HC from week 14 at ATL. A pre-game report expected DC Washington to make calls with Fewell input, so weeks 14-17 are less certain. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2019,
+    "team": "CHI",
+    "official_dc": "Chuck Pagano",
+    "segments": [
+      {
+        "caller": "Chuck Pagano",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "CIN",
+    "official_dc": "Lou Anarumo",
+    "segments": [
+      {
+        "caller": "Lou Anarumo",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "CLE",
+    "official_dc": "Steve Wilks",
+    "segments": [
+      {
+        "caller": "Steve Wilks",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "DAL",
+    "official_dc": "Rod Marinelli",
+    "segments": [
+      {
+        "caller": "Kris Richard",
+        "role": "other",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.dallasnews.com/sports/cowboys/2019/10/21/grading-the-cowboys-dallas-pass-rush-excelled-in-the-teams-most-complete-game-of-the-season/",
+        "publisher": "The Dallas Morning News",
+        "date_published": "2019-10-21",
+        "quote": "Defensive play-caller Kris Richard sent Jourdan Lewis on a couple of blitzes from the slot"
+      }
+    ],
+    "notes": "Richard (passing game coordinator/DBs) kept the 2018 arrangement; no week-1 statement captured. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2019,
+    "team": "DEN",
+    "official_dc": "Ed Donatell",
+    "segments": [
+      {
+        "caller": "Vic Fangio",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.denverbroncos.com/news/head-coach-vic-fangio-to-call-defensive-plays-for-broncos",
+        "publisher": "Denver Broncos",
+        "date_published": "2019-01",
+        "quote": "Head Coach Vic Fangio to call defensive plays for Broncos"
+      }
+    ],
+    "notes": "Donatell served as coordinator/booth eyes. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2019,
+    "team": "DET",
+    "official_dc": "Paul Pasqualoni",
+    "segments": [
+      {
+        "caller": "Paul Pasqualoni",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 11
+      },
+      {
+        "caller": "Matt Patricia",
+        "role": "HC",
+        "first_week": 12,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.detroitlions.com/news/lions-defensive-coordinator-cory-undlin-will-call-plays",
+        "publisher": "Detroit Lions",
+        "date_published": "2020",
+        "quote": "Patricia, who called a lot of the defensive signals last season when Paul Pasqualoni was the DC, confirmed when speaking to reporters Monday morning that Undlin would handle those duties."
+      }
+    ],
+    "notes": "Week of change uncertain: Patricia earlier in 2019 insisted Pasqualoni made the calls, then after the week 12 loss at WAS (2019-11-24) admitted taking over calls at points of games. Split set at week 12; Patricia may have called parts earlier. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2019,
+    "team": "GB",
+    "official_dc": "Mike Pettine",
+    "segments": [
+      {
+        "caller": "Mike Pettine",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "HOU",
+    "official_dc": "Romeo Crennel",
+    "segments": [
+      {
+        "caller": "Romeo Crennel",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": ""
+  },
+  {
+    "season": 2019,
+    "team": "IND",
+    "official_dc": "Matt Eberflus",
+    "segments": [
+      {
+        "caller": "Matt Eberflus",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "JAX",
+    "official_dc": "Todd Wash",
+    "segments": [
+      {
+        "caller": "Todd Wash",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "KC",
+    "official_dc": "Steve Spagnuolo",
+    "segments": [
+      {
+        "caller": "Steve Spagnuolo",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "LA",
+    "official_dc": "Wade Phillips",
+    "segments": [
+      {
+        "caller": "Wade Phillips",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "LAC",
+    "official_dc": "Gus Bradley",
+    "segments": [
+      {
+        "caller": "Gus Bradley",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "LV",
+    "official_dc": "Paul Guenther",
+    "segments": [
+      {
+        "caller": "Paul Guenther",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "MIA",
+    "official_dc": "Patrick Graham",
+    "segments": [
+      {
+        "caller": "Patrick Graham",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.espn.com/blog/miami-dolphins/post/_/id/28736/dolphins-yale-guy-patrick-graham-who-dreamed-of-cia-seeks-smart-players",
+        "publisher": "ESPN",
+        "date_published": "2019",
+        "quote": "Dolphins coach Brian Flores trusts Graham enough to hand him defensive playcalling duties."
+      }
+    ],
+    "notes": "Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2019,
+    "team": "MIN",
+    "official_dc": "George Edwards",
+    "segments": [
+      {
+        "caller": "Mike Zimmer",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.startribune.com/vikings-need-new-coordinators-with-kevin-stefanski-leaving-george-edwards-moving-on/566937602",
+        "publisher": "Star Tribune",
+        "date_published": "2020-01",
+        "quote": "George Edwards, who handled play-calling duties during some preseason games and in moments of the regular season, is also moving on after six seasons as Zimmer's defensive coordinator."
+      }
+    ],
+    "notes": "Zimmer was primary caller; Edwards called only in moments. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2019,
+    "team": "NE",
+    "official_dc": "",
+    "segments": [
+      {
+        "caller": "Steve Belichick",
+        "role": "other",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://profootballtalk.nbcsports.com/2019/11/02/report-steve-belichick-serving-as-patriots-defensive-play-caller/",
+        "publisher": "ProFootballTalk (NBC Sports)",
+        "date_published": "2019-11-02",
+        "quote": "Report: Steve Belichick serving as Patriots' defensive play caller"
+      }
+    ],
+    "notes": "No DC (Greg Schiano resigned in March). Reports conflicted: Boston Globe said Bill Belichick would call, Jerod Mayo seen calling in preseason; Nov 2019 Herald report (players) said Steve Belichick (safeties coach) had been calling for weeks. Start week not established; assigned all season. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2019,
+    "team": "NO",
+    "official_dc": "Dennis Allen",
+    "segments": [
+      {
+        "caller": "Dennis Allen",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "NYG",
+    "official_dc": "James Bettcher",
+    "segments": [
+      {
+        "caller": "James Bettcher",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "NYJ",
+    "official_dc": "Gregg Williams",
+    "segments": [
+      {
+        "caller": "Gregg Williams",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "PHI",
+    "official_dc": "Jim Schwartz",
+    "segments": [
+      {
+        "caller": "Jim Schwartz",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "PIT",
+    "official_dc": "Keith Butler",
+    "segments": [
+      {
+        "caller": "Mike Tomlin",
+        "role": "HC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://steelersdepot.com/2022/01/keith-butler-confirms-mike-tomlin-handled-defensive-playcalling",
+        "publisher": "Steelers Depot",
+        "date_published": "2022-01",
+        "quote": "Keith Butler Confirms Mike Tomlin Handled Defensive Playcalling"
+      }
+    ],
+    "notes": "Butler said Tomlin called the defense throughout 2015-2021. Quotes are from search-result excerpts/headlines (WebFetch to the page was blocked in this session)."
+  },
+  {
+    "season": 2019,
+    "team": "SEA",
+    "official_dc": "Ken Norton Jr.",
+    "segments": [
+      {
+        "caller": "Ken Norton Jr.",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "SF",
+    "official_dc": "Robert Saleh",
+    "segments": [
+      {
+        "caller": "Robert Saleh",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "TB",
+    "official_dc": "Todd Bowles",
+    "segments": [
+      {
+        "caller": "Todd Bowles",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "TEN",
+    "official_dc": "Dean Pees",
+    "segments": [
+      {
+        "caller": "Dean Pees",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Default: no source found contradicting the official DC calling plays all season (quick check only)."
+  },
+  {
+    "season": 2019,
+    "team": "WAS",
+    "official_dc": "Greg Manusky",
+    "segments": [
+      {
+        "caller": "Greg Manusky",
+        "role": "DC",
+        "first_week": 1,
+        "last_week": 17
+      }
+    ],
+    "confidence": "low",
+    "sources": [],
+    "notes": "Jay Gruden fired 2019-10-07 after week 5; Bill Callahan (OL coach) interim HC. No evidence the defensive caller changed."
+  }
+]

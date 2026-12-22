@@ -238,3 +238,25 @@ https://claude.ai/artifact/Syeu3scnPoG1VQQ6arswtZ
 
 All facts come from fan guides (Dec 2026), which often disagree. Builds save to
 the user's claude.ai account through the artifact database.
+
+---
+
+# Defensive Matchup Patterns
+
+`defense-matchups/` asks whether NFL defenses change what they do based on the
+offense they face (stacking the box against run-heavy teams, rolling safeties
+toward a star receiver), and whether it works. Built with Tommy.
+
+- `hypotheses.md` lists the hypotheses, written and dated before any team-level
+  results were computed.
+- `pipeline/` is the Python analysis: situation-adjusted rates, game bootstrap
+  intervals, permutation tests, false discovery control, shrinkage and
+  opponent-adjusted EPA.
+- `site/index.html` is the explorer page, with filters for defense, seasons,
+  offense type, down, distance, field zone, win probability and personnel.
+  Serve `site/` with `python -m http.server` and open it.
+
+First pass: defenses adapt league-wide, but a single team-season is too small a
+sample to show it. Second pass (H6 to H8): the moves defenses make don't show
+any payoff in offense EPA, and no team stands out at it yet. Data from nflverse; participation data from 2023 on is from
+FTN Data (CC-BY-SA 4.0).
