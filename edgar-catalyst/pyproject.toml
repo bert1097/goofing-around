@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edgar-catalyst"
+version = "0.1.0"
+description = "Research-only SEC EDGAR filing diff, Form 4 cluster and XBRL quality pipeline"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.10"]
+
+[project.scripts]
+edgar-catalyst = "edgar_catalyst.cli:main"
+
+[tool.setuptools]
+packages = ["edgar_catalyst"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.mypy]
+strict = true
+files = ["edgar_catalyst", "tests"]
