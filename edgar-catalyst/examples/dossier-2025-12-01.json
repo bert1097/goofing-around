@@ -1,0 +1,1002 @@
+{
+  "as_of": "2025-12-01",
+  "companies": [
+    {
+      "cik": 1999001,
+      "filing_diff": {
+        "current": {
+          "accession": "0001999001-25-000040",
+          "filing_date": "2025-11-05",
+          "form": "10-Q",
+          "report_date": "2025-09-30"
+        },
+        "form": "10-Q",
+        "previous": {
+          "accession": "0001999001-25-000030",
+          "filing_date": "2025-08-06",
+          "form": "10-Q",
+          "report_date": "2025-06-30"
+        },
+        "sections": [
+          {
+            "added": [
+              {
+                "kind": "added",
+                "novel_terms": [
+                  "actuators",
+                  "announced",
+                  "asia",
+                  "basis",
+                  "certain",
+                  "commerce",
+                  "component",
+                  "control",
+                  "covering",
+                  "department",
+                  "distributors",
+                  "export",
+                  "higher",
+                  "imported",
+                  "impose",
+                  "issued",
+                  "license",
+                  "licenses",
+                  "lidar",
+                  "motion-control",
+                  "newly",
+                  "obtain",
+                  "pass",
+                  "raise",
+                  "requirements",
+                  "rules",
+                  "semiconductors",
+                  "sensors",
+                  "tariffs",
+                  "timely",
+                  "u.s",
+                  "unable"
+                ],
+                "novelty": 0.9324,
+                "numeric_changes": [],
+                "previous_text": null,
+                "segments": [],
+                "similarity": 0.0,
+                "text": "In October 2025, the U.S. Department of Commerce issued new export control rules covering certain lidar sensors and motion-control semiconductors. These rules impose license requirements on shipments to several of our distributors in Asia, and newly announced tariffs on imported actuators may raise our component costs. We may be unable to obtain licenses on a timely basis or to pass higher costs on to customers."
+              }
+            ],
+            "added_count": 1,
+            "confidence": "high",
+            "label": "Risk Factors (Item 1A)",
+            "modified": [
+              {
+                "kind": "modified",
+                "novel_terms": [],
+                "novelty": 0.0312,
+                "numeric_changes": [
+                  [
+                    "38%",
+                    "46%"
+                  ]
+                ],
+                "previous_text": "We depend on a limited number of customers for a significant portion of our revenue. Our three largest customers accounted for approximately 38% of our revenue in the six months ended June 30, 2025, and the loss of any of them could materially harm our results of operations.",
+                "segments": [
+                  [
+                    "equal",
+                    "We depend on a limited number of customers for a significant portion of our revenue. Our three largest customers accounted for approximately"
+                  ],
+                  [
+                    "delete",
+                    "38%"
+                  ],
+                  [
+                    "insert",
+                    "46%"
+                  ],
+                  [
+                    "equal",
+                    "of our revenue in the"
+                  ],
+                  [
+                    "delete",
+                    "six"
+                  ],
+                  [
+                    "insert",
+                    "nine"
+                  ],
+                  [
+                    "equal",
+                    "months ended"
+                  ],
+                  [
+                    "delete",
+                    "June"
+                  ],
+                  [
+                    "insert",
+                    "September"
+                  ],
+                  [
+                    "equal",
+                    "30, 2025, and the loss of any of them could materially harm our results of operations."
+                  ]
+                ],
+                "similarity": 0.9375,
+                "text": "We depend on a limited number of customers for a significant portion of our revenue. Our three largest customers accounted for approximately 46% of our revenue in the nine months ended September 30, 2025, and the loss of any of them could materially harm our results of operations."
+              }
+            ],
+            "modified_count": 1,
+            "new_paragraphs": 5,
+            "new_terms": [
+              "rules",
+              "actuators",
+              "announced",
+              "asia",
+              "basis",
+              "certain",
+              "commerce",
+              "component",
+              "control",
+              "covering",
+              "department",
+              "distributors",
+              "export",
+              "higher",
+              "imported"
+            ],
+            "novelty_score": 0.2785,
+            "old_paragraphs": 5,
+            "removed": [
+              {
+                "kind": "removed",
+                "novel_terms": [
+                  "adverse",
+                  "brought",
+                  "currently",
+                  "damages",
+                  "defending",
+                  "delaware",
+                  "district",
+                  "drive",
+                  "halden",
+                  "infringement",
+                  "judgment",
+                  "lawsuit",
+                  "motion",
+                  "patent",
+                  "pay",
+                  "redesign",
+                  "require",
+                  "substantial",
+                  "units"
+                ],
+                "novelty": 0.975,
+                "numeric_changes": [],
+                "previous_text": null,
+                "segments": [],
+                "similarity": 0.0,
+                "text": "We are currently defending a patent infringement lawsuit brought by Halden Motion Systems in the District of Delaware. An adverse judgment could require us to pay substantial damages or redesign our drive units."
+              }
+            ],
+            "removed_count": 1,
+            "retained_ratio": 0.4933,
+            "section": "risk_factors",
+            "unchanged": 3
+          },
+          {
+            "added": [
+              {
+                "kind": "added",
+                "novel_terms": [
+                  "accelerated",
+                  "approximately",
+                  "assembly",
+                  "charges",
+                  "committed",
+                  "consolidate",
+                  "dayton",
+                  "depreciation",
+                  "expect",
+                  "facility",
+                  "monterrey",
+                  "mostly",
+                  "plan",
+                  "quarters",
+                  "record",
+                  "restructuring",
+                  "severance",
+                  "two"
+                ],
+                "novelty": 0.9286,
+                "numeric_changes": [],
+                "previous_text": null,
+                "segments": [],
+                "similarity": 0.0,
+                "text": "In September 2025 we committed to a plan to consolidate our Dayton assembly operations into our Monterrey facility. We expect to record restructuring charges of approximately $9 million, mostly severance and accelerated depreciation, over the next two quarters."
+              }
+            ],
+            "added_count": 1,
+            "confidence": "high",
+            "label": "MD&A",
+            "modified": [
+              {
+                "kind": "modified",
+                "novel_terms": [
+                  "commercial",
+                  "outstanding",
+                  "paper"
+                ],
+                "novelty": 0.1663,
+                "numeric_changes": [
+                  [
+                    "75.0",
+                    "80.0"
+                  ]
+                ],
+                "previous_text": "As of June 30, 2025 we had cash and cash equivalents of $75.0 million. We believe our existing cash and cash flow from operations will be sufficient to meet our needs for at least the next twelve months.",
+                "segments": [
+                  [
+                    "equal",
+                    "As of"
+                  ],
+                  [
+                    "delete",
+                    "June"
+                  ],
+                  [
+                    "insert",
+                    "September"
+                  ],
+                  [
+                    "equal",
+                    "30, 2025 we had cash and cash equivalents of"
+                  ],
+                  [
+                    "delete",
+                    "$75.0 million."
+                  ],
+                  [
+                    "insert",
+                    "$80.0 million and $5.0 million of commercial paper outstanding."
+                  ],
+                  [
+                    "equal",
+                    "We believe our existing cash and cash flow from operations will be sufficient to meet our needs for at least the next twelve months."
+                  ]
+                ],
+                "similarity": 0.8675,
+                "text": "As of September 30, 2025 we had cash and cash equivalents of $80.0 million and $5.0 million of commercial paper outstanding. We believe our existing cash and cash flow from operations will be sufficient to meet our needs for at least the next twelve months."
+              },
+              {
+                "kind": "modified",
+                "novel_terms": [],
+                "novelty": 0.0588,
+                "numeric_changes": [
+                  [
+                    "143.0",
+                    "162.0"
+                  ],
+                  [
+                    "30%",
+                    "35%"
+                  ],
+                  [
+                    "110.0",
+                    "120.0"
+                  ]
+                ],
+                "previous_text": "Revenue for the three months ended June 30, 2025 was $143.0 million, an increase of 30% from $110.0 million in the same period of 2024, driven by higher unit shipments to existing warehouse customers.",
+                "segments": [
+                  [
+                    "equal",
+                    "Revenue for the three months ended"
+                  ],
+                  [
+                    "delete",
+                    "June"
+                  ],
+                  [
+                    "insert",
+                    "September"
+                  ],
+                  [
+                    "equal",
+                    "30, 2025 was"
+                  ],
+                  [
+                    "delete",
+                    "$143.0"
+                  ],
+                  [
+                    "insert",
+                    "$162.0"
+                  ],
+                  [
+                    "equal",
+                    "million, an increase of"
+                  ],
+                  [
+                    "delete",
+                    "30%"
+                  ],
+                  [
+                    "insert",
+                    "35%"
+                  ],
+                  [
+                    "equal",
+                    "from"
+                  ],
+                  [
+                    "delete",
+                    "$110.0"
+                  ],
+                  [
+                    "insert",
+                    "$120.0"
+                  ],
+                  [
+                    "equal",
+                    "million in the same period of 2024, driven by higher unit shipments to existing warehouse customers."
+                  ]
+                ],
+                "similarity": 0.8824,
+                "text": "Revenue for the three months ended September 30, 2025 was $162.0 million, an increase of 35% from $120.0 million in the same period of 2024, driven by higher unit shipments to existing warehouse customers."
+              },
+              {
+                "kind": "modified",
+                "novel_terms": [],
+                "novelty": 0.0526,
+                "numeric_changes": [
+                  [
+                    "44.1%",
+                    "45.0%"
+                  ],
+                  [
+                    "40.9%",
+                    "41.7%"
+                  ]
+                ],
+                "previous_text": "Gross margin was 44.1% compared with 40.9% in the prior-year period, reflecting a larger mix of software subscription revenue.",
+                "segments": [
+                  [
+                    "equal",
+                    "Gross margin was"
+                  ],
+                  [
+                    "delete",
+                    "44.1%"
+                  ],
+                  [
+                    "insert",
+                    "45.0%"
+                  ],
+                  [
+                    "equal",
+                    "compared with"
+                  ],
+                  [
+                    "delete",
+                    "40.9%"
+                  ],
+                  [
+                    "insert",
+                    "41.7%"
+                  ],
+                  [
+                    "equal",
+                    "in the prior-year period, reflecting a larger mix of software subscription revenue."
+                  ]
+                ],
+                "similarity": 0.8947,
+                "text": "Gross margin was 45.0% compared with 41.7% in the prior-year period, reflecting a larger mix of software subscription revenue."
+              }
+            ],
+            "modified_count": 3,
+            "new_paragraphs": 7,
+            "new_terms": [
+              "accelerated",
+              "approximately",
+              "assembly",
+              "charges",
+              "commercial",
+              "committed",
+              "consolidate",
+              "dayton",
+              "depreciation",
+              "expect",
+              "facility",
+              "monterrey",
+              "mostly",
+              "outstanding",
+              "paper"
+            ],
+            "novelty_score": 0.1973,
+            "old_paragraphs": 6,
+            "removed": [],
+            "removed_count": 0,
+            "retained_ratio": 0.4138,
+            "section": "mdna",
+            "unchanged": 3
+          }
+        ]
+      },
+      "financials": {
+        "cik": 1999001,
+        "diluted_shares": 52500000.0,
+        "diluted_shares_basis": "quarter",
+        "entity_name": "Northwind Robotics Corp",
+        "fcf_margin_ttm": 0.106952,
+        "free_cash_flow": 19000000.0,
+        "free_cash_flow_ttm": 60000000.0,
+        "gross_margin": 0.45,
+        "gross_margin_change_yoy_pp": 3.3333,
+        "gross_margin_trend": "expanding",
+        "net_debt": {
+          "as_of": "2025-09-30",
+          "cash": 80000000.0,
+          "debt_components": {
+            "CommercialPaper": 5000000.0,
+            "LongTermDebtCurrent": 10000000.0,
+            "LongTermDebtNoncurrent": 150000000.0
+          },
+          "net_debt": 65000000.0,
+          "short_term_investments": 20000000.0,
+          "total_debt": 165000000.0
+        },
+        "notes": [],
+        "operating_margin": 0.15,
+        "operating_margin_change_yoy_pp": 2.5,
+        "operating_margin_trend": "expanding",
+        "period_end": "2025-09-30",
+        "quarters": [
+          {
+            "capex": 4000000.0,
+            "free_cash_flow": 8000000.0,
+            "gross_margin": 0.4,
+            "gross_profit": 40000000.0,
+            "operating_cash_flow": 12000000.0,
+            "operating_income": 10000000.0,
+            "operating_margin": 0.1,
+            "period_end": "2024-03-31",
+            "revenue": 100000000.0,
+            "revenue_qoq": null,
+            "revenue_yoy": null
+          },
+          {
+            "capex": 5000000.0,
+            "free_cash_flow": 10000000.0,
+            "gross_margin": 0.409091,
+            "gross_profit": 45000000.0,
+            "operating_cash_flow": 15000000.0,
+            "operating_income": 12000000.0,
+            "operating_margin": 0.109091,
+            "period_end": "2024-06-30",
+            "revenue": 110000000.0,
+            "revenue_qoq": 0.1,
+            "revenue_yoy": null
+          },
+          {
+            "capex": 6000000.0,
+            "free_cash_flow": 12000000.0,
+            "gross_margin": 0.416667,
+            "gross_profit": 50000000.0,
+            "operating_cash_flow": 18000000.0,
+            "operating_income": 15000000.0,
+            "operating_margin": 0.125,
+            "period_end": "2024-09-30",
+            "revenue": 120000000.0,
+            "revenue_qoq": 0.090909,
+            "revenue_yoy": null
+          },
+          {
+            "capex": 7000000.0,
+            "free_cash_flow": 14000000.0,
+            "gross_margin": 0.427481,
+            "gross_profit": 56000000.0,
+            "operating_cash_flow": 21000000.0,
+            "operating_income": 18000000.0,
+            "operating_margin": 0.137405,
+            "period_end": "2024-12-31",
+            "revenue": 131000000.0,
+            "revenue_qoq": 0.091667,
+            "revenue_yoy": null
+          },
+          {
+            "capex": 5000000.0,
+            "free_cash_flow": 11000000.0,
+            "gross_margin": 0.424,
+            "gross_profit": 53000000.0,
+            "operating_cash_flow": 16000000.0,
+            "operating_income": 15000000.0,
+            "operating_margin": 0.12,
+            "period_end": "2025-03-31",
+            "revenue": 125000000.0,
+            "revenue_qoq": -0.045802,
+            "revenue_yoy": 0.25
+          },
+          {
+            "capex": 6000000.0,
+            "free_cash_flow": 16000000.0,
+            "gross_margin": 0.440559,
+            "gross_profit": 63000000.0,
+            "operating_cash_flow": 22000000.0,
+            "operating_income": 20000000.0,
+            "operating_margin": 0.13986,
+            "period_end": "2025-06-30",
+            "revenue": 143000000.0,
+            "revenue_qoq": 0.144,
+            "revenue_yoy": 0.3
+          },
+          {
+            "capex": 7000000.0,
+            "free_cash_flow": 19000000.0,
+            "gross_margin": 0.45,
+            "gross_profit": 72900000.0,
+            "operating_cash_flow": 26000000.0,
+            "operating_income": 24300000.0,
+            "operating_margin": 0.15,
+            "period_end": "2025-09-30",
+            "revenue": 162000000.0,
+            "revenue_qoq": 0.132867,
+            "revenue_yoy": 0.35
+          }
+        ],
+        "revenue_qoq": 0.132867,
+        "revenue_yoy": 0.35,
+        "share_dilution_yoy": 0.05,
+        "stale": false
+      },
+      "gaps": [],
+      "insiders": {
+        "buy_clusters": [
+          {
+            "end": "2025-11-14",
+            "insider_count": 3,
+            "insiders": [
+              "Castellanos Maria",
+              "Lindqvist Erik",
+              "Okafor Daniel"
+            ],
+            "issuer_cik": 1999001,
+            "issuer_symbol": "NWRB",
+            "officer_or_director_count": 3,
+            "start": "2025-11-10",
+            "total_shares": 22000.0,
+            "total_value": 532100.0,
+            "transaction_count": 4
+          }
+        ],
+        "filings_failed": 0,
+        "filings_parsed": 8,
+        "lookback_days": 180,
+        "summary": {
+          "grant_award": {
+            "count": 1,
+            "shares": 12000.0,
+            "value": 0.0
+          },
+          "open_market_buy": {
+            "count": 4,
+            "shares": 22000.0,
+            "value": 532100.0
+          },
+          "open_market_sale": {
+            "count": 1,
+            "shares": 20000.0,
+            "value": 560000.0
+          },
+          "option_exercise": {
+            "count": 1,
+            "shares": 20000.0,
+            "value": 100000.0
+          },
+          "planned_sale_10b5_1": {
+            "count": 2,
+            "shares": 20000.0,
+            "value": 595000.0
+          },
+          "tax_withholding": {
+            "count": 1,
+            "shares": 4500.0,
+            "value": 132750.0
+          }
+        },
+        "transactions": [
+          {
+            "accession": "0001999001-25-000046",
+            "acquired_disposed": "A",
+            "code": "P",
+            "footnotes": [],
+            "is_derivative": false,
+            "is_director": true,
+            "is_officer": false,
+            "is_ten_percent_owner": false,
+            "issuer_cik": 1999001,
+            "issuer_symbol": "NWRB",
+            "kind": "open_market_buy",
+            "officer_title": "",
+            "owner_cik": 1999103,
+            "owner_ciks": [
+              1999103
+            ],
+            "owner_name": "Okafor Daniel",
+            "ownership": "I",
+            "plan_evidence": "",
+            "price": 23.8,
+            "security_title": "Common Stock",
+            "shares": 5000.0,
+            "shares_after": 30000.0,
+            "transaction_date": "2025-11-14",
+            "under_10b5_1": false,
+            "value": 119000.0
+          },
+          {
+            "accession": "0001999001-25-000046",
+            "acquired_disposed": "A",
+            "code": "P",
+            "footnotes": [],
+            "is_derivative": false,
+            "is_director": true,
+            "is_officer": false,
+            "is_ten_percent_owner": false,
+            "issuer_cik": 1999001,
+            "issuer_symbol": "NWRB",
+            "kind": "open_market_buy",
+            "officer_title": "",
+            "owner_cik": 1999103,
+            "owner_ciks": [
+              1999103
+            ],
+            "owner_name": "Okafor Daniel",
+            "ownership": "I",
+            "plan_evidence": "",
+            "price": 23.9,
+            "security_title": "Common Stock",
+            "shares": 3000.0,
+            "shares_after": 33000.0,
+            "transaction_date": "2025-11-14",
+            "under_10b5_1": false,
+            "value": 71700.0
+          },
+          {
+            "accession": "0001999001-25-000047",
+            "acquired_disposed": "A",
+            "code": "P",
+            "footnotes": [],
+            "is_derivative": false,
+            "is_director": false,
+            "is_officer": true,
+            "is_ten_percent_owner": false,
+            "issuer_cik": 1999001,
+            "issuer_symbol": "NWRB",
+            "kind": "open_market_buy",
+            "officer_title": "Chief Financial Officer",
+            "owner_cik": 1999102,
+            "owner_ciks": [
+              1999102
+            ],
+            "owner_name": "Lindqvist Erik",
+            "ownership": "D",
+            "plan_evidence": "",
+            "price": 24.1,
+            "security_title": "Common Stock",
+            "shares": 4000.0,
+            "shares_after": 61000.0,
+            "transaction_date": "2025-11-12",
+            "under_10b5_1": false,
+            "value": 96400.0
+          },
+          {
+            "accession": "0001999001-25-000044",
+            "acquired_disposed": "A",
+            "code": "P",
+            "footnotes": [],
+            "is_derivative": false,
+            "is_director": true,
+            "is_officer": true,
+            "is_ten_percent_owner": false,
+            "issuer_cik": 1999001,
+            "issuer_symbol": "NWRB",
+            "kind": "open_market_buy",
+            "officer_title": "Chief Executive Officer",
+            "owner_cik": 1999101,
+            "owner_ciks": [
+              1999101
+            ],
+            "owner_name": "Castellanos Maria",
+            "ownership": "D",
+            "plan_evidence": "",
+            "price": 24.5,
+            "security_title": "Common Stock",
+            "shares": 10000.0,
+            "shares_after": 417500.0,
+            "transaction_date": "2025-11-10",
+            "under_10b5_1": false,
+            "value": 245000.0
+          },
+          {
+            "accession": "0001999001-25-000036",
+            "acquired_disposed": "A",
+            "code": "M",
+            "footnotes": [],
+            "is_derivative": false,
+            "is_director": false,
+            "is_officer": true,
+            "is_ten_percent_owner": false,
+            "issuer_cik": 1999001,
+            "issuer_symbol": "NWRB",
+            "kind": "option_exercise",
+            "officer_title": "VP, Manufacturing",
+            "owner_cik": 1999106,
+            "owner_ciks": [
+              1999106
+            ],
+            "owner_name": "Tanaka Kenji",
+            "ownership": "D",
+            "plan_evidence": "",
+            "price": 5.0,
+            "security_title": "Common Stock",
+            "shares": 20000.0,
+            "shares_after": 52000.0,
+            "transaction_date": "2025-10-01",
+            "under_10b5_1": false,
+            "value": 100000.0
+          },
+          {
+            "accession": "0001999001-25-000036",
+            "acquired_disposed": "D",
+            "code": "S",
+            "footnotes": [
+              "This sale was not made pursuant to a Rule 10b5-1 trading plan."
+            ],
+            "is_derivative": false,
+            "is_director": false,
+            "is_officer": true,
+            "is_ten_percent_owner": false,
+            "issuer_cik": 1999001,
+            "issuer_symbol": "NWRB",
+            "kind": "open_market_sale",
+            "officer_title": "VP, Manufacturing",
+            "owner_cik": 1999106,
+            "owner_ciks": [
+              1999106
+            ],
+            "owner_name": "Tanaka Kenji",
+            "ownership": "D",
+            "plan_evidence": "",
+            "price": 28.0,
+            "security_title": "Common Stock",
+            "shares": 20000.0,
+            "shares_after": 32000.0,
+            "transaction_date": "2025-10-01",
+            "under_10b5_1": false,
+            "value": 560000.0
+          },
+          {
+            "accession": "0001999001-25-000036",
+            "acquired_disposed": "D",
+            "code": "M",
+            "footnotes": [
+              "The option is fully vested and exercisable."
+            ],
+            "is_derivative": true,
+            "is_director": false,
+            "is_officer": true,
+            "is_ten_percent_owner": false,
+            "issuer_cik": 1999001,
+            "issuer_symbol": "NWRB",
+            "kind": "option_exercise",
+            "officer_title": "VP, Manufacturing",
+            "owner_cik": 1999106,
+            "owner_ciks": [
+              1999106
+            ],
+            "owner_name": "Tanaka Kenji",
+            "ownership": "D",
+            "plan_evidence": "",
+            "price": 0.0,
+            "security_title": "Employee Stock Option (right to buy)",
+            "shares": 20000.0,
+            "shares_after": 40000.0,
+            "transaction_date": "2025-10-01",
+            "under_10b5_1": false,
+            "value": null
+          },
+          {
+            "accession": "0001999001-25-000035",
+            "acquired_disposed": "A",
+            "code": "A",
+            "footnotes": [
+              "Represents restricted stock units that vested on the transaction date."
+            ],
+            "is_derivative": false,
+            "is_director": true,
+            "is_officer": true,
+            "is_ten_percent_owner": false,
+            "issuer_cik": 1999001,
+            "issuer_symbol": "NWRB",
+            "kind": "grant_award",
+            "officer_title": "Chief Executive Officer",
+            "owner_cik": 1999101,
+            "owner_ciks": [
+              1999101
+            ],
+            "owner_name": "Castellanos Maria",
+            "ownership": "D",
+            "plan_evidence": "",
+            "price": 0.0,
+            "security_title": "Common Stock",
+            "shares": 12000.0,
+            "shares_after": 412000.0,
+            "transaction_date": "2025-09-15",
+            "under_10b5_1": false,
+            "value": 0.0
+          },
+          {
+            "accession": "0001999001-25-000035",
+            "acquired_disposed": "D",
+            "code": "F",
+            "footnotes": [
+              "Shares withheld by the issuer to satisfy tax withholding obligations upon vesting."
+            ],
+            "is_derivative": false,
+            "is_director": true,
+            "is_officer": true,
+            "is_ten_percent_owner": false,
+            "issuer_cik": 1999001,
+            "issuer_symbol": "NWRB",
+            "kind": "tax_withholding",
+            "officer_title": "Chief Executive Officer",
+            "owner_cik": 1999101,
+            "owner_ciks": [
+              1999101
+            ],
+            "owner_name": "Castellanos Maria",
+            "ownership": "D",
+            "plan_evidence": "",
+            "price": 29.5,
+            "security_title": "Common Stock",
+            "shares": 4500.0,
+            "shares_after": 407500.0,
+            "transaction_date": "2025-09-15",
+            "under_10b5_1": false,
+            "value": 132750.0
+          },
+          {
+            "accession": "0001999001-25-000034",
+            "acquired_disposed": "D",
+            "code": "S",
+            "footnotes": [
+              "The sales reported on this Form 4 were effected pursuant to a Rule 10b5-1 trading plan adopted by the reporting person on March 4, 2025."
+            ],
+            "is_derivative": false,
+            "is_director": true,
+            "is_officer": false,
+            "is_ten_percent_owner": false,
+            "issuer_cik": 1999001,
+            "issuer_symbol": "NWRB",
+            "kind": "planned_sale_10b5_1",
+            "officer_title": "",
+            "owner_cik": 1999105,
+            "owner_ciks": [
+              1999105
+            ],
+            "owner_name": "Brandt Helen",
+            "ownership": "D",
+            "plan_evidence": "footnote",
+            "price": 29.0,
+            "security_title": "Common Stock",
+            "shares": 5000.0,
+            "shares_after": 45000.0,
+            "transaction_date": "2025-09-03",
+            "under_10b5_1": true,
+            "value": 145000.0
+          },
+          {
+            "accession": "0001999001-25-000033",
+            "acquired_disposed": "D",
+            "code": "S",
+            "footnotes": [],
+            "is_derivative": false,
+            "is_director": false,
+            "is_officer": true,
+            "is_ten_percent_owner": false,
+            "issuer_cik": 1999001,
+            "issuer_symbol": "NWRB",
+            "kind": "planned_sale_10b5_1",
+            "officer_title": "Chief Technology Officer",
+            "owner_cik": 1999104,
+            "owner_ciks": [
+              1999104
+            ],
+            "owner_name": "Rao Priya",
+            "ownership": "D",
+            "plan_evidence": "checkbox",
+            "price": 30.0,
+            "security_title": "Common Stock",
+            "shares": 15000.0,
+            "shares_after": 120000.0,
+            "transaction_date": "2025-08-20",
+            "under_10b5_1": true,
+            "value": 450000.0
+          }
+        ]
+      },
+      "name": "Northwind Robotics Corp",
+      "notes": [
+        "Form 4/A 0001999001-25-000047 replaced 1 trade(s) from 0001999001-25-000045."
+      ],
+      "recent_8k": [
+        {
+          "accession": "0001999001-25-000039",
+          "filing_date": "2025-11-04",
+          "form": "8-K",
+          "items": [
+            {
+              "code": "2.02",
+              "description": "Results of operations (earnings)"
+            },
+            {
+              "code": "9.01",
+              "description": "Financial statements and exhibits"
+            }
+          ],
+          "report_date": "2025-11-04"
+        },
+        {
+          "accession": "0001999001-25-000032",
+          "filing_date": "2025-08-18",
+          "form": "8-K",
+          "items": [
+            {
+              "code": "5.02",
+              "description": "Director or officer departure/appointment"
+            }
+          ],
+          "report_date": "2025-08-15"
+        }
+      ],
+      "signals": [
+        {
+          "category": "insider_buy_cluster",
+          "text": "3 insiders bought $532,100 of stock on the open market between 2025-11-10 and 2025-11-14."
+        },
+        {
+          "category": "insider_open_market_sales",
+          "text": "1 discretionary open-market sale(s) totalling $560,000 (10b5-1 plan, sell-to-cover and private sales excluded)."
+        },
+        {
+          "category": "risk_factors_changes",
+          "text": "Risk Factors (Item 1A): 1 added, 1 reworded, 1 removed paragraph(s); novelty 0.28."
+        },
+        {
+          "category": "mdna_changes",
+          "text": "MD&A: 1 added, 3 reworded, 0 removed paragraph(s); novelty 0.20."
+        },
+        {
+          "category": "revenue_growth",
+          "text": "Revenue +35.0% year over year (quarter ended 2025-09-30)."
+        },
+        {
+          "category": "margin_trend",
+          "text": "Gross margin expanding +3.3 pp year over year (quarter ended 2025-09-30)."
+        },
+        {
+          "category": "margin_trend",
+          "text": "Operating margin expanding +2.5 pp year over year (quarter ended 2025-09-30)."
+        },
+        {
+          "category": "share_count",
+          "text": "Diluted share count +5.0% year over year (quarter ended 2025-09-30)."
+        }
+      ],
+      "ticker": "NWRB"
+    }
+  ],
+  "complete": true,
+  "disclaimer": "Research only. Deterministic extraction from public SEC EDGAR filings; no orders are placed and nothing here is investment advice.",
+  "errors": [],
+  "research_only": true,
+  "schema_version": 2
+}

@@ -157,6 +157,54 @@ steps are the main gap. The raw findings and the generator live in
 
 ---
 
+# Sun Times
+
+`sun-times/index.html` is a single-file sunrise/sunset calculator. Pick a city (or a custom latitude, longitude and
+time zone) and a date to see sunrise, sunset, daylight and solar noon in local time. Below that is a chart of daylight
+hours across the year. It uses NOAA's solar equations; `sun-times/PLAN.md` has the design and the USNO test cases.
+
+---
+
+# Perfect Season
+
+`perfect-season/index.html` is a single-file football draft game. Spin a random
+franchise and season (1970–2025), read the roster's stat lines and draft one
+player into an open spot. Fill twelve spots (QB, RB, 2 WR, TE, flex, OL, DL,
+LB, CB, S, K), then the season simulates: 17 games and the playoffs. Goal: 20-0.
+
+- Ratings are hidden; stats are generated from them per era (14/16/17-game
+  seasons, lower passing numbers in older years), so you judge per game.
+- "Stats only" mode hides Pro Bowl / All-Pro tags. Three rerolls per draft.
+- Tuned so a drafter who could see true ratings goes 20-0 about 16% of the time;
+  random picks about 0.5%.
+- Every franchise and player is made up. Records save in the browser.
+
+---
+
+# 20-0
+
+`twenty-oh/index.html` is a single-file football trivia game played as a season.
+Pick a team; every game is one multiple-choice question on a 20-second clock.
+Right answer, you win (faster answers win bigger); wrong or too slow, you lose.
+
+- **Season**: 17 regular-season games, then the playoffs. 15+ wins earns the
+  bye, 10-14 a wild card, fewer and you're out. Going 17-0 and winning three
+  playoff games is the perfect 20-0.
+- **Difficulty**: Rookie questions in weeks 1-6, Starter in 7-12, Pro Bowl in
+  13-17 and the early playoff rounds, Hall of Fame for the Conference title and
+  the Super Bowl. 161 questions: rules, nicknames, famous plays, records,
+  Super Bowls, college, franchise history.
+- **Lifelines**: one Audible (drops two wrong answers) and one Challenge (swaps
+  the question), refreshed for the playoffs.
+- **Perfect or bust** mode ends the season at the first loss.
+- Best record, titles and seen questions save in the browser, so new seasons
+  favor questions you haven't had. Copy result gives a shareable W/L line.
+
+Facts were checked against the record book through the 2025 season; records
+that could fall (single-season sacks, longest field goal) are left out.
+
+---
+
 # Build Sheet
 
 `gta6-builds/index.html` is a single-file GTA VI car build planner. Live copy:
