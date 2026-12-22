@@ -154,3 +154,11 @@ S15's required steel mag catch, large-pin and commercial-tube versions, and
 more. It attached 119 sources. About 60% of rules are sourced so far; install
 steps are the main gap. The raw findings and the generator live in
 `parts-bin/research/`. No retailer prices are included; those are yours to log.
+
+---
+
+# Sun Times
+
+`sun-times/index.html` is a single-file sunrise/sunset calculator. Pick a city (or a custom latitude, longitude and
+time zone) and a date to see sunrise, sunset, daylight and solar noon in local time. Below that is a chart of daylight
+hours across the year. It uses NOAA's solar equations; `sun-times/PLAN.md` has the design and the USNO test cases.
