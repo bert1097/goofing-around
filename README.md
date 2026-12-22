@@ -157,6 +157,14 @@ steps are the main gap. The raw findings and the generator live in
 
 ---
 
+# Sun Times
+
+`sun-times/index.html` is a single-file sunrise/sunset calculator. Pick a city (or a custom latitude, longitude and
+time zone) and a date to see sunrise, sunset, daylight and solar noon in local time. Below that is a chart of daylight
+hours across the year. It uses NOAA's solar equations; `sun-times/PLAN.md` has the design and the USNO test cases.
+
+---
+
 # Perfect Season
 
 `perfect-season/index.html` is a single-file football draft game. Spin a random
