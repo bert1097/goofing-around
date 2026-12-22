@@ -157,6 +157,90 @@ steps are the main gap. The raw findings and the generator live in
 
 ---
 
+# Sun Times
+
+`sun-times/index.html` is a single-file sunrise/sunset calculator. Pick a city (or a custom latitude, longitude and
+time zone) and a date to see sunrise, sunset, daylight and solar noon in local time. Below that is a chart of daylight
+hours across the year. It uses NOAA's solar equations; `sun-times/PLAN.md` has the design and the USNO test cases.
+
+---
+
+# Perfect Season
+
+`perfect-season/index.html` is a single-file football draft game. Spin a random
+franchise and season (1970–2025), read the roster's stat lines and draft one
+player into an open spot. Fill twelve spots (QB, RB, 2 WR, TE, flex, OL, DL,
+LB, CB, S, K), then the season simulates: 17 games and the playoffs. Goal: 20-0.
+
+- Ratings are hidden; stats are generated from them per era (14/16/17-game
+  seasons, lower passing numbers in older years), so you judge per game.
+- "Stats only" mode hides Pro Bowl / All-Pro tags. Three rerolls per draft.
+- Tuned so a drafter who could see true ratings goes 20-0 about 16% of the time;
+  random picks about 0.5%.
+- Every franchise and player is made up. Records save in the browser.
+
+---
+
+# 20-0
+
+`twenty-oh/index.html` is a single-file football trivia game played as a season.
+Pick a team; every game is one multiple-choice question on a 20-second clock.
+Right answer, you win (faster answers win bigger); wrong or too slow, you lose.
+
+- **Season**: 17 regular-season games, then the playoffs. 15+ wins earns the
+  bye, 10-14 a wild card, fewer and you're out. Going 17-0 and winning three
+  playoff games is the perfect 20-0.
+- **Difficulty**: Rookie questions in weeks 1-6, Starter in 7-12, Pro Bowl in
+  13-17 and the early playoff rounds, Hall of Fame for the Conference title and
+  the Super Bowl. 161 questions: rules, nicknames, famous plays, records,
+  Super Bowls, college, franchise history.
+- **Lifelines**: one Audible (drops two wrong answers) and one Challenge (swaps
+  the question), refreshed for the playoffs.
+- **Perfect or bust** mode ends the season at the first loss.
+- Best record, titles and seen questions save in the browser, so new seasons
+  favor questions you haven't had. Copy result gives a shareable W/L line.
+
+Facts were checked against the record book through the 2025 season; records
+that could fall (single-season sacks, longest field goal) are left out.
+
+---
+
+# Build Sheet
+
+`gta6-builds/index.html` is a single-file GTA VI car build planner. Live copy:
+https://claude.ai/artifact/Syeu3scnPoG1VQQ6arswtZ
+
+- **Cars**: 56 cars and bikes across every class (muscle, super, lowrider, donk,
+  hot rod, off-road, sports bikes, dirt bikes, choppers), each with where to find it, what it costs to register, its
+  stock stats and its specialist mod shop (Moses' Sultan, Andrew Node's Thrax,
+  the Truth & Justice Caracara, the Black Moth Kamacho, the Contender and others).
+- **Will it fit?**: pick a car and a protection part (reinforced, bash-bar or
+  off-road bumpers, roll cage) to see whether guides name that car for it, list
+  it for that kind of car, or don't confirm it. It also shows where to buy the
+  part and what to fit instead. The mod tabs show the same tags on every option.
+- **The plan, in order**: get the car, then one stop per shop, starting with the
+  specialist, where you repair first and buy any Pro Build kit before single
+  parts. Vice Vinyl comes last for wraps. Each part has a checkbox, a price and a
+  running total, and parts nobody confirms are flagged before you drive out.
+- **Parts**: protection parts, turbo, lift kits and portal suspension, snorkel,
+  off-road tire types, cosmetic calipers and exhaust, and Pro Build kits by
+  shop (Retro, Street Racing, Off-Road, Muscle, Lowrider, Luxury), each limited
+  to the cars it fits. One guide says no shop sells armor or bulletproof parts.
+- **Example builds**: max speed (Node's Thrax), max strength (T&J Caracara),
+  best off-road (Black Moth Kamacho), a Sultan brawler, top muscle (Devil's
+  Rope Gauntlet), a lowrider, a street tuner and a cheap Ganado.
+- **Spoiler toggle**: blurs car locations and notes tied to story missions until
+  tapped.
+- A side-view drawing follows paint, finish, livery, wheels, stance, bumpers,
+  cage, tint, underglow and nitrous. Stat bars show stock against estimated or
+  typed-in post-mod numbers. There are also shopping challenge progress bars and
+  build codes to copy and paste.
+
+All facts come from fan guides (Dec 2026), which often disagree. Builds save to
+the user's claude.ai account through the artifact database.
+
+---
+
 # Defensive Matchup Patterns
 
 `defense-matchups/` asks whether NFL defenses change what they do based on the
