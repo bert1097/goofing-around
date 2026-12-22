@@ -48,7 +48,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(f"Wrote {json_path} and {html_path}")
     for err in dossier["errors"]:
         print(f"error: {err['identifier']}: {err['error']}", file=sys.stderr)
-    return 1 if dossier["errors"] else 0
+    for company in dossier["companies"]:
+        for gap in company["gaps"]:
+            print(f"{gap['severity']}: {company['ticker'] or company['cik']}: {gap['text']}", file=sys.stderr)
+    return 0 if dossier["complete"] else 1
 
 
 if __name__ == "__main__":

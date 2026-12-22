@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gzip
+import http.client
 import json
 import os
 import re
@@ -10,8 +11,10 @@ import threading
 import time
 import urllib.error
 import urllib.request
+import zlib
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 from urllib.parse import urlsplit
@@ -27,6 +30,9 @@ _SEGMENT_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 _ACCESSION_RE = re.compile(r"^\d{10}-\d{2}-\d{6}$")
 _XSL_PREFIX_RE = re.compile(r"^xsl[A-Za-z0-9_]+/")
 _RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
+_NETWORK_ERRORS = (OSError, http.client.HTTPException, EOFError, zlib.error)  # OSError covers URLError, timeouts
+_MAX_WAIT_SECONDS = 120.0  # a longer Retry-After ends the run instead of being cut short
+_BLOCK_PAGE_RE = re.compile(rb"Request Rate Threshold Exceeded|Undeclared Automated Tool", re.I)
 
 
 class EdgarError(Exception):
@@ -38,10 +44,18 @@ class OfflineMissError(EdgarError):
 
 
 class EdgarHTTPError(EdgarError):
-    def __init__(self, status: int, url: str, hint: str = "") -> None:
-        super().__init__(f"HTTP {status} for {url}{' - ' + hint if hint else ''}")
+    def __init__(self, status: int, url: str) -> None:
+        super().__init__(f"HTTP {status} for {url}")
         self.status = status
         self.url = url
+
+
+class EdgarNetworkError(EdgarError):
+    """The connection failed on every attempt (timeout, reset, DNS, truncated body)."""
+
+
+class EdgarBlockedError(EdgarError):
+    """SEC is refusing this client. Asking again extends the block, so no more requests are sent."""
 
 
 @dataclass(frozen=True)
@@ -135,6 +149,16 @@ def _relative_path(url: str) -> Path:
     return Path(parts.hostname, *segments)
 
 
+def _usable(body: bytes, check: Callable[[bytes], object] | None) -> bool:
+    if check is None:
+        return True
+    try:
+        check(body)
+    except ValueError:
+        return False
+    return True
+
+
 class EdgarClient:
     """Fetches EDGAR documents. Lookup order: fixtures, disk cache, then the network.
 
@@ -152,7 +176,7 @@ class EdgarClient:
         transport: Transport | None = None,
         rate_limiter: RateLimiter | None = None,
         max_retries: int = 3,
-        mutable_ttl_seconds: float | None = 86_400.0,
+        mutable_ttl_seconds: float | None = 21_600.0,
         sleep: Callable[[float], None] = time.sleep,
         wall_clock: Callable[[], float] = time.time,
     ) -> None:
@@ -172,20 +196,28 @@ class EdgarClient:
         self._sleep = sleep
         self._wall_clock = wall_clock
         self.network_requests = 0
+        self.blocked_reason = ""  # set once SEC refuses us; cached documents still work
 
     # -- raw fetch ---------------------------------------------------------
 
-    def fetch(self, url: str, *, mutable: bool = False) -> bytes:
-        """Return the document at `url`. `mutable` documents expire from the cache."""
+    def fetch(self, url: str, *, mutable: bool = False, check: Callable[[bytes], object] | None = None) -> bytes:
+        """Return the document at `url`. `mutable` documents expire from the cache.
+
+        `check` raises ValueError for an unusable body, which is then neither cached nor reused.
+        """
         rel = _relative_path(url)
         if self.fixture_dir is not None and (self.fixture_dir / rel).is_file():
             return (self.fixture_dir / rel).read_bytes()
         cached = self.cache_dir / rel if self.cache_dir is not None else None
         if cached is not None and cached.is_file() and (self.offline or self._fresh(cached, mutable)):
-            return cached.read_bytes()
+            body = cached.read_bytes()
+            if self.offline or _usable(body, check):
+                return body
         if self.offline:
             raise OfflineMissError(f"Offline and not in fixtures/cache: {url}")
         body = self._download(url)
+        if not _usable(body, check):
+            raise EdgarError(f"SEC returned an unreadable document for {url}")
         if cached is not None:
             cached.parent.mkdir(parents=True, exist_ok=True)
             tmp = cached.with_name(cached.name + ".tmp")
@@ -204,30 +236,60 @@ class EdgarClient:
             "Accept-Encoding": "gzip",
             "Host": urlsplit(url).hostname or "",
         }
+        if self.blocked_reason:
+            raise EdgarBlockedError(self.blocked_reason)
         for attempt in range(self._max_retries + 1):
+            last = attempt == self._max_retries
             self._limiter.acquire()
             self.network_requests += 1
-            response = self._transport(url, headers)
+            try:
+                response = self._transport(url, headers)
+            except _NETWORK_ERRORS as exc:
+                if last:
+                    raise EdgarNetworkError(f"No response from {url} after {attempt + 1} attempts: {exc}") from exc
+                self._sleep(float(2**attempt))
+                continue
+            if _BLOCK_PAGE_RE.search(response.body[:4096]):
+                raise self._block("SEC is rate-limiting this address or rejecting its User-Agent")
             if response.status == 200:
                 return response.body
-            if response.status in _RETRY_STATUSES and attempt < self._max_retries:
-                self._sleep(self._retry_delay(response, attempt))
+            if response.status in _RETRY_STATUSES and not last:
+                delay = self._retry_delay(response, attempt)
+                if delay > _MAX_WAIT_SECONDS:
+                    raise self._block(f"SEC asked for a {delay:,.0f}-second pause (HTTP {response.status})")
+                self._sleep(delay)
                 continue
-            hint = ""
-            if response.status == 403:
-                hint = "SEC rejects undeclared or over-limit clients; check User-Agent and rate"
-            raise EdgarHTTPError(response.status, url, hint)
+            if response.status == 429:
+                raise self._block("SEC is still rate-limiting after every retry (HTTP 429)")
+            # The archive answers 403 AccessDenied for a single missing file; any other 403 is a block.
+            if response.status == 403 and b"<Code>AccessDenied</Code>" not in response.body:
+                raise self._block("SEC refused the request (HTTP 403); check the User-Agent and request rate")
+            raise EdgarHTTPError(response.status, url)
         raise AssertionError("unreachable")
 
-    @staticmethod
-    def _retry_delay(response: HttpResponse, attempt: int) -> float:
-        retry_after = response.headers.get("retry-after", "")
-        if retry_after.isdigit():
-            return float(min(int(retry_after), 60))
-        return float(2**attempt)
+    def _block(self, reason: str) -> EdgarBlockedError:
+        self.blocked_reason = f"{reason}. No further requests were sent; wait at least 10 minutes."
+        return EdgarBlockedError(self.blocked_reason)
+
+    def _retry_delay(self, response: HttpResponse, attempt: int) -> float:
+        """Seconds to wait: Retry-After as seconds or an HTTP date, else exponential backoff."""
+        raw = response.headers.get("retry-after", "").strip()
+        backoff = float(2**attempt)
+        if raw.isascii() and raw.isdigit():
+            return float(raw)
+        try:
+            when: datetime = parsedate_to_datetime(raw)
+        except (TypeError, ValueError):
+            return backoff
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=timezone.utc)
+        return max(when.timestamp() - self._wall_clock(), backoff)
 
     def fetch_json(self, url: str, *, mutable: bool = False) -> dict[str, Any]:
-        data = json.loads(self.fetch(url, mutable=mutable))
+        try:
+            data = json.loads(self.fetch(url, mutable=mutable, check=json.loads))
+        except ValueError as exc:
+            raise EdgarError(f"Expected JSON from {url}: {exc}") from exc
         if not isinstance(data, dict):
             raise EdgarError(f"Expected a JSON object from {url}")
         return data

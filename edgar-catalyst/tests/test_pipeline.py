@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from edgar_catalyst import cli
-from edgar_catalyst.client import EdgarClient
+from edgar_catalyst.client import EdgarBlockedError, EdgarClient, FilingRef
 from edgar_catalyst.dossier import render_html, to_json, write_outputs
 from edgar_catalyst.pipeline import PipelineConfig, build_watchlist_dossier
 
@@ -39,7 +39,8 @@ def test_end_to_end_offline_dossier(offline_client: EdgarClient) -> None:
     assert dossier["research_only"] is True and dossier["errors"] == []
     (company,) = dossier["companies"]
     assert (company["cik"], company["ticker"], company["name"]) == (CIK, "NWRB", "Northwind Robotics Corp")
-    assert company["notes"] == []
+    assert dossier["complete"] is True and company["gaps"] == []
+    assert company["notes"] == ["Form 4/A 0001999001-25-000047 replaced 1 trade(s) from 0001999001-25-000045."]
 
     assert company["financials"]["revenue_yoy"] == pytest.approx(0.35)
     assert company["financials"]["net_debt"]["net_debt"] == 65_000_000
@@ -84,7 +85,9 @@ def test_point_in_time_run_sees_only_earlier_filings(offline_client: EdgarClient
     assert company["financials"]["period_end"] == "2025-06-30"
     # The Q2 10-Q is now the latest, and the Q1 10-Q document is not in the fixtures.
     assert company["filing_diff"] is None
-    assert any("Filing diff unavailable" in n for n in company["notes"])
+    assert dossier["complete"] is False
+    (gap,) = [g for g in company["gaps"] if g["severity"] == "failed"]
+    assert "Filing comparison could not be loaded" in gap["text"]
 
 
 def test_cluster_threshold_is_configurable(offline_client: EdgarClient) -> None:
@@ -157,3 +160,60 @@ def test_write_outputs_creates_directory(tmp_path: Path, offline_client: EdgarCl
     dossier = build_watchlist_dossier(offline_client, ["NWRB"], AS_OF)
     json_path, html_path = write_outputs(dossier, tmp_path / "a" / "b")
     assert json_path.is_file() and html_path.is_file()
+
+
+# -- gaps in the data -------------------------------------------------------------
+
+
+class _BlockedArchive(EdgarClient):
+    """SEC serves the JSON indexes but refuses every filing document."""
+
+    def filing_text(self, filing: FilingRef) -> str:
+        raise EdgarBlockedError("SEC refused the request (HTTP 403)")
+
+    def form4_xml(self, filing: FilingRef) -> bytes:
+        raise EdgarBlockedError("SEC refused the request (HTTP 403)")
+
+
+def test_failed_documents_are_never_reported_as_nothing_notable() -> None:
+    dossier = build_watchlist_dossier(_BlockedArchive(offline=True, fixture_dir=FIXTURES), ["NWRB"], AS_OF)
+    (company,) = dossier["companies"]
+    assert dossier["complete"] is False
+    assert (company["insiders"]["filings_parsed"], company["insiders"]["filings_failed"]) == (0, 8)
+    assert [g["severity"] for g in company["gaps"]] == ["failed", "failed"]
+    company["signals"] = []
+    html = render_html(dossier)
+    assert "Nothing notable" not in html and "some data could not be loaded" in html
+    assert "8 of 8 Form 4 filings could not be read" in html
+
+
+def test_trades_in_other_companies_are_not_counted(offline_client: EdgarClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    real = EdgarClient.form4_xml
+
+    def other_issuer(self: EdgarClient, filing: FilingRef) -> bytes:
+        return real(self, filing).replace(b"<issuerCik>0001999001", b"<issuerCik>0000000777")
+
+    monkeypatch.setattr(EdgarClient, "form4_xml", other_issuer)
+    (company,) = build_watchlist_dossier(offline_client, ["NWRB"], AS_OF)["companies"]
+    assert company["insiders"]["transactions"] == [] and company["insiders"]["buy_clusters"] == []
+    assert any("other companies' stock" in n for n in company["notes"])
+
+
+def test_stale_financials_are_flagged_and_give_no_signals(offline_client: EdgarClient) -> None:
+    (company,) = build_watchlist_dossier(offline_client, ["NWRB"], date(2026, 9, 1))["companies"]
+    assert any("Financial figures are old" in g["text"] for g in company["gaps"])
+    assert not {"revenue_growth", "gross_margin", "share_count"} & {s["category"] for s in company["signals"]}
+
+
+def test_malformed_company_data_does_not_lose_the_rest(
+    offline_client: EdgarClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(EdgarClient, "company_facts", lambda self, cik: {"cik": cik, "facts": {"us-gaap": []}})
+    dossier = build_watchlist_dossier(offline_client, ["NWRB"], AS_OF)
+    assert dossier["complete"] is False and dossier["companies"][0]["insiders"]["buy_clusters"]
+
+
+def test_cli_reports_gaps_and_exits_non_zero(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    code = cli.main(["NWRB", "--offline", "--fixtures", str(FIXTURES), "--as-of", "2025-11-01", "--out", str(tmp_path)])
+    assert code == 1
+    assert "failed: NWRB: Filing comparison could not be loaded" in capsys.readouterr().err

@@ -34,6 +34,8 @@ ul.signals{margin:0;padding-left:20px}
 .badge.buy{color:var(--good);border-color:var(--good)}.badge.sale{color:var(--bad);border-color:var(--bad)}
 .badge.plan{color:var(--warn);border-color:var(--warn)}
 .cluster{border-left:4px solid var(--good);padding:8px 12px;margin:8px 0;background:var(--ins);border-radius:4px}
+.gaps{border-left:4px solid var(--warn);padding:8px 12px;margin:12px 0 0;border-radius:4px;border-top:1px solid var(--line);
+border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.gaps ul{margin:4px 0 0;padding-left:20px}
 .change{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
 .change p{margin:6px 0 0}.score{float:right;font-size:12px;color:var(--mute)}
 ins{background:var(--ins);text-decoration:none}del{background:var(--del)}
@@ -46,6 +48,9 @@ _KIND_LABELS = {
     "open_market_sale": ("Open-market sale", "sale"),
     "planned_buy_10b5_1": ("10b5-1 plan buy", "plan"),
     "planned_sale_10b5_1": ("10b5-1 plan sale", "plan"),
+    "private_or_offering_buy": ("Private / offering buy", ""),
+    "private_or_offering_sale": ("Private / offering sale", ""),
+    "sell_to_cover": ("Sell to cover tax", ""),
     "option_exercise": ("Option exercise", ""),
     "tax_withholding": ("Tax withholding", ""),
     "grant_award": ("Grant / award", ""),
@@ -149,7 +154,8 @@ def _diff(diff: Mapping[str, Any] | None) -> str:
         out.append(
             f'<h4>{_e(section["label"])}</h4><p class="mute">Novelty {section["novelty_score"]:.2f} · '
             f'{section["retained_ratio"] * 100:.0f}% of text unchanged · {section["added_count"]} added, '
-            f'{section["modified_count"]} reworded, {section["removed_count"]} removed</p>'
+            f'{section["modified_count"]} reworded, {section["removed_count"]} removed'
+            f'{" · low-confidence extraction, see above" if section["confidence"] == "low" else ""}</p>'
         )
         if section["new_terms"]:
             out.append(f'<p class="mute">New vocabulary: {_e(", ".join(section["new_terms"]))}</p>')
@@ -162,7 +168,8 @@ def _diff(diff: Mapping[str, Any] | None) -> str:
 
 
 def _insiders(ins: Mapping[str, Any]) -> str:
-    out = [f'<p class="mute">{ins["filings_parsed"]} Form 4 filing(s) in the last {ins["lookback_days"]} days</p>']
+    failed = f', {ins["filings_failed"]} could not be read' if ins["filings_failed"] else ""
+    out = [f'<p class="mute">{ins["filings_parsed"]} Form 4 filing(s) in the last {ins["lookback_days"]} days{failed}</p>']
     for c in ins["buy_clusters"]:
         out.append(
             f'<div class="cluster"><b>Open-market buy cluster:</b> {c["insider_count"]} insiders, '
@@ -170,7 +177,8 @@ def _insiders(ins: Mapping[str, Any]) -> str:
             f'<br><span class="mute">{_e(", ".join(c["insiders"]))}</span></div>'
         )
     if not ins["transactions"]:
-        out.append('<p class="mute">No insider transactions in the window.</p>')
+        scope = "the filings that could be read" if ins["filings_failed"] else "the window"
+        out.append(f'<p class="mute">No insider transactions in {scope}.</p>')
         return "".join(out)
     rows = []
     for t in ins["transactions"]:
@@ -208,8 +216,18 @@ def _eight_ks(rows: list[Mapping[str, Any]]) -> str:
     )
 
 
+def _gaps(gaps: list[Mapping[str, str]]) -> str:
+    if not gaps:
+        return ""
+    failed = any(g["severity"] == "failed" for g in gaps)
+    title = "Incomplete: some data could not be loaded" if failed else "Check before relying on this"
+    items = "".join(f"<li>{_e(g['text'])}</li>" for g in gaps)
+    return f'<div class="gaps"><b>{title}</b><ul>{items}</ul></div>'
+
+
 def _company(c: Mapping[str, Any]) -> str:
-    signals = "".join(f"<li>{_e(s['text'])}</li>" for s in c["signals"]) or '<li class="mute">Nothing notable.</li>'
+    nothing = "Nothing found, but some data is missing (see above)." if c["gaps"] else "Nothing notable."
+    signals = "".join(f"<li>{_e(s['text'])}</li>" for s in c["signals"]) or f'<li class="mute">{nothing}</li>'
     notes = ""
     if c["notes"]:
         notes = "<h3>Data notes</h3><ul>" + "".join(f"<li>{_e(n)}</li>" for n in c["notes"]) + "</ul>"
@@ -217,6 +235,7 @@ def _company(c: Mapping[str, Any]) -> str:
     return (
         f'<section class="company" id="cik{c["cik"]}"><h2>{_e(title)}</h2>'
         f'<p class="mute">CIK {c["cik"]:010d}</p>'
+        f"{_gaps(c['gaps'])}"
         f'<h3>What changed</h3><ul class="signals">{signals}</ul>'
         f"<h3>Financial quality</h3>{_financials(c['financials'])}"
         f"<h3>Filing language changes</h3>{_diff(c['filing_diff'])}"
