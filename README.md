@@ -313,3 +313,30 @@ Nothing here uses real odds or projections yet.
 `sunday-edge/probe_apis.py` checks about 70 free NFL, fantasy and betting data
 endpoints (Sleeper, ESPN, Next Gen Stats, nflverse files, Bovada, Polymarket
 and more) and prints which ones respond. Run `python3 sunday-edge/probe_apis.py`.
+
+---
+
+# Low Tide
+
+`low-tide/index.html` is a single-file treasure hunting game. Live copy:
+https://claude.ai/artifact/3rXSLCeG4DgvRCSEmiiqpB. The sea has pulled
+back from five islands. Solve the crew's clues, dig up their chests, and get
+back to the boat before the tide covers the land.
+
+- **Clues**: paces from a landmark, halfway points, "just as far again", crossing
+  ropes, and torn map scraps. Later islands swap landmark names for riddles and
+  turn some directions upside down.
+- **The tide**: each island is generated from a seed and floods at a steady rate.
+  Every clue says when its spot goes under, so the order you dig in matters. The
+  clock starts on your first step and stops while the big map (M) is open.
+- **The captain's hoard**: dig up any two crew chests to read his clue. It holds
+  one of eight relics for the shelf on the title screen.
+- **Risk**: get swept away and you lose that island's gold. Crabs knock coins
+  loose; whack them with the spade.
+- **Store**: spend gold between islands on boots, a faster spade, more time, a
+  bigger breath, a crab pot or a lodestone.
+- **Today's voyage** gives everyone the same five islands that day.
+
+Move with WASD, arrows or by dragging. Space digs, F sets sail. Best score,
+relics and an unfinished voyage save in the browser. `node low-tide/tests/run.js`
+checks that every clue leads to its chest and that a bot can clear the islands.
