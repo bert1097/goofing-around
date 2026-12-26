@@ -1,0 +1,24 @@
+{
+  "name": "Football Time",
+  "demoFile": "../index.html",
+  "demoUrl": "https://claude.ai/artifact/MQWUWpzq9hTEP7EkTKKtTm",
+  "seller": {
+    "company": "Hollow Oak Scoreworks",
+    "person": "Nate Calloway",
+    "email": "nate@example.com",
+    "website": "https://claude.ai/artifact/MQWUWpzq9hTEP7EkTKKtTm",
+    "stage": "Built, no revenue yet",
+    "sellingToday": "Nobody is selling yet",
+    "goal": "Sell the first 25 boards before Week 1."
+  },
+  "size": "44 x 26 inch",
+  "depth": "under 2 inches",
+  "price": 3000,
+  "commissionPercent": 15,
+  "smallSize": "24 x 14 inch",
+  "smallPrice": 999,
+  "seasonFee": 49,
+  "buildWeeks": "6 to 8 weeks",
+  "orderBy": "June",
+  "leagueSize": 12
+}

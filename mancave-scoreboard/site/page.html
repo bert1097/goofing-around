@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{name}}</title>
+<meta name="claude:search" content="Product site for {{name}}, a walnut-framed stadium scoreboard for the wall that runs fantasy football matchups. Press buttons to light up a working board: touchdowns, a big run, an interception, the red zone, a win and a light show. Type your own team names, pick a color, and compare sizes and prices. Sample company, players and scores.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--wall:#5a211d;--deep:#2c100f;--line:#8a5549;--cream:#efe2c0;--ink:#f7ecd2;--soft:#e2c9ae;--brass:#d6ab52;--green:#1f4a38;--me:#53b9ff;--opp:#ff5c8d;--cond:"Barlow Condensed","Arial Narrow",sans-serif;--slab:"Alfa Slab One",Rockwell,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+h1,h2{font:400 clamp(30px,4.4vw,48px)/1.08 var(--slab);margin:0;text-wrap:balance}
+h3{font:700 24px/1.15 var(--cond);margin:0}
+p{margin:0;max-width:62ch}
+.in{max-width:1240px;margin:auto}
+section,footer{padding:clamp(44px,6vw,84px) max(16px,4vw)}
+
+.hero{position:relative;overflow:clip;padding-top:0;padding-bottom:36px;background:radial-gradient(80% 70% at 36% 12%,#9a4437 0,#73302a 40%,var(--wall) 74%,#421813 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 62% at 36% 44%,var(--glow,#0000),#0000);opacity:var(--on,0);transition:opacity .35s;pointer-events:none}
+.hero .in{position:relative;z-index:1}
+nav{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;padding:12px 0 18px}
+nav b{font:400 21px/1 var(--slab);margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:grid;place-items:center}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px 34px;align-items:start}
+.pitch{grid-area:1/1/auto/-1;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:10px 34px;align-items:end}
+.pitch p{color:var(--soft)}
+.hang{container-type:inline-size;padding-bottom:22px}
+/*BOARD CSS*/
+.board{--w:100cqw}
+#say{min-height:3em;font-size:18px}
+.keys{display:grid;gap:16px}
+.keys h2{font:700 17px/1.2 var(--cond);color:var(--soft);margin-bottom:7px}
+.more{grid-template-columns:1fr 1fr;gap:16px 34px}
+.stage>.keys:not(.more){grid-area:2/2/span 2}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.key{min-height:50px;padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:#2c100f;font-weight:600;line-height:1.15;cursor:pointer;box-shadow:0 3px 0 #1a0807;border-bottom:5px solid var(--k,var(--line))}
+.key:hover{background:#4a201c}
+.key:active{transform:translateY(3px);box-shadow:none}
+.key[aria-pressed=true]{background:var(--ink);color:#2c100f}
+.key.me{--k:var(--me)}.key.opp{--k:var(--opp)}.key.show{--k:var(--brass)}
+.key.both{border-image:linear-gradient(90deg,var(--me) 50%,var(--opp) 50%) 1;border-width:0 0 5px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#2c100f}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg button{min-height:44px;border:0;background:none;font-size:15px;font-weight:600;cursor:pointer;padding:2px 4px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#2c100f}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:grid;gap:4px;font-size:15px;font-weight:500}
+input{min-height:44px;width:100%;font-size:16px;padding:4px 10px;border:1px solid var(--line);border-radius:7px;background:#2c100f;text-transform:uppercase}
+.sw{display:flex;gap:6px;margin-top:9px;align-items:center;font-size:15px;font-weight:500}
+.sw span{margin-right:auto}
+.sw button{width:44px;height:44px;border:0;background:none;padding:6px;cursor:pointer}
+.sw i{display:block;height:100%;border-radius:50%;background:var(--s);border:2px solid #2c100f}
+.sw [aria-pressed=true] i{box-shadow:0 0 0 3px var(--ink)}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+#zoom{display:none}
+
+.read{background:var(--green)}
+.read .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px 60px;align-items:start}
+dl{margin:0;display:grid}
+dl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;padding:14px 0;border-top:1px solid #4d7a65}
+dl div:last-child{border-bottom:1px solid #4d7a65}
+dl i{width:46px;height:46px;border-radius:50%;justify-self:center;background:radial-gradient(circle at 38% 30%,#fff9 0,#fff0 28%),var(--c);border:5px solid #c39a45;opacity:var(--o,1)}
+dl i.p{animation:pulse 1.4s ease-in-out infinite alternate}
+dt{font:700 22px/1.2 var(--cond)}dd{margin:0}
+
+.size{background:var(--cream);color:#33160f}
+.size svg{display:block;width:100%;margin:26px 0 8px}
+.buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 60px;border-top:4px solid #33160f;padding-top:22px}
+.buy strong{display:block;font:400 clamp(38px,5vw,60px)/1.05 var(--slab);color:var(--green);margin:4px 0 6px}
+.size>.in>p{margin-top:24px}
+
+.steps{background:var(--wall)}
+ol{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 44px}
+li{border-top:4px solid var(--brass);padding-top:14px}
+li p{margin-top:6px;color:var(--soft)}
+footer{padding-block:34px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;align-items:baseline}
+footer b{font:400 21px/1 var(--slab)}
+footer p{font-size:15px;color:var(--soft)}
+
+@media(max-width:1000px){.stage,.pitch{grid-template-columns:minmax(0,1fr)}.stage>.keys:not(.more){grid-area:auto}.keys{grid-template-columns:1fr 1fr;gap:18px 26px}.hang{padding-bottom:16px}}
+@media(max-width:1000px) and (min-height:600px){.wall{display:contents}.hang{position:sticky;top:0;z-index:3;padding-bottom:0}.stage{row-gap:16px}} /* the board stays in sight while you press */
+@media(max-width:760px){.read .in,ol{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+ .keys,.more{grid-template-columns:minmax(0,1fr)}.buy{grid-template-columns:minmax(0,1fr)}
+ nav{padding:8px 0}nav b{width:100%;margin-top:6px}
+ .hang{margin-inline:calc(max(16px,4vw)*-1);overflow-x:auto}
+ .hang.near .board{--w:230cqw}
+ #zoom{display:block;width:100%;margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lamp.pulse b,dl i.p{animation:none}.lamp.blink b{animation:none;outline:calc(var(--i)*.12) solid #fff}.hero::after{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero" id="top"><div class="in">
+  <nav aria-label="Site"><b>{{name}}</b><a href="#read">How to read it</a><a href="#sizes">Sizes and prices</a><a href="#setup">Setup</a></nav>
+  <div class="stage" id="stage">
+    <div class="pitch"><h1>The stadium scoreboard for your fantasy league</h1><p>Walnut frame, real LED numbers, your matchup live on the wall. Press a button and watch it go.</p></div>
+    <div class="wall">
+      <div class="hang" id="hang"><!--BOARD--></div>
+      <p id="say" aria-live="polite">Your touchdown is a good one to start with. You can also tap any lamp to hear what it means.</p>
+      <button class="key" id="zoom" aria-pressed="false">Zoom in on the board</button>
+    </div>
+    <div class="keys">
+      <div><h2>Score something</h2><div class="row">
+        <button class="key me" data-do="me">My touchdown</button><button class="key opp" data-do="opp">Their touchdown</button>
+        <button class="key both" data-do="both">One play, both teams</button><button class="key me" data-do="run">My big run</button>
+        <button class="key me" data-do="int">My QB gets picked</button><button class="key" data-do="none">Someone else scores</button></div></div>
+      <div><h2>Set the mood</h2><div class="row">
+        <button class="key show" data-do="show">Light show</button><button class="key show" data-do="win">I win the week</button>
+        <button class="key" data-do="rz" id="rz" aria-pressed="false">Red zone</button><button class="key" data-do="dim" id="dim" aria-pressed="false">Dim the lights</button>
+        <button class="key" data-do="auto" id="auto" aria-pressed="false" style="grid-column:1/-1">Let Sunday run by itself</button></div></div>
+    </div>
+    <div class="keys more">
+      <div><h2>Make it yours</h2><div class="names"><label>My team<input id="n0" maxlength="12" autocomplete="off"></label><label>Their team<input id="n1" maxlength="12" autocomplete="off"></label></div>
+        <div class="sw" id="sw" role="group" aria-label="My color"><span>My color</span></div></div>
+      <div><h2>When and which league</h2><div class="seg" id="phase" role="group" aria-label="Time of day"></div><div class="seg two" id="lg" role="group" aria-label="League" style="margin-top:8px"></div></div>
+    </div>
+  </div>
+  <p class="note">Sample site. {{company}}, the players and the scores are made up.</p>
+</div></section>
+
+<section class="read" id="read"><div class="in">
+  <div><h2>You can read it from the couch</h2><p style="margin-top:16px">Five lamps under each team, one for each position. Color shows how those players are doing against their projection. Brightness shows how many are on the field right now.</p></div>
+  <dl>
+    <div><i style="--c:#4fe04a"></i><span><dt>Green</dt><dd>Ahead of projection.</dd></span></div>
+    <div><i style="--c:#ffd21f"></i><span><dt>Yellow</dt><dd>Close to projection.</dd></span></div>
+    <div><i style="--c:#ff3a24"></i><span><dt>Red</dt><dd>Behind. Somebody needs a big fourth quarter.</dd></span></div>
+    <div><i class="p" style="--c:#4fe04a"></i><span><dt>Pulsing</dt><dd>One of them is in the red zone, so look up.</dd></span></div>
+    <div><i style="--c:#fff3d8;--o:.55"></i><span><dt>Dim white</dt><dd>Nobody at that position has kicked off yet.</dd></span></div>
+  </dl>
+</div></section>
+
+<section class="size" id="sizes"><div class="in">
+  <h2>Two sizes, drawn to scale over a 7-foot couch</h2>
+  <svg id="scale" role="img" aria-label="The full-size and small boards drawn to scale above two 7-foot couches"></svg>
+  <div class="buy">
+    <div><h3>Full size, {{size}}</h3><strong>{{price}}</strong><p>Every matchup in the league across the top, your game in the middle, plays and player points along the bottom. Sits {{depth}} off the wall.</p></div>
+    <div><h3>Small, {{smallSize}}</h3><strong>{{smallPrice}}</strong><p>Your matchup, the lamps and the ticker, without the league across the top. Made for an office or a bar shelf.</p></div>
+  </div>
+  <p>Buying one as a league of {{leagueSize}}? The full size is {{each}} each. Both come with the first season of live data, then it is {{seasonFee}} a season.</p>
+</div></section>
+
+<section class="steps" id="setup"><div class="in">
+  <h2>From order to Week 1</h2>
+  <ol>
+    <li><h3>Send us your wall</h3><p>A photo and a rough width. We check the outlet and tell you which size fits.</p></li>
+    <li><h3>We build it</h3><p>Each board is made to order in {{buildWeeks}}. Order by {{orderBy}} to have it up for Week 1.</p></li>
+    <li><h3>Connect your leagues once</h3><p>Our browser extension adds them, standard or superflex. After that the board keeps itself up to date.</p></li>
+  </ol>
+</div></section>
+
+<footer><div class="in"><b>{{name}}</b><p>{{company}} is a made-up company and this is a sample product. Not made or approved by any football league, team or fantasy site.</p></div></footer>
+
+<script>
+{
+/*ENGINE*/
+/* ---------- this site: buttons and light effects ---------- */
+const lineup=()=>{},say=s=>{$('say').textContent=s};
+const ui=()=>{const q=lamp(S.side,S.pos);say(`${S.side?'Their':'Your'} ${S.pos} lamp is ${q.say}.`)}; // a lamp was tapped
+const press=(id,on)=>$(id).setAttribute('aria-pressed',on);
+const picks=(id,list,val)=>{$(id).innerHTML=list.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===val}">${l}</button>`).join('')};
+let show=0;
+const stopAll=()=>{ev=null;queue=[];if(show){show=0;for(const k in L)L[k].last=''}};
+function time(id){setPhase(id);S.tab='';press('rz',false);page=0;build();controls()}
+function controls(){
+ picks('phase',PHASES,S.phase);picks('lg',Object.entries(LG).map(([k,l])=>[k,l.label+' league']),S.lg);
+ $('sw').innerHTML='<span>My color</span>'+[['#53b9ff','Blue'],['#4fe04a','Green'],['#ff9a3d','Orange'],['#b58cff','Violet'],['#ff4a3d','Red']].map(([c,n])=>`<button data-c="${c}" aria-label="${n}" aria-pressed="${c===S.c0}" style="--s:${c}"><i></i></button>`).join('');
+ for(const i of[0,1])if(document.activeElement!==$('n'+i))$('n'+i).value=S.names[S.lg][i];
+ document.documentElement.style.setProperty('--me',S.c0)}
+const mine=pos=>LG[S.lg].sides[0].map(s=>s[1]).filter(n=>P[n].pos===pos);
+const go={
+ me:()=>quick('me'),opp:()=>quick('opp'),none:()=>quick('none'),
+ both(){if(S.lg!=='std'){S.lg='std';build();controls()}quick('both')},
+ run:()=>fire({p:pick(mine('RB')),t:'big_rush',y:25+Math.random()*45|0}),
+ int:()=>fire({p:mine('QB')[0],t:'int',y:0}),
+ win(){time('done');const t=[0,1].map(i=>total(i)),N=S.names[S.lg].map((n,i)=>clean(n)||(i?'THEM':'YOU')),w=t[0]>=t[1]?0:1,c=w?S.c1:S.c0;
+  ev={t0:performance.now(),dur:9000,k:w?'opp':'me',word:w?'THEY WIN':'YOU WIN',pts:'FINAL',sides:[w],hue:{[w]:c},lamps:POS.map(p=>w+p),bar:[c,c],lines:[lay([{s:N[w],c},{s:'WINS THE WEEK',c:cream}],10,7),lay([{s:`${t[w].toFixed(1)} TO ${t[1-w].toFixed(1)}`,c:amber}],7,8)]};
+  say(`Final: ${t[0].toFixed(1)} to ${t[1].toFixed(1)}. Your whole side of the board celebrates.`)},
+ show(){show=performance.now();say('Every light on the board, corner to corner, in your color and theirs.')},
+ rz(){const on=$('rz').getAttribute('aria-pressed')!=='true',men=LG[S.lg].sides[0].map(s=>s[1]).filter(isLive);press('rz',on);
+  for(const n of men)S.pl[n].st=on&&/RB|WR/.test(P[n].pos)?'rz':'live';lowI=0;lowAt=performance.now();build();say(on?'Your backs and receivers are near the goal line. Their lamps pulse and the bottom line marks them in red.':'Out of the red zone. The lamps are steady again.')},
+ dim(){const on=S.bri===100;S.bri=on?30:100;press('dim',on);say(on?'Turned down for a late game or a sleeping kid.':'Back to full brightness.')},
+ auto(){auto=!auto;autoAt=0;press('auto',auto);say(auto?'Plays now come in on their own, like a real Sunday. Press it again to stop.':'Stopped. The buttons are yours again.')}};
+$('stage').addEventListener('click',e=>{const b=e.target.closest('.keys button');if(!b)return;
+ const d=b.dataset;
+ if(d.do){if(d.do!=='dim'&&d.do!=='auto'){stopAll();if(!/show|win/.test(d.do)&&/pre|done/.test(S.phase))time('early')}if(d.do==='auto'&&!auto&&/pre|done/.test(S.phase))time('early');go[d.do]()}
+ else if(d.c){S.c0=d.c;build();controls();save();$('sw').querySelector('[aria-pressed=true]').focus()}
+ else if(d.v){const id=b.parentNode.id;stopAll();if(id==='phase')time(d.v);else{S.lg=d.v;press('rz',false);time(S.phase)}$(id).querySelector('[aria-pressed=true]').focus();save()}});
+for(const i of[0,1])$('n'+i).oninput=e=>{S.names[S.lg][i]=e.target.value;build();save()};
+$('zoom').onclick=()=>{const on=$('hang').classList.toggle('near');press('zoom',on);$('zoom').textContent=on?'See the whole board':'Zoom in on the board'};
+
+// Light show: bands of color cross every panel and lamp, using each light's real place on the board
+function lights(t){
+ if(!show)return;const e=t-show;if(e>7500){stopAll();return}
+ const k=still.matches?0:e/90,band=[S.c0,cream,S.c1,amber],at=(x,y)=>{const d=((x+y*.7-k)%32+32)%32,n=d/8|0;return d%8<5.6?band[n]:''};
+ for(const id in L){const p=L[id],s=p.mm/25.4,[x0,y0]=p.at;p.clear();for(let y=0;y<p.h;y++)for(let x=0;x<p.w;x++){const c=at(x0+x*s,y0+y*s);if(c)p.b[y*p.w+x]=col(c)}
+  const w=id==='tick'?NAME:id==='mid'?'':id==='n0'||id==='n1'?clean(S.names[S.lg][+id[1]]):'';
+  if(w){const f=fit(w,p.w-12,id==='tick'?[25,20,15]:[20,15,10]),q=wide(f,w);p.rect(Math.round((p.w-q)/2)-5,0,q+10,p.h,0);p.mid(f,w,Math.round((p.h-f)/2),col(cream))}p.show()}
+ for(const i of[0,1])POS.forEach((p,j)=>{const b=LAMPS[i+p],c=at(22+(i?12.6:-12.6)+(j-2)*2.65,18);b.style.setProperty('--c',c||'#fff');b.style.setProperty('--l',c?S.bri/100:.1);b.classList.remove('pulse','on')})}
+const NAME=clean('{{name}}');
+let glow='';
+function room(){const on=show?1:ev&&ev.sides.length?1:0,c=show?S.c0:on?ev.bar[ev.sides[0]]:'',s=on+c+S.bri;if(s===glow)return;glow=s;const h=$('top').style;if(c)h.setProperty('--glow',c);h.setProperty('--on',on*.42*S.bri/100)}
+function frame(t){
+ if(ev&&t-ev.t0>ev.dur){ev=null;const n=queue.shift();if(n)fire(n)}
+ autoPlay(t);drawTop(t);drawSides(t);drawTick(t);drawLamps();lights(t);room();lastT=t;requestAnimationFrame(frame)}
+const size=()=>{const r=$('board').getBoundingClientRect(),i=r.width/44;for(const k in L){const p=L[k],q=p.cv.getBoundingClientRect();p.size(i);p.at=[(q.left-r.left)/i,(q.top-r.top)/i]}};
+const fitBoard=new ResizeObserver(size);
+
+// The two sizes over a couch, in inches
+{const V=innerWidth<560?{w:100,row:1}:{w:216,row:0},couch=x=>`<g transform="translate(${x} 58)" fill="#7a3a2c"><rect x="4" width="76" height="30" rx="5"/><rect y="9" width="13" height="23" rx="5" fill="#64291f"/><rect x="71" y="9" width="13" height="23" rx="5" fill="#64291f"/><rect x="13" y="17" width="28.6" height="9" rx="2.5" fill="#8f4a39"/><rect x="42.4" y="17" width="28.6" height="9" rx="2.5" fill="#8f4a39"/><path d="M12 26h60v5H12z" fill="#64291f"/><path d="M6 32h4v3H6zM74 32h4v3h-4z" fill="#33160f"/></g>`;
+ const win=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx=".3" fill="#0c0b0a" stroke="#efe2c0" stroke-width=".6"/>`,num=(x,y,s,t)=>`<text x="${x}" y="${y}" font-size="${s}" fill="#ffb63d" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700">${t}</text>`;
+ const lampsAt=(x,y,g,r)=>['#4fe04a','#ffd21f','#ffd21f','#ff3a24','#4fe04a'].map((c,i)=>`<circle cx="${x+i*g}" cy="${y}" r="${r}" fill="${c}" stroke="#c39a45" stroke-width=".3"/>`).join('');
+ const big=`<rect width="44" height="26" fill="#6d4427"/><rect x="1.25" y="1.25" width="41.5" height="23.5" fill="#1f4a38"/>${win(2.9,2.3,38.2,3.6)}${win(2.9,6.6,13,10)}${win(28.1,6.6,13,10)}${win(17.9,6.6,8.2,4.4)}${win(2.9,19.3,38.2,4.2)}<ellipse cx="22" cy="15" rx="4.8" ry="2.9" fill="#8a4526" stroke="#efe2c0" stroke-width=".3"/>${num(9.4,13.9,6.4,'53.4')}${num(34.6,13.9,6.4,'63.3')}${lampsAt(4.1,17.9,2.65,.65)}${lampsAt(29.3,17.9,2.65,.65)}`;
+ const little=`<rect width="24" height="14" fill="#6d4427"/><rect x=".9" y=".9" width="22.2" height="12.2" fill="#1f4a38"/>${win(1.8,1.8,8.6,5.6)}${win(13.6,1.8,8.6,5.6)}${win(1.8,10,20.4,2.3)}${num(6.1,5.9,3.8,'53.4')}${num(17.9,5.9,3.8,'63.3')}${lampsAt(2.9,8.7,1.6,.45)}${lampsAt(14.7,8.7,1.6,.45)}`;
+ const word=(x,y,t)=>`<text x="${x}" y="${y}" font-size="4.6" text-anchor="middle" fill="#33160f" font-family="Barlow,sans-serif" font-weight="600">${t}</text>`;
+ const one=(x,b,w,h,t)=>`${word(x+42,9,t)}<g transform="translate(${x+42-w/2} ${43-h})">${b}</g>${couch(x)}`;
+ $('scale').setAttribute('viewBox',`0 0 ${V.w} ${V.row?200:97}`);
+ $('scale').innerHTML=one(8,big,44,26,'{{size}}')+`<g transform="translate(${V.row?0:116} ${V.row?102:0})">${one(8,little,24,14,'{{smallSize}}')}</g>`}
+
+function start(d){
+ let o=d&&d.names?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+ if(o?.names?.std?.length===2&&o.names.sup?.length===2){S.names=o.names;if(LG[o.lg])S.lg=o.lg;if(/^#[0-9a-f]{6}$/.test(o.c0))S.c0=o.c0}
+ for(const k in S.types)S.types[k]=true;
+ time('early');disp=goal();size();fitBoard.observe($('board'));requestAnimationFrame(frame)}
+window.Site={get ev(){return ev},get show(){return show},get S(){return S},total};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({names:S.names,lg:S.lg,c0:S.c0}));hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
