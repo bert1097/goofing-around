@@ -10,7 +10,7 @@ export function content(p) {
   const listing = {
     name: p.name,
     pitch: 'A walnut-framed stadium scoreboard for the wall that runs your fantasy football matchups live.',
-    description: `A ${p.size} scoreboard, ${p.depth} deep, built to order. It has a walnut frame, a painted green face and warm LED windows, so it looks like a ballpark board and not a TV.\n\nThe top screen shows every matchup in the league, with projections. The big numbers are your game. Five lamps a side show how each position is doing against its projection, and they blink when someone scores. The bottom screen runs the plays you care about, with every player's points underneath, and big plays light the board in your color or your opponent's.\n\nIt works with standard and superflex leagues. Owners connect their leagues once with our browser extension. The first season of live data is included.`,
+    description: `A ${p.size} scoreboard, ${p.depth} deep, built to order. It has a walnut frame, a painted green face and warm LED windows, so it looks like a ballpark board and not a TV.\n\nThe top screen shows every matchup in the league, with projections. The big numbers are your game. Five lamps a side show how each position is doing against its projection, and they blink when someone scores. The bottom screen runs the plays you care about, with every player's points underneath, and big plays light the board in your color or your opponent's.\n\nSwitch it to any NFL game and the big numbers follow that game, with your fantasy scores beside it. It works with standard and superflex leagues. Owners connect their leagues once with our browser extension. The first season of live data is included.`,
     category: 'Physical product',
     customer: 'Homeowners finishing a game room or bar, the builders and AV installers who do that work, sports bars that host leagues, and leagues chipping in on a trophy.',
     dealSize: p.price,
@@ -38,7 +38,7 @@ export function content(p) {
     ['pricing', { title: 'Pricing in one breath', useWhen: 'As soon as they ask', body: `Full size, ${p.size}: ${usd(p.price)}.\nSmall, ${p.smallSize}: ${usd(p.smallPrice)}. One matchup, the lamps and the ticker, without the top screen.\n\nThe first season of live data is included. After that it is ${usd(p.seasonFee)} a season, and you earn nothing on that part.\n\nFor a league of ${p.leagueSize}: ${each} each for the full size, ${smallEach} each for the small one.\n\nNo discounts. If the price is the problem, offer the small one or splitting it with the league.` }],
     ['pricing', { file: 'priceSheet', title: 'Price sheet', useWhen: 'To work out a quote' }],
     ['proof', { audience: 'customer', title: 'Case study: a league trophy that stays on the wall', useWhen: 'They want to know who else has one', body: `The Tuesday Night League (made up for this sample) split one ${p.leagueSize} ways instead of buying another trophy. It hangs at the champion's house, and the draft is held under it.\n\n"Nobody asks what the score is any more. They just look up."` }],
-    ['links', { url: p.demoUrl, audience: 'customer', title: 'The website, with a board they can light up', useWhen: 'They want to see it move. Tell them to press My touchdown' }],
+    ['links', { url: p.demoUrl, audience: 'customer', title: 'The website, with a board they can light up', useWhen: 'They want to see it move. Tell them to press My touchdown, then switch to an NFL game' }],
   ];
 
   const priceSheet = [
@@ -62,7 +62,7 @@ export function content(p) {
   };
 
   const onePager = {
-    lines: [`${p.size} full size, ${p.depth} deep, or ${p.smallSize} small`, 'Every matchup in your league across the top, with projections', 'Your score in big LED numbers', 'A lamp for each position: ahead, close or behind', 'The plays you care about, and every player\'s points, across the bottom', 'Lights up when your player scores, or theirs'],
+    lines: [`${p.size} full size, ${p.depth} deep, or ${p.smallSize} small`, 'Every matchup in your league across the top, with projections', 'Your fantasy score in big LED numbers, or switch to any NFL game', 'A lamp for each position: ahead, close or behind', 'The plays you care about, and every player\'s points, across the bottom', 'Lights up when your player scores, or theirs'],
     price: `${usd(p.price)} full size. ${usd(p.smallPrice)} small. First season of live data included, then ${usd(p.seasonFee)} a season.`,
     split: `Buying it as a league of ${p.leagueSize}? That is ${each} each.`,
     order: `Built to order in ${p.buildWeeks}. Order by ${p.orderBy} for Week 1.`,

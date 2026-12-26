@@ -1,8 +1,8 @@
 # Football Time on Bounty
 
 Everything needed to list the scoreboard on [Bounty](https://github.com/bert1097/bounty) as a sample product:
-the listing, a full sales kit, a picture, a one-pager, a price sheet and three sample deals. Nothing here has
-been added to Bounty yet.
+the listing, a full sales kit, a picture, a one-pager, a price sheet and three sample deals. It was
+first added to Bounty on 2026-12-26; run `add` again to send later changes.
 
 ## Change something
 

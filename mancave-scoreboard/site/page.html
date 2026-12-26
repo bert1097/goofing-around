@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>{{name}}</title>
-<meta name="claude:search" content="Product site for {{name}}, a walnut-framed stadium scoreboard for the wall that runs fantasy football matchups. Press buttons to light up a working board: touchdowns, a big run, an interception, the red zone, a win and a light show. Type your own team names, pick a color, and compare sizes and prices. Sample company, players and scores.">
+<meta name="claude:search" content="Product site for {{name}}, a walnut-framed stadium scoreboard for the wall that runs fantasy football matchups. Press buttons to light up a working board in fantasy mode or NFL game mode: touchdowns, field goals, a big run, an interception, the red zone, a win and a light show. Type your own team names, pick a color, and compare sizes and prices. Sample company, players and scores.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -50,7 +50,9 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .seg button[aria-pressed=true]{background:var(--ink);color:#2c100f}
 .names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 label{display:grid;gap:4px;font-size:15px;font-weight:500}
-input{min-height:44px;width:100%;font-size:16px;padding:4px 10px;border:1px solid var(--line);border-radius:7px;background:#2c100f;text-transform:uppercase}
+input,select{min-height:44px;width:100%;font-size:16px;padding:4px 10px;border:1px solid var(--line);border-radius:7px;background:#2c100f;color:inherit;font-family:inherit}
+input{text-transform:uppercase}
+[hidden]{display:none!important}
 .sw{display:flex;gap:6px;margin-top:9px;align-items:center;font-size:15px;font-weight:500}
 .sw span{margin-right:auto}
 .sw button{width:44px;height:44px;border:0;background:none;padding:6px;cursor:pointer}
@@ -83,7 +85,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betwee
 footer b{font:400 21px/1 var(--slab)}
 footer p{font-size:15px;color:var(--soft)}
 
-@media(max-width:1000px){.stage,.pitch{grid-template-columns:minmax(0,1fr)}.stage>.keys:not(.more){grid-area:auto}.keys{grid-template-columns:1fr 1fr;gap:18px 26px}.hang{padding-bottom:16px}}
+@media(max-width:1000px){.wide{grid-column:1/-1}.stage,.pitch{grid-template-columns:minmax(0,1fr)}.stage>.keys:not(.more){grid-area:auto}.keys{grid-template-columns:1fr 1fr;gap:18px 26px}.hang{padding-bottom:16px}}
 @media(max-width:1000px) and (min-height:600px){.wall{display:contents}.hang{position:sticky;top:0;z-index:3;padding-bottom:0}.stage{row-gap:16px}} /* the board stays in sight while you press */
 @media(max-width:760px){.read .in,ol{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){
@@ -100,19 +102,21 @@ footer p{font-size:15px;color:var(--soft)}
 <section class="hero" id="top"><div class="in">
   <nav aria-label="Site"><b>{{name}}</b><a href="#read">How to read it</a><a href="#sizes">Sizes and prices</a><a href="#setup">Setup</a></nav>
   <div class="stage" id="stage">
-    <div class="pitch"><h1>The stadium scoreboard for your fantasy league</h1><p>Walnut frame, real LED numbers, your matchup live on the wall. Press a button and watch it go.</p></div>
+    <div class="pitch"><h1>The stadium scoreboard for your fantasy league</h1><p>Walnut frame, real LED numbers, your matchup live on the wall, or any NFL game. Press a button and watch it go.</p></div>
     <div class="wall">
       <div class="hang" id="hang"><!--BOARD--></div>
       <p id="say" aria-live="polite">Your touchdown is a good one to start with. You can also tap any lamp to hear what it means.</p>
       <button class="key" id="zoom" aria-pressed="false">Zoom in on the board</button>
     </div>
     <div class="keys">
-      <div><h2>Score something</h2><div class="row">
+      <div class="wide"><h2>The big scores show</h2><div class="seg two" id="mode" role="group" aria-label="What the big scores show"></div>
+        <label id="gameBox" hidden style="margin-top:8px">Game<select id="game"></select></label></div>
+      <div><h2>Score something</h2><div class="row" id="nfl" hidden></div><div class="row" id="fan">
         <button class="key me" data-do="me">My touchdown</button><button class="key opp" data-do="opp">Their touchdown</button>
         <button class="key both" data-do="both">One play, both teams</button><button class="key me" data-do="run">My big run</button>
         <button class="key me" data-do="int">My QB gets picked</button><button class="key" data-do="none">Someone else scores</button></div></div>
       <div><h2>Set the mood</h2><div class="row">
-        <button class="key show" data-do="show">Light show</button><button class="key show" data-do="win">I win the week</button>
+        <button class="key show" data-do="show">Light show</button><button class="key show" data-do="win" id="win">I win the week</button>
         <button class="key" data-do="rz" id="rz" aria-pressed="false">Red zone</button><button class="key" data-do="dim" id="dim" aria-pressed="false">Dim the lights</button>
         <button class="key" data-do="auto" id="auto" aria-pressed="false" style="grid-column:1/-1">Let Sunday run by itself</button></div></div>
     </div>
@@ -126,7 +130,7 @@ footer p{font-size:15px;color:var(--soft)}
 </div></section>
 
 <section class="read" id="read"><div class="in">
-  <div><h2>You can read it from the couch</h2><p style="margin-top:16px">Five lamps under each team, one for each position. Color shows how those players are doing against their projection. Brightness shows how many are on the field right now.</p></div>
+  <div><h2>You can read it from the couch</h2><p style="margin-top:16px">Five lamps under each fantasy team, one for each position. Color shows how those players are doing against their projection. Brightness shows how many are on the field right now.</p></div>
   <dl>
     <div><i style="--c:#4fe04a"></i><span><dt>Green</dt><dd>Ahead of projection.</dd></span></div>
     <div><i style="--c:#ffd21f"></i><span><dt>Yellow</dt><dd>Close to projection.</dd></span></div>
@@ -140,7 +144,7 @@ footer p{font-size:15px;color:var(--soft)}
   <h2>Two sizes, drawn to scale over a 7-foot couch</h2>
   <svg id="scale" role="img" aria-label="The full-size and small boards drawn to scale above two 7-foot couches"></svg>
   <div class="buy">
-    <div><h3>Full size, {{size}}</h3><strong>{{price}}</strong><p>Every matchup in the league across the top, your game in the middle, plays and player points along the bottom. Sits {{depth}} off the wall.</p></div>
+    <div><h3>Full size, {{size}}</h3><strong>{{price}}</strong><p>Every matchup in the league across the top, your matchup or any NFL game in the middle, plays and player points along the bottom. Sits {{depth}} off the wall.</p></div>
     <div><h3>Small, {{smallSize}}</h3><strong>{{smallPrice}}</strong><p>Your matchup, the lamps and the ticker, without the league across the top. Made for an office or a bar shelf.</p></div>
   </div>
   <p>Buying one as a league of {{leagueSize}}? The full size is {{each}} each. Both come with the first season of live data, then it is {{seasonFee}} a season.</p>
@@ -168,30 +172,54 @@ const picks=(id,list,val)=>{$(id).innerHTML=list.map(([v,l])=>`<button data-v="$
 let show=0;
 const stopAll=()=>{ev=null;queue=[];if(show){show=0;for(const k in L)L[k].last=''}};
 function time(id){setPhase(id);S.tab='';press('rz',false);page=0;build();controls()}
+const nfl=()=>S.mode==='nfl',city=i=>{const g=cur(),n=NICK[i?g.h:g.a];return n.length<4?n:n[0]+n.slice(1).toLowerCase().replace(/ ./g,x=>x.toUpperCase())};
 function controls(){
+ picks('mode',[['fan','My fantasy matchup'],['nfl','An NFL game']],S.mode);
+ $('gameBox').hidden=$('nfl').hidden=!nfl();$('fan').hidden=nfl();$('win').textContent=nfl()?'Final whistle':'I win the week';
+ $('game').innerHTML=GAMES.map((g,i)=>`<option value="${i}">${g.a} at ${g.h}</option>`).join('');$('game').value=S.game;
+ if(nfl())$('nfl').innerHTML=[['td0',city(0)+' touchdown'],['td1',city(1)+' touchdown'],['fg0',city(0)+' field goal'],['fg1',city(1)+' field goal'],['turn','Turnover'],['mine','One of my players scores','me']].map(([d,l,c])=>`<button class="key ${c||'show'}" data-do="${d}">${l}</button>`).join('');
  picks('phase',PHASES,S.phase);picks('lg',Object.entries(LG).map(([k,l])=>[k,l.label+' league']),S.lg);
  $('sw').innerHTML='<span>My color</span>'+[['#53b9ff','Blue'],['#4fe04a','Green'],['#ff9a3d','Orange'],['#b58cff','Violet'],['#ff4a3d','Red']].map(([c,n])=>`<button data-c="${c}" aria-label="${n}" aria-pressed="${c===S.c0}" style="--s:${c}"><i></i></button>`).join('');
  for(const i of[0,1])if(document.activeElement!==$('n'+i))$('n'+i).value=S.names[S.lg][i];
  document.documentElement.style.setProperty('--me',S.c0)}
 const mine=pos=>LG[S.lg].sides[0].map(s=>s[1]).filter(n=>P[n].pos===pos);
+// NFL mode: a play in the game on the board. Yours and your opponent's players keep their colors; anyone else is amber.
+const WINDOW=['early','late','night','mon'];
+function live(){if(gst(cur())!=='live')time(WINDOW[cur().slot])}
+function nflPlay(i,word,pts){
+ live();const g=cur(),c=i?S.c1:S.c0,t=[g.a,g.h][i],n=word==='TOUCHDOWN'&&Object.keys(P).find(n=>P[n].t===t&&/RB|WR|TE/.test(P[n].pos)&&isLive(n)&&/me|opp/.test(owner(n).k));
+ if(n){fire({p:n,t:P[n].pos==='RB'?'rush_td':'rec_td',y:3+Math.random()*40|0});const k=owner(n).k;return say(`${city(i)} scores, and it was ${n}, who is on your ${k==='me'?'fantasy team':"opponent's fantasy team"}. The board shows both.`)}
+ g.add[i]+=pts;const to=pts?1-i:i;g.sit=[to,'1&10',`${pts?[g.a,g.h][to]:t} ${pts?30:44}`];build();
+ ev={t0:performance.now(),dur:7500,k:'none',word,pts:'',sides:[i],hue:{[i]:amber},lamps:[],bar:[amber,amber],lines:[lay([{s:NICK[t],c:cream},{s:word,c:amber}],10,7),lay([{s:gline(g)+when(g),c:'#b9ab8c'}],7,8)]};
+ say(pts?`${city(i)} puts up ${pts}. Their side lights up and the top screen updates too.`:`${city(i)} takes the ball away. The ball marker on the top screen moves to them.`)}
 const go={
+ td0:()=>nflPlay(0,'TOUCHDOWN',7),td1:()=>nflPlay(1,'TOUCHDOWN',7),fg0:()=>nflPlay(0,'FIELD GOAL',3),fg1:()=>nflPlay(1,'FIELD GOAL',3),
+ turn(){live();nflPlay(1-cur().sit[0],'TAKEAWAY',0)},
+ mine(){const men=LG[S.lg].sides[0].map(s=>s[1]).filter(n=>/RB|WR|TE/.test(P[n].pos));let m=men.filter(n=>gameOf(P[n].t)===cur());if(!m.length)m=men.filter(isLive);if(!m.length)m=men;
+  const n=pick(m),i=GAMES.indexOf(gameOf(P[n].t)),moved=i!==S.game;S.game=i;live();disp=goal();controls();fire({p:n,t:P[n].pos==='RB'?'rush_td':'rec_td',y:3+Math.random()*40|0});
+  say(`${n} is on your fantasy team, so ${city(P[n].t===cur().a?0:1)} lights up in your color.${moved?' The board switched to that game.':''}`)},
  me:()=>quick('me'),opp:()=>quick('opp'),none:()=>quick('none'),
  both(){if(S.lg!=='std'){S.lg='std';build();controls()}quick('both')},
  run:()=>fire({p:pick(mine('RB')),t:'big_rush',y:25+Math.random()*45|0}),
  int:()=>fire({p:mine('QB')[0],t:'int',y:0}),
- win(){time('done');const t=[0,1].map(i=>total(i)),N=S.names[S.lg].map((n,i)=>clean(n)||(i?'THEM':'YOU')),w=t[0]>=t[1]?0:1,c=w?S.c1:S.c0;
+ win(){time('done');if(nfl()){const g=cur(),w=gscore(g,0)>=gscore(g,1)?0:1;disp=goal();
+   ev={t0:performance.now(),dur:9000,k:'none',word:'FINAL',pts:'',sides:[w],hue:{[w]:amber},lamps:[],bar:[amber,amber],lines:[lay([{s:NICK[w?g.h:g.a],c:cream},{s:'WINS',c:amber}],10,7),lay([{s:gline(g),c:'#b9ab8c'}],7,8)]};
+   return say(`Final: ${city(0)} ${gscore(g,0)}, ${city(1)} ${gscore(g,1)}.`)}
+  const t=[0,1].map(i=>total(i)),N=S.names[S.lg].map((n,i)=>clean(n)||(i?'THEM':'YOU')),w=t[0]>=t[1]?0:1,c=w?S.c1:S.c0;
   ev={t0:performance.now(),dur:9000,k:w?'opp':'me',word:w?'THEY WIN':'YOU WIN',pts:'FINAL',sides:[w],hue:{[w]:c},lamps:POS.map(p=>w+p),bar:[c,c],lines:[lay([{s:N[w],c},{s:'WINS THE WEEK',c:cream}],10,7),lay([{s:`${t[w].toFixed(1)} TO ${t[1-w].toFixed(1)}`,c:amber}],7,8)]};
   say(`Final: ${t[0].toFixed(1)} to ${t[1].toFixed(1)}. Your whole side of the board celebrates.`)},
  show(){show=performance.now();say('Every light on the board, corner to corner, in your color and theirs.')},
- rz(){const on=$('rz').getAttribute('aria-pressed')!=='true',men=LG[S.lg].sides[0].map(s=>s[1]).filter(isLive);press('rz',on);
+ rz(){if(nfl()){const on=$('rz').getAttribute('aria-pressed')!=='true';live();const g=cur();press('rz',on);g.sit=on?[0,'1&G',g.h+' 6']:g.sit0;for(const n in P)if(P[n].t===g.a&&isLive(n))S.pl[n].st=on?'rz':'live';page=0;pageAt=performance.now();build();return say(on?`${city(0)} has first and goal at the 6. The down turns red on the top screen, and lamps pulse for any of your fantasy players on the field.`:'Out of the red zone.')}
+  const on=$('rz').getAttribute('aria-pressed')!=='true',men=LG[S.lg].sides[0].map(s=>s[1]).filter(isLive);press('rz',on);
   for(const n of men)S.pl[n].st=on&&/RB|WR/.test(P[n].pos)?'rz':'live';lowI=0;lowAt=performance.now();build();say(on?'Your backs and receivers are near the goal line. Their lamps pulse and the bottom line marks them in red.':'Out of the red zone. The lamps are steady again.')},
  dim(){const on=S.bri===100;S.bri=on?30:100;press('dim',on);say(on?'Turned down for a late game or a sleeping kid.':'Back to full brightness.')},
  auto(){auto=!auto;autoAt=0;press('auto',auto);say(auto?'Plays now come in on their own, like a real Sunday. Press it again to stop.':'Stopped. The buttons are yours again.')}};
 $('stage').addEventListener('click',e=>{const b=e.target.closest('.keys button');if(!b)return;
  const d=b.dataset;
- if(d.do){if(d.do!=='dim'&&d.do!=='auto'){stopAll();if(!/show|win/.test(d.do)&&/pre|done/.test(S.phase))time('early')}if(d.do==='auto'&&!auto&&/pre|done/.test(S.phase))time('early');go[d.do]()}
+ if(d.do){if(d.do!=='dim'&&d.do!=='auto'){stopAll();if(!nfl()&&!/show|win/.test(d.do)&&/pre|done/.test(S.phase))time('early')}if(d.do==='auto'&&!auto){if(nfl())live();else if(/pre|done/.test(S.phase))time('early')};go[d.do]()}
  else if(d.c){S.c0=d.c;build();controls();save();$('sw').querySelector('[aria-pressed=true]').focus()}
- else if(d.v){const id=b.parentNode.id;stopAll();if(id==='phase')time(d.v);else{S.lg=d.v;press('rz',false);time(S.phase)}$(id).querySelector('[aria-pressed=true]').focus();save()}});
+ else if(d.v){const id=b.parentNode.id;stopAll();if(id==='phase')time(d.v);else if(id==='mode'){S.mode=d.v;press('rz',false);if(nfl())live();time(S.phase);say(nfl()?'The big scores now follow one NFL game. The top screen shows every game, with your fantasy scores beside them.':'Back to your fantasy matchup.')}else{S.lg=d.v;press('rz',false);time(S.phase)}disp=goal();$(id).querySelector('[aria-pressed=true]').focus();save()}});
+$('game').onchange=e=>{stopAll();S.game=+e.target.value;live();disp=goal();press('rz',false);controls();save()};
 for(const i of[0,1])$('n'+i).oninput=e=>{S.names[S.lg][i]=e.target.value;build();save()};
 $('zoom').onclick=()=>{const on=$('hang').classList.toggle('near');press('zoom',on);$('zoom').textContent=on?'See the whole board':'Zoom in on the board'};
 
@@ -200,7 +228,7 @@ function lights(t){
  if(!show)return;const e=t-show;if(e>7500){stopAll();return}
  const k=still.matches?0:e/90,band=[S.c0,cream,S.c1,amber],at=(x,y)=>{const d=((x+y*.7-k)%32+32)%32,n=d/8|0;return d%8<5.6?band[n]:''};
  for(const id in L){const p=L[id],s=p.mm/25.4,[x0,y0]=p.at;p.clear();for(let y=0;y<p.h;y++)for(let x=0;x<p.w;x++){const c=at(x0+x*s,y0+y*s);if(c)p.b[y*p.w+x]=col(c)}
-  const w=id==='tick'?NAME:id==='mid'?'':id==='n0'||id==='n1'?clean(S.names[S.lg][+id[1]]):'';
+  const w=id==='tick'?NAME:id==='mid'?'':id==='n0'||id==='n1'?clean(nfl()?city(+id[1]):S.names[S.lg][+id[1]]):'';
   if(w){const f=fit(w,p.w-12,id==='tick'?[25,20,15]:[20,15,10]),q=wide(f,w);p.rect(Math.round((p.w-q)/2)-5,0,q+10,p.h,0);p.mid(f,w,Math.round((p.h-f)/2),col(cream))}p.show()}
  for(const i of[0,1])POS.forEach((p,j)=>{const b=LAMPS[i+p],c=at(22+(i?12.6:-12.6)+(j-2)*2.65,18);b.style.setProperty('--c',c||'#fff');b.style.setProperty('--l',c?S.bri/100:.1);b.classList.remove('pulse','on')})}
 const NAME=clean('{{name}}');
@@ -208,7 +236,7 @@ let glow='';
 function room(){const on=show?1:ev&&ev.sides.length?1:0,c=show?S.c0:on?ev.bar[ev.sides[0]]:'',s=on+c+S.bri;if(s===glow)return;glow=s;const h=$('top').style;if(c)h.setProperty('--glow',c);h.setProperty('--on',on*.42*S.bri/100)}
 function frame(t){
  if(ev&&t-ev.t0>ev.dur){ev=null;const n=queue.shift();if(n)fire(n)}
- autoPlay(t);drawTop(t);drawSides(t);drawTick(t);drawLamps();lights(t);room();lastT=t;requestAnimationFrame(frame)}
+ if(!nfl())autoPlay(t);else if(auto&&!ev&&!show&&t>autoAt){autoAt=t+9500;pick([go.td0,go.td1,go.fg0,go.fg1,go.turn,go.mine])()}drawTop(t);drawSides(t);drawTick(t);drawLamps();lights(t);room();lastT=t;requestAnimationFrame(frame)}
 const size=()=>{const r=$('board').getBoundingClientRect(),i=r.width/44;for(const k in L){const p=L[k],q=p.cv.getBoundingClientRect();p.size(i);p.at=[(q.left-r.left)/i,(q.top-r.top)/i]}};
 const fitBoard=new ResizeObserver(size);
 
@@ -225,11 +253,11 @@ const fitBoard=new ResizeObserver(size);
 
 function start(d){
  let o=d&&d.names?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
- if(o?.names?.std?.length===2&&o.names.sup?.length===2){S.names=o.names;if(LG[o.lg])S.lg=o.lg;if(/^#[0-9a-f]{6}$/.test(o.c0))S.c0=o.c0}
+ if(o?.names?.std?.length===2&&o.names.sup?.length===2){S.names=o.names;if(LG[o.lg])S.lg=o.lg;if(o.mode==='nfl')S.mode='nfl';if(GAMES[o.game])S.game=o.game;if(/^#[0-9a-f]{6}$/.test(o.c0))S.c0=o.c0}
  for(const k in S.types)S.types[k]=true;
- time('early');disp=goal();size();fitBoard.observe($('board'));requestAnimationFrame(frame)}
-window.Site={get ev(){return ev},get show(){return show},get S(){return S},total};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({names:S.names,lg:S.lg,c0:S.c0}));hot?.ready?hot.ready(start):start(hot?.data);
+ time(nfl()?WINDOW[cur().slot]:'early');disp=goal();size();fitBoard.observe($('board'));requestAnimationFrame(frame)}
+window.Site={get ev(){return ev},get show(){return show},get S(){return S},total,score:()=>[0,1].map(i=>gscore(cur(),i)),get game(){return cur()}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({names:S.names,lg:S.lg,c0:S.c0,mode:S.mode,game:S.game}));hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
 </body>
