@@ -367,3 +367,10 @@ The 3D design is at https://claude.ai/artifact/1GfZSqfrqVyQ53sXcBocvb.
 Everything on it is sample data; no live scores are connected yet. The LED
 lettering is Jersey and the logo is drawn from Alfa Slab One (both SIL Open Font
 License). Tests: `node mancave-scoreboard/tests/run.js`.
+
+`mancave-scoreboard/site/` is the product site, with buttons that light up the board. Edit `page.html`, then
+`node mancave-scoreboard/site/build.mjs`; the board comes from the demo, and names and prices from
+`bounty/product.json`. Tests: `node mancave-scoreboard/tests/site.js`.
+Live copy: https://claude.ai/artifact/MQWUWpzq9hTEP7EkTKKtTm.
+
+`mancave-scoreboard/bounty/` holds its sample listing and sales kit for Bounty, ready to add; see the README there.
