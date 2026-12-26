@@ -343,10 +343,10 @@ checks that every clue leads to its chest and that a bot can clear the islands.
 
 ---
 
-# Mancave Scoreboard
+# Big Sunday
 
-`mancave-scoreboard/index.html` is a single-file demo of a wall-hung fantasy
-football scoreboard: a walnut frame under 2" thick, LED score windows, position
+`mancave-scoreboard/index.html` is a single-file demo of Big Sunday, a wall-hung
+fantasy football scoreboard: a walnut frame under 2" thick, LED score windows, position
 lamps and a ticker. Live copy: https://claude.ai/artifact/GKJKLoroDPLcXB5zZZozUN.
 The 3D design is at https://claude.ai/artifact/1GfZSqfrqVyQ53sXcBocvb.
 
@@ -362,4 +362,5 @@ The 3D design is at https://claude.ai/artifact/1GfZSqfrqVyQ53sXcBocvb.
   player, quarter, score, yards, custom trackers and muted games.
 
 Everything on it is sample data; no live scores are connected yet. The LED
-lettering is Jersey (SIL Open Font License). Tests: `node mancave-scoreboard/tests/run.js`.
+lettering is Jersey and the logo is drawn from Alfa Slab One (both SIL Open Font
+License). Tests: `node mancave-scoreboard/tests/run.js`.
