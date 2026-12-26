@@ -30,9 +30,27 @@ const file = path.join(__dirname, '../site/index.html'), shots = process.env.SHO
     await p.fill('#n0', 'Mud Dogs'); await p.click('[data-c="#b58cff"]');
     await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => window.Site?.S.phase === 'early');
     assert.deepEqual(await p.evaluate(() => [Site.S.names.std[0], Site.S.c0]), ['Mud Dogs', '#b58cff'], 'name and color are remembered');
+    // NFL mode
+    await p.click('#mode [data-v=nfl]'); const score = () => p.evaluate(() => Site.score()), was = await score();
+    r = await press('td0'); assert.deepEqual([r.word, r.sides], ['TOUCHDOWN', [0]]); assert.deepEqual(await score(), [was[0] + 7, was[1]]);
+    r = await press('fg1'); assert.deepEqual([r.word, r.sides], ['FIELD GOAL', [1]]); assert.deepEqual(await score(), [was[0] + 7, was[1] + 3]);
+    if (shots) await p.screenshot({ path: `${shots}/site-${width}-nfl.png` });
+    const ball = await p.evaluate(() => Site.game.sit[0]); r = await press('turn'); assert.equal(r.word, 'TAKEAWAY'); assert.equal(await p.evaluate(() => Site.game.sit[0]), 1 - ball);
+    r = await press('mine'); assert.equal(r.word, 'TOUCHDOWN'); assert.equal(r.sides.length, 1);
+    await press('rz'); assert.equal(await p.evaluate(() => Site.game.sit[1]), '1&G'); await press('rz');
+    r = await press('win'); assert.equal(r.word, 'FINAL');
+    r = await press('show'); assert.ok(r.show);
+    for (let i = 0; i < 16; i++) { // every game, including those not being played at the start
+      await p.selectOption('#game', String(i)); const [a, h] = await score();
+      await p.click('[data-do=td1]'); assert.deepEqual(await score(), [a, h + 7], 'game ' + i); await p.click('[data-do=mine]');
+    }
+    await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => window.Site?.S.phase !== 'pre' && document.querySelector('#nfl button'));
+    assert.equal(await p.evaluate(() => Site.S.mode), 'nfl', 'the mode is remembered');
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width, 'NFL mode fits the screen');
+    await p.click('#mode [data-v=fan]'); assert.ok(await p.locator('[data-do=me]').isVisible());
     assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width, 'nothing runs off the side');
     if (shots) { await press('me'); await p.screenshot({ path: `${shots}/site-${width}.png`, fullPage: true }); }
     assert.deepEqual(errors, []);
   }));
-  await b.close(); console.log('ok: every button, both leagues, remembered settings and four screen sizes');
+  await b.close(); console.log('ok: every button, both leagues, NFL mode in all 16 games, remembered settings and four screen sizes');
 })().catch((e) => { console.error(e.message); process.exit(1); });
