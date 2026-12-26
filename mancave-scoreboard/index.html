@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mancave scoreboard demo</title>
+<meta name="claude:search" content="Interactive demo of a wall-mounted fantasy football scoreboard with a walnut frame, green stadium face, LED score windows, five position lamps, an around-the-league strip and a scrolling ticker. Switch between fantasy and NFL games, set who is playing or finished, run big plays and choose ticker alerts. Also called a fantasy football LED board or ticker simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--wall:#4a1c1a;--deep:#2c100f;--line:#7d4a40;--ink:#f7ecd2;--soft:#dcc3a8;--brass:#d6ab52;--me:#53b9ff;--opp:#ff5c8d;--cond:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.45 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+h1,h2,h3{font-family:var(--cond);font-weight:700;margin:0;line-height:1.1}
+main{display:grid;min-height:100%;grid-template-columns:minmax(0,1fr) 420px}
+
+.wall{background:radial-gradient(90% 75% at 50% 8%,#8a3a30 0,#642722 42%,var(--wall) 75%,#38140f 100%);padding:18px clamp(14px,2.4vw,40px) 20px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh;overflow:auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:26px}
+.top p{margin:0;font-size:14px;color:var(--soft)}
+.hang{flex:1;display:grid;place-items:center;container-type:size;min-height:220px}
+
+/* The board: every position is in inches from the 3D model, --i is one inch */
+.board{--w:min(100cqw,calc(100cqh*44/26));--i:calc(var(--w)/44);width:var(--w);aspect-ratio:44/26;position:relative;background:#1f4a38;box-shadow:0 calc(var(--i)*1.1) calc(var(--i)*2.6) calc(var(--i)*-.3) #0009,0 calc(var(--i)*.3) calc(var(--i)*.5) #0007;user-select:none}
+.board>*{position:absolute}
+.rail{inset:0;background:repeating-linear-gradient(var(--g),#0000 0 2px,#2a130633 2px 3px,#0000 3px 7px,#e2a86a1f 7px 8px,#0000 8px 13px),linear-gradient(var(--g),#5a361e,#6d4427 40%,#583419 75%,#6a4022)}
+.rail.t{--g:0deg;clip-path:polygon(0 0,100% 0,calc(100% - var(--i)*1.25) calc(var(--i)*1.25),calc(var(--i)*1.25) calc(var(--i)*1.25));filter:brightness(1.28)}
+.rail.b{--g:0deg;clip-path:polygon(0 100%,100% 100%,calc(100% - var(--i)*1.25) calc(100% - var(--i)*1.25),calc(var(--i)*1.25) calc(100% - var(--i)*1.25));filter:brightness(.78)}
+.rail.l{--g:90deg;clip-path:polygon(0 0,calc(var(--i)*1.25) calc(var(--i)*1.25),calc(var(--i)*1.25) calc(100% - var(--i)*1.25),0 100%);filter:brightness(1.08)}
+.rail.r{--g:90deg;clip-path:polygon(100% 0,calc(100% - var(--i)*1.25) calc(var(--i)*1.25),calc(100% - var(--i)*1.25) calc(100% - var(--i)*1.25),100% 100%);filter:brightness(.92)}
+.face{inset:calc(var(--i)*1.25);background:radial-gradient(120% 90% at 50% -5%,#2f6a51,#1f4a38 55%,#183b2c);box-shadow:inset 0 calc(var(--i)*.35) calc(var(--i)*.5) #0008,inset calc(var(--i)*.15) 0 calc(var(--i)*.3) #0005}
+.trim{border:calc(var(--i)*.5) solid #efe2c0;border-radius:calc(var(--i)*.35);background:#0c0b0a;box-shadow:0 calc(var(--i)*.12) calc(var(--i)*.2) #0007,inset 0 calc(var(--i)*.12) calc(var(--i)*.2) #000}
+.board canvas{display:block}
+.lamp{width:calc(var(--i)*2.4);height:calc(var(--i)*2.2);border:0;background:none;padding:0;cursor:pointer;transform:translate(-50%,0);color:#f3e6c4;font:700 calc(var(--i)*.7)/1 var(--cond);display:flex;flex-direction:column;align-items:center;gap:calc(var(--i)*.03);z-index:1}
+.lamp i{width:calc(var(--i)*1.3125);height:calc(var(--i)*1.3125);flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 210deg,#8b6726,#f3d690,#c39a45,#8f6c2a,#dcb765,#8b6726);box-shadow:0 calc(var(--i)*.06) calc(var(--i)*.12) #0008}
+.lamp b{width:78%;height:78%;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff9 0,#fff0 26%),radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--c) calc(var(--l)*100%),#34322c),color-mix(in srgb,var(--c) calc(var(--l)*72%),#1d1c18));box-shadow:0 0 calc(var(--i)*var(--l)*1.5) color-mix(in srgb,var(--c) calc(var(--l)*var(--l)*90%),#0000)}
+.lamp.on{text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:.1em}
+.lamp.pulse b{animation:pulse 1.4s ease-in-out infinite alternate}
+.lamp.blink b{animation:blink .5s steps(1) infinite}
+@keyframes pulse{to{opacity:.45}}
+@keyframes blink{50%{opacity:.12}}
+.lamp:focus-visible{outline-offset:0}
+.ball{left:calc(var(--i)*19);top:calc(var(--i)*12.4);width:calc(var(--i)*6)}
+
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#240c0b}
+.seg button{flex:1 1 auto;min-height:44px;padding:4px 13px;border:0;border-right:1px solid var(--line);background:none;cursor:pointer;font-weight:500;white-space:nowrap}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#2c100f;font-weight:600}
+.btn{min-height:44px;padding:4px 16px;border:1px solid var(--line);border-radius:8px;background:#240c0b;cursor:pointer;font-weight:600}
+.btn:hover,.seg button:not([aria-pressed=true]):hover{background:#4a201c}
+.btn.go{background:var(--brass);border-color:var(--brass);color:#2a1205}
+.btn.me{border-color:var(--me);box-shadow:inset 0 -4px var(--me)}
+.btn.opp{border-color:var(--opp);box-shadow:inset 0 -4px var(--opp)}
+.btn.both{box-shadow:inset 0 -4px var(--me);border-color:var(--ink);background-image:linear-gradient(90deg,var(--me) 50%,var(--opp) 50%);background-size:100% 4px;background-repeat:no-repeat;background-position:bottom;box-shadow:none}
+.btn[aria-pressed=true]{background:var(--ink);color:#2c100f}
+select,input[type=text],input[type=number]{min-height:44px;font-size:16px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:#240c0b;width:100%}
+option{background:#240c0b;color:var(--ink)}
+.bar select{width:auto;max-width:100%}
+.say{margin:0;min-height:3em;font-size:16px;max-width:75ch}
+.say b{font-weight:600}
+
+.desk{background:var(--deep);border-left:1px solid #5d2f29;display:flex;flex-direction:column}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);position:sticky;top:0;background:var(--deep);z-index:2;border-bottom:1px solid var(--line)}
+.tabs button{min-height:54px;border:0;background:none;cursor:pointer;font:700 19px/1 var(--cond);color:var(--soft);border-bottom:4px solid #0000}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--brass)}
+.pane{padding:20px 20px 40px;display:grid;gap:20px;align-content:start}
+.pane[hidden]{display:none}
+.pane h2{font-size:23px}
+.pane h3{font-size:18px;margin-bottom:8px}
+.pane p{margin:0;font-size:15px;color:var(--soft)}
+.pane .seg button{padding-inline:8px;font-size:15px}
+.pos{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pos button{min-height:62px;border:1px solid var(--line);border-radius:8px;background:#240c0b;cursor:pointer;font:700 17px/1 var(--cond);display:grid;place-items:center;align-content:center;gap:6px}
+.pos button[aria-pressed=true]{background:var(--ink);color:#2c100f}
+.pos i{width:16px;height:16px;border-radius:50%;background:color-mix(in srgb,var(--c) calc(var(--l)*100%),#34322c);border:1px solid #c39a45}
+.man{border-top:1px solid #5d2f29;padding-top:16px;display:grid;gap:10px}
+.man header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.man strong{font:700 21px/1.1 var(--cond)}
+.man header span{font-size:14px;color:var(--soft)}
+.man label{display:grid;grid-template-columns:minmax(0,1fr) 6.2em;gap:12px;align-items:center;font-size:15px}
+.man output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--brass);margin:0}
+.f{display:grid;gap:6px;font-size:15px;font-weight:500}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.chk label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer;line-height:1.2}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--brass);flex:none;margin:0}
+input[type=color]{width:100%;height:44px;padding:3px;border:1px solid var(--line);border-radius:8px;background:#240c0b}
+.trk{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid #5d2f29;font-size:15px}
+.trk button{border:0;background:none;text-decoration:underline;min-height:44px;cursor:pointer}
+@media(max-width:1080px){
+ main{display:block}
+ body{background:var(--wall)}
+ .wall{display:contents}
+ .top,.wall .bar,.say{margin:0 14px}
+ .top{padding-top:12px}.wall .bar{margin-block:10px}.say{padding-bottom:14px}
+ .hang{container-type:inline-size;display:block;min-height:0;position:sticky;top:0;z-index:5;margin:0;padding:8px 14px 12px;background:#642722}
+ .board{--w:100cqw}
+ .desk{border-left:0}.tabs{position:static}
+}
+@media(max-width:560px){.top p{display:none}.wall .bar .seg,.wall .bar select{width:100%}.quick{display:grid;grid-template-columns:1fr 1fr}.quick .btn{padding-inline:8px;font-size:15px}.pane{padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){.lamp.pulse b{animation:none}.lamp.blink b{animation:none;outline:calc(var(--i)*.12) solid #fff}}
+</style>
+</head>
+<body>
+<main>
+<section class="wall" aria-label="Scoreboard">
+  <div class="top"><h1>Mancave scoreboard</h1><p>Sample lineups, scores and plays</p></div>
+  <div class="hang" id="hang"><div class="board" id="board">
+    <div class="rail t"></div><div class="rail b"></div><div class="rail l"></div><div class="rail r"></div><div class="face"></div>
+    <svg class="ball" viewBox="0 0 60 34" aria-hidden="true"><path d="M0 17Q30-17 60 17Q30 51 0 17Z" fill="#8a4526"/><path d="M0 17Q30 51 60 17Q30 40 0 17Z" fill="#5f2c17"/><path d="M4 14Q30-10 56 14Q30-4 4 14Z" fill="#a9603a"/><g fill="#efe2c0"><rect x="19.5" y="16.3" width="21" height="1.5" rx=".7"/><path d="M11.5 7.6h2v18.8h-2zM46.5 7.6h2v18.8h-2z"/><g id="lace"></g></g></svg>
+  </div></div>
+  <div class="bar">
+    <div class="seg" id="mode" role="group" aria-label="What the big scores show"></div>
+    <div class="seg" id="lg" role="group" aria-label="League"></div>
+    <select id="game" aria-label="NFL game"></select>
+    <select id="phase" aria-label="Time of day"></select>
+  </div>
+  <div class="bar quick" id="quick" role="group" aria-label="Run a big play">
+    <button class="btn me" data-q="me">My touchdown</button>
+    <button class="btn opp" data-q="opp">Opponent touchdown</button>
+    <button class="btn both" data-q="both">One play, both teams</button>
+    <button class="btn" data-q="none">Someone else</button>
+    <button class="btn" id="auto" aria-pressed="false">Let it run</button>
+  </div>
+  <p class="say" id="say" aria-live="polite">Tap a lamp on the board to change who's playing, or run a big play.</p>
+</section>
+<section class="desk" aria-label="Controls">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="pane" id="p-lineup" role="tabpanel">
+    <div class="seg" id="side" role="group" aria-label="Whose lineup"></div>
+    <div class="pos" id="pos" role="group" aria-label="Position"></div>
+    <p id="why"></p>
+    <div id="men" style="display:grid;gap:18px"></div>
+    <div><h3>Set the whole position</h3><div class="seg" id="all" role="group" aria-label="Set every player here"></div></div>
+  </div>
+  <div class="pane" id="p-play" role="tabpanel" hidden>
+    <h2>Build a big play</h2>
+    <div class="f"><span>Whose player is it?</span><div class="seg" id="who" role="group" aria-label="Whose player"></div></div>
+    <label class="f">Player<select id="bpP"></select></label>
+    <label class="f">What happened<select id="bpT"></select></label>
+    <label class="f" id="bpYw"><span>Yards: <output id="bpYo"></output></span><input type="range" id="bpY" min="1" max="99"></label>
+    <p id="bpWhat"></p>
+    <button class="btn go" id="run">Run the play</button>
+    <button class="btn" id="reset">Reset scores and lineups</button>
+  </div>
+  <div class="pane" id="p-ticker" role="tabpanel" hidden>
+    <p id="count"></p>
+    <div><h3>Plays</h3><div class="chk" id="types"></div></div>
+    <div><h3>Whose players</h3><div class="chk" id="whos"></div></div>
+    <div><h3>Only when</h3><div class="two">
+      <label class="f">Quarter<select id="fq"><option value="0">Any time</option><option value="2">2nd half</option><option value="4">4th quarter only</option></select></label>
+      <label class="f">Score of the game<select id="fm"><option value="99">Any score</option><option value="16">Within 16 points</option><option value="8">Within 8 points</option></select></label></div>
+      <label class="f" style="margin-top:12px"><span>Shortest gain to show: <output id="fyo"></output></span><input type="range" id="fy" min="0" max="60" step="5"></label></div>
+    <div><h3>Matchup and team alerts</h3><div class="chk" id="alerts"></div></div>
+    <div><h3>Trackers</h3><p>Get an alert when a player passes a number you set. The demo shows each one as already hit.</p>
+      <div class="two" style="margin-top:10px"><label class="f">Player<select id="tp"></select></label><label class="f">Stat<select id="ts"></select></label></div>
+      <div class="two" style="margin-top:10px"><label class="f">Number<input type="number" id="tn" min="1" max="600" value="100" inputmode="numeric"></label><button class="btn" id="tadd" style="align-self:end">Add tracker</button></div>
+      <div id="tl" style="margin-top:10px"></div></div>
+    <div><h3>Mute a game</h3><select id="mute" aria-label="Mute a game"></select><div id="ml"></div></div>
+  </div>
+  <div class="pane" id="p-look" role="tabpanel" hidden>
+    <h2>Names and colors</h2>
+    <div class="two"><label class="f">My team<input type="text" id="n0" maxlength="14"></label><label class="f">Opponent<input type="text" id="n1" maxlength="14"></label></div>
+    <div class="two"><label class="f">My highlight<input type="color" id="c0"></label><label class="f">Opponent highlight<input type="color" id="c1"></label></div>
+    <label class="f">Color of the big scores<input type="color" id="c2"></label>
+    <h2>Center window</h2>
+    <select id="mid" aria-label="Center window in fantasy mode"><option value="live">Week and players live</option><option value="win">Week and my win chance</option><option value="left">Week and players left</option></select>
+    <h2>Top strip</h2>
+    <label class="chk"><span style="display:flex;gap:10px;align-items:center;grid-column:1/-1;min-height:44px"><input type="checkbox" id="split">In fantasy mode, show my score in my other league</span></label>
+    <label class="f"><span>Flip to the next group every <output id="seco"></output></span><input type="range" id="sec" min="3" max="15"></label>
+    <h2>Lights</h2>
+    <label class="f"><span>Brightness: <output id="brio"></output></span><input type="range" id="bri" min="20" max="100" step="5"></label>
+    <label class="f"><span>Ticker speed: <output id="spdo"></output></span><input type="range" id="spd" min="1" max="5"></label>
+    <button class="btn" id="wipe">Put every setting back</button>
+  </div>
+</section>
+</main>
+<script>
+{
+// Lettering: Jersey 10/15/20/25 by The Soft Type Project (SIL Open Font License), baked to LED pixels.
+const FONT={"10":{"!":[3,",3,3,3,3,3,3,3,,3,3"],"\"":[6,",1b,1b,1b"],"#":[12,",330,330,7fc,198,198,cc,cc,1ff,66,66"],"$":[8,"8,3e,7f,6b,b,3f,7e,68,6b,7f,3e,8"],"%":[12,",204,30e,19b,ce,64,130,398,6cc,386,102"],"&":[11,",1e,3f,33,33,1e,1bf,1f3,e3,1ff,3be"],"'":[3,",3,3,3"],"(":[5,",c,6,3,3,3,3,3,3,3,3,6,c"],")":[5,",3,6,c,c,c,c,c,c,c,c,6,3"],"*":[6,",4,15,4,a"],"+":[7,",,,c,c,3f,3f,c,c"],",":[3,",,,,,,,,,3,3,2,1"],"-":[7,",,,,,3f,3f"],".":[3,",,,,,,,,,3,3"],"/":[6,",18,18,18,c,c,c,6,6,6,3,3,3"],"0":[7,",1e,3f,33,33,33,33,33,33,3f,1e"],"1":[4,",7,7,6,6,6,6,6,6,6,6"],"2":[8,",3e,7f,63,70,38,1c,e,7,7f,7f"],"3":[8,",3e,7f,63,60,3c,3c,60,63,7f,3e"],"4":[7,",30,38,3c,36,33,33,3f,3f,30,30"],"5":[7,",3f,3f,3,3,1f,3e,30,33,3f,1e"],"6":[8,",3e,7f,63,3,3f,7f,63,63,7f,3e"],"7":[7,",3f,3f,30,30,38,1c,1c,c,c,c"],"8":[8,",3e,7f,63,63,3e,7f,63,63,7f,3e"],"9":[8,",3e,7f,63,63,7f,7e,60,63,7f,3e"],":":[3,",,,3,3,,,,,3,3"],";":[3,",,,3,3,,,,,3,3,2,1"],"<":[9,",,e0,f8,3e,f,7,f,3e,f8,e0"],"=":[7,",,,,3f,3f,,3f,3f"],">":[9,",,7,1f,7c,f0,e0,f0,7c,1f,7"],"?":[7,",1e,3f,33,38,1c,c,c,,c,c"],"@":[12,",1fc,3fe,707,6f3,6fb,6db,6fb,3b3,7,1fe,fc"],"A":[8,",8,1c,3e,77,63,63,7f,7f,63,63"],"B":[8,",3f,7f,63,63,3f,7f,63,63,7f,3f"],"C":[8,",3e,7f,67,3,3,3,3,67,7f,3e"],"D":[8,",3f,7f,73,63,63,63,63,73,7f,3f"],"E":[7,",3f,3f,3,3,1f,1f,3,3,3f,3f"],"F":[7,",3f,3f,3,3,1f,1f,3,3,3,3"],"G":[8,",3e,7f,67,3,7b,7b,63,67,7f,3e"],"H":[8,",63,63,63,63,7f,7f,63,63,63,63"],"I":[3,",3,3,3,3,3,3,3,3,3,3"],"J":[7,",30,30,30,30,30,30,30,3b,3f,1e"],"K":[7,",33,33,33,1b,f,1f,3b,33,33,33"],"L":[6,",3,3,3,3,3,3,3,3,1f,1f"],"M":[10,",183,1c7,1ef,1ff,1bb,193,183,183,183,183"],"N":[9,",c7,c7,cf,cf,df,db,fb,f3,f3,e3"],"O":[8,",3e,7f,77,63,63,63,63,77,7f,3e"],"P":[8,",3f,7f,63,63,63,7f,3f,3,3,3"],"Q":[8,",3e,7f,77,63,63,63,63,77,7f,1e,78,70"],"R":[8,",3f,7f,63,63,63,3f,7f,63,63,63"],"S":[8,",3e,7f,63,3,3f,7e,60,63,7f,3e"],"T":[7,",3f,3f,c,c,c,c,c,c,c,c"],"U":[8,",63,63,63,63,63,63,63,77,7f,3e"],"V":[8,",63,63,63,63,63,63,77,3e,1c,8"],"W":[11,",333,333,333,333,333,333,333,3ff,1ce,84"],"X":[8,",63,63,77,3e,1c,3e,77,63,63,63"],"Y":[9,",c3,c3,c3,c3,e7,7e,3c,18,18,18"],"Z":[9,",ff,ff,e0,70,38,1c,e,7,ff,ff"]},"15":{"!":[5,",e,e,e,e,e,e,e,e,4,4,,,e,e,e"],"\"":[9,",ee,ee,ee,ee,44"],"#":[17,",,39c0,39c0,39c0,fff8,fff8,1ce0,1ce0,e70,e70,3ffe,3ffe,738,738,738"],"$":[14,"c0,7f8,ffc,1ffe,1cce,18c6,ce,7fe,ffc,1ff8,1cc0,18c6,1cce,1ffe,ffc,7f8,c0,c0"],"%":[17,",4038,607c,70ee,38c6,1cee,e7c,738,380,39c0,7ce0,ee70,c638,ee1c,7c0c,3804"],"&":[17,",1f0,3f8,7bc,71c,7b8,3f0,1f8,71fc,7bde,3f8e,1f0e,1f9e,3ffe,7bfc,f1f8"],"'":[5,",e,e,e,e,4"],"(":[7,",38,1c,e,e,e,e,e,e,e,e,e,e,e,e,e,e,1c,38"],")":[7,",e,1c,38,38,38,38,38,38,38,38,38,38,38,38,38,38,1c,e"],"*":[10,",30,b4,1fe,fc,78,fc,48"],"+":[13,",,,e0,e0,e0,e0,ffe,ffe,ffe,e0,e0,e0,e0"],",":[5,",,,,,,,,,,,,,e,e,e,c,6"],"-":[11,",,,,,,,3fe,3fe,3fe"],".":[5,",,,,,,,,,,,,,e,e,e"],"/":[10,",1c0,1c0,1c0,e0,e0,e0,70,70,70,38,38,38,1c,1c,1c,e,e,e"],"0":[11,",f8,1fc,3fe,3de,38e,38e,38e,38e,38e,38e,38e,3de,3fe,1fc,f8"],"1":[7,",3e,3e,3e,38,38,38,38,38,38,38,38,38,38,38,38"],"2":[12,",1f8,3fc,7fe,79e,70e,700,780,3c0,1e0,f0,78,3c,7fe,7fe,7fe"],"3":[12,",1f8,3fc,7fe,79e,70e,780,3f0,3f0,780,700,70e,79e,7fe,3fc,1f8"],"4":[11,",380,3c0,3e0,3f0,3f8,3bc,39e,38e,38e,3fe,3fe,3fe,380,380,380"],"5":[11,",3fe,3fe,3fe,e,e,fe,1fe,3fe,3c0,380,38e,3de,3fe,1fc,f8"],"6":[12,",1f8,3fc,7fe,79e,70e,ee,3fe,7fe,79e,70e,70e,79e,7fe,3fc,1f8"],"7":[11,",3fe,3fe,3fe,380,380,3c0,3c0,1e0,1e0,f0,f0,70,70,70,70"],"8":[12,",1f8,3fc,7fe,79e,70e,79e,3fc,3fc,79e,70e,70e,79e,7fe,3fc,1f8"],"9":[12,",1f8,3fc,7fe,79e,70e,70e,79e,7fe,7fc,770,70e,79e,7fe,3fc,1f8"],":":[5,",,,,e,e,e,,,,,,,e,e,e"],";":[5,",,,,e,e,e,,,,,,,e,e,e,c,6"],"<":[12,",,,,600,780,7e0,1f8,7e,3e,7e,1f8,7e0,780,600"],"=":[12,",,,,,7fe,7fe,7fe,,,7fe,7fe,7fe"],">":[12,",,,,6,1e,7e,1f8,7e0,7c0,7e0,1f8,7e,1e,6"],"?":[11,",f8,1fc,3fe,3de,38e,3c0,1e0,f0,70,20,,,70,70,70"],"@":[18,",3ff0,7ff8,e01c,1c00e,19b86,19fc6,19ce6,19866,19866,1d8e6,ffc6,7786,e,1c,3ff8,3ff0"],"A":[12,",60,f0,1f8,3fc,79e,70e,70e,70e,7fe,7fe,7fe,70e,70e,70e,70e"],"B":[12,",1fe,3fe,7fe,78e,70e,78e,7fe,3fe,7fe,78e,70e,78e,7fe,3fe,1fe"],"C":[12,",1f8,3fc,7fe,79e,70e,e,e,e,e,e,70e,79e,7fe,3fc,1f8"],"D":[12,",1fe,3fe,7fe,78e,70e,70e,70e,70e,70e,70e,70e,78e,7fe,3fe,1fe"],"E":[11,",3fe,3fe,3fe,e,e,e,1fe,1fe,1fe,e,e,e,3fe,3fe,3fe"],"F":[10,",3fe,3fe,3fe,e,e,e,1fe,1fe,1fe,e,e,e,e,e,e"],"G":[12,",1f8,3fc,7fe,71e,e,e,7ce,7ce,7ce,70e,70e,79e,7fe,3fc,1f8"],"H":[12,",70e,70e,70e,70e,70e,70e,7fe,7fe,7fe,70e,70e,70e,70e,70e,70e"],"I":[5,",e,e,e,e,e,e,e,e,e,e,e,e,e,e,e"],"J":[11,",380,380,380,380,380,380,380,380,380,380,38e,3de,3fe,1fc,f8"],"K":[11,",38e,38e,38e,38e,38e,3ce,1fe,fe,1fe,3ce,38e,38e,38e,38e,38e"],"L":[10,",e,e,e,e,e,e,e,e,e,e,e,e,1fe,1fe,1fe"],"M":[17,",e00e,f01e,f83e,fc7e,fefe,fffe,efee,e7ce,e38e,e10e,e00e,e00e,e00e,e00e,e00e"],"N":[13,",e1e,e1e,e3e,e3e,e7e,e7e,efe,eee,fee,fce,fce,f8e,f8e,f0e,f0e"],"O":[12,",1f8,3fc,7fe,79e,70e,70e,70e,70e,70e,70e,70e,79e,7fe,3fc,1f8"],"P":[12,",1fe,3fe,7fe,78e,70e,70e,78e,7fe,3fe,1fe,e,e,e,e,e"],"Q":[12,",1f8,3fc,7fe,79e,70e,70e,70e,70e,70e,70e,70e,79e,7fe,1fc,7f8,7c0,780"],"R":[12,",1fe,3fe,7fe,78e,70e,70e,78e,7fe,3fe,3fe,78e,70e,70e,70e,70e"],"S":[13,",3f8,7fc,ffe,f1e,e0e,1e,3fe,7fc,ff8,f00,e0e,f1e,ffe,7fc,3f8"],"T":[11,",3fe,3fe,3fe,70,70,70,70,70,70,70,70,70,70,70,70"],"U":[12,",70e,70e,70e,70e,70e,70e,70e,70e,70e,70e,70e,79e,7fe,3fc,1f8"],"V":[12,",70e,70e,70e,70e,70e,70e,70e,70e,70e,70e,79e,3fc,1f8,f0,60"],"W":[17,",e38e,e38e,e38e,e38e,e38e,e38e,e38e,e38e,e38e,e38e,f7de,7ffc,3ef8,1c70,820"],"X":[12,",70e,70e,70e,70e,79e,3fc,1f8,f0,1f8,3fc,79e,70e,70e,70e,70e"],"Y":[13,",e0e,e0e,e0e,e0e,e0e,f1e,7bc,3f8,1f0,e0,e0,e0,e0,e0,e0"],"Z":[12,",7fe,7fe,7fe,700,780,3c0,1e0,f0,78,3c,1e,e,7fe,7fe,7fe"]},"20":{"!":[7,",1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,c,c,c,c,,,1e,1e,1e,1e"],"\"":[12,",3de,3de,3de,3de,18c,18c,18c"],"#":[22,",78780,78780,78780,78780,3c3c0,3c3c0,ffff8,ffff8,1e1e0,1e1e0,f0f0,f0f0,3fffe,3fffe,7878,7878,3c3c,3c3c,3c3c,3c3c"],"$":[17,"180,ff0,3ffc,3ffc,7ffe,799e,718e,18e,19e,ffe,3ffc,3ffc,7ff0,7980,7180,718e,799e,7ffe,3ffc,3ffc,ff0,180,180"],"%":[22,",c070,c1fc,61fc,63de,338e,33de,19fc,19fc,c70,c00,600,1c600,7f300,7f300,f7980,e3980,f78c0,7f0c0,7f060,1c060"],"&":[21,",7e0,1ff8,1ff8,3e7c,3c3c,3e7c,1ff8,ff0,fe0,1c7f0,1cff8,1dffc,1ff3c,fe1e,fc1e,fe3e,1fffe,3fffc,7effc,7c7f0"],"'":[7,",1e,1e,1e,1e,c,c,c"],"(":[10,",f0,fc,3c,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,3c,fc,f0"],")":[10,",1e,7e,78,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0,78,7e,1e"],"*":[13,",60,264,76e,3fc,1f8,f0,1f8,39c,108"],"+":[16,",,,,,1c0,1c0,1c0,1c0,1c0,3ffe,3ffe,3ffe,1c0,1c0,1c0,1c0,1c0"],",":[7,",,,,,,,,,,,,,,,,,1e,1e,1e,1e,18,c,6"],"-":[15,",,,,,,,,,1ffe,1ffe,1ffe,1ffe"],".":[7,",,,,,,,,,,,,,,,,,1e,1e,1e,1e"],"/":[13,",,780,780,780,780,3c0,3c0,3c0,1e0,1e0,1e0,f0,f0,f0,78,78,78,3c,3c,3c,1e,1e,1e,1e"],"0":[15,",3f0,ffc,ffc,1ffe,1f3e,1e1e,1e1e,1e1e,1e1e,1e1e,1e1e,1e1e,1e1e,1e1e,1e1e,1f3e,1ffe,ffc,ffc,3f0"],"1":[10,",fe,fe,fe,fe,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0,f0"],"2":[16,",7f0,1ffc,1ffc,3ffe,3e3e,3c1e,3c00,3e00,1f00,f80,7c0,3e0,1f0,f8,7c,3e,3ffe,3ffe,3ffe,3ffe"],"3":[16,",7f0,1ffc,1ffc,3ffe,3e3e,3c1e,3c00,3e00,1fe0,fe0,1fe0,3e00,3c00,3c00,3c1e,3e3e,3ffe,1ffc,1ffc,7f0"],"4":[15,",1e00,1f00,1f80,1fc0,1fe0,1ff0,1ef8,1e7c,1e3e,1e1e,1e1e,1e1e,1ffe,1ffe,1ffe,1ffe,1e00,1e00,1e00,1e00"],"5":[16,",3ffe,3ffe,3ffe,3ffe,1e,1e,1e,7fe,1ffe,1ffe,3ffe,3e00,3c00,3c00,3c1e,3e3e,3ffe,1ffc,1ffc,7f0"],"6":[16,",7f0,1ffc,1ffc,3ffe,3e3e,3c1e,1e,7fe,1ffe,1ffe,3ffe,3e3e,3c1e,3c1e,3c1e,3e3e,3ffe,1ffc,1ffc,7f0"],"7":[15,",1ffe,1ffe,1ffe,1ffe,1e00,1e00,1e00,1f00,1f00,f80,f80,7c0,7c0,3e0,3e0,1e0,1e0,1e0,1e0,1e0"],"8":[16,",7f0,1ffc,1ffc,3ffe,3e3e,3c1e,3c1e,3e3e,1ffc,ff8,1ffc,3e3e,3c1e,3c1e,3c1e,3e3e,3ffe,1ffc,1ffc,7f0"],"9":[16,",7f0,1ffc,1ffc,3ffe,3e3e,3c1e,3c1e,3c1e,3e3e,3ffe,3ffc,3ffc,3ff0,3c00,3c1e,3e3e,3ffe,1ffc,1ffc,7f0"],":":[7,",,,,,1e,1e,1e,1e,,,,,,,,,1e,1e,1e,1e"],";":[7,",,,,,1e,1e,1e,1e,,,,,,,,,1e,1e,1e,1e,1c,c,6"],"<":[15,",,,,,1800,1e00,1f80,1fe0,7f8,1fe,7e,1fe,7f8,1fe0,1f80,1e00,1800"],"=":[16,",,,,,,,3ffe,3ffe,3ffe,,,,3ffe,3ffe,3ffe"],">":[15,",,,,,6,1e,7e,1fe,7f8,1fe0,1f80,1fe0,7f8,1fe,7e,1e,6"],"?":[15,",3f0,ffc,ffc,1ffe,1f3e,1e1e,1e00,1f00,f80,7c0,3e0,1e0,c0,c0,,,1e0,1e0,1e0,1e0"],"@":[24,"1ffc0,7fff0,ffff8,1e003c,1c001c,38de0e,39ff0e,39ff8e,39c3ce,39c1ce,39c1ce,39c1ce,39c1ce,39e3ce,3fff8e,1fff0e,fbe0e,1c,3c,7fff8,7fff0,7ffc0"],"A":[16,",1c0,3e0,7f0,ff8,1ffc,3f7e,3e3e,3c1e,3c1e,3c1e,3c1e,3ffe,3ffe,3ffe,3ffe,3c1e,3c1e,3c1e,3c1e,3c1e"],"B":[16,",7fe,1ffe,1ffe,3ffe,3e1e,3c1e,3c1e,3e1e,1ffe,ffe,1ffe,3ffe,3e1e,3c1e,3c1e,3e1e,3ffe,1ffe,1ffe,7fe"],"C":[16,",7f0,1ffc,1ffc,3ffe,3e3e,3c1e,3c1e,1e,1e,1e,1e,1e,1e,3c1e,3c1e,3e3e,3ffe,1ffc,1ffc,7f0"],"D":[16,",7fe,1ffe,1ffe,3ffe,3e1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3e1e,3ffe,1ffe,1ffe,7fe"],"E":[15,",1ffe,1ffe,1ffe,1ffe,1e,1e,1e,1e,7fe,7fe,7fe,7fe,1e,1e,1e,1e,1ffe,1ffe,1ffe,1ffe"],"F":[14,",1ffe,1ffe,1ffe,1ffe,1e,1e,1e,1e,7fe,7fe,7fe,7fe,1e,1e,1e,1e,1e,1e,1e,1e"],"G":[16,",7f0,1ffc,1ffc,3ffe,3e3e,3c1e,3c1e,1e,1e,3f9e,3f9e,3f9e,3f9e,3c1e,3c1e,3e3e,3ffe,1ffc,1ffc,7f0"],"H":[16,",3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3ffe,3ffe,3ffe,3ffe,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e"],"I":[7,",1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e"],"J":[15,",1e00,1e00,1e00,1e00,1e00,1e00,1e00,1e00,1e00,1e00,1e00,1e00,1e00,1e00,1e1e,1f3e,1ffe,ffc,ffc,3f0"],"K":[15,",1e1e,1e1e,1e1e,1e1e,1e1e,1e1e,1f1e,1f9e,ffe,7fe,3fe,7fe,f9e,1f1e,1e1e,1e1e,1e1e,1e1e,1e1e,1e1e"],"L":[13,",1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,1e,7fe,7fe,7fe,7fe"],"M":[22,",f001e,f803e,fc07e,fe0fe,ff1fe,ffbfe,ffffe,f7fde,f3f9e,f1f1e,f0e1e,f041e,f001e,f001e,f001e,f001e,f001e,f001e,f001e,f001e"],"N":[18,",f03e,f03e,f07e,f07e,f0fe,f0fe,f1fe,f1fe,f3fe,f3de,f7de,f79e,ff9e,ff1e,ff1e,fe1e,fe1e,fc1e,fc1e,f81e"],"O":[16,",7f0,1ffc,1ffc,3ffe,3e3e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3e3e,3ffe,1ffc,1ffc,7f0"],"P":[16,",7fe,1ffe,1ffe,3ffe,3e1e,3c1e,3c1e,3c1e,3c1e,3e1e,3ffe,1ffe,1ffe,7fe,1e,1e,1e,1e,1e,1e"],"Q":[16,",7f0,1ffc,1ffc,3ffe,3e3e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3e3e,1ffe,1ffc,7fc,3ff0,3f00,3f00,3e00"],"R":[16,",7fe,1ffe,1ffe,3ffe,3e1e,3c1e,3c1e,3c1e,3c1e,3e1e,3ffe,1ffe,ffe,1ffe,3f1e,3e1e,3c1e,3c1e,3c1e,3c1e"],"S":[17,",ff0,3ffc,3ffc,7ffe,7c3e,781e,1e,3e,ffe,3ffc,3ffc,7ff0,7c00,7800,781e,7c3e,7ffe,3ffc,3ffc,ff0"],"T":[15,",1ffe,1ffe,1ffe,1ffe,1e0,1e0,1e0,1e0,1e0,1e0,1e0,1e0,1e0,1e0,1e0,1e0,1e0,1e0,1e0,1e0"],"U":[16,",3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3e3e,3ffe,1ffc,1ffc,7f0"],"V":[16,",3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3c1e,3e3e,3f7e,1ffc,ff8,7f0,3e0,1c0"],"W":[21,",78f1e,78f1e,78f1e,78f1e,78f1e,78f1e,78f1e,78f1e,78f1e,78f1e,78f1e,78f1e,78f1e,78f1e,7dfbe,7fffe,3fffc,1f9f8,f0f0,6060"],"X":[16,",3c1e,3c1e,3c1e,3c1e,3e3e,3f7e,1ffc,ff8,7f0,3e0,7f0,ff8,1ffc,3f7e,3e3e,3c1e,3c1e,3c1e,3c1e,3c1e"],"Y":[17,",781e,781e,781e,781e,781e,781e,781e,781e,7c3e,7e7e,3ffc,1ff8,ff0,7e0,3c0,3c0,3c0,3c0,3c0,3c0"],"Z":[17,",7ffe,7ffe,7ffe,7ffe,7c00,7c00,3e00,1f00,f80,7c0,3e0,1f0,f8,7c,3e,3e,7ffe,7ffe,7ffe,7ffe"]},"25":{"!":[9,",7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,38,10,,,,7c,7c,7c,7c,7c"],"\"":[16,",3e7c,3e7c,3e7c,3e7c,3e7c,1c38,1c38,810,810"],"#":[27,",,7c3e00,7c3e00,7c3e00,7c3e00,3e1f00,3e1f00,1fffff0,1fffff0,1fffff0,1f0f80,1f0f80,1f0f80,f8fc0,f87c0,f87c0,7ffffc,7ffffc,7ffffc,7c3e0,7c3e0,3e1f0,3e1f0,3e1f0,3e1f0"],"$":[21,"e00,7fc0,1fff0,3fff8,3fff8,7fffc,7ce7c,78e3c,e3c,e3c,e7c,7ffc,1fff8,3fff8,3fff0,7ffc0,7ce00,78e00,78e00,78e3c,7ce7c,7fffc,3fff8,3fff8,1fff0,7fc0,e00,e00,e00"],"%":[29,",1803c0,180ff0,1c1ff8,c1ff8,e3e7c,63c3c,73c3c,33e7c,39ff8,19ff8,1cff0,c3c0,e000,786000,1fe7000,3ff3000,3ff3800,7cf9800,7879c00,7878c00,7cf8e00,3ff0600,3ff0700,1fe0300,780300"],"&":[27,",7e00,1ff80,3ffc0,3ffc0,7e7e0,7c3e0,7c3e0,3e3e0,3f7e0,1ffc0,ff80,7f80,7c3fe0,7c7ff0,7efff0,7ffdf8,3ff8f8,3ff07c,1fe07c,fe0fc,1ffff8,3ffff8,7ffff0,feffe0,1fc7fc0"],"'":[9,",7c,7c,7c,7c,7c,38,38,10,10"],"(":[14,",f80,fe0,3f0,1f8,f8,fc,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,fc,f8,1f8,3f0,fe0"],")":[14,",7c,1fc,3f0,7e0,7c0,fc0,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,fc0,7c0,7e0,3f0,1fc"],"*":[15,",1c0,1c0,1c0,dd8,1ffc,ff8,7f0,3e0,7f0,f78,e38,410"],"+":[20,",,,,,,f00,f00,f00,f00,f00,f00,3fffc,3fffc,3fffc,3fffc,f00,f00,f00,f00,f00,f00"],",":[9,",,,,,,,,,,,,,,,,,,,,,7c,7c,7c,7c,7c,70,30,18,c"],"-":[19,",,,,,,,,,,,1fffc,1fffc,1fffc,1fffc,1fffc"],".":[9,",,,,,,,,,,,,,,,,,,,,,7c,7c,7c,7c,7c"],"/":[15,",1f00,1f00,1f00,1f00,1f00,f80,f80,f80,f80,7c0,7c0,7c0,7c0,3e0,3e0,3e0,3e0,1f0,1f0,1f0,1f0,f8,f8,f8,f8,7c,7c,7c,7c"],"0":[19,",1fc0,7ff0,fff8,fff8,1fffc,1f8fc,1f07c,1f07c,1f07c,1f07c,1f07c,1f07c,1f07c,1f07c,1f07c,1f07c,1f07c,1f07c,1f07c,1f8fc,1fffc,fff8,fff8,7ff0,1fc0"],"1":[13,",7fc,7fc,7fc,7fc,7fc,7c0,7c0,7c0,7c0,7c0,7c0,7c0,7c0,7c0,7c0,7c0,7c0,7c0,7c0,7c0,7c0,7c0,7c0,7c0,7c0"],"2":[20,",3fc0,fff0,1fff8,1fff8,3fffc,3f0fc,3e07c,3e000,3f000,1f800,fc00,7e00,3f00,1f80,fc0,7e0,3f0,1f8,fc,7c,3fffc,3fffc,3fffc,3fffc,3fffc"],"3":[20,",3fc0,fff0,1fff8,1fff8,3fffc,3f0fc,3e07c,3e000,3e000,3f000,1ff80,ff80,ff80,1ff80,3f000,3e000,3e000,3e000,3e07c,3f0fc,3fffc,1fff8,1fff8,fff0,3fc0"],"4":[19,",1f000,1f800,1fc00,1fe00,1ff00,1ff80,1ffc0,1f7e0,1f3f0,1f1f8,1f0fc,1f07c,1f07c,1f07c,1f07c,1fffc,1fffc,1fffc,1fffc,1fffc,1f000,1f000,1f000,1f000,1f000"],"5":[20,",3fffc,3fffc,3fffc,3fffc,3fffc,7c,7c,7c,7c,3ffc,fffc,1fffc,1fffc,3fffc,3f000,3e000,3e000,3e000,3e07c,3f0fc,3fffc,1fff8,1fff8,fff0,3fc0"],"6":[20,",3fc0,fff0,1fff8,1fff8,3fffc,3f0fc,3e07c,7c,7c,3ffc,fffc,1fffc,1fffc,3fffc,3f0fc,3e07c,3e07c,3e07c,3e07c,3f0fc,3fffc,1fff8,1fff8,fff0,3fc0"],"7":[19,",1fffc,1fffc,1fffc,1fffc,1fffc,1f800,1f800,1f800,1f800,fc00,fc00,7e00,7e00,3f00,3f00,1f80,1f80,f80,f80,f80,f80,f80,f80,f80,f80"],"8":[20,",3fc0,fff0,1fff8,1fff8,3fffc,3f0fc,3e07c,3e07c,3e07c,3f0fc,1fff8,fff0,fff0,1fff8,3f0fc,3e07c,3e07c,3e07c,3e07c,3f0fc,3fffc,1fff8,1fff8,fff0,3fc0"],"9":[20,",3fc0,fff0,1fff8,1fff8,3fffc,3f0fc,3e07c,3e07c,3e07c,3e07c,3f0fc,3fffc,3fff8,3fff8,3fff0,3ffc0,3e000,3e000,3e07c,3f0fc,3fffc,1fff8,1fff8,fff0,3fc0"],":":[9,",,,,,,7c,7c,7c,7c,7c,,,,,,,,,,,7c,7c,7c,7c,7c"],";":[9,",,,,,,7c,7c,7c,7c,7c,,,,,,,,,,,7c,7c,7c,7c,7c,70,30,18,c"],"<":[20,",,,,,30000,3c000,3f000,3fc00,3ff00,ffc0,3ff0,ffc,3fc,3fc,ffc,3ff0,ffc0,3ff00,3fc00,3f000,3c000,30000"],"=":[20,",,,,,,,,,,3fffc,3fffc,3fffc,3fffc,,,,3fffc,3fffc,3fffc,3fffc"],">":[20,",,,,,c,3c,fc,3fc,ffc,3ff0,ffc0,3ff00,3fc00,3fc00,3ff00,ffc0,3ff0,ffc,3fc,fc,3c,c"],"?":[19,",1fc0,7ff0,fff8,fff8,1fffc,1f8fc,1f07c,1f000,1f800,1fc00,fe00,7f00,3f80,1f80,f80,700,200,,,,f80,f80,f80,f80,f80"],"@":[31,"ff800,3ffe00,ffff80,1f80fc0,3e003e0,78000f0,f0ff078,e1ffc38,1e3ffe3c,1c3ffe1c,1c3c1f1c,1c3c0f1c,1c3c0f1c,1c3c0f1c,1c3c0f1c,1c3c0f1c,1e3c1f1c,ffffe1c,7fffe3c,3fffc38,1fdf078,f0,3e0,fc0,ffff80,fffe00,fff800"],"A":[20,",f00,1f80,3fc0,7fe0,fff0,1fff8,3f9fc,3f0fc,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3fffc,3fffc,3fffc,3fffc,3fffc,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c"],"B":[20,",3ffc,fffc,1fffc,1fffc,3fffc,3f07c,3e07c,3e07c,3e07c,3f07c,3fffc,1fffc,fffc,1fffc,3fffc,3f07c,3e07c,3e07c,3e07c,3f07c,3fffc,1fffc,1fffc,fffc,3ffc"],"C":[21,",7fc0,1fff0,3fff8,3fff8,7fffc,7e0fc,7c07c,7c07c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c07c,7c07c,7e0fc,7fffc,3fff8,3fff8,1fff0,7fc0"],"D":[20,",3ffc,fffc,1fffc,1fffc,3fffc,3f07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3f07c,3fffc,1fffc,1fffc,fffc,3ffc"],"E":[20,",3fffc,3fffc,3fffc,3fffc,3fffc,7c,7c,7c,7c,7c,fffc,fffc,fffc,fffc,fffc,7c,7c,7c,7c,7c,3fffc,3fffc,3fffc,3fffc,3fffc"],"F":[18,",3fffc,3fffc,3fffc,3fffc,3fffc,7c,7c,7c,7c,7c,fffc,fffc,fffc,fffc,fffc,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c"],"G":[21,",7fc0,1fff0,3fff8,3fff8,7fffc,7e0fc,7c07c,7c07c,7c,7c,7c,7fc7c,7fc7c,7fc7c,7fc7c,7fc7c,7c07c,7c07c,7c07c,7e0fc,7fffc,3fff8,3fff8,1fff0,7fc0"],"H":[21,",7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7fffc,7fffc,7fffc,7fffc,7fffc,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c"],"I":[9,",7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c"],"J":[19,",1f000,1f000,1f000,1f000,1f000,1f000,1f000,1f000,1f000,1f000,1f000,1f000,1f000,1f000,1f000,1f000,1f07c,1f07c,1f07c,1f8fc,1fffc,fff8,fff8,7ff0,1fc0"],"K":[19,",1f07c,1f07c,1f07c,1f07c,1f07c,1f07c,1f07c,1f07c,1f87c,fc7c,7ffc,3ffc,1ffc,3ffc,7ffc,fc7c,1f87c,1f07c,1f07c,1f07c,1f07c,1f07c,1f07c,1f07c,1f07c"],"L":[17,",7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7c,7ffc,7ffc,7ffc,7ffc,7ffc"],"M":[28,",3e0007c,3f000fc,3f801fc,3fc03fc,3fe07fc,3ff0ffc,3ff9ffc,3fffffc,3efff7c,3e7fe7c,3e3fc7c,3e1f87c,3e0f07c,3e0607c,3e0007c,3e0007c,3e0007c,3e0007c,3e0007c,3e0007c,3e0007c,3e0007c,3e0007c,3e0007c,3e0007c"],"N":[23,",1f00fc,1f01fc,1f01fc,1f03fc,1f03fc,1f07fc,1f07fc,1f0ffc,1f0ffc,1f1ffc,1f1f7c,1f3f7c,1f3e7c,1f7e7c,1f7c7c,1ffc7c,1ff87c,1ff87c,1ff07c,1ff07c,1fe07c,1fe07c,1fc07c,1fc07c,1f807c"],"O":[21,",7fc0,1fff0,3fff8,3fff8,7fffc,7e0fc,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7e0fc,7fffc,3fff8,3fff8,1fff0,7fc0"],"P":[20,",3ffc,fffc,1fffc,1fffc,3fffc,3f07c,3e07c,3e07c,3e07c,3e07c,3e07c,3f07c,3fffc,1fffc,fffc,fffc,7ffc,7c,7c,7c,7c,7c,7c,7c,7c"],"Q":[21,",7fc0,1fff0,3fff8,3fff8,7fffc,7e0fc,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7e0fc,3fffc,3fff8,1fff8,7ff0,7ffc0,7fc00,7fc00,7f800,7f000"],"R":[20,",3ffc,fffc,1fffc,1fffc,3fffc,3f07c,3e07c,3e07c,3e07c,3e07c,3e07c,3f07c,3fffc,1fffc,fffc,1fffc,3fffc,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c"],"S":[21,",7fc0,1fff0,3fff8,3fff8,7fffc,7e0fc,7c07c,7c,7c,fc,7ffc,1fff8,3fff8,3fff0,7ffc0,7e000,7c000,7c07c,7c07c,7e0fc,7fffc,3fff8,3fff8,1fff0,7fc0"],"T":[19,",1fffc,1fffc,1fffc,1fffc,1fffc,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80,f80"],"U":[21,",7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7e0fc,7fffc,3fff8,3fff8,1fff0,7fc0"],"V":[20,",3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3f0fc,3f9fc,1fff8,fff0,7fe0,3fc0,1f80,f00"],"W":[29,",7c1f07c,7c1f07c,7c1f07c,7c1f07c,7c1f07c,7c1f07c,7c1f07c,7c1f07c,7c1f07c,7c1f07c,7c1f07c,7c1f07c,7c1f07c,7c1f07c,7c1f07c,7c1f07c,7c1f07c,7e3f8fc,7f7fdfc,3fffff8,1fffff0,ffbfe0,7f1fc0,3e0f80,1c0700"],"X":[20,",3e07c,3e07c,3e07c,3e07c,3e07c,3e07c,3f0fc,3f9fc,1fff8,fff0,7fe0,3fc0,1f80,3fc0,7fe0,fff0,1fff8,3f9fc,3f0fc,3e07c,3e07c,3e07c,3e07c,3e07c,3e07c"],"Y":[21,",7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7c07c,7e0fc,7f1fc,3fff8,1fff0,ffe0,7fc0,3f80,1f00,1f00,1f00,1f00,1f00,1f00,1f00,1f00"],"Z":[22,",ffffc,ffffc,ffffc,ffffc,ffffc,fc000,fc000,7e000,3f000,1f800,fc00,7e00,3f00,1f80,fc0,7e0,3f0,1f8,fc,fc,ffffc,ffffc,ffffc,ffffc,ffffc"]}};
+for(const n in FONT)for(const c in FONT[n]){const g=FONT[n][c];g[1]=g[1].split(',').map(r=>parseInt(r||0,16))}
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)');
+
+/* ---------- sample data ---------- */
+const NICK={ARI:'CARDINALS',ATL:'FALCONS',BAL:'RAVENS',BUF:'BILLS',CAR:'PANTHERS',CHI:'BEARS',CIN:'BENGALS',CLE:'BROWNS',DAL:'COWBOYS',DEN:'BRONCOS',DET:'LIONS',GB:'PACKERS',HOU:'TEXANS',IND:'COLTS',JAX:'JAGUARS',KC:'CHIEFS',LAC:'CHARGERS',LAR:'RAMS',LV:'RAIDERS',MIA:'DOLPHINS',MIN:'VIKINGS',NE:'PATRIOTS',NO:'SAINTS',NYG:'GIANTS',NYJ:'JETS',PHI:'EAGLES',PIT:'STEELERS',SEA:'SEAHAWKS',SF:'49ERS',TB:'BUCS',TEN:'TITANS',WAS:'COMMANDERS'};
+// away, home, window (0 early, 1 late, 2 night, 3 Monday), mid-game score, clock, final
+const GAMES=[['CIN','BAL',0,24,21,'Q3','8:12',34,31],['ATL','TB',0,17,13,'Q3','4:40',27,20],['DET','MIN',0,20,20,'Q3','6:05',30,27],['BUF','MIA',0,28,10,'Q3','2:31',38,17],['HOU','IND',0,13,16,'Q3','9:58',23,19],['NYG','PHI',0,10,24,'Q3','5:17',17,31],['CLE','PIT',0,6,9,'Q3','7:44',13,16],['JAX','TEN',0,21,14,'Q3','3:09',28,24],['CAR','NO',0,14,17,'Q3','1:26',24,23],['LAC','DEN',1,14,10,'Q3','10:20',20,24],['ARI','SF',1,17,21,'Q3','5:48',24,34],['LV','KC',1,7,20,'Q3','8:36',13,30],['SEA','LAR',1,16,17,'Q3','2:55',26,27],['DAL','WAS',1,24,23,'Q3','6:42',33,30],['GB','CHI',2,13,10,'Q3','4:01',27,17],['NE','NYJ',3,17,6,'Q3','9:13',26,9]].map(g=>({a:g[0],h:g[1],slot:g[2],mid:[g[3],g[4]],q:g[5],c:g[6],fin:[g[7],g[8]],add:[0,0]}));
+const KICK=['1:00','4:25','8:20','MON'];
+// name, team, position, projection, points mid-game, final points
+const P={};
+for(const[n,t,pos,proj,mid,fin]of[
+['Joe Burrow','CIN','QB',20.4,14.8,25.1],['Bijan Robinson','ATL','RB',18.9,13.4,21.6],['James Cook','BUF','RB',15.2,8.1,12.9],['Amon-Ra St. Brown','DET','WR',16.8,7.2,14.3],['Nico Collins','HOU','WR',14.6,9.9,17.2],['Trey McBride','ARI','TE',14.1,9.2,15.8],['Ladd McConkey','LAC','WR',13.3,5.1,9.4],['Brandon Aubrey','DAL','K',9.6,7,13],['Broncos defense','DEN','DEF',7.8,5,8],
+['Josh Allen','BUF','QB',23.1,19.6,27.4],['Jahmyr Gibbs','DET','RB',19.2,10.8,18.1],['Jonathan Taylor','IND','RB',17.5,6.3,11.2],["Ja'Marr Chase",'CIN','WR',19.6,15.7,24.9],['Puka Nacua','LAR','WR',17.8,8.8,15.5],['Brock Bowers','LV','TE',13.9,4.1,8.7],['Zay Flowers','BAL','WR',12.7,7.9,13.6],['Cameron Dicker','LAC','K',9.1,5,8],['Texans defense','HOU','DEF',8.2,3,6],
+['Lamar Jackson','BAL','QB',22.3,15.9,24.6],['Saquon Barkley','PHI','RB',18.1,14.2,22.8],["De'Von Achane",'MIA','RB',16.4,5.8,10.9],['Justin Jefferson','MIN','WR',17.2,11.5,19.3],['CeeDee Lamb','DAL','WR',16.9,9.3,17.7],['Drake London','ATL','WR',14.8,8.6,13.8],['George Kittle','SF','TE',12.4,8.3,13.1],['Chase Brown','CIN','RB',14.4,9.7,15.2],['Tee Higgins','CIN','WR',13.1,4.2,8.8],
+['Patrick Mahomes','KC','QB',19.8,13.1,22.7],['Christian McCaffrey','SF','RB',18.6,12.4,20.5],['Derrick Henry','BAL','RB',15.9,7.7,14.4],['Jaxon Smith-Njigba','SEA','WR',17.1,10.9,18.6],['Malik Nabers','NYG','WR',16.2,6.4,12.2],['Rashee Rice','KC','WR',14.9,8.2,14.1],['Tyler Warren','IND','TE',11.8,7.5,11.9],['Josh Jacobs','GB','RB',14.7,9.1,16.3],['Jameson Williams','DET','WR',12.2,3.6,9.5],['Baker Mayfield','TB','QB',17.6,10.2,17.9],
+['Drake Maye','NE','QB',18.8,12,20],['Rome Odunze','CHI','WR',12.1,6,11],['Garrett Wilson','NYJ','WR',13.4,5,9],['Terry McLaurin','WAS','WR',12.9,8,13]])P[n]={n,t,pos,proj,mid,fin};
+const LG={
+ std:{label:'Standard',tag:'STANDARD',names:['MY TEAM','RIVALS'],
+  sides:[[['QB','Joe Burrow'],['RB','Bijan Robinson'],['RB','James Cook'],['WR','Amon-Ra St. Brown'],['WR','Nico Collins'],['TE','Trey McBride'],['FLEX','Ladd McConkey'],['K','Brandon Aubrey'],['DEF','Broncos defense']],
+   [['QB','Josh Allen'],['RB','Jahmyr Gibbs'],['RB','Jonathan Taylor'],['WR',"Ja'Marr Chase"],['WR','Puka Nacua'],['TE','Brock Bowers'],['FLEX','Zay Flowers'],['K','Cameron Dicker'],['DEF','Texans defense']]],
+  rest:[['MIKE',88.2,'TONY',91],['DAVE',76.4,'JEFF',70.8],['RICO',99.6,'SAM',83.1],['BECCA',64.9,'WILL',72.3],['NATE',81.7,'JO',80.2]]},
+ sup:{label:'Superflex',tag:'SUPERFLEX',names:['MY TEAM','BIG DAVE'],
+  sides:[[['QB','Lamar Jackson'],['RB','Saquon Barkley'],['RB',"De'Von Achane"],['WR','Justin Jefferson'],['WR','CeeDee Lamb'],['WR','Drake London'],['TE','George Kittle'],['FLEX','Chase Brown'],['FLEX','Tee Higgins'],['SUPERFLEX','Joe Burrow']],
+   [['QB','Patrick Mahomes'],['RB','Christian McCaffrey'],['RB','Derrick Henry'],['WR','Jaxon Smith-Njigba'],['WR','Malik Nabers'],['WR','Rashee Rice'],['TE','Tyler Warren'],['FLEX','Josh Jacobs'],['FLEX','Jameson Williams'],['SUPERFLEX','Baker Mayfield']]],
+  rest:[['ALEX',101.5,'PRIYA',97.8],['CHRIS',66.3,'OMAR',89],['KATE',112.7,'LUIS',94.4],['BEN',78.1,'GINA',85.6]]}};
+const PHASES=[['pre','Before kickoff'],['early','Early games'],['late','Late games'],['night','Sunday night'],['mon','Monday night'],['done','All final']];
+const ST=[['pre','Yet to play'],['live','Playing'],['rz','Red zone'],['done','Finished'],['out','Out']];
+const TYPES={rec_td:['Receiving touchdowns','TOUCHDOWN'],rush_td:['Rushing touchdowns','TOUCHDOWN'],pass_td:['Passing touchdowns','TOUCHDOWN'],int:['Interceptions thrown','INTERCEPTED'],fum:['Fumbles lost','FUMBLE'],two:['Two-point conversions','2-POINT'],big_rec:['Long catches','BIG CATCH'],big_rush:['Long runs','BIG RUN'],fg:['Field goals','FIELD GOAL'],miss:['Missed kicks','NO GOOD'],def_td:['Defensive touchdowns','PICK SIX'],take:['Takeaways','TAKEAWAY'],rec:['Every catch','CATCH'],rush:['Every run','RUN'],comp:['Every completion','COMPLETE'],sack:['Sacks','SACK'],tfl:['Tackles for loss','LOSS'],tackle:['Solo tackles','TACKLE']};
+const CAN={QB:['pass_td','rush_td','int','fum','two'],RB:['rush_td','rec_td','big_rush','big_rec','two','fum'],WR:['rec_td','big_rec','two','fum'],TE:['rec_td','big_rec','two','fum'],K:['fg','miss'],DEF:['def_td','take']};
+const ALERTS={lead:'Lead changes',close:'Close matchup',final:'Matchup final',start:'Game starts',half:'Halftime',tight:'Close NFL games',end:'Final scores',perf:'100-yard games'};
+const STATS=['Fantasy points','Rushing yards','Receiving yards','Receptions','Passing yards','Passing TDs'];
+// type, player, yards, quarter, margin, words, points
+const PLAYS=[['rush_td','Bijan Robinson',12,3,4,'12-YD RUN',7.2],['rec_td',"Ja'Marr Chase",38,3,3,'38 YDS FROM BURROW',10.3],['int','Josh Allen',0,2,11,'PICKED OFF BY MIAMI',-2],['big_rec','Nico Collins',41,3,3,'41 YDS',4.6],['fg','Brandon Aubrey',54,3,1,'54 YDS',5],['big_rush','Jahmyr Gibbs',33,2,7,'33 YDS',3.3],['rec_td','George Kittle',9,3,4,'9 YDS',7.4],['fum','James Cook',0,3,18,'LOST AT THE 30',-2],['pass_td','Lamar Jackson',22,3,3,'22 YDS TO FLOWERS',4.9],['def_td','Broncos defense',44,3,4,'44-YD RETURN',6],['two','Saquon Barkley',2,3,14,'EAGLES LEAD BY 14',2],['take','Texans defense',0,2,3,'FUMBLE RECOVERY',2],['rec_td','Rome Odunze',27,3,3,'27 YDS',9.2],['miss','Cameron Dicker',49,2,4,'WIDE LEFT FROM 49',-1],['big_rec','Garrett Wilson',36,3,11,'36 YDS',4.1],['rush','Christian McCaffrey',6,3,4,'6 YDS',.6],['rec','Amon-Ra St. Brown',11,3,0,'11 YDS',1.6],['comp','Joe Burrow',14,3,3,'14 YDS TO HIGGINS',.6],['sack','Broncos defense',7,3,4,'LOSS OF 7',1],['tfl','Texans defense',3,3,3,'LOSS OF 3',0],['tackle','Broncos defense',0,3,4,'STOPPED SHORT',0],['rush_td','Derrick Henry',4,4,3,'4-YD RUN',6.4],['rec','Brock Bowers',8,4,13,'8 YDS',1.3],['rush','Jonathan Taylor',17,4,3,'17 YDS',1.7]].map(p=>({t:p[0],p:p[1],y:p[2],q:p[3],m:p[4],w:p[5],pts:p[6]}));
+
+/* ---------- state ---------- */
+const DEF=()=>({v:1,mode:'fan',lg:'std',game:0,phase:'early',side:0,pos:'RB',tab:'lineup',pl:{},names:{std:[...LG.std.names],sup:[...LG.sup.names]},c0:'#53b9ff',c1:'#ff5c8d',c2:'#ffb63d',mid:'live',split:true,sec:6,bri:100,spd:3,
+ types:Object.fromEntries(Object.keys(TYPES).map((k,i)=>[k,i<12])),who:{me:true,opp:true,other:true,none:true},fq:0,fm:99,fy:0,al:Object.fromEntries(Object.keys(ALERTS).map(k=>[k,true])),trk:[{p:'Bijan Robinson',s:'Rushing yards',n:100}],mute:[],bp:{who:'me',p:'Bijan Robinson',t:'rush_td',y:12}});
+let S=DEF();
+const KEY='mancave-scoreboard-v1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const gameOf=t=>GAMES.find(g=>g.a===t||g.h===t);
+const now=()=>PHASES.findIndex(p=>p[0]===S.phase)-1; // -1 before kickoff, 0..3 the window being played, 4 all final
+const gst=g=>g.slot>now()?'pre':g.slot===now()?'live':'done';
+function setPhase(id){S.phase=id;for(const g of GAMES)g.add=[0,0];for(const n in P){const st=gst(gameOf(P[n].t));S.pl[n]={st,pts:st==='pre'?0:st==='live'?P[n].mid:P[n].fin}}}
+const lampOf=slot=>slot==='SUPERFLEX'?'FLEX':slot==='K'||slot==='DEF'?'KD':slot;
+const at=(side,pos,lg=S.lg)=>LG[lg].sides[side].filter(s=>lampOf(s[0])===pos).map(s=>s[1]);
+const total=(side,lg=S.lg)=>LG[lg].sides[side].reduce((t,s)=>t+(S.pl[s[1]].st==='out'?0:S.pl[s[1]].pts),0);
+const isLive=n=>/live|rz/.test(S.pl[n].st);
+const count=(side,f)=>LG[S.lg].sides[side].filter(s=>f(S.pl[s[1]].st)).length;
+const owner=n=>{const o=[0,1].map(i=>LG[S.lg].sides[i].find(s=>s[1]===n));if(o[0])return{k:'me',side:0,pos:lampOf(o[0][0])};if(o[1])return{k:'opp',side:1,pos:lampOf(o[1][0])};
+ const x=S.lg==='std'?'sup':'std';return LG[x].sides[0].some(s=>s[1]===n)?{k:'other',lg:x}:{k:'none'}};
+function winChance(){let d=0,v=0;for(const i of[0,1])for(const[,n]of LG[S.lg].sides[i]){const q=S.pl[n],r=q.st==='pre'?1:isLive(n)?.45:0;d+=(i?-1:1)*((q.st==='out'?0:q.pts)+P[n].proj*r);v+=r*60}
+ if(!v)return d>0?100:d<0?0:50;const z=d/Math.sqrt(v),t=1/(1+.3275911*Math.abs(z)/Math.SQRT2),x=Math.abs(z)/Math.SQRT2,e=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return Math.min(99,Math.max(1,Math.round(50*(1+Math.sign(z)*e))))}
+
+/* A lamp: color is points against projection, brightness is how many are playing */
+function lamp(side,pos){
+ const men=at(side,pos).filter(n=>S.pl[n].st!=='out');
+ if(!men.length)return{c:'#fff',l:0,say:'off, because everyone here is out'};
+ const live=men.filter(isLive).length,go=men.filter(n=>S.pl[n].st!=='pre');
+ const l=[go.length?.36:.55,.64,.84,1][Math.min(3,live)],rz=men.some(n=>S.pl[n].st==='rz');
+ const many=live?`${live} playing, so it's ${['','medium','bright','at full'][Math.min(3,live)]}`:go.length===men.length?'everyone is finished, so it\'s dim':'nobody is playing, so it\'s dim';
+ if(!go.length)return{c:'#fff3d8',l,say:'white and dim, because nobody has started'};
+ const pts=go.reduce((t,n)=>t+S.pl[n].pts,0),exp=go.reduce((t,n)=>t+P[n].proj*(isLive(n)?.6:1),0),r=pts/exp;
+ const[c,w]=r>=1.08?['#4fe04a','green, ahead of projection']:r>=.85?['#ffd21f','yellow, close to projection']:['#ff3a24','red, behind projection'];
+ return{c,l,rz,say:`${w}. ${many[0].toUpperCase()+many.slice(1)}${rz?', and it pulses for the red zone':''}`}}
+
+/* ---------- LED panels ---------- */
+const rgb={};const col=(h,k=1)=>{const key=h+k;return rgb[key]??=(()=>{const n=parseInt(h.slice(1),16);return(255<<24|Math.round((n&255)*k)<<16|Math.round((n>>8&255)*k)<<8|Math.round((n>>16)*k))>>>0})()};
+class Led{
+ constructor(id,w,h,mm,box,label){Object.assign(this,{id,w,h,mm});const[x,z,bw,bh,off]=box;
+  this.cv=document.createElement('canvas');this.cv.setAttribute('role','img');this.cv.setAttribute('aria-label',label);
+  Object.assign(this.cv.style,{position:'absolute',left:`calc(var(--i)*${x+22-w*mm/50.8})`,top:`calc(var(--i)*${26-z-h*mm/50.8})`,width:`calc(var(--i)*${w*mm/25.4})`,height:`calc(var(--i)*${h*mm/25.4})`});
+  $('board').append(this.cv);this.s=document.createElement('canvas');this.s.width=w;this.s.height=h;this.sx=this.s.getContext('2d');this.im=this.sx.createImageData(w,h);this.b=new Uint32Array(this.im.data.buffer);this.x=this.cv.getContext('2d')}
+ size(inch){const d=devicePixelRatio||1,W=Math.max(1,Math.round(inch*this.w*this.mm/25.4*d)),H=Math.max(1,Math.round(inch*this.h*this.mm/25.4*d));if(this.cv.width===W&&this.cv.height===H)return;this.cv.width=W;this.cv.height=H;
+  const m=this.m=document.createElement('canvas');m.width=W;m.height=H;const c=m.getContext('2d'),p=W/this.w;this.pit=p;c.fillStyle='#090807';c.globalAlpha=Math.min(1,Math.max(.12,(p-1.4)/2.6));c.fillRect(0,0,W,H);c.globalAlpha=1;c.globalCompositeOperation='destination-out';c.beginPath();
+  for(let y=0;y<this.h;y++)for(let x=0;x<this.w;x++){c.moveTo((x+.94)*p,(y+.5)*p);c.arc((x+.5)*p,(y+.5)*p,.44*p,0,7)}c.fill();this.last=''}
+ clear(c=0){this.b.fill(c)}
+ rect(x,y,w,h,c){for(let j=Math.max(0,y);j<Math.min(this.h,y+h);j++)for(let i=Math.max(0,x);i<Math.min(this.w,x+w);i++)this.b[j*this.w+i]=c}
+ text(f,s,x,y,c){for(const ch of s){if(ch===' '){x+=Math.round(f*.4);continue}const g=FONT[f][ch];if(!g)continue;if(x>-g[0]-2&&x<this.w)g[1].forEach((r,j)=>{const yy=y+j-1;if(yy>=0&&yy<this.h)for(let i=0;r>>i;i++)if(r>>i&1&&x+i>=0&&x+i<this.w)this.b[yy*this.w+x+i]=c});x+=g[0]}return x}
+ mid(f,s,y,c){this.text(f,s,Math.round((this.w-wide(f,s))/2),y,c)}
+ show(){const X=this.x,{width:W,height:H}=this.cv;this.sx.putImageData(this.im,0,0);X.globalCompositeOperation='source-over';X.globalAlpha=1;X.fillStyle='#1b1917';X.fillRect(0,0,W,H);
+  X.globalAlpha=S.bri/100;X.imageSmoothingEnabled=false;X.drawImage(this.s,0,0,W,H);X.globalAlpha=1;X.drawImage(this.m,0,0);X.globalCompositeOperation='lighter';X.globalAlpha=.3*S.bri/100;X.imageSmoothingEnabled=true;X.drawImage(this.s,0,0,W,H)}
+}
+const wide=(f,s)=>{let w=0;for(const c of s)w+=c===' '?Math.round(f*.4):FONT[f][c]?.[0]||0;return w-1};
+const clean=s=>s.toUpperCase().replace(/[^!-Z ]/g,'');
+const fit=(s,w,sizes)=>sizes.find(f=>wide(f,s)<=w)??sizes.at(-1);
+// Tall scoreboard digits, drawn as segments with notched corners
+const SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg'};
+function bigScore(p,str,c){
+ const n=str.replace(/\D/g,'').length,dot=str.includes('.'),neg=str[0]==='-';
+ const[w,t,g]=n>4?[10,3,1]:n===4?[12,3,2]:n===3?[13,4,3]:[17,5,4],h=28,y=2;let W=n*w+(n-1)*g+(dot?t+g:0)+(neg?6:0),x=Math.round((64-W)/2);
+ for(const ch of str){if(ch==='-'){p.rect(x,y+13,4,t,c);x+=6;continue}if(ch==='.'){p.rect(x,y+h-t,t,t,c);x+=t+g;continue}
+  const on=SEG[ch],q=(h-t)/2|0,r=(k,...a)=>on.includes(k)&&p.rect(...a,c);
+  r('a',x,y,w,t);r('g',x,y+q,w,t);r('d',x,y+h-t,w,t);r('f',x,y,t,q+t);r('b',x+w-t,y,t,q+t);r('e',x,y+q,t,h-q);r('c',x+w-t,y+q,t,h-q);
+  if(!'147'.includes(ch))for(const[i,j]of[[0,0],[w-1,0],[0,h-1],[w-1,h-1]])p.rect(x+i,y+j,1,1,0);
+  x+=w+g}}
+
+const L={};
+const trim=(x,z,w,h)=>{const d=document.createElement('div');d.className='trim';d.style.cssText=`left:calc(var(--i)*${x+22-w/2});top:calc(var(--i)*${26-z-h/2});width:calc(var(--i)*${w});height:calc(var(--i)*${h})`;$('board').append(d)};
+trim(0,21.9,38.7,4.05);trim(-12.6,14.375,13.5,10.45);trim(12.6,14.375,13.5,10.45);trim(0,17.25,8.46,4.7);trim(0,4.55,38.7,4.7);
+L.top=new Led('top',384,32,2.5,[0,21.9],'Around the league');
+for(const[i,x]of[[0,-12.6],[1,12.6]]){L['n'+i]=new Led('n'+i,128,32,2.5,[x,17.525],'Team name');L['s'+i]=new Led('s'+i,64,32,5,[x,12.8],'Score')}
+L.mid=new Led('mid',64,32,3,[0,17.25],'Clock');L.tick=new Led('tick',320,32,3,[0,4.55],'Ticker');
+const POS=['QB','RB','WR','TE','FLEX'],LAMPS={};
+for(const i of[0,1])POS.forEach((p,k)=>{const b=document.createElement('button');b.className='lamp';b.innerHTML=`<i><b></b></i>${p}`;b.style.left=`calc(var(--i)*${22+(i?12.6:-12.6)+(k-2)*2.65})`;b.style.top=`calc(var(--i)*${26-8.39-.656})`;b.onclick=()=>{S.side=i;S.pos=p;S.tab='lineup';ui()};$('board').append(b);LAMPS[i+p]=b});
+$('lace').innerHTML=[22,26,30,34,38].map(x=>`<rect x="${x-.65}" y="13.9" width="1.3" height="6.2" rx=".5"/>`).join('');
+
+/* ---------- drawing the panels ---------- */
+let ev=null,queue=[],disp=[0,0],page=0,pageAt=0,feed=[],feedW=1,off=0,held=0;
+const cream='#fff1d0',amber='#ffb63d',good='#7fe86a',bad='#ff5a44';
+const hue=k=>k==='me'||k==='other'?S.c0:k==='opp'?S.c1:amber;
+const cur=()=>GAMES[S.game];
+const gscore=(g,i)=>gst(g)==='pre'?0:(gst(g)==='live'?g.mid:g.fin)[i]+g.add[i];
+const goal=()=>S.mode==='fan'?[total(0),total(1)]:[gscore(cur(),0),gscore(cur(),1)];
+const paint=(p,sig,f)=>{if(p.last===sig)return;p.last=sig;f(p);p.show()};
+function drawTop(t){
+ if(t-pageAt>S.sec*1000){page++;pageAt=t}
+ if(S.mode==='fan'){
+  const o=S.lg==='std'?'sup':'std',far={pre:0,early:.55,late:.85,night:.95,mon:1,done:1.05}[S.phase],R=LG[S.lg].rest.map(([a,x,b,y])=>[a,x*far,b,y*far]),per=S.split?3:4,n=Math.ceil(R.length/per),pg=page%n,show=R.slice(pg*per,pg*per+per),a=total(0,o),b=total(1,o);
+  paint(L.top,['f',S.lg,S.phase,S.split,pg,a.toFixed(1),b.toFixed(1),S.c0,S.bri].join(),p=>{p.clear();const W=S.split?85:96;
+   show.forEach(([n1,s1,n2,s2],i)=>{const x=i*W+4;[[n1,s1,s1>=s2],[n2,s2,s2>s1]].forEach(([nm,s,w],j)=>{const y=3+j*15,v=s.toFixed(1);p.text(10,nm,x,y,col(cream,w?1:.6));p.text(10,v,x+W-9-wide(10,v),y,col(amber,w?1:.6))});if(i)p.rect(i*W,4,1,24,col('#8a7a5c'))});
+   if(S.split){p.rect(256,2,2,28,col(cream));const T=LG[o].tag,V=`${a.toFixed(1)}-${b.toFixed(1)}`;p.text(10,T,258+Math.round((126-wide(10,T))/2),3,col(S.c0));p.text(10,V,258+Math.round((126-wide(10,V))/2),18,col(a>=b?good:bad))}})}
+ else{const G=[...GAMES].sort((a,b)=>'live,pre,done'.indexOf(gst(a))-'live,pre,done'.indexOf(gst(b))),pg=page%4,show=G.slice(pg*4,pg*4+4);
+  paint(L.top,['n',pg,S.phase,show.map(g=>g.add),S.bri].join(),p=>{p.clear();show.forEach((g,i)=>{const x=i*96+3,s=gst(g),A=gscore(g,0),B=gscore(g,1);
+   [[g.a,A,A>=B],[g.h,B,B>=A]].forEach(([t,v,w],j)=>{const y=3+j*15;p.text(10,t,x,y,col(cream,s==='pre'||w?1:.6));if(s!=='pre')p.text(10,''+v,x+52-wide(10,''+v),y,col(amber,w?1:.6))});
+   if(s==='live'){p.text(10,g.q,x+59,3,col(good));p.text(10,g.c,x+59,18,col(good))}else p.text(10,s==='pre'?KICK[g.slot]:'FIN',x+59,10,col(cream,.7));if(i)p.rect(i*96-2,4,1,24,col('#8a7a5c'))})})}}
+function drawSides(t){
+ const G=goal(),g=cur();
+ for(const i of[0,1]){if(Math.abs(G[i]-disp[i])>.004)disp[i]+=Math.sign(G[i]-disp[i])*Math.min(Math.abs(G[i]-disp[i]),Math.max(.04,Math.abs(G[i]-disp[i])*.07));
+  const hot=ev?.sides.includes(i),dim=ev&&!hot&&ev.sides.length?.38:1,flash=hot&&!still.matches&&t-ev.t0<2000&&(t-ev.t0)%500>250,H=hot?ev.hue[i]:'';
+  const nm=hot?ev.word:clean(S.mode==='fan'?S.names[S.lg][i]:NICK[i?g.h:g.a])||'TEAM',sc=S.mode==='fan'?disp[i].toFixed(2):Math.round(disp[i])+'';
+  paint(L['n'+i],[nm,H,flash,dim,S.bri].join(),p=>{const f=fit(nm,124,[20,15,10]),inv=hot&&!flash;p.clear(inv?col(H):0);p.mid(f,nm,Math.round((32-f)/2),inv?col('#140a06'):col(hot?H:cream,dim))});
+  paint(L['s'+i],[sc,H,dim,S.c2,S.bri].join(),p=>{p.clear();bigScore(p,sc,col(hot?H:S.c2,dim))})}
+ const live=[0,1].reduce((n,i)=>n+count(i,s=>/live|rz/.test(s)),0),left=count(0,s=>s==='pre')+'-'+count(1,s=>s==='pre');
+ const s=gst(g),A=ev&&ev.pts!==''?['',ev.pts]:S.mode==='nfl'?s==='pre'?['KICKOFF',KICK[g.slot]]:s==='live'?[g.q,g.c]:['FINAL','']:['WEEK 16',S.mid==='live'?live+' LIVE':S.mid==='win'?'WIN '+winChance()+'%':left+' LEFT'];
+ paint(L.mid,[A,!!ev,S.bri].join(),p=>{p.clear();if(ev&&ev.pts!=='')p.mid(fit(A[1],62,[20,15,10]),A[1],7,col(A[1][0]==='-'?bad:good));else if(!A[1])p.mid(15,A[0],8,col(cream));else{p.mid(10,A[0],3,col(cream));p.mid(fit(A[1],62,[15,10]),A[1],15,col(good))}})}
+function drawLamps(){for(const i of[0,1])for(const k of POS){const q=lamp(i,k),b=LAMPS[i+k];b.style.setProperty('--c',q.c);b.style.setProperty('--l',q.l*S.bri/100);b.classList.toggle('pulse',!!q.rz);b.classList.toggle('blink',!!ev?.lamps.includes(i+k));b.classList.toggle('on',S.tab==='lineup'&&S.side===i&&S.pos===k);b.setAttribute('aria-label',`${i?'Opponent':'My'} ${k} lamp: ${q.say}`)}}
+
+/* ---------- ticker ---------- */
+const sign=n=>(n>0?'+':'')+(+n.toFixed(1));
+const TAG=o=>o.k==='me'?'YOU':o.k==='opp'?'OPP':o.k==='other'?LG[o.lg].tag:'';
+const runs=(o,word,who,words,pts)=>[TAG(o)&&{tag:TAG(o),c:hue(o.k)},{s:word,c:hue(o.k)},{s:clean(who),c:cream},words&&{s:words,c:amber},pts!==''&&pts!=null&&o.k!=='none'&&{s:sign(pts),c:pts<0?bad:good}].filter(Boolean);
+const gain=/rec|rush|comp|pass/;
+const passes=p=>{const g=gameOf(P[p.p].t);return S.types[p.t]&&S.who[owner(p.p).k]&&p.q>=(S.fq===2?3:S.fq)&&p.m<=S.fm&&(!gain.test(p.t)||p.y>=S.fy)&&!S.mute.includes(g.a+g.h)};
+function build(){
+ const past=PLAYS.filter(p=>gst(gameOf(P[p.p].t))!=='pre'),it=past.filter(passes).map(p=>runs(owner(p.p),TYPES[p.t][1],p.p,p.w,p.pts)),n=it.length;
+ const N=S.names[S.lg].map(clean),d=total(0)-total(1),info=(w,s,c=cream)=>[{s:w,c},{s,c:amber}],ex=[];
+ if(S.al.lead)ex.push([{tag:d>=0?'YOU':'OPP',c:d>=0?S.c0:S.c1},{s:'LEAD CHANGE',c:d>=0?S.c0:S.c1},{s:`${N[d>=0?0:1]} UP ${Math.abs(d).toFixed(1)}`,c:cream}]);
+ if(S.al.close&&Math.abs(d)<12)ex.push(info('CLOSE MATCHUP',`${total(0).toFixed(1)}-${total(1).toFixed(1)}`));
+ if(S.al.final&&S.phase==='done')ex.push(info('MATCHUP FINAL',`${N[d>=0?0:1]} WINS BY ${Math.abs(d).toFixed(1)}`));
+ for(const g of GAMES){if(S.mute.includes(g.a+g.h))continue;const s=gst(g),V=`${g.a} ${gscore(g,0)} ${g.h} ${gscore(g,1)}`;if(S.al.end&&s==='done'&&g.slot===Math.min(3,now()-1))ex.push(info('FINAL',V));if(S.al.tight&&s==='live'&&Math.abs(gscore(g,0)-gscore(g,1))<=1)ex.push(info('CLOSE GAME',V));}
+ const nx=GAMES.find(g=>gst(g)==='pre'&&!S.mute.includes(g.a+g.h)),lv=GAMES.find(g=>gst(g)==='live'&&!S.mute.includes(g.a+g.h));
+ if(S.al.start&&nx)ex.push(info('UP NEXT',`${g2(nx)} ${KICK[nx.slot]}`));if(S.al.half&&lv)ex.push(info('HALFTIME',g2(lv)));
+ if(S.al.perf&&S.phase!=='pre')ex.push(runs(owner('Saquon Barkley'),'100-YARD GAME','Saquon Barkley','118 RUSHING',''));
+ if(S.phase!=='pre')for(const k of S.trk)ex.push(runs(owner(k.p),'TRACKER',k.p,`PASSED ${k.n} ${k.s.toUpperCase()}`,''));
+ ex.forEach((e,i)=>it.splice(Math.min(it.length,2+i*3),0,e));
+ if(!it.length)it.push([{s:'NO ALERTS TURNED ON',c:cream}]);
+ feed=[];let x=0;for(const e of it){for(const r of e){const w=r.tag?wide(15,r.tag)+8:wide(20,r.s);feed.push({...r,x,w});x+=w+10}feed.push({dia:1,x:x+6,w:7});x+=30}feedW=x;
+ $('count').textContent=`Showing ${n} of ${past.length} sample plays so far, plus ${ex.length} other alert${ex.length===1?'':'s'}.`}
+const g2=g=>`${g.a} AT ${g.h}`;
+function put(p,r,x){if(r.dia){for(let j=0;j<7;j++){const k=3-Math.abs(3-j);p.rect(x+3-k,13+j,2*k+1,1,col('#8a7a5c'))}}else if(r.tag){p.rect(x,6,r.w,21,col(r.c));p.text(15,r.tag,x+4,9,col('#140a06'))}else p.text(20,r.s,x,6,col(r.c))}
+let lastT=0;
+function drawTick(t){
+ const p=L.tick;
+ if(ev){const e=t-ev.t0,on=still.matches||e%500<250||e>2000;p.clear();
+  const L2=ev.sides.length===2||ev.k==='both';
+  if(e<2200){const f=25;if(on){p.rect(0,0,160,32,col(ev.bar[0]));p.rect(160,0,160,32,col(ev.bar[1]))}p.mid(fit(ev.word,300,[25,20]),ev.word,4,on?col('#140a06'):col(ev.bar[0]))}
+  else{p.rect(0,0,160,3,col(ev.bar[0]));p.rect(160,0,160,3,col(ev.bar[1]));p.rect(0,29,160,3,col(ev.bar[0]));p.rect(160,29,160,3,col(ev.bar[1]));
+   const o=ev.w<=310?Math.round((320-ev.w)/2):8-Math.round(Math.max(0,e-3600)/1000*90);for(const r of ev.runs)if(o+r.x<320&&o+r.x+r.w>0)put(p,r,o+r.x)}
+  p.show();return}
+ if(still.matches){if(t-held<3500)return;held=t;off=(off+240)%feedW}else off=(off+Math.min(60,t-lastT)/1000*[25,45,70,100,140][S.spd-1])%feedW;
+ p.clear();const o=Math.floor(off);for(const r of feed)for(const x of[r.x-o,r.x-o+feedW])if(x<320&&x+r.w>0)put(p,r,x);p.show()}
+
+/* ---------- big plays ---------- */
+const QBS={CIN:'Joe Burrow',BUF:'Josh Allen',BAL:'Lamar Jackson',KC:'Patrick Mahomes',TB:'Baker Mayfield',NE:'Drake Maye'};
+function points(t,y){return{rec_td:6.5+y/10,rush_td:6+y/10,pass_td:4+y/25,int:-2,fum:-2,two:2,big_rec:.5+y/10,big_rush:y/10,fg:y>=50?5:y>=40?4:3,miss:-1,def_td:6,take:2}[t]}
+const hasY=t=>!/^(int|fum|two|take)$/.test(t);
+const TO={'Joe Burrow':["Ja'Marr Chase",'Tee Higgins'],'Josh Allen':['James Cook'],'Lamar Jackson':['Zay Flowers'],'Patrick Mahomes':['Rashee Rice']};
+function plan({p,t,y}){ // who gets points from this play, and what the ticker says
+ const list=[[p,points(t,y)]],me=P[p];let words=hasY(t)?`${y} YDS`:'';
+ if(/^rec_td$|^big_rec$/.test(t)&&QBS[me.t]&&QBS[me.t]!==p){list.push([QBS[me.t],(t==='rec_td'?4:0)+y/25]);words+=' FROM '+clean(QBS[me.t].split(' ').at(-1))}
+ if(t==='pass_td'){const r=(TO[p]||[]).find(n=>/me|opp/.test(owner(n).k));if(r){list.push([r,6.5+y/10]);words+=' TO '+clean(r.split(' ').at(-1))}}
+ if(t==='rush_td')words=`${y}-YD RUN`;if(t==='fg')words=`GOOD FROM ${y}`;if(t==='miss')words=`MISSED FROM ${y}`;if(t==='def_td')words=`${y}-YD RETURN`;
+ return{list,words}}
+function fire(b){if(ev){if(queue.length<3)queue.push(b);return}
+ const{list,words}=plan(b),o=owner(b.p),team=P[b.p].t,g=gameOf(team),parts=list.map(([n,pts])=>({n,pts,o:owner(n)})),inIt=parts.filter(q=>q.o.side!=null),ks=[...new Set(inIt.map(q=>q.o.k))];
+ for(const q of parts){const s=S.pl[q.n];if(!isLive(q.n))s.st='live';s.pts=Math.round((s.pts+q.pts)*100)/100}
+ const gi=g.a===team?0:1,add={rec_td:7,rush_td:7,pass_td:7,def_td:7,fg:3,two:2}[b.t]||0;g.add[gi]+=add;
+ const k=ks.length===2?'both':ks[0]||o.k,lead=inIt.find(q=>q.n===b.p)||inIt[0],h={0:S.c0,1:S.c1};
+ let sides=[...new Set(inIt.map(q=>q.o.side))],hs=h;
+ if(S.mode==='nfl'){sides=g===cur()?[gi]:[];hs={[gi]:hue(k==='both'?o.k:k)}}
+ const main=o.k==='none'&&lead?lead.o:o,rs=runs(main,TYPES[b.t][1],b.p,words,parts[0].o.side!=null||o.k==='other'?parts[0].pts:'');
+ const mate=parts[1];if(mate&&(mate.o.side!=null||mate.o.k==='other'))rs.push({tag:TAG(mate.o),c:hue(mate.o.k)},{s:clean(mate.n.split(' ').at(-1)),c:cream},{s:sign(mate.pts),c:good});
+ let x=0;const laid=rs.map(r=>{const w=r.tag?wide(15,r.tag)+8:wide(20,r.s),q={...r,x,w};x+=w+10;return q});
+ const dur=x-10<=310?7000:3600+x/90*1000;
+ ev={t0:performance.now(),dur,k,word:TYPES[b.t][1],pts:k==='both'||(k==='none')?'':sign((lead||parts[0]).pts),sides,hue:hs,lamps:inIt.filter(q=>q.o.pos!=='KD').map(q=>q.o.side+q.o.pos),bar:k==='both'?[S.c0,S.c1]:[hue(k),hue(k)],runs:laid,w:x-10};
+ const nm=n=>P[n].n,say=k==='both'?`<b>${esc(nm(b.p))}</b> and <b>${esc(nm(parts[1].n))}</b> were on opposite sides of this one. ${parts.map(q=>`${esc(nm(q.n))} gets ${q.o.side===0?'you':'your opponent'} ${sign(q.pts)}`).join(', and ')}.`:
+  k==='me'?`<b>${esc(nm(lead.n))}</b> is on your team, so your side lights up. ${inIt.length===2?`${esc(nm(parts[1].n))} is yours too, so both lamps blink.`:`That's ${sign(lead.pts)} for you.`}`:
+  k==='opp'?`<b>${esc(nm(lead.n))}</b> is on your opponent's team, so their side lights up with ${sign(lead.pts)}.`:
+  k==='other'?`<b>${esc(nm(b.p))}</b> isn't in this matchup, but you have them in ${esc(LG[o.lg].label)}, so the ticker tags it.`:`<b>${esc(nm(b.p))}</b> isn't on either team, so it only runs on the ticker.`;
+ const hide=!S.types[b.t]||!S.who[o.k]||(gain.test(b.t)&&b.y<S.fy)||S.mute.includes(g.a+g.h);
+ $('say').innerHTML=say+(hide?' Your ticker settings would normally hide this one.':'');build();lineup();save()}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const pick=a=>a[Math.random()*a.length|0];
+function quick(k){
+ const ps=k==='me'||k==='opp'?LG[S.lg].sides[k==='me'?0:1].map(s=>s[1]).filter(n=>/RB|WR|TE/.test(P[n].pos)):[];
+ if(k==='both'){const c=[];for(const n in P)for(const t of['rec_td']){const ow=plan({p:n,t,y:20}).list.map(q=>owner(q[0]).k);if(ow.includes('me')&&ow.includes('opp'))c.push(n)}
+  if(!c.length){$('say').textContent='Nobody on these two teams throws to the other side. Switch to the Standard league to see one play hit both.';return}return fire({p:pick(c),t:'rec_td',y:8+Math.random()*50|0})}
+ if(k==='none'){const n=pick(Object.keys(P).filter(n=>owner(n).k==='none'&&plan({p:n,t:'rec_td',y:9}).list.every(q=>owner(q[0]).k==='none')&&/WR|RB|TE/.test(P[n].pos)));return fire({p:n,t:P[n].pos==='RB'?'rush_td':'rec_td',y:5+Math.random()*45|0})}
+ // prefer a player whose passer isn't on the other side
+ const solo=ps.filter(n=>{const t=P[n].pos==='RB'?'rush_td':'rec_td';return plan({p:n,t,y:9}).list.every(q=>owner(q[0]).k!==(k==='me'?'opp':'me'))}),liveOnes=solo.filter(isLive),n=pick(liveOnes.length?liveOnes:solo);
+ fire({p:n,t:P[n].pos==='RB'?'rush_td':'rec_td',y:3+Math.random()*50|0})}
+let auto=0,autoAt=0;
+function autoPlay(t){if(!auto||ev||t<autoAt)return;autoAt=t+9500;const n=pick(Object.keys(P).filter(isLive));if(!n){$('say').textContent='Nobody is playing right now. Choose Early games or Late games first.';return}const t2=pick(CAN[P[n].pos]);fire({p:n,t:t2,y:/fg|miss/.test(t2)?30+Math.random()*28|0:/big/.test(t2)?25+Math.random()*45|0:2+Math.random()*40|0})}
+
+/* ---------- controls ---------- */
+const seg=(id,opts,val,f)=>{const e=$(id);e.innerHTML=opts.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v==val}">${esc(l)}</button>`).join('');e.onclick=x=>{const b=x.target.closest('button');if(b)f(b.dataset.v)}};
+const opts=(id,list,val)=>{$(id).innerHTML=list.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');$(id).value=val};
+const TABS=[['lineup','Lineups'],['play','Big play'],['ticker','Ticker'],['look','Settings']];
+function lineup(){
+ const names=S.names[S.lg];seg('side',[[0,names[0]||'My team'],[1,names[1]||'Opponent']],S.side,v=>{S.side=+v;ui()});
+ $('pos').innerHTML=[...POS,'KD'].map(p=>{const q=p==='KD'?{c:'#000',l:0}:lamp(S.side,p);return`<button data-p="${p}" aria-pressed="${p===S.pos}" style="--c:${q.c};--l:${q.l}">${p==='KD'?'':'<i></i>'}${p==='KD'?'K, DEF':p}</button>`}).join('');
+ const men=at(S.side,S.pos);$('why').textContent=S.pos==='KD'?men.length?'Kicker and defense have no lamp, but their points and plays still count.':'This league has no kicker or defense.':`The ${S.pos} lamp is ${lamp(S.side,S.pos).say}.`;
+ $('men').innerHTML=men.map((n,i)=>{const q=S.pl[n],p=P[n];return`<div class="man" data-n="${esc(n)}"><header><strong>${esc(n)}</strong><span>${p.t}, projected ${p.proj}</span></header><div class="seg" role="group" aria-label="${esc(n)} status">${ST.map(([v,l])=>`<button data-st="${v}" aria-pressed="${q.st===v}">${l}</button>`).join('')}</div><label><input type="range" id="pt${i}" min="-4" max="45" step="0.1" value="${q.pts}" aria-label="${esc(n)} points" ${/pre|out/.test(q.st)?'disabled':''}><output>${q.pts.toFixed(1)} pts</output></label></div>`}).join('');
+ $('all').parentNode.hidden=men.length<2;$('all').innerHTML=ST.map(([v,l])=>`<button data-st="${v}">${l}</button>`).join('')}
+function setSt(n,st){const q=S.pl[n],o=q.st;q.st=st;if(st==='pre')q.pts=0;else if(st!=='out'&&(o==='pre'||(o==='out'&&!q.pts)))q.pts=st==='done'?P[n].fin:P[n].mid;else if(st==='done'&&o!=='done'&&q.pts===P[n].mid)q.pts=P[n].fin;else if(/live|rz/.test(st)&&o==='done'&&q.pts===P[n].fin)q.pts=P[n].mid}
+const changed=()=>{lineup();build();save()};
+$('pos').onclick=e=>{const b=e.target.closest('button');if(b){S.pos=b.dataset.p;lineup();save()}};
+$('men').onclick=e=>{const b=e.target.closest('[data-st]');if(b){const n=b.closest('.man').dataset.n;setSt(n,b.dataset.st);changed();[...$('men').children].find(m=>m.dataset.n===n)?.querySelector(`[data-st=${b.dataset.st}]`)?.focus()}};
+$('men').oninput=e=>{const m=e.target.closest('.man');S.pl[m.dataset.n].pts=+e.target.value;m.querySelector('output').textContent=(+e.target.value).toFixed(1)+' pts';if(S.pos!=='KD'){const q=lamp(S.side,S.pos);$('why').textContent=`The ${S.pos} lamp is ${q.say}.`;const i=$('pos').querySelector('[aria-pressed=true]');i.style.setProperty('--c',q.c);i.style.setProperty('--l',q.l)}save()};
+$('men').onchange=()=>build();
+$('all').onclick=e=>{const b=e.target.closest('button');if(b){at(S.side,S.pos).forEach(n=>setSt(n,b.dataset.st));changed()}};
+function bigPlay(){
+ const b=S.bp;seg('who',[['me','Mine'],['opp','Opponent'],['other','My other league'],['none','Nobody\'s']],b.who,v=>{b.who=v;b.p='';bigPlay();save()});
+ const ps=Object.keys(P).filter(n=>owner(n).k===b.who);if(!ps.includes(b.p))b.p=ps[0];opts('bpP',ps.map(n=>[n,`${n}, ${P[n].pos==='DEF'?'DEF':P[n].t+' '+P[n].pos}`]),b.p);
+ const ts=CAN[P[b.p].pos];if(!ts.includes(b.t))b.t=ts[0];const one={rec_td:'Receiving touchdown',rush_td:'Rushing touchdown',pass_td:'Passing touchdown',int:'Throws an interception',fum:'Loses a fumble',two:'Two-point conversion',big_rec:'Long catch',big_rush:'Long run',fg:'Field goal',miss:'Missed field goal',def_td:'Defensive touchdown',take:'Takeaway'};
+ opts('bpT',ts.map(t=>[t,one[t]]),b.t);$('bpYw').hidden=!hasY(b.t);if(/fg|miss/.test(b.t))b.y=Math.min(65,Math.max(19,b.y));$('bpY').value=b.y;$('bpYo').textContent=b.y;
+ const l=plan(b).list.map(([n,p])=>{const o=owner(n);return`${n}: ${sign(p)} points${o.k==='me'?' for you':o.k==='opp'?' for your opponent':o.k==='other'?' in your other league':', not in this matchup'}`});$('bpWhat').textContent=l.join('. ')+'.'}
+$('bpP').onchange=e=>{S.bp.p=e.target.value;bigPlay();save()};$('bpT').onchange=e=>{S.bp.t=e.target.value;bigPlay();save()};$('bpY').oninput=e=>{S.bp.y=+e.target.value;bigPlay();save()};
+$('run').onclick=()=>fire({...S.bp});$('quick').onclick=e=>{const q=e.target.dataset.q;if(q)quick(q)};
+$('auto').onclick=()=>{auto=!auto;autoAt=0;$('auto').setAttribute('aria-pressed',auto);$('auto').textContent=auto?'Stop':'Let it run'};
+$('reset').onclick=()=>{ev=null;queue=[];S.pl={};setPhase(S.phase);$('say').textContent='Scores and lineups are back to the sample.';ui()};
+const checks=(id,map,obj)=>{$(id).innerHTML=Object.entries(map).map(([k,l])=>`<label><input type="checkbox" id="${id}-${k}" data-k="${k}" ${obj[k]?'checked':''}>${esc(l)}</label>`).join('');$(id).onchange=e=>{obj[e.target.dataset.k]=e.target.checked;build();save()}};
+function ticker(){
+ checks('types',Object.fromEntries(Object.entries(TYPES).map(([k,v])=>[k,v[0]])),S.types);checks('whos',{me:'My players',opp:"My opponent's",other:'My other leagues',none:'Everyone else'},S.who);checks('alerts',ALERTS,S.al);
+ $('fq').value=S.fq;$('fm').value=S.fm;$('fy').value=S.fy;$('fyo').textContent=S.fy?S.fy+' yards':'any';
+ opts('tp',Object.keys(P).filter(n=>/me|opp/.test(owner(n).k)&&P[n].pos!=='DEF').map(n=>[n,n]),S.trk[0]?.p);if(!$('tp').value)$('tp').selectedIndex=0;opts('ts',STATS.map(s=>[s,s]),'Rushing yards');
+ $('tl').innerHTML=S.trk.map((k,i)=>`<div class="trk"><span>${esc(k.p)}, ${k.n} ${esc(k.s.toLowerCase().replace('tds','TDs'))}</span><button data-i="${i}">Remove</button></div>`).join('');
+ opts('mute',[['','Choose a game to mute'],...GAMES.filter(g=>!S.mute.includes(g.a+g.h)).map(g=>[g.a+g.h,`${g.a} at ${g.h}`])],'');
+ $('ml').innerHTML=S.mute.map(m=>{const g=GAMES.find(g=>g.a+g.h===m);return`<div class="trk"><span>${g.a} at ${g.h} is muted</span><button data-m="${m}">Unmute</button></div>`}).join('')}
+const tk=()=>{ticker();build();save()};
+$('fq').onchange=e=>{S.fq=+e.target.value;tk()};$('fm').onchange=e=>{S.fm=+e.target.value;tk()};$('fy').oninput=e=>{S.fy=+e.target.value;$('fyo').textContent=S.fy?S.fy+' yards':'any';build();save()};
+$('tadd').onclick=()=>{const n=Math.round(+$('tn').value);if(n>0&&n<=600){S.trk.push({p:$('tp').value,s:$('ts').value,n});tk()}};
+$('tl').onclick=e=>{if(e.target.dataset.i){S.trk.splice(+e.target.dataset.i,1);tk()}};$('mute').onchange=e=>{if(e.target.value){S.mute.push(e.target.value);tk()}};$('ml').onclick=e=>{if(e.target.dataset.m){S.mute=S.mute.filter(m=>m!==e.target.dataset.m);tk()}};
+const colors=()=>{document.documentElement.style.setProperty('--me',S.c0);document.documentElement.style.setProperty('--opp',S.c1)};
+function look(){$('n0').value=S.names[S.lg][0];$('n1').value=S.names[S.lg][1];for(const k of['c0','c1','c2','mid','sec','bri','spd'])$(k).value=S[k];$('split').checked=S.split;outs();colors()}
+const outs=()=>{$('seco').textContent=S.sec+' seconds';$('brio').textContent=S.bri+'%';$('spdo').textContent=['slowest','slow','normal','fast','fastest'][S.spd-1]};
+for(const i of[0,1])$('n'+i).oninput=e=>{S.names[S.lg][i]=e.target.value;build();lineup();save()};
+for(const k of['c0','c1','c2','mid'])$(k).oninput=e=>{S[k]=e.target.value;colors();build();save()};
+for(const k of['sec','bri','spd'])$(k).oninput=e=>{S[k]=+e.target.value;outs();save()};
+$('split').onchange=e=>{S.split=e.target.checked;page=0;save()};
+$('wipe').onclick=()=>{S=DEF();setPhase('early');ev=null;queue=[];ui()};
+function ui(){
+ seg('mode',[['fan','Fantasy'],['nfl','NFL game']],S.mode,v=>{S.mode=v;page=0;disp=goal();ui()});
+ seg('lg',Object.entries(LG).map(([k,l])=>[k,l.label]),S.lg,v=>{S.lg=v;page=0;S.bp.p='';disp=goal();ui()});
+ $('game').hidden=S.mode!=='nfl';opts('game',GAMES.map((g,i)=>[i,`${g.a} at ${g.h}`]),S.game);opts('phase',PHASES,S.phase);
+ $('tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" id="t-${k}" data-t="${k}" aria-controls="p-${k}" aria-selected="${k===S.tab}">${l}</button>`).join('');for(const[k]of TABS)$('p-'+k).hidden=k!==S.tab;
+ lineup();bigPlay();ticker();look();build();save()}
+$('tabs').onclick=e=>{if(e.target.dataset.t){S.tab=e.target.dataset.t;ui();$('t-'+S.tab).focus()}};
+$('game').onchange=e=>{S.game=+e.target.value;disp=goal();save()};$('phase').onchange=e=>{setPhase(e.target.value);disp=goal();page=0;ui()};
+
+/* ---------- run ---------- */
+function frame(t){
+ if(ev&&t-ev.t0>ev.dur){ev=null;const n=queue.shift();if(n)fire(n)}
+ autoPlay(t);drawTop(t);drawSides(t);drawTick(t);drawLamps();lastT=t;requestAnimationFrame(frame)}
+const fitBoard=new ResizeObserver(()=>{const i=$('board').getBoundingClientRect().width/44;for(const k in L)L[k].size(i)});
+function start(d){
+ let o=d&&d.v===1?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+ setPhase('early');
+ if(o?.v===1&&LG[o.lg]&&PHASES.some(p=>p[0]===o.phase)){const pl=o.pl||{},b=DEF();S={...b,...o,types:{...b.types,...o.types},who:{...b.who,...o.who},al:{...b.al,...o.al}};S.pl={};setPhase(S.phase);for(const n in P)if(pl[n]&&ST.some(s=>s[0]===pl[n].st)&&isFinite(pl[n].pts))S.pl[n]=pl[n]}
+ disp=goal();ui();fitBoard.observe($('board'));{const i=$('board').getBoundingClientRect().width/44;for(const k in L)L[k].size(i)}requestAnimationFrame(frame)}
+window.Demo={get S(){return S},get ev(){return ev},fire,quick,lamp,total,owner,wide,plan,passes,PLAYS,LG,P,GAMES,ui,setPhase,L};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>

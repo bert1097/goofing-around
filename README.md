@@ -340,3 +340,26 @@ back to the boat before the tide covers the land.
 Move with WASD, arrows or by dragging. Space digs, F sets sail. Best score,
 relics and an unfinished voyage save in the browser. `node low-tide/tests/run.js`
 checks that every clue leads to its chest and that a bot can clear the islands.
+
+---
+
+# Mancave Scoreboard
+
+`mancave-scoreboard/index.html` is a single-file demo of a wall-hung fantasy
+football scoreboard: a walnut frame under 2" thick, LED score windows, position
+lamps and a ticker. Live copy: https://claude.ai/artifact/GKJKLoroDPLcXB5zZZozUN.
+The 3D design is at https://claude.ai/artifact/1GfZSqfrqVyQ53sXcBocvb.
+
+- **Big scores**: a fantasy matchup (standard or superflex league) or any NFL game.
+- **Top strip**: every matchup in the league, with your other league's score
+  beside it, or every NFL game.
+- **Lamps**: QB, RB, WR, TE and FLEX for each team. Color is points against
+  projection. The more of those players are on the field, the brighter it gets.
+  Set each player to yet to play, playing, red zone, finished or out.
+- **Big plays**: run a play and the board shows whose player it was: blue for
+  yours, pink for your opponent's, both when one play helps each side.
+- **Ticker**: alert filters modeled on the Real sports app, by play type, whose
+  player, quarter, score, yards, custom trackers and muted games.
+
+Everything on it is sample data; no live scores are connected yet. The LED
+lettering is Jersey (SIL Open Font License). Tests: `node mancave-scoreboard/tests/run.js`.
