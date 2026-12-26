@@ -343,23 +343,26 @@ checks that every clue leads to its chest and that a bot can clear the islands.
 
 ---
 
-# Big Sunday
+# Football Time
 
-`mancave-scoreboard/index.html` is a single-file demo of Big Sunday, a wall-hung
+`mancave-scoreboard/index.html` is a single-file demo of Football Time, a wall-hung
 fantasy football scoreboard: a walnut frame under 2" thick, LED score windows, position
 lamps and a ticker. Live copy: https://claude.ai/artifact/GKJKLoroDPLcXB5zZZozUN.
 The 3D design is at https://claude.ai/artifact/1GfZSqfrqVyQ53sXcBocvb.
 
 - **Big scores**: a fantasy matchup (standard or superflex league) or any NFL game.
-- **Top strip**: every matchup in the league, with your other league's score
-  beside it, or every NFL game.
+- **Top screen**: three lines of small text. League matchups with projections and
+  players left, or NFL games with clock, down and distance and your points in
+  each, with your other league scores beside them.
 - **Lamps**: QB, RB, WR, TE and FLEX for each team. Color is points against
   projection. The more of those players are on the field, the brighter it gets.
   Set each player to yet to play, playing, red zone, finished or out.
 - **Big plays**: run a play and the board shows whose player it was: blue for
   yours, pink for your opponent's, both when one play helps each side.
-- **Ticker**: alert filters modeled on the Real sports app, by play type, whose
-  player, quarter, score, yards, custom trackers and muted games.
+- **Bottom screen**: plays scroll along the top line, and every player's points
+  and alerts page along the bottom line. Alert filters are modeled on the Real
+  sports app, by play type, whose player, quarter, score, yards, custom trackers
+  and muted games.
 
 Everything on it is sample data; no live scores are connected yet. The LED
 lettering is Jersey and the logo is drawn from Alfa Slab One (both SIL Open Font

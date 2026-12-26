@@ -12,7 +12,7 @@ const assert = require('assert');
   await page.route(/^https?:/, r => r.abort());
   await page.goto('file://' + path.join(__dirname, '..', 'index.html'));
   await page.waitForTimeout(300);
-  const done = () => page.waitForFunction(() => !Demo.ev, null, { timeout: 30000 });
+  const done = () => page.evaluate(() => document.getElementById('reset').click());
 
   // Brightness steps up with players live, white before kickoff, off when out
   const lamps = await page.evaluate(() => {
@@ -61,6 +61,24 @@ const assert = require('assert');
   // Every lettered name fits its window
   const over = await page.evaluate(() => [...'BENGALS,BUCCANEERS,COMMANDERS,INTERCEPTED,FIELD GOAL,TOUCHDOWN'.split(',')].filter(s => Demo.wide(10, s) > 124));
   assert.deepEqual(over, []);
+
+  // Small text on the top and bottom screens fits in every mode, league and time of day
+  const cut = await page.evaluate(async () => {
+    const S = Demo.S, bad = []; S.sec = 0.08;
+    for (const mode of ['fan', 'nfl']) for (const lg of ['std', 'sup']) for (const split of [true, false]) for (const ph of ['pre', 'early', 'late', 'night', 'mon', 'done']) {
+      Object.assign(S, { mode, lg, split }); Demo.setPhase(ph); Demo.ui(); await new Promise(r => setTimeout(r, 330));
+      if (Demo.over.size) { bad.push([mode, lg, split, ph, ...Demo.over]); Demo.over.clear(); }
+      if (!Demo.low.length) bad.push([mode, lg, ph, 'empty bottom line']);
+    }
+    S.sec = 6; S.split = true; S.mode = 'fan'; return bad;
+  });
+  assert.deepEqual(cut, []);
+  const long = await page.evaluate(() => {
+    const bad = [];
+    for (const lg of ['std', 'sup']) { Demo.S.lg = lg; Demo.setPhase('early'); Demo.ui(); for (const n in Demo.P) for (const t of ['rec_td', 'pass_td', 'int', 'big_rush', 'def_td']) { Demo.fire({ p: n, t, y: 88 }); if (Demo.ev.lines.some(l => l[1] > 314)) bad.push([lg, n, t]); document.getElementById('reset').click(); } }
+    return bad;
+  });
+  assert.deepEqual(long, []);
 
   // Click through everything, at three sizes
   for (const [w, h] of [[1440, 900], [720, 900], [360, 740]]) {
