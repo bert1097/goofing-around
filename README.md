@@ -364,6 +364,23 @@ The 3D design is at https://claude.ai/artifact/1GfZSqfrqVyQ53sXcBocvb.
   sports app, by play type, whose player, quarter, score, yards, custom trackers
   and muted games.
 
+Rules for building the real one (the 3D design is drawn to match; nothing has been
+built or stress tested, so have someone qualified check it first):
+
+- **Hanging**: about 32 lb before wiring. Wall cleat: two #10 x 2-1/2" screws into
+  each of two studs, never drywall alone. Board cleat: eight #8 x 1-1/4" screws
+  through the back panel and hanging rail into the plywood, no longer or they reach
+  the face. Glue and screw the battens to the plywood, and pocket-screw them to the
+  walnut frame. Fit both lock brackets.
+- **Power**: a listed external 24 V supply marked Class 2 or LPS, 100 W or less.
+  Never swap in a bigger one to stop dimming. 5 A fuse on the 24 V line, and a 5 A
+  fuse and 18 AWG wire for each of the 18 LED panels.
+- **Software**: cap the total draw near 80 W, including big plays and bright lamps,
+  and keep flashes under 3 a second.
+- **Live boards**: only non-conductive straps against the LED panels, clear of
+  their plugs. Real panels vary, so check yours before cutting straps.
+- **Heat**: measure the inside temperature before leaving it on unattended.
+
 Everything on it is sample data; no live scores are connected yet. The LED
 lettering is Jersey and the logo is drawn from Alfa Slab One (both SIL Open Font
 License). Tests: `node mancave-scoreboard/tests/run.js`.
