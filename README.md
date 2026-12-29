@@ -391,3 +391,12 @@ License). Tests: `node mancave-scoreboard/tests/run.js`.
 Live copy: https://claude.ai/artifact/MQWUWpzq9hTEP7EkTKKtTm.
 
 `mancave-scoreboard/bounty/` holds its sample listing and sales kit for Bounty, ready to add; see the README there.
+
+---
+
+# Raleigh Live
+
+`raleigh-live/` is a live 3D map of Raleigh: about 526,000 buildings (measured heights inside the city), buses, trains and
+flights moving in real time, weather, and 195 city and county map layers. Tap a bus, train or plane to ride along with it.
+Run `node raleigh-live/dev.mjs` and open http://localhost:8788. Details, sources and upkeep are in `raleigh-live/README.md`.
+Tests: `cd raleigh-live && npm test`.
