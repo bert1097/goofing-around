@@ -82,9 +82,10 @@ function point(lon, lat) {
 const feature = (id, geometry, properties) => ({ type: 'Feature', id, geometry, properties });
 
 class UpstreamError extends Error {
-  constructor(message, retryAfter = null) {
+  constructor(message, retryAfter = null, status = null) {
     super(message);
     this.retryAfter = retryAfter;
+    this.status = status;
   }
 }
 
@@ -108,7 +109,7 @@ async function get(ctx, url, { as = 'json', timeout = 8 * SECOND } = {}) {
     // hours away, but it counts per address and ours can change, so look again in 5 minutes.
     const reset = limited ? finite(response.headers.get('x-ratelimit-reset')) : null;
     const wait = finite(response.headers.get('retry-after')) ?? (reset && Math.min(300, reset));
-    throw new UpstreamError(limited ? 'rate limit reached' : `answered HTTP ${response.status}`, wait);
+    throw new UpstreamError(limited ? 'rate limit reached' : `answered HTTP ${response.status}`, wait, response.status);
   }
   const body = as === 'json' ? await response.json() : new Uint8Array(await response.arrayBuffer());
   return { body, headers: response.headers };
@@ -447,10 +448,14 @@ export function flightsTtl(headers) {
   return Math.round(Math.min(900, Math.max(60, reset / Math.max(1, remaining - 20))));
 }
 
+// adsb.fi refuses Cloudflare's servers (403), so on the published site only adsb.lol can
+// answer. A refusal is taken as a no: it is not asked again for a day.
 async function flights(ctx) {
   try {
+    if (ctx.now < (ctx.notes.adsbfiRefusedUntil ?? 0)) throw new UpstreamError('refuses requests from this server');
     return await planes(ctx, URLS.flightsMain, 'adsb.fi', () => FEEDS.flights.ttl);
   } catch (first) {
+    if (first?.status === 403) ctx.notes.adsbfiRefusedUntil = ctx.now + 24 * HOUR;
     try {
       return await planes(ctx, URLS.flightsBackup, 'adsb.lol', flightsTtl);
     } catch (second) {
@@ -680,6 +685,7 @@ export function createApi({
   const indexed = indexSchedule(schedule);
   const memory = new Map(); // feed -> entry, per running copy of the code
   const inflight = new Map(); // feed -> promise of an entry
+  const notes = {}; // what feeds remember between calls
 
   const cacheKey = (feed, origin) => new Request(`${origin}/__feed-cache/v1/${feed}`);
 
@@ -700,7 +706,7 @@ export function createApi({
   async function build(feed, previous) {
     const { build: run, ttl, swr, hold } = FEEDS[feed];
     try {
-      const result = await run({ fetch: fetchImpl, now: now(), schedule: indexed });
+      const result = await run({ fetch: fetchImpl, now: now(), schedule: indexed, notes });
       const at = now();
       const freshUntil = at + (result.ttl ?? ttl) * SECOND;
       return {

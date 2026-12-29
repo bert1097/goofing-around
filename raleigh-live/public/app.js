@@ -76,7 +76,7 @@ const map = new maplibregl.Map({
   maxBounds: BOUNDS, attributionControl: false, canvasContextAttributes: { antialias: true },
   style: { version: 8, glyphs: OFM + '/fonts/{fontstack}/{range}.pbf', sources: {
     osm: { type: 'vector', url: OFM + '/planet', attribution: '© OpenStreetMap, OpenFreeMap' },
-    bld: { type: 'vector', tiles: [new URL('tiles/b/', location.href).href.split('#')[0] + '{z}/{x}/{y}.pbf'], minzoom: 12, maxzoom: 14, bounds: [-78.96, 35.55, -78.37, 36.07], attribution: 'Buildings: City of Raleigh' },
+    bld: { type: 'vector', tiles: [new URL($('meta[name=tiles]')?.content ?? 'tiles/b/', location.href.split('#')[0]).href + '{z}/{x}/{y}.pbf'], minzoom: 12, maxzoom: 14, bounds: [-78.96, 35.55, -78.37, 36.07], attribution: 'Buildings: City of Raleigh' },
   }, layers: baseStyle(), sky: sky(), light: light() },
 });
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
@@ -142,7 +142,7 @@ async function pull(k) {
     if (movers[k]) ingest(k, feats); else map.getSource(k)?.setData({ type: 'FeatureCollection', features: feats });
     f.num.textContent = feats.length; f.note.className = j.stale || j.error ? 'bad' : '';
     f.total = all.length; f.note.textContent = k === 'flights' && all.length && !feats.length ? 'Waiting for fresh positions' : j.stale ? `Source is behind: last update ${ago(j.updated)}` : j.error ? j.error : `${k === 'trains' && all.length > feats.length ? `${all.length - feats.length} more outside this map` : f.about}. Updated ${ago(j.updated)}`;
-  } catch (e) { f.note.className = 'bad'; f.note.textContent = e.name === 'TimeoutError' ? 'No answer from the source. Trying again soon.' : e.message; if (!f.at || Date.now() - f.at > 6e5) { f.num.textContent = ''; movers[k]?.clear(); } }
+  } catch (e) { f.note.className = 'bad'; f.note.textContent = e.name === 'TimeoutError' ? 'No answer from the source. Trying again soon.' : k === 'flights' && /adsb/.test(e.message) ? 'No flight data right now. The free sources are at their limit.' : e.message; if (!f.at || Date.now() - f.at > 6e5) { f.num.textContent = ''; movers[k]?.clear(); } }
 }
 
 /* Positions glide between reported fixes. Planes and trains carry on at their reported speed for a short while; then they wait for the next fix. */
