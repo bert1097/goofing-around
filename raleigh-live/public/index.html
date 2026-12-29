@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Raleigh Live</title>
+<meta name="description" content="Raleigh in 3D, with measured building heights, live buses, trains and flights, and the city's own map layers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3b30'/%3E%3Cpath d='M5 27V17h6v10zm8 0V6h6v21zm8 0V13h6v14z' fill='%23f0b84a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" role="application" aria-label="3D map of Raleigh"></div>
+
+<header id="now">
+  <h1>Raleigh Live</h1>
+  <p id="clock"></p>
+  <p id="wx" hidden></p>
+</header>
+
+<div id="alerts" hidden></div>
+
+<section id="panel" aria-label="Map controls">
+  <button id="grip" aria-expanded="false" aria-controls="body"><span>Layers and places</span></button>
+  <div id="body">
+    <h2>Live now</h2>
+    <ul id="live"></ul>
+    <h2>Go to</h2>
+    <div id="places"></div>
+    <h2>Buildings</h2>
+    <div class="seg" id="paint" role="group" aria-label="Colour buildings by"></div>
+    <div id="legend"></div>
+    <h2>Light</h2>
+    <div class="seg" id="light" role="group" aria-label="Map light"></div>
+    <h2>City layers <small id="lcount"></small></h2>
+    <input id="find" type="search" placeholder="Search layers" aria-label="Search layers">
+    <div id="active"></div>
+    <div id="groups"></div>
+    <details id="about"><summary>Where this comes from</summary><div id="sources"></div></details>
+  </div>
+</section>
+
+<aside id="card" hidden aria-live="polite"></aside>
+<div id="follow" hidden><span></span><button>Stop following</button></div>
+<noscript>This map needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

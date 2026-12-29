@@ -1,0 +1,5512 @@
+[
+ {
+  "id": "police-incidents-latest-day",
+  "label": "Police incidents, latest day",
+  "group": "Safety",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Daily_Police_Incidents/FeatureServer/0",
+  "where": "crime_category IN ('LARCENY','LARCENY FROM MV','MV THEFT','UNAUTHORIZED MOTOR VEHICLE USE','BURGLARY/RESIDENTIAL','BURGLARY/COMMERCIAL','ROBBERY','VANDALISM','ARSON','FRAUD','EMBEZZLEMENT','STOLEN PROPERTY','DRUGS','DRUG VIOLATIONS','LIQUOR LAW VIOLATIONS','WEAPONS VIOLATION','DISORDERLY CONDUCT','TRAFFIC','GAMBLING','MURDER','AGGRAVATED ASSAULT') AND crime_description NOT LIKE 'Child Abuse%' AND crime_description NOT LIKE 'Family%' AND reported_block_address <> ''",
+  "titleField": "crime_description",
+  "fields": [
+   [
+    "crime_description",
+    "Type"
+   ],
+   [
+    "reported_block_address",
+    "Block"
+   ],
+   [
+    "reported_date",
+    "Reported"
+   ],
+   [
+    "district",
+    "Police district"
+   ]
+  ],
+  "count": 42,
+  "updated": "2026-12-29",
+  "note": "Addresses are given by block. Sexual, juvenile, family, missing-person, medical and simple-assault or threat reports are left out. Dots are rounded to about a block",
+  "blur": true
+ },
+ {
+  "id": "police-incidents-90-days",
+  "label": "Police incidents, past 90 days",
+  "group": "Safety",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Police_Incidents_Last_90_Days/FeatureServer/0",
+  "where": "crime_category IN ('LARCENY','LARCENY FROM MV','MV THEFT','UNAUTHORIZED MOTOR VEHICLE USE','BURGLARY/RESIDENTIAL','BURGLARY/COMMERCIAL','ROBBERY','VANDALISM','ARSON','FRAUD','EMBEZZLEMENT','STOLEN PROPERTY','DRUGS','DRUG VIOLATIONS','LIQUOR LAW VIOLATIONS','WEAPONS VIOLATION','DISORDERLY CONDUCT','TRAFFIC','GAMBLING','MURDER','AGGRAVATED ASSAULT') AND crime_description NOT LIKE 'Child Abuse%' AND crime_description NOT LIKE 'Family%' AND reported_block_address <> ''",
+  "titleField": "crime_description",
+  "fields": [
+   [
+    "crime_description",
+    "Type"
+   ],
+   [
+    "reported_block_address",
+    "Block"
+   ],
+   [
+    "reported_date",
+    "Reported"
+   ],
+   [
+    "district",
+    "Police district"
+   ]
+  ],
+  "count": 6504,
+  "updated": "2026-12-29",
+  "note": "Addresses are given by block. Sexual, juvenile, family, missing-person, medical and simple-assault or threat reports are left out. Dots are rounded to about a block",
+  "minzoom": 13,
+  "blur": true
+ },
+ {
+  "id": "fire-incidents-past-month",
+  "label": "Fire department calls, past month",
+  "group": "Safety",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Fire_Incidents_Past_Month/FeatureServer/0",
+  "where": "incident_group_name IN ('Fire','Hazardous Situation','No Emergency','Public Service','Rescue') AND incident_type_name NOT IN ('Person In Distress','Lost Person')",
+  "titleField": "incident_type_name",
+  "fields": [
+   [
+    "incident_type_name",
+    "Type"
+   ],
+   [
+    "incident_group_name",
+    "Category"
+   ],
+   [
+    "dispatch_date_time",
+    "Dispatched"
+   ],
+   [
+    "cleared_date_time",
+    "Cleared"
+   ],
+   [
+    "station_name",
+    "Station"
+   ]
+  ],
+  "count": 1210,
+  "updated": "2026-12-29",
+  "note": "Many calls turn out to be false alarms. Medical and person-in-distress calls are left out. Dots are rounded to about a block",
+  "blur": true
+ },
+ {
+  "id": "fire-stations",
+  "label": "Fire stations",
+  "group": "Safety",
+  "geom": "point",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/FireStations/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "LABEL",
+  "fields": [
+   [
+    "LOCATION",
+    "Address"
+   ],
+   [
+    "CITY",
+    "City"
+   ]
+  ],
+  "count": 89,
+  "updated": "2026-10-15",
+  "note": "All of Wake County"
+ },
+ {
+  "id": "ems-stations",
+  "label": "EMS stations",
+  "group": "Safety",
+  "geom": "point",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/EMSStations/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "STA_NAMES",
+  "fields": [
+   [
+    "LOCATIONS",
+    "Location"
+   ],
+   [
+    "TYPE",
+    "Type"
+   ]
+  ],
+  "count": 57,
+  "updated": "2026-11-20",
+  "note": "All of Wake County"
+ },
+ {
+  "id": "police-stations",
+  "label": "Police stations",
+  "group": "Safety",
+  "geom": "point",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/PoliceDepartments/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "TYPE_STATI",
+  "fields": [
+   [
+    "AGENCY",
+    "Agency"
+   ],
+   [
+    "SITE_ADDRE",
+    "Address"
+   ],
+   [
+    "MUNICIPALI",
+    "Town"
+   ]
+  ],
+  "count": 29,
+  "updated": "2025-08-04",
+  "note": "All of Wake County"
+ },
+ {
+  "id": "police-districts",
+  "label": "Raleigh police districts",
+  "group": "Safety",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Police_Districts/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "DISTRICT",
+  "fields": [
+   [
+    "DISTRICT",
+    "District"
+   ]
+  ],
+  "count": 13,
+  "updated": "2026-06-18",
+  "codes": {
+   "DISTRICT": {
+    "SED": "Southeast",
+    "SWD": "Southwest",
+    "DTD": "Downtown",
+    "NED": "Northeast",
+    "NOD": "North",
+    "NWD": "Northwest"
+   }
+  }
+ },
+ {
+  "id": "fire-response-districts",
+  "label": "Fire station response areas (2018)",
+  "group": "Safety",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Fire_Response_Districts/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "DUE_1",
+  "fields": [
+   [
+    "DUE_1",
+    "First-due station"
+   ]
+  ],
+  "count": 29,
+  "updated": "2018-03-28"
+ },
+ {
+  "id": "hospitals",
+  "label": "Hospitals and emergency rooms",
+  "group": "Safety",
+  "geom": "point",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/Hospitals/FeatureServer/0",
+  "where": "COUNTY = 'Wake'",
+  "titleField": "NAME",
+  "fields": [
+   [
+    "ADDRESS",
+    "Address"
+   ],
+   [
+    "CITY",
+    "City"
+   ],
+   [
+    "SERVICES",
+    "Services"
+   ],
+   [
+    "FACILITY",
+    "Type"
+   ]
+  ],
+  "count": 10,
+  "updated": "2025-08-18",
+  "note": "Wake County only"
+ },
+ {
+  "id": "urgent-care",
+  "label": "Urgent care clinics (2024)",
+  "group": "Safety",
+  "geom": "point",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/Urgent_Care_Locations/FeatureServer/0",
+  "where": "Subregion = 'Wake County'",
+  "titleField": "USER_Name_of_Facility",
+  "fields": [
+   [
+    "USER_Facility_Type",
+    "Type"
+   ],
+   [
+    "USER_Address_1",
+    "Address"
+   ],
+   [
+    "USER_City",
+    "City"
+   ],
+   [
+    "USER_phone__",
+    "Phone"
+   ],
+   [
+    "USER_website",
+    "Website"
+   ]
+  ],
+  "count": 27,
+  "updated": "2024-01-30",
+  "note": "Wake County only"
+ },
+ {
+  "id": "high-injury-streets",
+  "label": "High-injury streets, all travel",
+  "group": "Safety",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/All_Modes_HIN_and_HII_(Public)/FeatureServer/9",
+  "where": "1=1",
+  "titleField": "StretNm",
+  "fields": [
+   [
+    "StretNm",
+    "Street"
+   ],
+   [
+    "miles",
+    "Miles"
+   ],
+   [
+    "NCDOT",
+    "State-maintained"
+   ]
+  ],
+  "count": 100,
+  "updated": "2026-07-29"
+ },
+ {
+  "id": "high-injury-intersections",
+  "label": "High-injury intersections",
+  "group": "Safety",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/All_Modes_HIN_and_HII_(Public)/FeatureServer/5",
+  "where": "1=1",
+  "titleField": "CrssStr",
+  "fields": [
+   [
+    "CrssStr",
+    "Intersection"
+   ]
+  ],
+  "count": 200,
+  "updated": "2026-07-29"
+ },
+ {
+  "id": "high-injury-streets-walk-bike",
+  "label": "High-injury streets for walking and biking",
+  "group": "Safety",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/VRU_HIN_and_HII_(Public)/FeatureServer/5",
+  "where": "1=1",
+  "titleField": "StretNm",
+  "fields": [
+   [
+    "StretNm",
+    "Street"
+   ],
+   [
+    "miles",
+    "Miles"
+   ]
+  ],
+  "count": 66,
+  "updated": "2026-07-29"
+ },
+ {
+  "id": "high-injury-intersections-walk-bike",
+  "label": "High-injury intersections for walking and biking",
+  "group": "Safety",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/VRU_HIN_and_HII_(Public)/FeatureServer/7",
+  "where": "1=1",
+  "titleField": "CrssStr",
+  "fields": [
+   [
+    "CrssStr",
+    "Intersection"
+   ]
+  ],
+  "count": 54,
+  "updated": "2026-07-29"
+ },
+ {
+  "id": "top-safety-corridors",
+  "label": "Top 20 street safety priorities",
+  "group": "Safety",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/High_Priority_Network_(Public)/FeatureServer/18",
+  "where": "1=1",
+  "titleField": "Corridor_Name",
+  "fields": [
+   [
+    "Corridor_Name",
+    "Corridor"
+   ],
+   [
+    "Start",
+    "From"
+   ],
+   [
+    "End_",
+    "To"
+   ],
+   [
+    "miles",
+    "Miles"
+   ]
+  ],
+  "count": 20,
+  "updated": "2026-07-29"
+ },
+ {
+  "id": "higher-crash-risk-streets",
+  "label": "Streets with higher crash risk",
+  "group": "Safety",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/High_Risk_Network_(Public)/FeatureServer/10",
+  "where": "rsk_cls IN ('High','Moderate')",
+  "titleField": "StretNm",
+  "fields": [
+   [
+    "StretNm",
+    "Street"
+   ],
+   [
+    "rsk_cls",
+    "Risk"
+   ],
+   [
+    "SpedLmt",
+    "Speed limit"
+   ],
+   [
+    "AADT_Cl",
+    "Daily traffic"
+   ],
+   [
+    "FncClss",
+    "Road type"
+   ]
+  ],
+  "count": 7182,
+  "updated": "2026-07-29",
+  "note": "City model of risk by road design; low-risk streets are left out",
+  "minzoom": 13
+ },
+ {
+  "id": "walk-bike-crashes-2007-2018",
+  "label": "Pedestrian and bike crashes (2007-2018)",
+  "group": "Safety",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Crashes_2007_18/FeatureServer/2",
+  "where": "NonMotoris IN ('Pedestrian','Bicycle')",
+  "titleField": "NonMotoris",
+  "fields": [
+   [
+    "NonMotoris",
+    "Who was hit"
+   ],
+   [
+    "On_Road",
+    "Street"
+   ],
+   [
+    "From_Road",
+    "Near"
+   ],
+   [
+    "Date_Time",
+    "Date"
+   ],
+   [
+    "Severity",
+    "Severity code"
+   ]
+  ],
+  "count": 2761,
+  "updated": "2019-02-18",
+  "note": "Severity: K killed, A serious, B minor, C possible injury, O none. Each circle is one crash."
+ },
+ {
+  "id": "vision-zero-projects",
+  "label": "Street safety projects",
+  "group": "Safety",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Vision_Zero_Projects_Public/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "LOCATION",
+  "fields": [
+   [
+    "CATEGORY",
+    "Type"
+   ],
+   [
+    "DESCRIPTION",
+    "Details"
+   ],
+   [
+    "STATUS",
+    "Status"
+   ],
+   [
+    "YEAR",
+    "Year"
+   ]
+  ],
+  "count": 105,
+  "updated": "2026-06-24"
+ },
+ {
+  "id": "traffic-calming",
+  "label": "Traffic calming projects",
+  "group": "Safety",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/NTMP_Projects_(view)/FeatureServer/0",
+  "where": "Status IN ('complete','eligible','design','pre-construction','construction')",
+  "titleField": "COR_STREET_NAME",
+  "fields": [
+   [
+    "From_",
+    "From"
+   ],
+   [
+    "To_",
+    "To"
+   ],
+   [
+    "Status",
+    "Status"
+   ],
+   [
+    "Completion_Year",
+    "Completion year"
+   ],
+   [
+    "Council",
+    "Council district"
+   ]
+  ],
+  "count": 221,
+  "updated": "2026-12-04",
+  "codes": {
+   "Status": {
+    "eligible": "Eligible Projects",
+    "complete": "Completed Projects",
+    "design": "Projects in Design",
+    "pre-construction": "Approved for Construction",
+    "construction": "Under Construction",
+    "failed": "Failed Ballot",
+    "noteligible": "No Longer Eligible"
+   }
+  }
+ },
+ {
+  "id": "speed-humps",
+  "label": "Speed humps",
+  "group": "Safety",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/SpeedHumps/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "STREET",
+  "fields": [
+   [
+    "STREET",
+    "Street"
+   ],
+   [
+    "STREET_FROM",
+    "From"
+   ],
+   [
+    "STREET_TO",
+    "To"
+   ]
+  ],
+  "count": 469,
+  "updated": "2026-09-04"
+ },
+ {
+  "id": "safe-routes-to-school",
+  "label": "Safe Routes to School priority zones",
+  "group": "Safety",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Safe_Routes_to_School_Zones_(Public)/FeatureServer/3",
+  "where": "1=1",
+  "titleField": "School_Name",
+  "fields": [
+   [
+    "School_Name",
+    "School"
+   ]
+  ],
+  "count": 5,
+  "updated": "2026-07-29"
+ },
+ {
+  "id": "bus-routes",
+  "label": "GoRaleigh bus routes",
+  "group": "Transit",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/GoRaleigh_Routes/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "full_name",
+  "fields": [
+   [
+    "full_name",
+    "Route"
+   ],
+   [
+    "Frequency",
+    "Minutes between buses"
+   ]
+  ],
+  "count": 70,
+  "updated": "2026-08-31"
+ },
+ {
+  "id": "bus-stops",
+  "label": "GoRaleigh bus stops",
+  "group": "Transit",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/GoRaleigh_BusStops/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Stop_Name",
+  "fields": [
+   [
+    "Stop_Code",
+    "Stop number"
+   ],
+   [
+    "Shelter",
+    "Shelter"
+   ],
+   [
+    "Bench",
+    "Bench"
+   ],
+   [
+    "Trash_Can",
+    "Trash can"
+   ],
+   [
+    "Bike_Rack",
+    "Bike rack"
+   ]
+  ],
+  "count": 1390,
+  "updated": "2026-12-29"
+ },
+ {
+  "id": "bus-shelters",
+  "label": "Bus stops with shelters",
+  "group": "Transit",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/GoRaleigh_Bus_Shelters/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Stop_Name",
+  "fields": [
+   [
+    "Stop_Code",
+    "Stop number"
+   ],
+   [
+    "Shelter_Type",
+    "Shelter type"
+   ],
+   [
+    "Shelter_Count",
+    "Shelters"
+   ],
+   [
+    "Bench",
+    "Bench"
+   ]
+  ],
+  "count": 325,
+  "updated": "2026-12-29"
+ },
+ {
+  "id": "regional-bus-routes",
+  "label": "GoTriangle, GoCary and Wolfline routes (2025)",
+  "group": "Transit",
+  "geom": "line",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/Transit_allSystems_07212025/FeatureServer/1",
+  "where": "agency <> 'GoRaleigh'",
+  "titleField": "agency",
+  "fields": [
+   [
+    "agency",
+    "Agency"
+   ],
+   [
+    "route_id",
+    "Route"
+   ]
+  ],
+  "count": 32,
+  "updated": "2025-07-21"
+ },
+ {
+  "id": "regional-bus-stops",
+  "label": "GoTriangle, GoCary and Wolfline stops (2025)",
+  "group": "Transit",
+  "geom": "point",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/Transit_allSystems_07212025/FeatureServer/0",
+  "where": "agency <> 'GoRaleigh'",
+  "titleField": "stop_name",
+  "fields": [
+   [
+    "agency",
+    "Agency"
+   ],
+   [
+    "stop_code",
+    "Stop number"
+   ],
+   [
+    "city",
+    "City"
+   ]
+  ],
+  "count": 674,
+  "updated": "2025-07-21"
+ },
+ {
+  "id": "brt-routes",
+  "label": "Bus rapid transit lines (planned and in construction)",
+  "group": "Transit",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/GoRaleigh_BRT_Routes_(public_view)/FeatureServer/1",
+  "where": "1=1",
+  "titleField": "full_name",
+  "fields": [
+   [
+    "full_name",
+    "Line"
+   ],
+   [
+    "Phase",
+    "Phase"
+   ],
+   [
+    "Connections",
+    "Connects"
+   ],
+   [
+    "dir_name",
+    "Direction"
+   ]
+  ],
+  "count": 5,
+  "updated": "2026-03-16"
+ },
+ {
+  "id": "brt-stops",
+  "label": "Bus rapid transit stations (planned and in construction)",
+  "group": "Transit",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/GoRaleigh_BRT_Stops_(public_view)/FeatureServer/6",
+  "where": "1=1",
+  "titleField": "Stop_Name",
+  "fields": [
+   [
+    "Route",
+    "Line"
+   ],
+   [
+    "Status",
+    "Status"
+   ]
+  ],
+  "count": 59,
+  "updated": "2026-08-21"
+ },
+ {
+  "id": "park-and-ride",
+  "label": "Park-and-ride lots",
+  "group": "Transit",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/GoRaleigh_ParkAndRide_Internal/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Name",
+  "fields": [
+   [
+    "Address",
+    "Address"
+   ],
+   [
+    "Routes_Served",
+    "Routes"
+   ]
+  ],
+  "count": 6,
+  "updated": "2026-07-22"
+ },
+ {
+  "id": "transit-hubs",
+  "label": "Union Station and GoRaleigh Station",
+  "group": "Transit",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/TransitStations/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "NAME",
+  "fields": [
+   [
+    "BUS",
+    "Bus"
+   ],
+   [
+    "RAIL",
+    "Rail"
+   ]
+  ],
+  "count": 2,
+  "updated": "2020-06-01"
+ },
+ {
+  "id": "goraleigh-access-area",
+  "label": "GoRaleigh Access paratransit area (2025)",
+  "group": "Transit",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/GoRaleigh_Access_Service_Area/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Name",
+  "fields": [
+   [
+    "Name",
+    "Service"
+   ]
+  ],
+  "count": 1,
+  "updated": "2026-12-11"
+ },
+ {
+  "id": "railroads",
+  "label": "Railroad tracks",
+  "group": "Transit",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Railroads/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "DESCRIPTION",
+  "fields": [
+   [
+    "DESCRIPTION",
+    "Type"
+   ]
+  ],
+  "count": 334,
+  "updated": "2026-10-20",
+  "note": "RR is active track, RR_ABAND is abandoned"
+ },
+ {
+  "id": "bike-lanes",
+  "label": "Bike lanes and sidepaths",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Existing_Bicycle_Infrastructure/FeatureServer/0",
+  "where": "STATUS IN ('EXISTING','COMPLETE')",
+  "titleField": "NAME",
+  "fields": [
+   [
+    "ExistingFacility",
+    "Type"
+   ],
+   [
+    "START",
+    "From"
+   ],
+   [
+    "END_",
+    "To"
+   ],
+   [
+    "InstallYear",
+    "Installed"
+   ],
+   [
+    "FutureFacility",
+    "Planned upgrade"
+   ]
+  ],
+  "count": 480,
+  "updated": "2026-12-16",
+  "codes": {
+   "FutureFacility": {
+    "SEPARATED": "Separated Bikeway",
+    "NEIGHBORHOOD": "Neighborhood Bikeway",
+    "none": "None"
+   }
+  }
+ },
+ {
+  "id": "bike-lanes-coming",
+  "label": "Bike lanes being designed or built",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Bicycle_Infrastructure_Under_Development/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "NAME",
+  "fields": [
+   [
+    "FutureFacility",
+    "Type"
+   ],
+   [
+    "STATUS",
+    "Stage"
+   ],
+   [
+    "START",
+    "From"
+   ],
+   [
+    "END_",
+    "To"
+   ]
+  ],
+  "count": 24,
+  "updated": "2026-12-16",
+  "codes": {
+   "FutureFacility": {
+    "SEPARATED": "Separated Bikeway",
+    "NEIGHBORHOOD": "Neighborhood Bikeway",
+    "none": "None"
+   }
+  }
+ },
+ {
+  "id": "bike-routes-comfort",
+  "label": "Suggested bike routes by comfort",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Bike_Routes/FeatureServer/24",
+  "where": "1=1",
+  "titleField": "Comfort",
+  "fields": [
+   [
+    "Comfort",
+    "Comfort"
+   ]
+  ],
+  "count": 409,
+  "updated": "2026-06-04"
+ },
+ {
+  "id": "bike-parking",
+  "label": "Bike parking",
+  "group": "Getting around",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Bicycle_Parking_Facilities/FeatureServer/3",
+  "where": "Status = 'Existing'",
+  "titleField": "Address",
+  "fields": [
+   [
+    "Type",
+    "Rack type"
+   ],
+   [
+    "Capacity",
+    "Holds"
+   ],
+   [
+    "Location",
+    "Where"
+   ]
+  ],
+  "count": 304,
+  "updated": "2025-10-24"
+ },
+ {
+  "id": "scooter-bike-corrals",
+  "label": "Scooter and bike corrals",
+  "group": "Getting around",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Micromobility_ArtCorrals/FeatureServer/1",
+  "where": "1=1",
+  "titleField": "shape_name",
+  "fields": [
+   [
+    "shape_name",
+    "Corral"
+   ],
+   [
+    "Location",
+    "Where"
+   ],
+   [
+    "Artist_Corridor",
+    "Area"
+   ]
+  ],
+  "count": 58,
+  "updated": "2026-06-25"
+ },
+ {
+  "id": "bikeshare-stations",
+  "label": "Bikeshare stations (2025)",
+  "group": "Getting around",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Citrix_Cycle_Stations/FeatureServer/0",
+  "where": "status = 'OPEN'",
+  "titleField": "name",
+  "fields": [
+   [
+    "address",
+    "Address"
+   ]
+  ],
+  "count": 30,
+  "updated": "2025-12-19",
+  "note": "Station list only; bike counts are not live"
+ },
+ {
+  "id": "scooter-trips-2024",
+  "label": "Most-used scooter streets (2024)",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/ScooterRoutes2024/FeatureServer/0",
+  "where": "trip_count_sum >= 1000",
+  "titleField": "edge_name",
+  "fields": [
+   [
+    "edge_name",
+    "Street"
+   ],
+   [
+    "trip_count_sum",
+    "Trips in 2024"
+   ],
+   [
+    "daily_trip_count_average",
+    "Trips per day"
+   ]
+  ],
+  "count": 4262,
+  "updated": "2025-02-18",
+  "note": "Streets with 1,000 or more trips"
+ },
+ {
+  "id": "greenway-trails",
+  "label": "Greenway trails",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Greenway_Trails_All/FeatureServer/0",
+  "where": "STATUS = 'Existing' AND TYPE <> 'Staff Access'",
+  "titleField": "TRAIL_NAME",
+  "fields": [
+   [
+    "MATERIAL",
+    "Surface"
+   ],
+   [
+    "WIDTH_FT",
+    "Width (ft)"
+   ],
+   [
+    "MAP_MILES",
+    "Segment miles"
+   ],
+   [
+    "ADA",
+    "ADA accessible"
+   ],
+   [
+    "GWSTATUS",
+    "Status"
+   ]
+  ],
+  "count": 1259,
+  "updated": "2026-12-17"
+ },
+ {
+  "id": "greenway-closures",
+  "label": "Greenway closures and alerts",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Greenway_Trails_with_Closure_Status/FeatureServer/0",
+  "where": "GWSTATUS <> 'OPEN'",
+  "titleField": "TRAIL_NAME",
+  "fields": [
+   [
+    "GWSTATUS",
+    "Status"
+   ],
+   [
+    "LOCATION",
+    "Section"
+   ],
+   [
+    "AccessAddress",
+    "Nearest access"
+   ]
+  ],
+  "count": 55,
+  "updated": "2026-12-17",
+  "codes": {
+   "GWSTATUS": {
+    "OPEN": "Open",
+    "CLOSED_STORM": "Storm Closure",
+    "CLOSED_TEMP": "Temporarily Closed",
+    "ALERT": "Alert",
+    "PERIODIC_CLOSURE": "Periodic Closure"
+   }
+  }
+ },
+ {
+  "id": "greenway-access",
+  "label": "Greenway entrances",
+  "group": "Getting around",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Greenway_Access_Points/FeatureServer/1",
+  "where": "Existing = 'Yes' AND Type <> 'Staff'",
+  "titleField": "TrailName",
+  "fields": [
+   [
+    "TrailSegment",
+    "Section"
+   ],
+   [
+    "Address",
+    "Address"
+   ],
+   [
+    "Type",
+    "Type"
+   ]
+  ],
+  "count": 372,
+  "updated": "2026-10-01"
+ },
+ {
+  "id": "greenway-mile-markers",
+  "label": "Greenway mile markers",
+  "group": "Getting around",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Greenway_Quarter_Mile_Markers/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "TRAILNAME",
+  "fields": [
+   [
+    "MARKERMILE",
+    "Mile"
+   ]
+  ],
+  "count": 366,
+  "updated": "2026-07-20"
+ },
+ {
+  "id": "greenway-proposed",
+  "label": "Proposed greenway trails",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Greenway_Master_Plan_Proposed_Trails/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "TrailName",
+  "fields": [
+   [
+    "length_ft",
+    "Length (ft)"
+   ]
+  ],
+  "count": 103,
+  "updated": "2026-08-25"
+ },
+ {
+  "id": "ev-charging",
+  "label": "Public EV chargers at city sites",
+  "group": "Getting around",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/EV_Charging_Station_and_Port_Data_(Public_View)/FeatureServer/0",
+  "where": "Public_Fleet LIKE 'Public%'",
+  "titleField": "Name",
+  "fields": [
+   [
+    "Address",
+    "Address"
+   ],
+   [
+    "Location_specifics",
+    "Where"
+   ],
+   [
+    "Charging_Level",
+    "Level"
+   ],
+   [
+    "F__of_Ports",
+    "Ports"
+   ],
+   [
+    "Operational",
+    "Status"
+   ]
+  ],
+  "count": 33,
+  "updated": "2026-02-18"
+ },
+ {
+  "id": "parking-decks",
+  "label": "City parking decks and lots",
+  "group": "Getting around",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Downtown_Raleigh_Parking_Facilities/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Name",
+  "fields": [
+   [
+    "Address",
+    "Address"
+   ],
+   [
+    "Num_Spaces",
+    "Spaces"
+   ],
+   [
+    "Levels",
+    "Levels"
+   ],
+   [
+    "FreeTwoHour",
+    "Two hours free"
+   ],
+   [
+    "Description1",
+    "Website"
+   ]
+  ],
+  "count": 17,
+  "updated": "2026-11-23"
+ },
+ {
+  "id": "private-parking",
+  "label": "Private downtown parking (2021)",
+  "group": "Getting around",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Off_Street_Parking_Readonly/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "asset_name",
+  "fields": [
+   [
+    "asset_address",
+    "Address"
+   ],
+   [
+    "area_type",
+    "Type"
+   ],
+   [
+    "parking_space_count",
+    "Spaces"
+   ]
+  ],
+  "count": 26,
+  "updated": "2021-10-20"
+ },
+ {
+  "id": "parking-meters",
+  "label": "Metered parking spaces",
+  "group": "Getting around",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Metered_Parking_Spaces/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "STREET",
+  "fields": [
+   [
+    "BLOCK",
+    "Block"
+   ],
+   [
+    "TIME",
+    "Enforced"
+   ],
+   [
+    "HOURS",
+    "Time limit (hours)"
+   ]
+  ],
+  "count": 1851,
+  "updated": "2026-11-05"
+ },
+ {
+  "id": "parking-pay-stations",
+  "label": "Parking pay stations",
+  "group": "Getting around",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Parking_Pay_Stations/FeatureServer/0",
+  "where": "inservice = 'Yes'",
+  "titleField": "NAME",
+  "fields": [
+   [
+    "STREET",
+    "Street"
+   ],
+   [
+    "BLOCK",
+    "Block"
+   ],
+   [
+    "HourlyRate",
+    "Hourly rate ($)"
+   ],
+   [
+    "MaxTime",
+    "Time limit (minutes)"
+   ],
+   [
+    "NUM_SPACES",
+    "Spaces"
+   ]
+  ],
+  "count": 282,
+  "updated": "2026-11-05"
+ },
+ {
+  "id": "timed-parking",
+  "label": "Time-limited street parking",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Time_Restricted_Parking_View/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Street",
+  "fields": [
+   [
+    "Block",
+    "Block"
+   ],
+   [
+    "LengthOfRestriction",
+    "Time limit (hours)"
+   ],
+   [
+    "Hours",
+    "Enforced"
+   ],
+   [
+    "DaysOfWeek",
+    "Days"
+   ]
+  ],
+  "count": 272,
+  "updated": "2026-10-13"
+ },
+ {
+  "id": "permit-parking",
+  "label": "Residential permit parking",
+  "group": "Getting around",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Permit_Parking_Zones_View/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Permit_Area",
+  "fields": [
+   [
+    "Permit_Area",
+    "Permit area"
+   ],
+   [
+    "Daytime_Restriction",
+    "Daytime rule"
+   ],
+   [
+    "Days_of_Week_Daytime",
+    "Days"
+   ],
+   [
+    "Space_Count",
+    "Spaces"
+   ]
+  ],
+  "count": 979,
+  "updated": "2026-10-27"
+ },
+ {
+  "id": "loading-zones",
+  "label": "Loading and pickup zones",
+  "group": "Getting around",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Loading_Zones_(Public)/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Street",
+  "fields": [
+   [
+    "Block",
+    "Block"
+   ],
+   [
+    "Side",
+    "Side"
+   ],
+   [
+    "Zone_Type",
+    "Type"
+   ],
+   [
+    "Times",
+    "Hours"
+   ],
+   [
+    "Days_of_Week",
+    "Days"
+   ]
+  ],
+  "count": 356,
+  "updated": "2026-09-23"
+ },
+ {
+  "id": "park-parking-lots",
+  "label": "Park parking lots",
+  "group": "Getting around",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Park_Parking_Lots/FeatureServer/1",
+  "where": "1=1",
+  "titleField": "Location_Name",
+  "fields": [
+   [
+    "ADDRESS",
+    "Address"
+   ],
+   [
+    "ParkingType",
+    "Type"
+   ]
+  ],
+  "count": 129,
+  "updated": "2026-12-22"
+ },
+ {
+  "id": "accessible-park-parking",
+  "label": "Accessible parking at parks",
+  "group": "Getting around",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Accessible_Parking/FeatureServer/4",
+  "where": "1=1",
+  "titleField": "Location",
+  "fields": [
+   [
+    "Location",
+    "Park"
+   ],
+   [
+    "Asset",
+    "Type"
+   ]
+  ],
+  "count": 282,
+  "updated": "2026-11-17"
+ },
+ {
+  "id": "road-closures-now",
+  "label": "Road closures right now",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Closures_Layer_Waze_Public/FeatureServer/0",
+  "where": "endtime > CURRENT_TIMESTAMP AND starttime <= CURRENT_TIMESTAMP",
+  "titleField": "street",
+  "fields": [
+   [
+    "reason",
+    "Reason"
+   ],
+   [
+    "description",
+    "Details"
+   ],
+   [
+    "direction",
+    "Direction"
+   ],
+   [
+    "laneimpact",
+    "Lanes"
+   ],
+   [
+    "starttime",
+    "Starts"
+   ],
+   [
+    "endtime",
+    "Ends"
+   ]
+  ],
+  "count": 13,
+  "updated": "2026-12-29"
+ },
+ {
+  "id": "road-closures-upcoming",
+  "label": "Upcoming road closures",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/RoadClosures_Solution_Future/FeatureServer/1",
+  "where": "starttime > CURRENT_TIMESTAMP",
+  "titleField": "street",
+  "fields": [
+   [
+    "reason",
+    "Reason"
+   ],
+   [
+    "description",
+    "Details"
+   ],
+   [
+    "direction",
+    "Direction"
+   ],
+   [
+    "laneimpact",
+    "Lanes"
+   ],
+   [
+    "starttime",
+    "Starts"
+   ],
+   [
+    "endtime",
+    "Ends"
+   ]
+  ],
+  "count": 31,
+  "updated": "2026-12-29"
+ },
+ {
+  "id": "street-events",
+  "label": "Street events, next 31 days",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Special_Events_Next_31_Days/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "EVENT_NAME",
+  "fields": [
+   [
+    "EVENT_TYPE",
+    "Type"
+   ],
+   [
+    "EVENT_STARTDATE",
+    "Starts"
+   ],
+   [
+    "EVENT_ENDDATE",
+    "Ends"
+   ],
+   [
+    "STATUS",
+    "Permit status"
+   ]
+  ],
+  "count": 5,
+  "updated": "2026-12-29"
+ },
+ {
+  "id": "right-of-way-work",
+  "label": "Permitted street and sidewalk work underway",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Right_of_Way_Occupancy_Permit_Line/FeatureServer/0",
+  "where": "permit_status = 'Issued' AND work_will_begin_on <= CURRENT_TIMESTAMP AND work_will_end_on > CURRENT_TIMESTAMP AND description NOT LIKE '%___-___-____%' AND description NOT LIKE '%@%'",
+  "titleField": "address",
+  "fields": [
+   [
+    "description",
+    "Work"
+   ],
+   [
+    "company_name",
+    "Company"
+   ],
+   [
+    "work_will_begin_on",
+    "Starts"
+   ],
+   [
+    "work_will_end_on",
+    "Ends"
+   ]
+  ],
+  "count": 323,
+  "updated": "2026-12-29",
+  "note": "Dates come from the permit, so work may have finished early"
+ },
+ {
+  "id": "resurfacing-2026",
+  "label": "Streets repaved in 2026",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Resurfacing_Final_2026/FeatureServer/43",
+  "where": "1=1",
+  "titleField": "COR_STREET_NAME",
+  "fields": [
+   [
+    "FIRST_COR_BEGIN_DESC",
+    "From"
+   ],
+   [
+    "LAST_COR_END_DESC",
+    "To"
+   ],
+   [
+    "SUM_COR_LENGTH",
+    "Length (ft)"
+   ]
+  ],
+  "count": 54,
+  "updated": "2026-04-08",
+  "note": "City's final 2026 list"
+ },
+ {
+  "id": "resurfacing-2027",
+  "label": "Streets to be repaved in 2027 (preliminary)",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Preliminary_Resurfacing_List_2027/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "PreliminaryResurfacingStreets2027_COR_STREET",
+  "fields": [
+   [
+    "Begin_desc",
+    "From"
+   ],
+   [
+    "End_desc",
+    "To"
+   ],
+   [
+    "Length",
+    "Length (ft)"
+   ]
+  ],
+  "count": 66,
+  "updated": "2026-12-10"
+ },
+ {
+  "id": "crosswalks",
+  "label": "Marked crosswalks",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Markings_Crosswalks_Public/FeatureServer/3",
+  "where": "1=1",
+  "titleField": "markingtype",
+  "fields": [
+   [
+    "markingtype",
+    "Style"
+   ],
+   [
+    "CONTROL_TYPE",
+    "Traffic control"
+   ]
+  ],
+  "count": 3484,
+  "updated": "2026-12-29"
+ },
+ {
+  "id": "speed-limits",
+  "label": "Speed limits",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Speed_Limits_(Public)/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "ROUTE",
+  "fields": [
+   [
+    "SPEED_LIMIT",
+    "Speed limit (mph)"
+   ],
+   [
+    "OWNER",
+    "Maintained by"
+   ]
+  ],
+  "count": 13659,
+  "updated": "2026-12-17",
+  "codes": {
+   "OWNER": {
+    "COR": "City",
+    "NCDOT": "State"
+   }
+  },
+  "minzoom": 13
+ },
+ {
+  "id": "traffic-signals",
+  "label": "Traffic signals",
+  "group": "Getting around",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Traffic_Signals_Public_for_PowerBI/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Intersecti",
+  "fields": [
+   [
+    "City___Sta",
+    "Owner"
+   ],
+   [
+    "APS_Y_N",
+    "Audible walk signal"
+   ],
+   [
+    "LPI_Y_N",
+    "Walk signal gets a head start"
+   ]
+  ],
+  "count": 677,
+  "updated": "2026-12-22"
+ },
+ {
+  "id": "traffic-signals-planned",
+  "label": "Future traffic signals",
+  "group": "Getting around",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Signal_Status_Future/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Intersecti",
+  "fields": [
+   [
+    "City___Sta",
+    "Owner"
+   ]
+  ],
+  "count": 48,
+  "updated": "2026-12-22"
+ },
+ {
+  "id": "traffic-cameras",
+  "label": "Traffic camera locations",
+  "group": "Getting around",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Traffic_Cameras_(Organizational)/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Intersection",
+  "fields": [
+   [
+    "OWNER",
+    "Owner"
+   ]
+  ],
+  "count": 383,
+  "updated": "2026-12-17",
+  "note": "Locations only, no video"
+ },
+ {
+  "id": "roundabouts",
+  "label": "Roundabouts and traffic circles",
+  "group": "Getting around",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Intersections/FeatureServer/0",
+  "where": "CONTROL_TYPE IN ('Roundabout','Traffic Circle')",
+  "titleField": "LOCATION",
+  "fields": [
+   [
+    "CONTROL_TYPE",
+    "Type"
+   ]
+  ],
+  "count": 89,
+  "updated": "2026-12-21",
+  "codes": {
+   "CONTROL_TYPE": {
+    "Stop Sign": "Stop Sign",
+    "Yield Sign": "Yield Sign",
+    "Multi-Stop": "Multi-Stop",
+    "Traffic Circle": "Neighborhood Traffic Circle",
+    "Roundabout": "Roundabout",
+    "Traffic Signal": "Traffic Signal",
+    "None": "None"
+   }
+  }
+ },
+ {
+  "id": "sidewalk-projects",
+  "label": "Sidewalk projects planned or underway",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Sidewalk_Capital_Program_(Public)/FeatureServer/0",
+  "where": "STATUS IN ('PLANNED','REDEVELOPMENT','DESIGN','UNDER CONSTRUCTION','FUNDED')",
+  "titleField": "CapitalSidewalkProjects_STREETN",
+  "fields": [
+   [
+    "CapitalSidewalkProjects_FROM_",
+    "From"
+   ],
+   [
+    "CapitalSidewalkProjects_TO",
+    "To"
+   ],
+   [
+    "CapitalSidewalkProjects_SCOPE",
+    "Scope"
+   ],
+   [
+    "STATUS",
+    "Status"
+   ]
+  ],
+  "count": 380,
+  "updated": "2026-12-15",
+  "codes": {
+   "STATUS": {
+    "PLANNED": "PLANNED",
+    "COMPLETE": "COMPLETE",
+    "EXISTING": "EXISTING",
+    "REMOVED": "REMOVED",
+    "UNDER CONSTRUCTION": "UNDER CONSTRUCTION",
+    "DESIGN": "DESIGN",
+    "COMPLETE - ONE SIDE": "COMPLETE - ONE SIDE",
+    "FUNDED": "FUNDED",
+    "REDEVELOPMENT": "PLANNED - REDEVELOPMENT",
+    "CONCEPT DESIGN": "CONCEPT DESIGN",
+    "30% DESIGN": "30% DESIGN",
+    "60% DESIGN": "60% DESIGN",
+    "100% DESIGN": "100% DESIGN"
+   }
+  }
+ },
+ {
+  "id": "missing-sidewalks",
+  "label": "Missing sidewalks",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/City_Of_Raleigh_Sidewalks_14_view/FeatureServer/0",
+  "where": "SWType = 'MissingSidewalk'",
+  "titleField": "Street_Name",
+  "fields": [
+   [
+    "SWLen",
+    "Length (ft)"
+   ]
+  ],
+  "count": 7683,
+  "updated": "2026-12-23",
+  "minzoom": 13
+ },
+ {
+  "id": "rush-hour-congestion",
+  "label": "Rush-hour congestion (2023)",
+  "group": "Getting around",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Congestion_Overview_Streetlight_2023_view/FeatureServer/0",
+  "where": "TTI_PM_Cat >= 3 OR TTI_AM_Cat >= 3",
+  "titleField": "name",
+  "fields": [
+   [
+    "TTI_AM_Cat",
+    "Morning level (1-5)"
+   ],
+   [
+    "TTI_PM_Cat",
+    "Evening level (1-5)"
+   ]
+  ],
+  "count": 695,
+  "updated": "2025-02-26",
+  "note": "Roads at level 3 or higher in either rush hour"
+ },
+ {
+  "id": "parks",
+  "label": "City parks",
+  "group": "Parks & nature",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Parks/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "NAME",
+  "fields": [
+   [
+    "PARK_TYPE",
+    "Type"
+   ],
+   [
+    "ADDRESS",
+    "Address"
+   ],
+   [
+    "MAP_ACRES",
+    "Acres"
+   ],
+   [
+    "DEVELOPED",
+    "Developed"
+   ]
+  ],
+  "count": 205,
+  "updated": "2026-12-03"
+ },
+ {
+  "id": "wake-parks",
+  "label": "Wake County and town parks",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/Wake_Parks_Public/FeatureServer/0",
+  "where": "JURISDICTION <> 'City of Raleigh'",
+  "titleField": "NAME",
+  "fields": [
+   [
+    "JURISDICTION",
+    "Run by"
+   ],
+   [
+    "ADDRESS",
+    "Address"
+   ],
+   [
+    "PLAYGROUND",
+    "Playground"
+   ],
+   [
+    "RESTROOMS",
+    "Restrooms"
+   ],
+   [
+    "WALKINGTRAILS",
+    "Walking trails"
+   ],
+   [
+    "URL",
+    "Website"
+   ]
+  ],
+  "count": 167,
+  "updated": "2026-09-01"
+ },
+ {
+  "id": "park-paths",
+  "label": "Paths inside parks",
+  "group": "Parks & nature",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Park_Paths_(Public)/FeatureServer/0",
+  "where": "status <> 'closed'",
+  "titleField": "LOCATION",
+  "fields": [
+   [
+    "CATEGORY",
+    "Type"
+   ],
+   [
+    "MATERIAL",
+    "Surface"
+   ]
+  ],
+  "count": 1736,
+  "updated": "2026-12-22",
+  "note": "Partly from OpenStreetMap contributors (ODbL)",
+  "codes": {
+   "CATEGORY": {
+    "sidewalk": "Sidewalk",
+    "footway": "Walking Path",
+    "nature trail": "Nature Trail",
+    "mountain bike trail": "Mountain Bike Trail",
+    "service": "Service Road",
+    "path": "Path (other)"
+   },
+   "MATERIAL": {
+    "asphalt": "Asphalt",
+    "brick": "Brick",
+    "compact": "Compact (gravel or other)",
+    "concrete": "Concrete",
+    "metal": "Metal",
+    "mulch": "Mulch",
+    "natural": "Natural",
+    "wood": "Wood",
+    "paved": "Paved (unknown)"
+   }
+  }
+ },
+ {
+  "id": "playgrounds",
+  "label": "Playgrounds",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Park_Playgrounds/FeatureServer/0",
+  "where": "STATUS = 'Existing'",
+  "titleField": "LOCATIONNAME",
+  "fields": [
+   [
+    "ASSET",
+    "Type"
+   ],
+   [
+    "ASSETNAME",
+    "Name"
+   ],
+   [
+    "ACCESSIBILITY",
+    "Surface"
+   ]
+  ],
+  "count": 111,
+  "updated": "2026-12-23"
+ },
+ {
+  "id": "park-restrooms",
+  "label": "Park restrooms",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Park_Restrooms_(new)/FeatureServer/0",
+  "where": "STATUS = 'Existing'",
+  "titleField": "LOCATIONNAME",
+  "fields": [
+   [
+    "ASSETNAME",
+    "Building"
+   ]
+  ],
+  "count": 64,
+  "updated": "2026-12-23"
+ },
+ {
+  "id": "drinking-fountains",
+  "label": "Park drinking fountains",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Park_Assets_(new)/FeatureServer/0",
+  "where": "ASSET = 'Drinking Fountain' AND STATUS = 'Existing'",
+  "titleField": "LOCATIONNAME",
+  "fields": [
+   [
+    "ASSETNAME",
+    "Location"
+   ]
+  ],
+  "count": 86,
+  "updated": "2026-12-23"
+ },
+ {
+  "id": "picnic-shelters",
+  "label": "Picnic shelters",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Park_Assets_(new)/FeatureServer/0",
+  "where": "ASSET = 'Picnic Shelter' AND STATUS = 'Existing'",
+  "titleField": "LOCATIONNAME",
+  "fields": [
+   [
+    "ASSETNAME",
+    "Shelter"
+   ]
+  ],
+  "count": 90,
+  "updated": "2026-12-23"
+ },
+ {
+  "id": "pools-splash-pads",
+  "label": "Pools and splash pads",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Park_Assets_(new)/FeatureServer/0",
+  "where": "ASSET IN ('Aquatics Center','Swimming Pool','Splashpad ','Splashpad','Wading Pool','Diving Well and Board') AND STATUS = 'Existing'",
+  "titleField": "LOCATIONNAME",
+  "fields": [
+   [
+    "ASSET",
+    "Type"
+   ],
+   [
+    "ASSETNAME",
+    "Name"
+   ]
+  ],
+  "count": 28,
+  "updated": "2026-12-23"
+ },
+ {
+  "id": "boating-fishing",
+  "label": "Boating and fishing spots",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Park_Assets_(new)/FeatureServer/0",
+  "where": "ASSET IN ('Fishing Access','Paddle Boat Launch','Boat Ramp','Boat Rental','Dock') AND STATUS = 'Existing'",
+  "titleField": "LOCATIONNAME",
+  "fields": [
+   [
+    "ASSET",
+    "Type"
+   ],
+   [
+    "ASSETNAME",
+    "Name"
+   ]
+  ],
+  "count": 28,
+  "updated": "2026-12-23"
+ },
+ {
+  "id": "bike-repair-stations",
+  "label": "Bike repair stations",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Park_Assets_(new)/FeatureServer/0",
+  "where": "ASSET = 'Bike Repair Station' AND STATUS = 'Existing'",
+  "titleField": "LOCATIONNAME",
+  "fields": [
+   [
+    "LOCATIONNAME",
+    "Trail or park"
+   ]
+  ],
+  "count": 16,
+  "updated": "2026-12-23"
+ },
+ {
+  "id": "outdoor-fitness",
+  "label": "Outdoor fitness stations",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Park_Assets_(new)/FeatureServer/0",
+  "where": "ASSET = 'Fitness Station' AND STATUS = 'Existing'",
+  "titleField": "LOCATIONNAME",
+  "fields": [
+   [
+    "LOCATIONNAME",
+    "Trail or park"
+   ]
+  ],
+  "count": 20,
+  "updated": "2026-12-23"
+ },
+ {
+  "id": "special-play",
+  "label": "Disc golf, skate, BMX and other special spots",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Park_Assets_(new)/FeatureServer/0",
+  "where": "ASSET IN ('Disc Golf','Skate Park','BMX Track','Bocce Ball','Horseshoe Pit','Carousel','Amusement Train','Children''s Rock Climbing','Amphitheater','Tennis Center') AND STATUS = 'Existing'",
+  "titleField": "ASSETNAME",
+  "fields": [
+   [
+    "ASSET",
+    "Type"
+   ],
+   [
+    "LOCATIONNAME",
+    "Park"
+   ]
+  ],
+  "count": 23,
+  "updated": "2026-12-23"
+ },
+ {
+  "id": "dog-parks",
+  "label": "Dog parks",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/DogParkLocations_Existing_PUBLIC/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "SITE",
+  "fields": [
+   [
+    "PHYSICAL_ADDRESS",
+    "Address"
+   ],
+   [
+    "HOURS_OPEN",
+    "Hours"
+   ],
+   [
+    "SMALL_DOG_AREA",
+    "Small dog area"
+   ],
+   [
+    "DOG_WATER_FOUNTAIN",
+    "Dog water fountain"
+   ],
+   [
+    "LIGHTS",
+    "Lights"
+   ],
+   [
+    "SHADE",
+    "Shade"
+   ]
+  ],
+  "count": 12,
+  "updated": "2024-11-12"
+ },
+ {
+  "id": "dog-waste-stations",
+  "label": "Dog waste stations",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Refuse_Containers/FeatureServer/0",
+  "where": "SUBCATEGORY IN ('Dog Refuse Station','Dog Refuse Collection')",
+  "titleField": "SITE",
+  "fields": [
+   [
+    "SITE",
+    "Park"
+   ],
+   [
+    "SUBCATEGORY",
+    "Type"
+   ]
+  ],
+  "count": 128,
+  "updated": "2026-12-23"
+ },
+ {
+  "id": "athletic-courts",
+  "label": "Sports courts",
+  "group": "Parks & nature",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Parks_Athletic_Courts_and_Fields/FeatureServer/0",
+  "where": "Status = 'Existing'",
+  "titleField": "Title",
+  "fields": [
+   [
+    "LocationName",
+    "Park"
+   ],
+   [
+    "IndoorOutdoor",
+    "Setting"
+   ],
+   [
+    "Lighting",
+    "Lights"
+   ]
+  ],
+  "count": 210,
+  "updated": "2026-11-17"
+ },
+ {
+  "id": "athletic-fields",
+  "label": "Ball fields",
+  "group": "Parks & nature",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Parks_Athletic_Fields/FeatureServer/0",
+  "where": "Status = 'Existing'",
+  "titleField": "Title",
+  "fields": [
+   [
+    "LocationName",
+    "Park"
+   ],
+   [
+    "Type",
+    "Type"
+   ],
+   [
+    "Lighting",
+    "Lights"
+   ]
+  ],
+  "count": 85,
+  "updated": "2026-11-17"
+ },
+ {
+  "id": "gyms",
+  "label": "City gyms",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Parks_Athletic_Courts_and_Fields/FeatureServer/12",
+  "where": "Status = 'Existing'",
+  "titleField": "Title",
+  "fields": [
+   [
+    "LocationName",
+    "Location"
+   ],
+   [
+    "Basketball",
+    "Basketball courts"
+   ],
+   [
+    "Pickleball",
+    "Pickleball courts"
+   ],
+   [
+    "Surface",
+    "Floor"
+   ]
+  ],
+  "count": 19,
+  "updated": "2026-11-17"
+ },
+ {
+  "id": "community-centers",
+  "label": "Community, arts and nature centers",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Park_Centers_(public)/FeatureServer/3",
+  "where": "1=1",
+  "titleField": "CenterTitle",
+  "fields": [
+   [
+    "CenterType",
+    "Type"
+   ],
+   [
+    "LOCATIONNAME",
+    "Park"
+   ]
+  ],
+  "count": 60,
+  "updated": "2026-07-23",
+  "codes": {
+   "LOCATIONNAME": {
+    "3602 Woodlea Dr": "3602 Woodlea Dr",
+    "3800 Rock Quarry Road": "3800 Rock Quarry Road",
+    "Abbotts Creek": "Abbotts Creek",
+    "Alvis Farm": "Alvis Farm",
+    "Anderson Point": "Anderson Point",
+    "Annie Louise Wilkerson MD Nature Preserve": "Annie Louise Wilkerson, MD Nature Preserve",
+    "Apollo Heights": "Apollo Heights",
+    "Avent Ferry Rd": "Avent Ferry Rd",
+    "Baileywick": "Baileywick",
+    "Barmettler": "Barmettler",
+    "Barwell Road": "Barwell Road",
+    "Beckana": "Beckana",
+    "Berkshire Downs West": "Berkshire Downs West",
+    "Biltmore Hills": "Biltmore Hills",
+    "Bragg Street": "Bragg Street",
+    "Brentwood": "Brentwood",
+    "Brier Creek": "Brier Creek",
+    "Brookhaven": "Brookhaven",
+    "Buck Jones": "Buck Jones",
+    "Buffaloe Road Athletic": "Buffaloe Road Athletic",
+    "Canoe Launch at Falls Lake": "Canoe Launch at Falls Lake",
+    "Caraleigh": "Caraleigh",
+    "Carolina Pines": "Carolina Pines",
+    "Cedar Hills": "Cedar Hills",
+    "Center for the Performing Arts": "Center for the Performing Arts",
+    "Chamberlain": "Chamberlain",
+    "Charlotte H Green": "Charlotte H Green",
+    "Chatham & Stevens": "Chatham & Stevens",
+    "Chavis Way": "Chavis Way",
+    "Chester Oberlin": "Chester & Oberlin",
+    "City Cemetery": "City Cemetery",
+    "City of Raleigh Museum": "City of Raleigh Museum",
+    "City Plaza": "City Plaza",
+    "Claremont": "Claremont",
+    "Compiegne": "Compiegne",
+    "Cowper Drive Median": "Cowper Drive Median",
+    "Culpepper Circle": "Culpepper Circle",
+    "Dacian": "Dacian",
+    "Davie Street": "Davie Street",
+    "Dixon": "Dixon",
+    "Dogwood": "Dogwood",
+    "Dorothea Dix Park": "Dorothea Dix Park",
+    "Drewry Hills": "Drewry Hills",
+    "Drewry Hills 2": "Drewry Hills #2",
+    "Durant Annex": "Durant Annex",
+    "Durant Nature Preserve": "Durant Nature Preserve",
+    "East & West Gardner Street": "East & West Gardner Street",
+    "Eastgate": "Eastgate",
+    "Edna Metz Wells": "Edna Metz Wells",
+    "Eliza Pool": "Eliza Pool",
+    "Erinsbrook Drive Property": "Erinsbrook Drive Property",
+    "Exchange Plaza": "Exchange Plaza",
+    "Fallon": "Fallon",
+    "FEMA HMGP Phase 1 3a": "FEMA HMGP Phase 1 - 3a",
+    "FEMA HMGP Phase 1 3b": "FEMA HMGP Phase 1 - 3b",
+    "Fenton": "Fenton",
+    "Fisher Street": "Fisher Street",
+    "Five Points Center for Active Adults": "Five Points Center for Active Adults",
+    "Forest": "Forest",
+    "Forest Ridge": "Forest Ridge",
+    "Forestville Road Property": "Forestville Road Property",
+    "Fred Fletcher": "Fred Fletcher",
+    "Furches": "Furches",
+    "Glen Eden": "Glen Eden",
+    "Glenwood  Wake": "Glenwood & Wake",
+    "Green Road": "Green Road",
+    "Greystone Recreation Center": "Greystone Recreation Center",
+    "Halifax": "Halifax",
+    "Hertford Village": "Hertford Village",
+    "Highhill Road Property": "Highhill Road Property",
+    "Hill Street": "Hill Street",
+    "Hodges Mill Creek Property": "Hodges Mill Creek Property",
+    "Honeycutt": "Honeycutt",
+    "Horseshoe Farm Nature Preserve": "Horseshoe Farm Nature Preserve",
+    "Hwy 50 Beaverdam": "Hwy 50 - Beaverdam",
+    "Hymettus Woods": "Hymettus Woods",
+    "Idolbrook": "Idolbrook",
+    "Isabella Cannon": "Isabella Cannon",
+    "Jackson": "Jackson",
+    "Jaycee": "Jaycee",
+    "John Chavis Memorial Park": "John Chavis Memorial Park",
+    "John P Top Greene African American Cultural Park": "John P “Top” Greene African American Cultural Park",
+    "John Winters": "John Winters",
+    "Joslin Garden": "Joslin Garden",
+    "Junious N Sorrell": "Junious N. Sorrell",
+    "Kaplan": "Kaplan",
+    "Kentwood": "Kentwood",
+    "Kimbrough": "Kimbrough",
+    "King Charles Bertie": "King Charles & Bertie",
+    "King William": "King William",
+    "Kingwood Forest": "Kingwood Forest",
+    "Kiwanis": "Kiwanis",
+    "Lake Johnson": "Lake Johnson",
+    "Lake Lynn": "Lake Lynn",
+    "Lake Wheeler": "Lake Wheeler",
+    "Lassiter Mill": "Lassiter Mill",
+    "Latta University Historic Park": "Latta University Historic Park",
+    "Laurel Hills": "Laurel Hills",
+    "Leesville": "Leesville",
+    "Lenoir Street": "Lenoir Street",
+    "LeVelle Moton": "LeVelle Moton",
+    "Lions": "Lions",
+    "Lockwood": "Lockwood",
+    "Long Acres": "Long Acres",
+    "Longstreet": "Longstreet",
+    "Longview": "Longview",
+    "Longview Lake": "Longview Lake",
+    "Lt Col George F Marshall Memorial Park": "Lt. Col. George F. Marshall Memorial Park",
+    "Market Plaza": "Market Plaza",
+    "Marsh Creek": "Marsh Creek",
+    "Marshall": "Marshall",
+    "Martin L King Jr Memorial": "Martin L King Jr Memorial",
+    "Mary Belle Pate": "Mary Belle Pate",
+    "Maybrook Forest": "Maybrook Forest",
+    "Mayview": "Mayview",
+    "Meadowbrook": "Meadowbrook",
+    "Method": "Method",
+    "Milburnie": "Milburnie",
+    "Millbrook Exchange": "Millbrook-Exchange",
+    "Moore Square": "Moore Square",
+    "Mordecai Annex": "Mordecai Annex",
+    "Mordecai Mini Park": "Mordecai Mini Park",
+    "Mordecai Square": "Mordecai Square",
+    "Mount Herman": "Mount Herman",
+    "Mount Hope Cemetery": "Mount Hope Cemetery",
+    "Municipal Building Green": "Municipal Building Green",
+    "Nash Square": "Nash Square",
+    "Neuse River Park": "Neuse River Park",
+    "New Bern Place": "New Bern Place",
+    "North Hills": "North Hills",
+    "ORorke Catholic Cemetery": "O'Rorke-Catholic Cemetery",
+    "Oakwood": "Oakwood",
+    "Oakwood Common": "Oakwood Common",
+    "Optimist": "Optimist",
+    "Parnell": "Parnell",
+    "Pasquotank Granville": "Pasquotank & Granville",
+    "Peach Road": "Peach Road",
+    "Pearl Road": "Pearl Road",
+    "Pender Street Park": "Pender Street Park",
+    "Pollock": "Pollock",
+    "Poole Road Canoe Launch": "Poole Road Canoe Launch",
+    "Poole Road Property": "Poole Road Property",
+    "Pope House": "Pope House",
+    "Poplar Spring": "Poplar Spring",
+    "Powell Drive": "Powell Drive",
+    "Pullen": "Pullen",
+    "Quail Hollow": "Quail Hollow",
+    "Quarry Street": "Quarry Street",
+    "Raymond G Lanier": "Raymond G. Lanier",
+    "Ridge Road": "Ridge Road",
+    "River Bend": "River Bend",
+    "River Cane Wetland Park": "River Cane Wetland Park",
+    "Roanoke": "Roanoke",
+    "Roberts": "Roberts",
+    "Rose Garden Raleigh Little Theatre": "Rose Garden & Raleigh Little Theatre",
+    "Rothgeb": "Rothgeb",
+    "Sanderford Road": "Sanderford Road",
+    "Shelley Lake - Sertoma": "Shelley Lake - Sertoma",
+    "Sherwood Forest": "Sherwood Forest",
+    "Six Oaks": "Six Oaks",
+    "Smallwood": "Smallwood",
+    "Smoky Hollow": "Smoky Hollow",
+    "Southgate": "Southgate",
+    "Spring": "Spring",
+    "Spring Forest Road": "Spring Forest Road",
+    "Strickland": "Strickland",
+    "Sunnybrook Road Property": "Sunnybrook Road Property",
+    "Tarboro Road": "Tarboro Road",
+    "Thornton Road Property": "Thornton Road Property",
+    "Tucker House": "Tucker House",
+    "Vallie Henderson": "Vallie Henderson",
+    "Varnell": "Varnell",
+    "Walnut Creek Athletic Complex": "Walnut Creek Athletic Complex",
+    "Walnut Creek Wetland Park": "Walnut Creek Wetland Park",
+    "Walnut Terrace": "Walnut Terrace",
+    "Watkins Road Property": "Watkins Road Property",
+    "West Lake": "West Lake",
+    "West Park": "West Park",
+    "Williams": "Williams",
+    "Windemere Beaver Dam": "Windemere Beaver Dam",
+    "Winthrop Drive": "Winthrop Drive",
+    "Wooten Meadow": "Wooten Meadow",
+    "Worthdale": "Worthdale",
+    "Yadkin Circle": "Yadkin Circle",
+    "Abbotts Creek Greenway Trail": "Abbotts Creek Greenway Trail",
+    "Baileywick Greenway Trail": "Baileywick Greenway Trail",
+    "Beaver Dam Greenway Trail": "Beaver Dam Greenway Trail",
+    "Birch Ridge Connector Trail": "Birch Ridge Connector Trail",
+    "Crabtree Creek Greenway Trail": "Crabtree Creek Greenway Trail",
+    "East Fork Mine Creek Greenway Trail": "East Fork Mine Creek Greenway Trail",
+    "Edwards Mill Connector Trail": "Edwards Mill Connector Trail",
+    "Gardner Street Greenway Trail": "Gardner Street Greenway Trail",
+    "Hare Snipe Creek Greenway Trail": "Hare Snipe Creek Greenway Trail",
+    "Honeycutt Creek Greenway Trail": "Honeycutt Creek Greenway Trail",
+    "House Creek Greenway Trail": "House Creek Greenway Trail",
+    "Lake Johnson Greenway Trail": "Lake Johnson Greenway Trail",
+    "Lake Lynn Loop Greenway Trail": "Lake Lynn Loop Greenway Trail",
+    "Little Rock Greenway Trail": "Little Rock Greenway Trail",
+    "Marsh Creek Greenway Trail": "Marsh Creek Greenway Trail",
+    "Mine Creek Greenway Trail": "Mine Creek Greenway Trail",
+    "Neuse River Greenway Trail": "Neuse River Greenway Trail",
+    "Reedy Creek Greenway Trail": "Reedy Creek Greenway Trail",
+    "Richland Creek Greenway Trail": "Richland Creek Greenway Trail",
+    "Rocky Branch Greenway Trail": "Rocky Branch Greenway Trail",
+    "Shelley Lake Loop Greenway Trail": "Shelley Lake Loop Greenway Trail",
+    "Simms Branch Greenway Trail": "Simms Branch Greenway Trail",
+    "Snelling Branch Greenway Trail": "Snelling Branch Greenway Trail",
+    "Spring Forest Greenway Trail": "Spring Forest Greenway Trail",
+    "Wakefield Greenway Trail": "Wakefield Greenway Trail",
+    "Walnut Creek Greenway Trail": "Walnut Creek Greenway Trail"
+   }
+  }
+ },
+ {
+  "id": "gardens",
+  "label": "Community and pollinator gardens",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Park_and_Community_Gardens/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Type",
+  "fields": [
+   [
+    "Type",
+    "Type"
+   ]
+  ],
+  "count": 89,
+  "updated": "2026-09-16",
+  "codes": {
+   "Type": {
+    "Pollinator Garden": "Pollinator Garden",
+    "Community": "Community Garden",
+    "Green Stormwater Infrastructure": "Green Stormwater Infrastructure",
+    "Sensory Garden": "Sensory Garden",
+    "Edible Garden": "Edible Garden"
+   }
+  }
+ },
+ {
+  "id": "fruit-trees",
+  "label": "Public fruit and nut trees",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Edible_Landscaping_Public_View/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "fruit",
+  "fields": [
+   [
+    "variety",
+    "Variety"
+   ],
+   [
+    "location",
+    "Orchard"
+   ],
+   [
+    "plantedyear",
+    "Planted"
+   ],
+   [
+    "anticipatedfirstharvest",
+    "First harvest"
+   ]
+  ],
+  "count": 48,
+  "updated": "2026-10-20"
+ },
+ {
+  "id": "rose-garden-beds",
+  "label": "Raleigh Rose Garden beds",
+  "group": "Parks & nature",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Rose_Garden_Planting_Bed/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "RoseName",
+  "fields": [
+   [
+    "Variety",
+    "Type"
+   ],
+   [
+    "Vintage",
+    "Introduced"
+   ],
+   [
+    "Description",
+    "About"
+   ],
+   [
+    "BedNumber",
+    "Bed"
+   ]
+  ],
+  "count": 68,
+  "updated": "2026-12-10"
+ },
+ {
+  "id": "street-trees",
+  "label": "City trees",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/PRCR_Urban_Forestry_Trees_Open_Data/FeatureServer/0",
+  "where": "SPP_CODE IS NOT NULL AND SPP_CODE NOT IN ('VS','VM','VL')",
+  "titleField": "SPP_CODE",
+  "fields": [
+   [
+    "SPP_CODE",
+    "Species"
+   ],
+   [
+    "DIAMETER",
+    "Trunk diameter (in)"
+   ]
+  ],
+  "count": 91087,
+  "updated": "2026-12-29",
+  "note": "Species are stored as codes; see the codes map",
+  "codes": {
+   "SPP_CODE": {
+    "MAPU": "apple, paradise",
+    "PRMU2": "apricot, Japanese",
+    "THOC": "arborvitae",
+    "FRQU": "ash, blue",
+    "FRPE": "ash, green",
+    "FRAM": "ash, white",
+    "TADI": "baldcypress",
+    "TIAM": "basswood, American",
+    "FAGR": "beech, American",
+    "FASY": "beech, European",
+    "BEPE": "birch, European white",
+    "BEPO": "birch, gray",
+    "BEPA": "birch, paper",
+    "BENI": "birch, river",
+    "BEAL": "birch, yellow",
+    "NYSY": "blackgum",
+    "ACNE": "boxelder",
+    "AEGL": "buckeye, Ohio",
+    "AEFL": "buckeye, yellow",
+    "CASP": "catalpa, northern",
+    "CABI": "catalpa, southern",
+    "CHTH": "cedar, Atlantic white",
+    "CEAT": "cedar, Atlas",
+    "CEDE": "cedar, deodar",
+    "JUVI": "cedar, eastern red",
+    "CADE2": "cedar, incense",
+    "PRSE1": "cherry, black",
+    "COMA": "cherry, cornelian",
+    "PRSE2": "cherry, Japanese",
+    "PRPE1": "cherry, pin",
+    "PRAV": "cherry, sweet",
+    "PRYE": "cherry, Yoshino",
+    "CADE": "chestnut, American",
+    "CAMO": "chestnut, Chinese",
+    "MEAZ": "Chinaberry",
+    "CAPU": "chinkapin",
+    "PRVI": "chokecherry",
+    "GYDI": "coffeetree, Kentucky",
+    "PODE": "cottonwood, eastern",
+    "MAFL80": "crabapple, Japanese flowering",
+    "PYAN": "crabapple, southern",
+    "PYCO3": "crabapple, sweet",
+    "LAIN": "crapemyrtle, common",
+    "CRJA": "cryptomeria, Japanese",
+    "CUSE": "cypress, Italian",
+    "CULE": "cypress, Leyland",
+    "CHPI": "cypress, sawara false",
+    "COFL": "dogwood, flowering",
+    "COKO": "dogwood, kousa",
+    "CODR": "dogwood, roughleaf",
+    "ULAM": "elm, American",
+    "ULPA": "elm, Chinese",
+    "ULPU": "elm, Siberian",
+    "ULRU": "elm, slippery",
+    "ULAL": "elm, winged",
+    "EUNE": "eucalyptus",
+    "FICA": "fig, common",
+    "CULA": "fir, Chinese",
+    "KOBI": "flame tree, Chinese",
+    "CHRE": "fringetree, Chinese",
+    "CHVI": "fringetree, white",
+    "GIBI": "ginkgo",
+    "LAWA": "golden chain tree",
+    "KOPA": "goldenrain tree",
+    "CEOC": "hackberry, northern",
+    "CRCR": "hawthorn, cockspur",
+    "HAVI": "hazel, witch",
+    "COCO2": "hazelnut, Turkish",
+    "TSCA2": "hemlock, carolina",
+    "TSCA": "hemlock, eastern",
+    "CACO": "hickory, bitternut",
+    "CATO": "hickory, mockernut",
+    "CAMY": "hickory, nutmeg",
+    "CAGL": "hickory, pignut",
+    "CAOV": "hickory, shagbark",
+    "ILOP": "holly, American",
+    "ILCO2": "holly, Chinese",
+    "ILAT": "holly, Foster's",
+    "OSVI": "hophornbeam, eastern",
+    "CACA": "hornbeam, American",
+    "CABE": "hornbeam, European",
+    "AEHI": "horsechestnut",
+    "JUCH": "juniper, Chinese",
+    "CEJA": "katsura tree",
+    "PRCA": "laurelcherry, Carolina",
+    "TICO": "linden, littleleaf",
+    "ROPS": "locust, black",
+    "GLTR": "locust, honey",
+    "ERJA": "loquat",
+    "LOCH": "loropetalum",
+    "MAAM9": "maackia, Amur",
+    "MASO": "magnolia, saucer",
+    "MAGR": "magnolia, southern",
+    "MAST": "magnolia, star",
+    "ACGI": "maple, amur",
+    "ACCA": "maple, hedge",
+    "ACPA": "maple, Japanese",
+    "ACPL": "maple, Norway",
+    "ACGR": "maple, paperbark",
+    "ACTR": "maple, purpleblow",
+    "ACRU": "maple, red",
+    "ACSA1": "maple, silver",
+    "ACSA2": "maple, sugar",
+    "ACBU": "maple, trident",
+    "ALJU": "mimosa",
+    "BRPA": "mulberry, paper",
+    "MORU": "mulberry, red",
+    "MOAL": "mulberry, white",
+    "MYCE": "myrtle, wax",
+    "NA": "NA",
+    "QUVE": "oak, black",
+    "QUMA2": "oak, blackjack",
+    "QUMA1": "oak, bur",
+    "QUPR": "oak, chestnut",
+    "QUMU": "oak, chinkapin",
+    "QURO": "oak, English",
+    "QULA2": "oak, laurel",
+    "QUVI": "oak, live",
+    "QURU": "oak, northern red",
+    "QUNU": "oak, nutall",
+    "QULY": "oak, overcup",
+    "QUPA": "oak, pin",
+    "QUST": "oak, post",
+    "QUAC": "oak, sawtooth",
+    "QUCO": "oak, scarlet",
+    "QUSH": "oak, shumard",
+    "QUFA": "oak, southern red",
+    "QUMI": "oak, swamp chestnut",
+    "QUBI": "oak, swamp white",
+    "QULA1": "oak, turkey",
+    "QUNI": "oak, water",
+    "QUAL": "oak, white",
+    "QUPH": "oak, willow",
+    "ELUM": "olive, autumn",
+    "ELAN": "olive, Russian",
+    "MAPO": "Osage-orange",
+    "SOJA": "pagoda, Japanese",
+    "SAPA": "palmetto, cabbage",
+    "PAPE": "parrotia",
+    "PATO": "paulownia, royal",
+    "ASTR": "pawpaw",
+    "PRPE2": "peach",
+    "PYCA": "pear, Callery",
+    "CAIL": "pecan",
+    "DIVI": "persimmon, common",
+    "PHFR": "photinia, Fraser",
+    "PINI": "pine, Austrian",
+    "PIBU": "pine, lacebark",
+    "PIFL": "pine, limber",
+    "PITA": "pine, loblolly",
+    "PICO": "pine, lodgepole",
+    "PIPA": "pine, longleaf",
+    "PIRI": "pine, pitch",
+    "PISE": "pine, pond",
+    "PISY": "pine, Scotch",
+    "PIEC": "pine, shortleaf",
+    "PIVI": "pine, Virginia",
+    "PICH": "pistache, Chinese",
+    "PLAC1": "planetree, London",
+    "PRCE": "plum, flowering",
+    "PUGR": "pomegranate",
+    "PONI": "poplar, black",
+    "LITU": "poplar, tulip",
+    "LIVU": "privet, common",
+    "PEBO": "redbay",
+    "CECA": "redbud, eastern",
+    "MEGL": "redwood, dawn",
+    "HISY": "Rose-of-sharon",
+    "SAAL": "sassafras",
+    "AMAR": "serviceberry, downy",
+    "AMCA": "serviceberry, eastern",
+    "AMLA": "serviceberry, smooth",
+    "HACA": "silverbell, Carolina",
+    "HATE3": "silverbell, mountain",
+    "COCO1": "smoketree",
+    "COOB": "smoketree, American",
+    "STAM4": "snowbell, American",
+    "STJA": "snowbell, Japanese",
+    "OXAR": "sourwood",
+    "PIPU": "spruce, blue",
+    "PIAB": "spruce, Norway",
+    "PIGL1": "spruce, white",
+    "CELA": "sugarberry",
+    "RHGL": "sumac",
+    "MAVI": "sweetbay",
+    "LIST": "sweetgum",
+    "PLOC": "sycamore, American",
+    "AIAL": "tree of heaven",
+    "UNKNOWN": "UNKNOWN",
+    "JUNI": "walnut, black",
+    "SANI": "willow, black",
+    "SABA1": "willow, weeping",
+    "PTST": "wingnut, chinese",
+    "ILVO": "yaupon",
+    "CLLU": "yellowwood",
+    "ZESE": "zelkova, Japanese"
+   }
+  },
+  "minzoom": 14
+ },
+ {
+  "id": "arboretum-trees",
+  "label": "Mount Hope Cemetery arboretum trees (2022)",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Mount_Hope_Arboretum_Data/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "CommonName",
+  "fields": [
+   [
+    "GenusSpecies",
+    "Species"
+   ],
+   [
+    "DBH",
+    "Trunk diameter (in)"
+   ],
+   [
+    "Condition",
+    "Condition"
+   ]
+  ],
+  "count": 544,
+  "updated": "2022-10-14"
+ },
+ {
+  "id": "america-250-oaks",
+  "label": "America 250 oak plantings",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/America_250_Rotary_Tree_Plantings/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "STREET",
+  "fields": [
+   [
+    "STREET",
+    "Street"
+   ],
+   [
+    "SPP_CODE",
+    "Species"
+   ],
+   [
+    "DIAMETER",
+    "Trunk diameter (in)"
+   ]
+  ],
+  "count": 114,
+  "updated": "2026-12-29",
+  "codes": {
+   "SPP_CODE": {
+    "MAPU": "apple, paradise",
+    "PRMU2": "apricot, Japanese",
+    "THOC": "arborvitae",
+    "FRQU": "ash, blue",
+    "FRPE": "ash, green",
+    "FRAM": "ash, white",
+    "TADI": "baldcypress",
+    "TIAM": "basswood, American",
+    "FAGR": "beech, American",
+    "FASY": "beech, European",
+    "BEPE": "birch, European white",
+    "BEPO": "birch, gray",
+    "BEPA": "birch, paper",
+    "BENI": "birch, river",
+    "BEAL": "birch, yellow",
+    "NYSY": "blackgum",
+    "ACNE": "boxelder",
+    "AEGL": "buckeye, Ohio",
+    "AEFL": "buckeye, yellow",
+    "CASP": "catalpa, northern",
+    "CABI": "catalpa, southern",
+    "CHTH": "cedar, Atlantic white",
+    "CEAT": "cedar, Atlas",
+    "CEDE": "cedar, deodar",
+    "JUVI": "cedar, eastern red",
+    "CADE2": "cedar, incense",
+    "PRSE1": "cherry, black",
+    "COMA": "cherry, cornelian",
+    "PRSE2": "cherry, Japanese",
+    "PRPE1": "cherry, pin",
+    "PRAV": "cherry, sweet",
+    "PRYE": "cherry, Yoshino",
+    "CADE": "chestnut, American",
+    "CAMO": "chestnut, Chinese",
+    "MEAZ": "Chinaberry",
+    "CAPU": "chinkapin",
+    "PRVI": "chokecherry",
+    "GYDI": "coffeetree, Kentucky",
+    "PODE": "cottonwood, eastern",
+    "MAFL80": "crabapple, Japanese flowering",
+    "PYAN": "crabapple, southern",
+    "PYCO3": "crabapple, sweet",
+    "LAIN": "crapemyrtle, common",
+    "CRJA": "cryptomeria, Japanese",
+    "CUSE": "cypress, Italian",
+    "CULE": "cypress, Leyland",
+    "CHPI": "cypress, sawara false",
+    "COFL": "dogwood, flowering",
+    "COKO": "dogwood, kousa",
+    "CODR": "dogwood, roughleaf",
+    "ULAM": "elm, American",
+    "ULPA": "elm, Chinese",
+    "ULPU": "elm, Siberian",
+    "ULRU": "elm, slippery",
+    "ULAL": "elm, winged",
+    "EUNE": "eucalyptus",
+    "FICA": "fig, common",
+    "CULA": "fir, Chinese",
+    "KOBI": "flame tree, Chinese",
+    "CHRE": "fringetree, Chinese",
+    "CHVI": "fringetree, white",
+    "GIBI": "ginkgo",
+    "LAWA": "golden chain tree",
+    "KOPA": "goldenrain tree",
+    "CEOC": "hackberry, northern",
+    "CRCR": "hawthorn, cockspur",
+    "HAVI": "hazel, witch",
+    "COCO2": "hazelnut, Turkish",
+    "TSCA2": "hemlock, carolina",
+    "TSCA": "hemlock, eastern",
+    "CACO": "hickory, bitternut",
+    "CATO": "hickory, mockernut",
+    "CAMY": "hickory, nutmeg",
+    "CAGL": "hickory, pignut",
+    "CAOV": "hickory, shagbark",
+    "ILOP": "holly, American",
+    "ILCO2": "holly, Chinese",
+    "ILAT": "holly, Foster's",
+    "OSVI": "hophornbeam, eastern",
+    "CACA": "hornbeam, American",
+    "CABE": "hornbeam, European",
+    "AEHI": "horsechestnut",
+    "JUCH": "juniper, Chinese",
+    "CEJA": "katsura tree",
+    "PRCA": "laurelcherry, Carolina",
+    "TICO": "linden, littleleaf",
+    "ROPS": "locust, black",
+    "GLTR": "locust, honey",
+    "ERJA": "loquat",
+    "LOCH": "loropetalum",
+    "MAAM9": "maackia, Amur",
+    "MASO": "magnolia, saucer",
+    "MAGR": "magnolia, southern",
+    "MAST": "magnolia, star",
+    "ACGI": "maple, amur",
+    "ACCA": "maple, hedge",
+    "ACPA": "maple, Japanese",
+    "ACPL": "maple, Norway",
+    "ACGR": "maple, paperbark",
+    "ACTR": "maple, purpleblow",
+    "ACRU": "maple, red",
+    "ACSA1": "maple, silver",
+    "ACSA2": "maple, sugar",
+    "ACBU": "maple, trident",
+    "ALJU": "mimosa",
+    "BRPA": "mulberry, paper",
+    "MORU": "mulberry, red",
+    "MOAL": "mulberry, white",
+    "MYCE": "myrtle, wax",
+    "NA": "NA",
+    "QUVE": "oak, black",
+    "QUMA2": "oak, blackjack",
+    "QUMA1": "oak, bur",
+    "QUPR": "oak, chestnut",
+    "QUMU": "oak, chinkapin",
+    "QURO": "oak, English",
+    "QULA2": "oak, laurel",
+    "QUVI": "oak, live",
+    "QURU": "oak, northern red",
+    "QUNU": "oak, nutall",
+    "QULY": "oak, overcup",
+    "QUPA": "oak, pin",
+    "QUST": "oak, post",
+    "QUAC": "oak, sawtooth",
+    "QUCO": "oak, scarlet",
+    "QUSH": "oak, shumard",
+    "QUFA": "oak, southern red",
+    "QUMI": "oak, swamp chestnut",
+    "QUBI": "oak, swamp white",
+    "QULA1": "oak, turkey",
+    "QUNI": "oak, water",
+    "QUAL": "oak, white",
+    "QUPH": "oak, willow",
+    "ELUM": "olive, autumn",
+    "ELAN": "olive, Russian",
+    "MAPO": "Osage-orange",
+    "SOJA": "pagoda, Japanese",
+    "SAPA": "palmetto, cabbage",
+    "PAPE": "parrotia",
+    "PATO": "paulownia, royal",
+    "ASTR": "pawpaw",
+    "PRPE2": "peach",
+    "PYCA": "pear, Callery",
+    "CAIL": "pecan",
+    "DIVI": "persimmon, common",
+    "PHFR": "photinia, Fraser",
+    "PINI": "pine, Austrian",
+    "PIBU": "pine, lacebark",
+    "PIFL": "pine, limber",
+    "PITA": "pine, loblolly",
+    "PICO": "pine, lodgepole",
+    "PIPA": "pine, longleaf",
+    "PIRI": "pine, pitch",
+    "PISE": "pine, pond",
+    "PISY": "pine, Scotch",
+    "PIEC": "pine, shortleaf",
+    "PIVI": "pine, Virginia",
+    "PICH": "pistache, Chinese",
+    "PLAC1": "planetree, London",
+    "PRCE": "plum, flowering",
+    "PUGR": "pomegranate",
+    "PONI": "poplar, black",
+    "LITU": "poplar, tulip",
+    "LIVU": "privet, common",
+    "PEBO": "redbay",
+    "CECA": "redbud, eastern",
+    "MEGL": "redwood, dawn",
+    "HISY": "Rose-of-sharon",
+    "SAAL": "sassafras",
+    "AMAR": "serviceberry, downy",
+    "AMCA": "serviceberry, eastern",
+    "AMLA": "serviceberry, smooth",
+    "HACA": "silverbell, Carolina",
+    "HATE3": "silverbell, mountain",
+    "COCO1": "smoketree",
+    "COOB": "smoketree, American",
+    "STAM4": "snowbell, American",
+    "STJA": "snowbell, Japanese",
+    "OXAR": "sourwood",
+    "PIPU": "spruce, blue",
+    "PIAB": "spruce, Norway",
+    "PIGL1": "spruce, white",
+    "CELA": "sugarberry",
+    "RHGL": "sumac",
+    "MAVI": "sweetbay",
+    "LIST": "sweetgum",
+    "PLOC": "sycamore, American",
+    "AIAL": "tree of heaven",
+    "UNKNOWN": "UNKNOWN",
+    "JUNI": "walnut, black",
+    "SANI": "willow, black",
+    "SABA1": "willow, weeping",
+    "PTST": "wingnut, chinese",
+    "ILVO": "yaupon",
+    "CLLU": "yellowwood",
+    "ZESE": "zelkova, Japanese"
+   }
+  }
+ },
+ {
+  "id": "tree-canopy",
+  "label": "Tree cover by neighborhood (2020)",
+  "group": "Parks & nature",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Tree_Canopy_Change_by_Block_Group/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "CANOPY_PERCENT",
+  "fields": [
+   [
+    "CANOPY_PERCENT",
+    "Tree cover (%)"
+   ],
+   [
+    "CANOPY_PERCENT2010",
+    "Tree cover in 2010 (%)"
+   ],
+   [
+    "DIFFERENCE_ACRES_10_20",
+    "Acres gained or lost"
+   ]
+  ],
+  "count": 308,
+  "updated": "2025-05-28"
+ },
+ {
+  "id": "invasive-plants",
+  "label": "Invasive plants in parks",
+  "group": "Parks & nature",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/PRCR_Invasive_Species_View_Only/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "CommonName",
+  "fields": [
+   [
+    "Location",
+    "Park"
+   ],
+   [
+    "AbundanceDensity",
+    "Spread"
+   ]
+  ],
+  "count": 547,
+  "updated": "2026-06-26"
+ },
+ {
+  "id": "natural-communities",
+  "label": "Nature preserve habitats (2023)",
+  "group": "Parks & nature",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/NP_Natural_Communities/FeatureServer/9",
+  "where": "1=1",
+  "titleField": "HTYPE_LONG",
+  "fields": [
+   [
+    "HTYPE_LONG",
+    "Habitat"
+   ],
+   [
+    "PARK_NAME",
+    "Preserve"
+   ]
+  ],
+  "count": 28,
+  "updated": "2023-09-16"
+ },
+ {
+  "id": "park-walk-area",
+  "label": "Areas within a 10-minute walk of a park",
+  "group": "Parks & nature",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_10_Minute_Walk_from_Park_Access/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Name",
+  "fields": [
+   [
+    "Name",
+    "Park"
+   ]
+  ],
+  "count": 584,
+  "updated": "2025-03-26"
+ },
+ {
+  "id": "drone-areas",
+  "label": "Drone rules in parks (2024)",
+  "group": "Parks & nature",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/UAS_Drone_Areas/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "ParkName",
+  "fields": [
+   [
+    "Flights",
+    "Drone flights"
+   ],
+   [
+    "Location",
+    "Where"
+   ],
+   [
+    "Hours",
+    "Hours"
+   ]
+  ],
+  "count": 19,
+  "updated": "2024-10-02"
+ },
+ {
+  "id": "dix-park-places",
+  "label": "Dix Park places",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Dix_Park_Explorer_Places_and_Assets/FeatureServer/2",
+  "where": "VISITOR = 'Public'",
+  "titleField": "AssetName",
+  "fields": [
+   [
+    "FieldDescription",
+    "About"
+   ],
+   [
+    "hours",
+    "Hours"
+   ],
+   [
+    "Address",
+    "Address"
+   ],
+   [
+    "STATUS",
+    "Status"
+   ]
+  ],
+  "count": 29,
+  "updated": "2026-12-17"
+ },
+ {
+  "id": "adopt-a-trail",
+  "label": "Greenway sections to adopt",
+  "group": "Parks & nature",
+  "geom": "line",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/AdoptATrail_Public/FeatureServer/0",
+  "where": "status = 'available for adoption'",
+  "titleField": "segment",
+  "fields": [
+   [
+    "trail",
+    "Trail"
+   ],
+   [
+    "status",
+    "Status"
+   ]
+  ],
+  "count": 41,
+  "updated": "2026-12-17"
+ },
+ {
+  "id": "park-bond-projects",
+  "label": "2022 parks bond projects",
+  "group": "Parks & nature",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Parks_Bond_2022_Data/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Project_Name",
+  "fields": [
+   [
+    "ProjDesc",
+    "About"
+   ],
+   [
+    "Budget_Estimate",
+    "Budget estimate ($)"
+   ],
+   [
+    "Council_District",
+    "Council district"
+   ],
+   [
+    "Website",
+    "Website"
+   ]
+  ],
+  "count": 21,
+  "updated": "2025-11-14"
+ },
+ {
+  "id": "flood-zones",
+  "label": "FEMA flood zones",
+  "group": "Water & flooding",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Flood_Hazard_Areas_ClipPlanJD/FeatureServer/114",
+  "where": "1=1",
+  "titleField": "esri_symbology",
+  "fields": [
+   [
+    "esri_symbology",
+    "Flood risk"
+   ],
+   [
+    "FLD_ZONE",
+    "FEMA zone"
+   ]
+  ],
+  "count": 2259,
+  "updated": "2024-11-25",
+  "note": "2024 copy. Check FEMA maps before making decisions."
+ },
+ {
+  "id": "buildings-in-floodplain",
+  "label": "Buildings in the floodplain (2024)",
+  "group": "Water & flooding",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Buildings_in_the_Floodplain/FeatureServer/1",
+  "where": "1=1",
+  "titleField": "DESCRIPTION",
+  "fields": [
+   [
+    "DESCRIPTION",
+    "Building type"
+   ]
+  ],
+  "count": 2379,
+  "updated": "2024-11-14"
+ },
+ {
+  "id": "repeat-flooding",
+  "label": "Roads that flood repeatedly",
+  "group": "Water & flooding",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Repeat_Flooding_Locations/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Location",
+  "fields": [
+   [
+    "Locations",
+    "Details"
+   ]
+  ],
+  "count": 25,
+  "updated": "2025-08-12"
+ },
+ {
+  "id": "stream-gauges",
+  "label": "Stream gauges",
+  "group": "Water & flooding",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_USGS_Gauge_Locations/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "station_nm",
+  "fields": [
+   [
+    "currentValue",
+    "Water level (ft)"
+   ],
+   [
+    "warning_elev",
+    "Warning elevation (ft)"
+   ],
+   [
+    "flood_elev",
+    "Flood elevation (ft)"
+   ],
+   [
+    "navd88_elev",
+    "Gauge zero elevation (ft)"
+   ]
+  ],
+  "count": 15,
+  "updated": "2026-12-29",
+  "note": "Water level is height above the gauge. Add the gauge zero elevation before comparing with the warning and flood elevations."
+ },
+ {
+  "id": "rain-gauges",
+  "label": "Rain gauges (2023)",
+  "group": "Water & flooding",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Flood_Monitoring_Assets_View/FeatureServer/1",
+  "where": "1=1",
+  "titleField": "Name",
+  "fields": [
+   [
+    "Location",
+    "Address"
+   ],
+   [
+    "URL",
+    "Readings"
+   ]
+  ],
+  "count": 12,
+  "updated": "2023-08-28"
+ },
+ {
+  "id": "flood-warning-signs",
+  "label": "Flood warning signs (2023)",
+  "group": "Water & flooding",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Flood_Monitoring_Assets_View/FeatureServer/2",
+  "where": "Device_Type = 'Flood Sign'",
+  "titleField": "Road",
+  "fields": [
+   [
+    "Basin",
+    "Creek basin"
+   ],
+   [
+    "Device_Type",
+    "Type"
+   ]
+  ],
+  "count": 20,
+  "updated": "2023-08-28"
+ },
+ {
+  "id": "flood-cameras",
+  "label": "Flood-watch cameras (2023)",
+  "group": "Water & flooding",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Flood_Monitoring_Assets_View/FeatureServer/3",
+  "where": "STATUS = 'UP'",
+  "titleField": "NAME",
+  "fields": [
+   [
+    "LOCATION",
+    "Location"
+   ],
+   [
+    "Monitor_Type",
+    "Type"
+   ]
+  ],
+  "count": 33,
+  "updated": "2023-08-28",
+  "note": "Locations only, no video"
+ },
+ {
+  "id": "drainage-basins",
+  "label": "Creek drainage basins",
+  "group": "Water & flooding",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Current_Drainage_Basin_Polygons_View/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "BASINS",
+  "fields": [
+   [
+    "BASINS",
+    "Basin"
+   ],
+   [
+    "SqMi_in_CL",
+    "Square miles in the city"
+   ]
+  ],
+  "count": 36,
+  "updated": "2025-12-01"
+ },
+ {
+  "id": "streams",
+  "label": "Creeks and streams",
+  "group": "Water & flooding",
+  "geom": "line",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/USGSBlueLineStreams/FeatureServer/0",
+  "where": "STREAM_NAME NOT IN ('Ut',' ','')",
+  "titleField": "STREAM_NAME",
+  "fields": [
+   [
+    "STREAM_NAME",
+    "Name"
+   ],
+   [
+    "RIVER_BASIN",
+    "River basin"
+   ]
+  ],
+  "count": 3218,
+  "updated": "2026-10-28",
+  "note": "Named streams only, all of Wake County"
+ },
+ {
+  "id": "lakes-ponds",
+  "label": "Lakes and ponds",
+  "group": "Water & flooding",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Hydrology_Areas/FeatureServer/0",
+  "where": "DESCRIPTION IN ('LAKE/POND','RESERVOIR')",
+  "titleField": "DESCRIPTION",
+  "fields": [
+   [
+    "DESCRIPTION",
+    "Type"
+   ]
+  ],
+  "count": 2329,
+  "updated": "2026-10-20"
+ },
+ {
+  "id": "dams",
+  "label": "Dams and weirs",
+  "group": "Water & flooding",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Hydrology_Areas/FeatureServer/0",
+  "where": "DESCRIPTION = 'DAM/WEIR'",
+  "titleField": "DESCRIPTION",
+  "fields": [
+   [
+    "DESCRIPTION",
+    "Type"
+   ]
+  ],
+  "count": 1207,
+  "updated": "2026-10-20"
+ },
+ {
+  "id": "water-supply-watersheds",
+  "label": "Drinking water watersheds",
+  "group": "Water & flooding",
+  "geom": "polygon",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/WaterSupplyWatersheds/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "WSW_NAME",
+  "fields": [
+   [
+    "WSW_NAME",
+    "Watershed"
+   ],
+   [
+    "ACRES",
+    "Acres"
+   ]
+  ],
+  "count": 6,
+  "updated": null
+ },
+ {
+  "id": "flood-prone-soils",
+  "label": "Flood-prone soils",
+  "group": "Water & flooding",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Flood_Prone_Soils_Clip/FeatureServer/40",
+  "where": "1=1",
+  "titleField": "DESCRIPTION",
+  "fields": [
+   [
+    "DESCRIPTION",
+    "Soil"
+   ]
+  ],
+  "count": 1581,
+  "updated": "2024-11-07"
+ },
+ {
+  "id": "floodplain-buyouts",
+  "label": "Flood buyout properties",
+  "group": "Water & flooding",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Floodplain_Program_Buyout_Properties__2026_Oct_28__View/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "SITE_ADDRESS",
+  "fields": [
+   [
+    "DEED_ACRES",
+    "Acres"
+   ]
+  ],
+  "count": 71,
+  "updated": "2026-11-02",
+  "note": "City-owned lots bought to reduce flood damage"
+ },
+ {
+  "id": "stream-monitoring",
+  "label": "Volunteer stream monitoring sites",
+  "group": "Water & flooding",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/VolunteerStreamMonitoring_View/FeatureServer/0",
+  "where": "Active = 'Yes'",
+  "titleField": "Channel_Name",
+  "fields": [
+   [
+    "Channel_Name",
+    "Stream"
+   ],
+   [
+    "Site_ID",
+    "Site"
+   ]
+  ],
+  "count": 41,
+  "updated": "2026-12-29"
+ },
+ {
+  "id": "adopted-streams",
+  "label": "Adopted stream sections (2022)",
+  "group": "Water & flooding",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Adopted_Channel_Designation_Pts_VIEW/FeatureServer/0",
+  "where": "Status = 'Adopted'",
+  "titleField": "Name",
+  "fields": [
+   [
+    "UPSTREAM",
+    "From"
+   ],
+   [
+    "DOWNSTREAM",
+    "To"
+   ]
+  ],
+  "count": 154,
+  "updated": "2022-05-10"
+ },
+ {
+  "id": "storm-drains-to-mark",
+  "label": "Storm drains volunteers can mark",
+  "group": "Water & flooding",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Storm_Drains__Not_Marked_view/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "marked",
+  "fields": [
+   [
+    "marked",
+    "Status"
+   ],
+   [
+    "INLETTYPE",
+    "Type"
+   ]
+  ],
+  "count": 22124,
+  "updated": "2026-12-17",
+  "minzoom": 14
+ },
+ {
+  "id": "stormwater-ponds",
+  "label": "Stormwater ponds and devices",
+  "group": "Water & flooding",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Individual_SCM_Devices_view/FeatureServer/321",
+  "where": "LIFECYCLE = 'Active'",
+  "titleField": "DEVICE_TYPE_1",
+  "fields": [
+   [
+    "DEVICE_TYPE_1",
+    "Type"
+   ],
+   [
+    "ABOVE_UNDERGROUND",
+    "Position"
+   ],
+   [
+    "Watershed",
+    "Watershed"
+   ]
+  ],
+  "count": 2833,
+  "updated": "2026-12-21",
+  "codes": {
+   "ABOVE_UNDERGROUND": {
+    "Under": "Underground",
+    "Above": "Above Ground"
+   }
+  }
+ },
+ {
+  "id": "rain-garden-projects",
+  "label": "City rain gardens and wetlands",
+  "group": "Water & flooding",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/GSI_CIP_/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Site_Name",
+  "fields": [
+   [
+    "GSI_Project_Type",
+    "Type"
+   ],
+   [
+    "Description",
+    "About"
+   ],
+   [
+    "Watershed",
+    "Watershed"
+   ]
+  ],
+  "count": 17,
+  "updated": "2025-06-03"
+ },
+ {
+  "id": "stormwater-repairs",
+  "label": "Storm drain repair projects (2026)",
+  "group": "Water & flooding",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Stormwater_Rehab_Project_Locations_FY26_public_view/FeatureServer/537",
+  "where": "1=1",
+  "titleField": "Location",
+  "fields": [
+   [
+    "Description",
+    "Work"
+   ]
+  ],
+  "count": 7,
+  "updated": "2026-02-05"
+ },
+ {
+  "id": "stormwater-murals",
+  "label": "Storm drain murals (2020)",
+  "group": "Water & flooding",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Stormwater_Murals/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "name",
+  "fields": [
+   [
+    "description",
+    "About"
+   ]
+  ],
+  "count": 5,
+  "updated": "2020-10-16"
+ },
+ {
+  "id": "building-permits-month",
+  "label": "Building permits, past 31 days",
+  "group": "Development",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Building_Permits_Past_31_Days/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "originaladdress1",
+  "fields": [
+   [
+    "workclass",
+    "Work"
+   ],
+   [
+    "proposedworkdescription",
+    "Description"
+   ],
+   [
+    "permitclassmapped",
+    "Class"
+   ],
+   [
+    "estprojectcost",
+    "Estimated cost ($)"
+   ],
+   [
+    "issueddate",
+    "Issued"
+   ],
+   [
+    "contractorcompanyname",
+    "Contractor"
+   ]
+  ],
+  "count": 296,
+  "updated": "2026-12-29"
+ },
+ {
+  "id": "new-homes-6-months",
+  "label": "New homes permitted, past 6 months",
+  "group": "Development",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Building_Permits_Issued_Past_180_Days/FeatureServer/0",
+  "where": "workclass IN ('New Residential Dwelling','Townhouse')",
+  "titleField": "originaladdress1",
+  "fields": [
+   [
+    "workclass",
+    "Type"
+   ],
+   [
+    "proposedworkdescription",
+    "Description"
+   ],
+   [
+    "estprojectcost",
+    "Estimated cost ($)"
+   ],
+   [
+    "issueddate",
+    "Issued"
+   ],
+   [
+    "contractorcompanyname",
+    "Builder"
+   ]
+  ],
+  "count": 711,
+  "updated": "2026-12-29"
+ },
+ {
+  "id": "adu-permits",
+  "label": "Backyard cottage and accessory unit permits",
+  "group": "Development",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/ADU_Building_Permits/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "originaladdress1",
+  "fields": [
+   [
+    "proposedworkdescription",
+    "Description"
+   ],
+   [
+    "statuscurrent",
+    "Status"
+   ],
+   [
+    "issueddate",
+    "Issued"
+   ],
+   [
+    "estprojectcost",
+    "Estimated cost ($)"
+   ]
+  ],
+  "count": 369,
+  "updated": "2026-12-29"
+ },
+ {
+  "id": "development-plans",
+  "label": "Active development plans",
+  "group": "Development",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Development_Plans___2026_Update/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Plan_Proje",
+  "fields": [
+   [
+    "main_addre",
+    "Address"
+   ],
+   [
+    "PlanType",
+    "Type"
+   ],
+   [
+    "PlanStatus",
+    "Status"
+   ],
+   [
+    "ResUnits",
+    "Homes"
+   ],
+   [
+    "Site_Acres",
+    "Acres"
+   ],
+   [
+    "CaseLink",
+    "Case file"
+   ]
+  ],
+  "count": 439,
+  "updated": "2026-12-18"
+ },
+ {
+  "id": "rezoning-in-process",
+  "label": "Rezoning requests under review",
+  "group": "Development",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Rezoning_Case_Boundaries_View/FeatureServer/0",
+  "where": "STATUS = 'In Process'",
+  "titleField": "ZONE_CASE",
+  "fields": [
+   [
+    "PrevZoning",
+    "Current zoning"
+   ],
+   [
+    "ZON_REQ",
+    "Requested zoning"
+   ],
+   [
+    "Acres",
+    "Acres"
+   ],
+   [
+    "CurrentInfoLink",
+    "Details"
+   ]
+  ],
+  "count": 18,
+  "updated": "2026-12-21"
+ },
+ {
+  "id": "rezoning-decided",
+  "label": "Past rezoning decisions",
+  "group": "Development",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Rezoning_Case_Boundaries_View/FeatureServer/0",
+  "where": "STATUS <> 'In Process'",
+  "titleField": "ZONE_CASE",
+  "fields": [
+   [
+    "STATUS",
+    "Decision"
+   ],
+   [
+    "PrevZoning",
+    "Previous zoning"
+   ],
+   [
+    "ZON_REQ",
+    "Requested zoning"
+   ],
+   [
+    "Acres",
+    "Acres"
+   ],
+   [
+    "StatusDate",
+    "Decided"
+   ]
+  ],
+  "count": 727,
+  "updated": "2026-12-21"
+ },
+ {
+  "id": "zoning",
+  "label": "Zoning districts (2024)",
+  "group": "Development",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Zoning_and_Impervious/FeatureServer/117",
+  "where": "1=1",
+  "titleField": "ZONING",
+  "fields": [
+   [
+    "ZONE_TYPE_DECODE",
+    "District"
+   ],
+   [
+    "HEIGHT",
+    "Height limit (stories)"
+   ],
+   [
+    "ZONE_CASE",
+    "Zoning case"
+   ]
+  ],
+  "count": 3512,
+  "updated": "2024-12-02",
+  "note": "2024 copy. Check the city's zoning map before relying on it."
+ },
+ {
+  "id": "transit-overlay",
+  "label": "Transit overlay zoning (2024)",
+  "group": "Development",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/TOD_Zoning_Overlays_View/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Corridor",
+  "fields": [
+   [
+    "Corridor",
+    "Corridor"
+   ],
+   [
+    "OLAY_DECODE",
+    "Overlay"
+   ]
+  ],
+  "count": 11,
+  "updated": "2024-06-12"
+ },
+ {
+  "id": "historic-overlays",
+  "label": "Historic and neighborhood overlays (2019)",
+  "group": "Development",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Character_Protection_Overlays/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "OLAY_NAME",
+  "fields": [
+   [
+    "OLAY_DECODE",
+    "Type"
+   ],
+   [
+    "ZONE_CASE",
+    "Zoning case"
+   ],
+   [
+    "EFF_DATE",
+    "Effective"
+   ]
+  ],
+  "count": 33,
+  "updated": "2019-01-22"
+ },
+ {
+  "id": "capital-projects",
+  "label": "City construction projects",
+  "group": "Development",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Capital_Improvement_Projects_Public/FeatureServer/0",
+  "where": "STATUS IN ('design','construction','planning','programmed','Not Started','Pre-construction','rowa','prep')",
+  "titleField": "PROJ_NAME",
+  "fields": [
+   [
+    "STATUS",
+    "Stage"
+   ],
+   [
+    "DEPT",
+    "Department"
+   ],
+   [
+    "URL",
+    "Details"
+   ]
+  ],
+  "count": 401,
+  "updated": "2026-12-29",
+  "codes": {
+   "STATUS": {
+    "prep": "Pre-Approval",
+    "programmed": "Programmed",
+    "planning": "Planning",
+    "design": "Design",
+    "rowa": "Right of Way Acquisition",
+    "construction": "Construction",
+    "complete": "Complete",
+    "closed": "Closed"
+   },
+   "DEPT": {
+    "plan": "Planning and Development",
+    "fire": "Fire",
+    "gen": "General Government",
+    "hous": "Housing & Neighborhoods",
+    "it": "Information Technology",
+    "prcr": "Parks, Recreation & Cultural Resources",
+    "police": "Police",
+    "pub": "Raleigh Water",
+    "rcc": "Raleigh Convention Center",
+    "str": "Stormwater",
+    "trans": "Transportation"
+   }
+  }
+ },
+ {
+  "id": "parks-capital-projects",
+  "label": "Parks construction projects",
+  "group": "Development",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_PRCR_Capital_Projects/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "ProjectName",
+  "fields": [
+   [
+    "Description",
+    "About"
+   ],
+   [
+    "Status",
+    "Stage"
+   ],
+   [
+    "StartDate",
+    "Starts"
+   ],
+   [
+    "EndDate",
+    "Ends"
+   ],
+   [
+    "Weblink",
+    "Details"
+   ]
+  ],
+  "count": 18,
+  "updated": "2026-09-18"
+ },
+ {
+  "id": "area-plans",
+  "label": "Neighborhood and corridor plans",
+  "group": "Development",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Area_Plan_Boundaries/FeatureServer/0",
+  "where": "PLAN_STATUS <> 'Retired'",
+  "titleField": "PLAN_NAME",
+  "fields": [
+   [
+    "PLAN_STATUS",
+    "Status"
+   ],
+   [
+    "ADOPTION_DATE",
+    "Adopted"
+   ],
+   [
+    "LINK",
+    "Plan"
+   ]
+  ],
+  "count": 42,
+  "updated": "2024-10-10"
+ },
+ {
+  "id": "streetscape-plans",
+  "label": "Streetscape plans",
+  "group": "Development",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Streetscape_Plans/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "SSP_NAME",
+  "fields": [
+   [
+    "PLAN_TYPE",
+    "Type"
+   ],
+   [
+    "EFF_DATE",
+    "Effective"
+   ],
+   [
+    "LINK",
+    "Plan"
+   ]
+  ],
+  "count": 24,
+  "updated": "2025-12-12"
+ },
+ {
+  "id": "annexation-history",
+  "label": "How the city grew: annexations",
+  "group": "Development",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Annexation_History/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "LOCATION",
+  "fields": [
+   [
+    "EFF_DATE",
+    "Effective"
+   ],
+   [
+    "CASE_YEAR",
+    "Year"
+   ],
+   [
+    "ACRES",
+    "Acres"
+   ]
+  ],
+  "count": 1978,
+  "updated": "2026-12-22"
+ },
+ {
+  "id": "annexation-requests",
+  "label": "Annexation requests",
+  "group": "Development",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Annexation_Case_Requests_View/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "AX_CASE",
+  "fields": [
+   [
+    "AX_CASE_YEAR",
+    "Year"
+   ],
+   [
+    "POLY_TYPE",
+    "Type"
+   ]
+  ],
+  "count": 197,
+  "updated": "2026-12-21",
+  "codes": {
+   "POLY_TYPE": {
+    "RoW": "RoW",
+    "Petition": "Petition Boundaries"
+   }
+  }
+ },
+ {
+  "id": "affordable-rentals",
+  "label": "Affordable apartments (April 2026)",
+  "group": "Development",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Affordable_Housing_Rental_Developments__4_24_2026/FeatureServer/0",
+  "where": "Status <> 'Not Recommended'",
+  "titleField": "Name",
+  "fields": [
+   [
+    "Address",
+    "Address"
+   ],
+   [
+    "HsgType",
+    "For"
+   ],
+   [
+    "TotalUnits",
+    "Homes"
+   ],
+   [
+    "Status",
+    "Status"
+   ],
+   [
+    "Developer",
+    "Developer"
+   ]
+  ],
+  "count": 66,
+  "updated": "2026-04-29"
+ },
+ {
+  "id": "opportunity-zones",
+  "label": "Opportunity Zones",
+  "group": "Development",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Opportunity_Zones/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "NAMELSAD10",
+  "fields": [
+   [
+    "NAMELSAD10",
+    "Census tract"
+   ]
+  ],
+  "count": 13,
+  "updated": "2019-01-07"
+ },
+ {
+  "id": "city-owned-land",
+  "label": "City-owned property",
+  "group": "Development",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/City_of_Raleigh-owned_Property/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "SITE_ADDRESS",
+  "fields": [
+   [
+    "DEED_ACRES",
+    "Acres"
+   ],
+   [
+    "TOTAL_VALUE_ASSD",
+    "Assessed value ($)"
+   ]
+  ],
+  "count": 1242,
+  "updated": "2026-12-01"
+ },
+ {
+  "id": "brownfields",
+  "label": "EPA brownfield sites (2019)",
+  "group": "Development",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/EPA_Monitored_Brownfields/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "PRIMARY_NAME",
+  "fields": [
+   [
+    "LOCATION_ADDRESS",
+    "Address"
+   ],
+   [
+    "FAC_URL",
+    "EPA page"
+   ]
+  ],
+  "count": 11,
+  "updated": "2019-01-30"
+ },
+ {
+  "id": "leed-buildings",
+  "label": "LEED green buildings",
+  "group": "Development",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/LEEDBuildingsDashboard/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "CertLevel",
+  "fields": [
+   [
+    "CertLevel",
+    "Level"
+   ],
+   [
+    "PointsAchieved",
+    "Points"
+   ],
+   [
+    "CertDate",
+    "Certified"
+   ],
+   [
+    "City",
+    "City"
+   ]
+  ],
+  "count": 224,
+  "updated": "2025-07-11"
+ },
+ {
+  "id": "energy-star-buildings",
+  "label": "ENERGY STAR buildings",
+  "group": "Development",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/EnergyStarBuildingsDashboard/FeatureServer/12",
+  "where": "1=1",
+  "titleField": "Property_type",
+  "fields": [
+   [
+    "Property_type",
+    "Building type"
+   ],
+   [
+    "Score_s_",
+    "Scores"
+   ],
+   [
+    "Certification_Years",
+    "Certified years"
+   ],
+   [
+    "City",
+    "City"
+   ]
+  ],
+  "count": 247,
+  "updated": "2025-07-08"
+ },
+ {
+  "id": "sustainable-projects",
+  "label": "Solar, green roofs and other green projects (2019)",
+  "group": "Development",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Sustainable_Projects/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "NAME",
+  "fields": [
+   [
+    "CATEGORY",
+    "Type"
+   ],
+   [
+    "LOCATION",
+    "Address"
+   ],
+   [
+    "SIZE_",
+    "Size"
+   ]
+  ],
+  "count": 280,
+  "updated": "2019-06-10"
+ },
+ {
+  "id": "traffic-studies",
+  "label": "Development traffic studies",
+  "group": "Development",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/TIA_Cases/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Name",
+  "fields": [
+   [
+    "Case_Type",
+    "Type"
+   ],
+   [
+    "DateSubmitted",
+    "Submitted"
+   ],
+   [
+    "TIA_Status",
+    "Status"
+   ]
+  ],
+  "count": 258,
+  "updated": "2026-12-19"
+ },
+ {
+  "id": "trash-collection",
+  "label": "Trash and recycling days",
+  "group": "City services",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Solid_Waste_Services_Collection_Areas/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "SERVICEDAY",
+  "fields": [
+   [
+    "SERVICEDAY",
+    "Collection day"
+   ],
+   [
+    "SER_WEEK",
+    "Recycling week"
+   ]
+  ],
+  "count": 868,
+  "updated": "2026-12-29",
+  "codes": {
+   "SER_WEEK": {
+    "WEEK_A": "A",
+    "WEEK_B": "B"
+   }
+  }
+ },
+ {
+  "id": "leaf-collection",
+  "label": "Leaf collection zones",
+  "group": "City services",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Leaf_Collection_Status/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "LEAFID",
+  "fields": [
+   [
+    "LEAFID",
+    "Zone"
+   ],
+   [
+    "STATUS",
+    "Status"
+   ]
+  ],
+  "count": 152,
+  "updated": "2026-05-15",
+  "note": "Last updated May 2026, so status shows last season",
+  "codes": {
+   "STATUS": {
+    "UPCOMING": "Upcoming",
+    "INPROG": "In Progress",
+    "PLANNED": "Planned",
+    "DELAYED": "Delayed",
+    "COMPLETE": "Completed",
+    "CLOSED": "Closed",
+    "SCHEDULED": "Scheduled"
+   }
+  }
+ },
+ {
+  "id": "libraries",
+  "label": "Wake County libraries",
+  "group": "City services",
+  "geom": "point",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/Libraries/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "NAME",
+  "fields": [
+   [
+    "FAC_ADDRESS",
+    "Address"
+   ],
+   [
+    "CITY",
+    "City"
+   ],
+   [
+    "M_T",
+    "Weekday hours"
+   ],
+   [
+    "SAT",
+    "Saturday"
+   ],
+   [
+    "SUN",
+    "Sunday"
+   ]
+  ],
+  "count": 23,
+  "updated": "2025-03-03",
+  "note": "Hours as of March 2025"
+ },
+ {
+  "id": "recycling-drop-off",
+  "label": "Trash and recycling drop-off sites",
+  "group": "City services",
+  "geom": "point",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/Solid_Waste_Facilities/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "OPERATOR",
+  "fields": [
+   [
+    "TYPE",
+    "Type"
+   ],
+   [
+    "ADDRESS",
+    "Address"
+   ],
+   [
+    "HOURS",
+    "Hours"
+   ],
+   [
+    "OPENTO",
+    "Open to"
+   ],
+   [
+    "MATERIALS",
+    "Accepts"
+   ]
+  ],
+  "count": 21,
+  "updated": "2026-03-03"
+ },
+ {
+  "id": "cooling-centers",
+  "label": "Cooling centers (2026)",
+  "group": "City services",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Cooling_Centers_-_Oak_City_Overload/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Name",
+  "fields": [
+   [
+    "Type",
+    "Type"
+   ],
+   [
+    "Address",
+    "Address"
+   ]
+  ],
+  "count": 29,
+  "updated": "2026-03-02",
+  "note": "Check that a site is open before going"
+ },
+ {
+  "id": "bottle-fill",
+  "label": "Water bottle fill stations (2023)",
+  "group": "City services",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/FreeFill2023/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Name",
+  "fields": [
+   [
+    "Address",
+    "Address"
+   ],
+   [
+    "Hours",
+    "Hours"
+   ]
+  ],
+  "count": 34,
+  "updated": "2023-12-08"
+ },
+ {
+  "id": "post-offices",
+  "label": "Post offices (2020)",
+  "group": "City services",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Post_Offices/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Facility",
+  "fields": [
+   [
+    "Address",
+    "Address"
+   ],
+   [
+    "Phone_Number",
+    "Phone"
+   ]
+  ],
+  "count": 15,
+  "updated": "2020-10-12"
+ },
+ {
+  "id": "service-requests",
+  "label": "Street, park and drainage requests, past 30 days",
+  "group": "City services",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Ask_Raleigh_Requests/FeatureServer/0",
+  "where": "APPLIED_DATE > CURRENT_TIMESTAMP - INTERVAL '30' DAY AND CATEGORY IN ('Transportation & Mobility','Stormwater & Water','Parks & Recreation','Buses') AND ZIP_CODE LIKE '27%'",
+  "titleField": "SERVICE",
+  "fields": [
+   [
+    "CATEGORY",
+    "Category"
+   ],
+   [
+    "STATUS",
+    "Status"
+   ],
+   [
+    "APPLIED_DATE",
+    "Reported"
+   ],
+   [
+    "RESOLVED_AT",
+    "Resolved"
+   ]
+  ],
+  "count": 407,
+  "updated": "2026-12-29",
+  "note": "Ask Raleigh requests. Complaints about homes, neighbors and noise are left out. About 1 in 50 has no usable location."
+ },
+ {
+  "id": "streetlights",
+  "label": "Streetlights",
+  "group": "City services",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Streetlights/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "STREET",
+  "fields": [
+   [
+    "STREET",
+    "Street"
+   ],
+   [
+    "LIGHT_TYPE",
+    "Type"
+   ],
+   [
+    "ENERGY_PROVIDER",
+    "Power company"
+   ],
+   [
+    "POLE_TYPE",
+    "Pole"
+   ]
+  ],
+  "count": 36564,
+  "updated": "2026-12-22",
+  "minzoom": 14
+ },
+ {
+  "id": "water-towers",
+  "label": "Water towers and tanks",
+  "group": "City services",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Utility_Structures/FeatureServer/0",
+  "where": "DESCRIPTION = 'WATER_TANK'",
+  "titleField": "DESCRIPTION",
+  "fields": [
+   [
+    "DESCRIPTION",
+    "Type"
+   ]
+  ],
+  "count": 67,
+  "updated": "2026-10-20"
+ },
+ {
+  "id": "council-districts",
+  "label": "City council districts",
+  "group": "Civic",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Council_Districts_Current/FeatureServer/1",
+  "where": "1=1",
+  "titleField": "CURR_DIST",
+  "fields": [
+   [
+    "CURR_DIST",
+    "District"
+   ],
+   [
+    "POP_2020",
+    "Population in 2020"
+   ]
+  ],
+  "count": 5,
+  "updated": "2021-11-30"
+ },
+ {
+  "id": "commissioner-districts",
+  "label": "County commissioner districts",
+  "group": "Civic",
+  "geom": "polygon",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/CommissionerDistricts/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "DISTRICT",
+  "fields": [
+   [
+    "DISTRICT",
+    "District"
+   ],
+   [
+    "COMM_NAME",
+    "Commissioner"
+   ],
+   [
+    "Biography",
+    "Website"
+   ]
+  ],
+  "count": 9,
+  "updated": "2026-12-08"
+ },
+ {
+  "id": "school-board-districts",
+  "label": "School board districts",
+  "group": "Civic",
+  "geom": "polygon",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/SchoolBoardDistricts/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "DISTRICT",
+  "fields": [
+   [
+    "DISTRICT",
+    "District"
+   ],
+   [
+    "NAME",
+    "Board member"
+   ]
+  ],
+  "count": 9,
+  "updated": "2026-12-08"
+ },
+ {
+  "id": "nc-house-districts",
+  "label": "NC House districts",
+  "group": "Civic",
+  "geom": "polygon",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/NCHouseDistricts/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "DISTRICT",
+  "fields": [
+   [
+    "DISTRICT",
+    "District"
+   ],
+   [
+    "NAME",
+    "Representative"
+   ],
+   [
+    "PARTY",
+    "Party"
+   ],
+   [
+    "WEBSITE",
+    "Website"
+   ]
+  ],
+  "count": 13,
+  "updated": "2025-06-16",
+  "note": "Names as of June 2025"
+ },
+ {
+  "id": "nc-senate-districts",
+  "label": "NC Senate districts",
+  "group": "Civic",
+  "geom": "polygon",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/NCSenateDistricts/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "DISTRICT",
+  "fields": [
+   [
+    "DISTRICT",
+    "District"
+   ],
+   [
+    "NAME",
+    "Senator"
+   ],
+   [
+    "PARTY",
+    "Party"
+   ],
+   [
+    "WEBSITE",
+    "Website"
+   ]
+  ],
+  "count": 6,
+  "updated": "2026-07-27",
+  "note": "Names as of July 2026"
+ },
+ {
+  "id": "congressional-districts",
+  "label": "US House districts",
+  "group": "Civic",
+  "geom": "polygon",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/CongressionalDistricts/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "DISTRICT",
+  "fields": [
+   [
+    "DISTRICT",
+    "District"
+   ],
+   [
+    "NAME",
+    "Representative"
+   ],
+   [
+    "PARTY",
+    "Party"
+   ],
+   [
+    "WEBSITE",
+    "Website"
+   ]
+  ],
+  "count": 3,
+  "updated": "2025-10-16",
+  "note": "Names as of October 2025"
+ },
+ {
+  "id": "polling-places",
+  "label": "Polling places",
+  "group": "Civic",
+  "geom": "point",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/Wake_Polling_Places_and_Precincts_Hosted/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "POLL_PL",
+  "fields": [
+   [
+    "PRECINCT",
+    "Precinct"
+   ],
+   [
+    "ST_NUMBER",
+    "Street number"
+   ],
+   [
+    "ST_NAME",
+    "Street"
+   ],
+   [
+    "CITY",
+    "City"
+   ]
+  ],
+  "count": 216,
+  "updated": "2026-10-01",
+  "note": "All of Wake County"
+ },
+ {
+  "id": "voting-precincts",
+  "label": "Voting precincts",
+  "group": "Civic",
+  "geom": "polygon",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/Wake_Polling_Places_and_Precincts_Hosted/FeatureServer/1",
+  "where": "1=1",
+  "titleField": "PRECINCT",
+  "fields": [
+   [
+    "PRECINCT",
+    "Precinct"
+   ]
+  ],
+  "count": 216,
+  "updated": "2026-10-01"
+ },
+ {
+  "id": "public-schools",
+  "label": "Public schools in Raleigh",
+  "group": "Civic",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Wake_County_Schools_Service_Area_Analysis/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "NAME",
+  "fields": [
+   [
+    "GRADELEVEL",
+    "Level"
+   ],
+   [
+    "CALENDAR",
+    "Calendar"
+   ],
+   [
+    "TYPE",
+    "Type"
+   ],
+   [
+    "WEBSITE",
+    "Website"
+   ]
+  ],
+  "count": 71,
+  "updated": "2026-02-23"
+ },
+ {
+  "id": "charter-schools",
+  "label": "Charter schools",
+  "group": "Civic",
+  "geom": "point",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/WakeCountyCharterSchools/FeatureServer/0",
+  "where": "VIRTUAL_STATUS <> 'FULLVIRTUAL'",
+  "titleField": "School_Name",
+  "fields": [
+   [
+    "Address",
+    "Address"
+   ],
+   [
+    "City",
+    "City"
+   ],
+   [
+    "School_Calendar_Description",
+    "Calendar"
+   ],
+   [
+    "URL_School_Address",
+    "Website"
+   ]
+  ],
+  "count": 28,
+  "updated": "2026-09-25"
+ },
+ {
+  "id": "colleges",
+  "label": "Colleges and universities",
+  "group": "Civic",
+  "geom": "point",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/WakeCountyColleges/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "COLLEGENAME",
+  "fields": [
+   [
+    "ADDRESS",
+    "Address"
+   ],
+   [
+    "CITY",
+    "City"
+   ]
+  ],
+  "count": 18,
+  "updated": "2026-12-12"
+ },
+ {
+  "id": "neighborhoods",
+  "label": "Registered neighborhoods and HOAs",
+  "group": "Civic",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Neighborhood_Registry/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Name",
+  "fields": [
+   [
+    "HOMES",
+    "Homes"
+   ],
+   [
+    "District",
+    "District"
+   ]
+  ],
+  "count": 414,
+  "updated": "2026-07-10"
+ },
+ {
+  "id": "citizen-councils",
+  "label": "Citizens advisory councils",
+  "group": "Civic",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Citizen_Advisory_Council/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "name",
+  "fields": [
+   [
+    "description",
+    "About"
+   ],
+   [
+    "cadence",
+    "Meets"
+   ],
+   [
+    "location",
+    "Where"
+   ]
+  ],
+  "count": 18,
+  "updated": "2026-07-08"
+ },
+ {
+  "id": "city-limits",
+  "label": "Raleigh city limits",
+  "group": "Civic",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Updated_City_Limits/FeatureServer/165",
+  "where": "1=1",
+  "titleField": "City",
+  "fields": [
+   [
+    "City",
+    "City"
+   ]
+  ],
+  "count": 1,
+  "updated": "2024-07-31"
+ },
+ {
+  "id": "zip-codes",
+  "label": "ZIP codes",
+  "group": "Civic",
+  "geom": "polygon",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/ZIP_Codes_within_Wake_County/FeatureServer/1",
+  "where": "1=1",
+  "titleField": "ZIPNUM",
+  "fields": [
+   [
+    "ZIPNUM",
+    "ZIP code"
+   ],
+   [
+    "NAME",
+    "Post office"
+   ]
+  ],
+  "count": 52,
+  "updated": "2025-03-31"
+ },
+ {
+  "id": "population-2020",
+  "label": "Population by neighborhood (2020 Census)",
+  "group": "Civic",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/City_of_Raleigh_2020_Census/FeatureServer/252",
+  "where": "1=1",
+  "titleField": "P0010001",
+  "fields": [
+   [
+    "P0010001",
+    "People"
+   ],
+   [
+    "P001_calc_pctPopDensity",
+    "People per square km"
+   ],
+   [
+    "H0010001",
+    "Homes"
+   ]
+  ],
+  "count": 308,
+  "updated": "2024-12-13"
+ },
+ {
+  "id": "median-income",
+  "label": "Household income by neighborhood (2023)",
+  "group": "Civic",
+  "geom": "polygon",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/Economic_Health_Index_Series_2023/FeatureServer/1",
+  "where": "MED_HH_INC > 0",
+  "titleField": "MED_HH_INC",
+  "fields": [
+   [
+    "MED_HH_INC",
+    "Median household income ($)"
+   ],
+   [
+    "PRCNT_200_POV",
+    "Near or below poverty (%)"
+   ]
+  ],
+  "count": 586,
+  "updated": "2025-01-22",
+  "note": "250001 means more than $250,000"
+ },
+ {
+  "id": "rent-change",
+  "label": "Rent change by neighborhood (2020-2024)",
+  "group": "Civic",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Housing_Vulnerability_Displacement/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Rent_Median_2024",
+  "fields": [
+   [
+    "Rent_Median_2024",
+    "Median rent in 2024 ($)"
+   ],
+   [
+    "Rent_Median_2020",
+    "Median rent in 2020 ($)"
+   ],
+   [
+    "Rent_Med_PctChange_20_24",
+    "Change (%)"
+   ],
+   [
+    "Renters_Pct",
+    "Renters (%)"
+   ],
+   [
+    "HousingCostBurden_Pct",
+    "Rent-burdened (%)"
+   ]
+  ],
+  "count": 293,
+  "updated": "2026-06-03"
+ },
+ {
+  "id": "downtown-districts",
+  "label": "Downtown and Hillsborough Street service districts",
+  "group": "Civic",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Municipal_Service_Districts/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Name",
+  "fields": [
+   [
+    "Name",
+    "District"
+   ]
+  ],
+  "count": 2,
+  "updated": "2025-03-24"
+ },
+ {
+  "id": "public-art",
+  "label": "Public art and murals on view",
+  "group": "Culture & food",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Public_Art_view_publicc/FeatureServer/0",
+  "where": "On_Display = 'Yes'",
+  "titleField": "Title",
+  "fields": [
+   [
+    "Artist",
+    "Artist"
+   ],
+   [
+    "Classification",
+    "Type"
+   ],
+   [
+    "Address",
+    "Address"
+   ],
+   [
+    "Year__",
+    "Year"
+   ],
+   [
+    "Description",
+    "About"
+   ]
+  ],
+  "count": 113,
+  "updated": "2026-11-02"
+ },
+ {
+  "id": "walking-tours",
+  "label": "Self-guided history and mural tours (2023)",
+  "group": "Culture & food",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Guided_Tours/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "SiteName",
+  "fields": [
+   [
+    "Tour",
+    "Tour"
+   ],
+   [
+    "Stop",
+    "Stop"
+   ],
+   [
+    "Address",
+    "Address"
+   ],
+   [
+    "Description",
+    "About"
+   ]
+  ],
+  "count": 39,
+  "updated": "2023-09-01"
+ },
+ {
+  "id": "dix-park-walking-tour",
+  "label": "Dix Park walking tour",
+  "group": "Culture & food",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Dix_Park_Tour/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "storytitle",
+  "fields": [
+   [
+    "pointid",
+    "Stop"
+   ],
+   [
+    "story",
+    "About"
+   ]
+  ],
+  "count": 14,
+  "updated": "2026-09-17"
+ },
+ {
+  "id": "poetry-trail",
+  "label": "Poetry trail",
+  "group": "Culture & food",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Interpretive_Poetry_Trail/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "PoemTitle",
+  "fields": [
+   [
+    "Author",
+    "Poet"
+   ]
+  ],
+  "count": 10,
+  "updated": "2024-05-03",
+  "note": "Poems belong to their authors"
+ },
+ {
+  "id": "favorite-landmarks",
+  "label": "Raleigh landmarks (Where's Walter?)",
+  "group": "Culture & food",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Wheres_Walter_PUBLIC/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "LocationName",
+  "fields": [
+   [
+    "Description",
+    "About"
+   ],
+   [
+    "WebAddress",
+    "Website"
+   ]
+  ],
+  "count": 10,
+  "updated": "2025-09-22"
+ },
+ {
+  "id": "national-register",
+  "label": "National Register historic places",
+  "group": "Culture & food",
+  "geom": "polygon",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/NationalRegisterDistrict/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "SITE_NAME",
+  "fields": [
+   [
+    "DESCRIPTIO",
+    "About"
+   ],
+   [
+    "YEARLISTED",
+    "Listed"
+   ],
+   [
+    "LINKPATH",
+    "Nomination"
+   ]
+  ],
+  "count": 183,
+  "updated": "2026-12-22",
+  "note": "Source: NC State Historic Preservation Office"
+ },
+ {
+  "id": "park-historic-landmarks",
+  "label": "Historic landmarks in parks",
+  "group": "Culture & food",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_Park_Assets_(new)/FeatureServer/0",
+  "where": "ASSET = 'Historical Landmark' AND STATUS = 'Existing'",
+  "titleField": "ASSETNAME",
+  "fields": [
+   [
+    "LOCATIONNAME",
+    "Park"
+   ]
+  ],
+  "count": 32,
+  "updated": "2026-12-23"
+ },
+ {
+  "id": "nash-square-memorials",
+  "label": "Nash Square plaques and memorials",
+  "group": "Culture & food",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Nash_Square_Plaques_and_Memorials/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Description",
+  "fields": [
+   [
+    "Description",
+    "About"
+   ]
+  ],
+  "count": 21,
+  "updated": "2026-08-04"
+ },
+ {
+  "id": "city-cemetery",
+  "label": "Raleigh City Cemetery headstones",
+  "group": "Culture & food",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Raleigh_City_Cemetery_Markers/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "LASTNAME",
+  "fields": [
+   [
+    "FIRSTNAME",
+    "First name"
+   ],
+   [
+    "BIRTHYEAR",
+    "Born"
+   ],
+   [
+    "DEATHYEAR",
+    "Died"
+   ],
+   [
+    "TYPE",
+    "Marker"
+   ],
+   [
+    "OTHERDATA",
+    "Inscription"
+   ]
+  ],
+  "count": 2284,
+  "updated": "2023-01-30",
+  "note": "Historic cemetery founded in 1798"
+ },
+ {
+  "id": "mount-hope-cemetery",
+  "label": "Mount Hope Cemetery headstones before 1950",
+  "group": "Culture & food",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Mount_Hope_Cemetery_Web_Map_WFL1/FeatureServer/0",
+  "where": "DODYear > 0 AND DODYear < 1950",
+  "titleField": "LastName",
+  "fields": [
+   [
+    "FirstName",
+    "First name"
+   ],
+   [
+    "DOBYear",
+    "Born"
+   ],
+   [
+    "DODYear",
+    "Died"
+   ]
+  ],
+  "count": 703,
+  "updated": "2026-02-12",
+  "note": "Historic African American cemetery"
+ },
+ {
+  "id": "cemeteries",
+  "label": "Cemeteries",
+  "group": "Culture & food",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Miscellaneous_Planimetric_Features/FeatureServer/0",
+  "where": "DESCRIPTION = 'CEMETERY'",
+  "titleField": "DESCRIPTION",
+  "fields": [
+   [
+    "DESCRIPTION",
+    "Type"
+   ]
+  ],
+  "count": 199,
+  "updated": "2026-10-21"
+ },
+ {
+  "id": "restrictive-covenants",
+  "label": "Racially restrictive deeds, 1900s",
+  "group": "Culture & food",
+  "geom": "polygon",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/Wake_Restrictive_Covenants_March_2026/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "propertyde",
+  "fields": [
+   [
+    "recorddate",
+    "Recorded"
+   ],
+   [
+    "doctype",
+    "Document"
+   ],
+   [
+    "deedlink",
+    "Deed"
+   ]
+  ],
+  "count": 15851,
+  "updated": "2026-03-25",
+  "note": "Historical records of housing discrimination, mapped by Wake County",
+  "minzoom": 13
+ },
+ {
+  "id": "social-districts",
+  "label": "Social districts (open drinks allowed)",
+  "group": "Culture & food",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Social_District/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "name",
+  "fields": [
+   [
+    "name",
+    "District"
+   ]
+  ],
+  "count": 2,
+  "updated": "2025-10-21"
+ },
+ {
+  "id": "sip-n-stroll",
+  "label": "Sip n' Stroll bars and restaurants",
+  "group": "Culture & food",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Sip_n_Stroll_Participating_Businesses/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Business_Name",
+  "fields": [
+   [
+    "Address",
+    "Address"
+   ]
+  ],
+  "count": 104,
+  "updated": "2026-10-12"
+ },
+ {
+  "id": "nightlife",
+  "label": "Bars and nightlife venues (2025)",
+  "group": "Culture & food",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Nightlife_Permitted_Businesses/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "business_name",
+  "fields": [
+   [
+    "typeof_establishment",
+    "Type"
+   ],
+   [
+    "address",
+    "Address"
+   ]
+  ],
+  "count": 94,
+  "updated": "2025-08-17",
+  "note": "Places with a city nightlife permit"
+ },
+ {
+  "id": "food-carts",
+  "label": "Downtown food carts",
+  "group": "Culture & food",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Pushcart_Vendors/FeatureServer/0",
+  "where": "permit_status = 'Issued'",
+  "titleField": "business_name",
+  "fields": [
+   [
+    "menu",
+    "Menu"
+   ],
+   [
+    "address",
+    "Spot"
+   ]
+  ],
+  "count": 38,
+  "updated": "2026-12-15"
+ },
+ {
+  "id": "greenway-food-trucks",
+  "label": "Greenway food truck spots",
+  "group": "Culture & food",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Greenway_Food_Truck_Locations/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Location",
+  "fields": [
+   [
+    "Category",
+    "Type"
+   ]
+  ],
+  "count": 13,
+  "updated": "2026-10-19"
+ },
+ {
+  "id": "streeteries",
+  "label": "Streeteries",
+  "group": "Culture & food",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Streeteries_view/FeatureServer/3",
+  "where": "1=1",
+  "titleField": "Requestedbusiness",
+  "fields": [
+   [
+    "Street",
+    "Street"
+   ],
+   [
+    "Block",
+    "Block"
+   ]
+  ],
+  "count": 16,
+  "updated": "2026-10-30"
+ },
+ {
+  "id": "state-fair-rides",
+  "label": "State Fair rides (2024)",
+  "group": "Culture & food",
+  "geom": "point",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Rides___NC_State_Fair_2024/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "FoodRideAp",
+  "fields": [
+   [
+    "LOC_NAME",
+    "Area"
+   ],
+   [
+    "TICKETS",
+    "Tickets"
+   ]
+  ],
+  "count": 98,
+  "updated": "2025-10-23"
+ },
+ {
+  "id": "state-fair-food",
+  "label": "State Fair vendors (2024)",
+  "group": "Culture & food",
+  "geom": "polygon",
+  "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Vendors___NC_State_Fair_2024/FeatureServer/1",
+  "where": "FEATURETYP = 'VENDOR' AND PRODUCT IS NOT NULL",
+  "titleField": "PRODUCT",
+  "fields": [
+   [
+    "PRODUCT",
+    "Sells"
+   ],
+   [
+    "LOC_NAME",
+    "Area"
+   ]
+  ],
+  "count": 534,
+  "updated": "2025-10-23"
+ },
+ {
+  "id": "bedrock",
+  "label": "Bedrock under Wake County",
+  "group": "Parks & nature",
+  "geom": "polygon",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/ArcGIS/rest/services/WakeBedrockPoly/FeatureServer/0",
+  "where": "1=1",
+  "titleField": "Rock_Desc1",
+  "fields": [
+   [
+    "Rock_Desc1",
+    "Rock"
+   ]
+  ],
+  "count": 350,
+  "updated": "2016-06-22"
+ }
+]
