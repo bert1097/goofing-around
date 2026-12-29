@@ -12,7 +12,7 @@ const feeds = readFileSync(at('src/feeds.js'), 'utf8').replace(/^import goraleig
 const code = `${schedule}\n${feeds}\nconst FILES = ${JSON.stringify(files)};
 export default { fetch(request, env, ctx) {
   const { pathname } = new URL(request.url);
-  if (pathname.startsWith('/api/')) return handleRequest(request, { waitUntil: (p) => ctx.waitUntil(p) });
+  if (pathname.startsWith('/api/')) return handleRequest(request, { waitUntil: (p) => ctx.waitUntil(p), adsbLolKey: env.ADSB_LOL_KEY });
   const file = Object.hasOwn(FILES, pathname) ? FILES[pathname] : pathname === '/' ? FILES['/index.html'] : null;
   const headers = { 'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' };
   if (!file) return new Response('Not found', { status: 404, headers });

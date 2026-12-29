@@ -142,7 +142,7 @@ async function pull(k) {
     if (movers[k]) ingest(k, feats); else map.getSource(k)?.setData({ type: 'FeatureCollection', features: feats });
     f.num.textContent = feats.length; f.note.className = j.stale || j.error ? 'bad' : '';
     f.total = all.length; f.note.textContent = k === 'flights' && all.length && !feats.length ? 'Waiting for fresh positions' : j.stale ? `Source is behind: last update ${ago(j.updated)}` : j.error ? j.error : `${k === 'trains' && all.length > feats.length ? `${all.length - feats.length} more outside this map` : f.about}. Updated ${ago(j.updated)}`;
-  } catch (e) { f.note.className = 'bad'; f.note.textContent = e.name === 'TimeoutError' ? 'No answer from the source. Trying again soon.' : k === 'flights' && /adsb/.test(e.message) ? 'No flight data right now. The free sources are at their limit.' : e.message; if (!f.at || Date.now() - f.at > 6e5) { f.num.textContent = ''; movers[k]?.clear(); } }
+  } catch (e) { f.note.className = 'bad'; f.note.textContent = e.name === 'TimeoutError' ? 'No answer from the source. Trying again soon.' : k === 'flights' && /rate limit|HTTP 403/.test(e.message) ? 'No flight data right now. The free sources are at their limit.' : e.message; if (!f.at || Date.now() - f.at > 6e5) { f.num.textContent = ''; movers[k]?.clear(); } }
 }
 
 /* Positions glide between reported fixes. Planes and trains carry on at their reported speed for a short while; then they wait for the next fix. */
