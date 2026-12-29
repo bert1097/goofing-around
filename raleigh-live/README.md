@@ -34,5 +34,7 @@ Live at https://raleigh-live.pages.dev. `./deploy.sh` runs the tests and republi
 - The page and feeds are one bundled Pages Worker. The building tiles load from this public repo through jsDelivr, pinned to the commit
   that last changed them. Keep the repo public, and note jsDelivr's 50 MB repo limit (it was 42 MB in December 2026).
 - **Flights often show no data on the published site.** adsb.fi refuses Cloudflare's servers, and adsb.lol's daily limit is shared
-  with everyone else on them. They work when run locally. A free key from another flight service would fix it.
+  with everyone else on them. They work when run locally.
+  A free adsb.lol key (1,000 requests a day, counted for that key alone) fixes it: add it in Cloudflare as a secret named
+  `ADSB_LOL_KEY` on the raleigh-live project, then redeploy. Never put it in this repo.
 - Search engines are asked not to list it.

@@ -97,9 +97,9 @@ function describe(error) {
 }
 
 // Fetch with a timeout that also covers reading the body.
-async function get(ctx, url, { as = 'json', timeout = 8 * SECOND } = {}) {
+async function get(ctx, url, { as = 'json', timeout = 8 * SECOND, headers = {} } = {}) {
   const response = await ctx.fetch(url, {
-    headers: { 'User-Agent': USER_AGENT, Accept: as === 'json' ? 'application/geo+json, application/json' : '*/*' },
+    headers: { ...headers, 'User-Agent': USER_AGENT, Accept: as === 'json' ? 'application/geo+json, application/json' : '*/*' },
     signal: AbortSignal.timeout(timeout),
   });
   if (!response.ok) {
@@ -450,7 +450,18 @@ export function flightsTtl(headers) {
 
 // adsb.fi refuses Cloudflare's servers (403), so on the published site only adsb.lol can
 // answer. A refusal is taken as a no: it is not asked again for a day.
+//
+// With an adsb.lol key (ADSB_LOL_KEY) that is used alone: its limit counts per key, so
+// strangers cannot use it up. The free tier is 1,000 a day, one every 86 seconds.
 async function flights(ctx) {
+  if (ctx.adsbLolKey) {
+    try {
+      return await planes(ctx, URLS.flightsBackup, 'adsb.lol', flightsTtl, { 'x-api-key': ctx.adsbLolKey });
+    } catch (error) {
+      const refused = error?.status === 401 || error?.status === 403;
+      throw new UpstreamError(`adsb.lol ${refused ? 'did not accept the key' : describe(error)}`, error?.retryAfter);
+    }
+  }
   try {
     if (ctx.now < (ctx.notes.adsbfiRefusedUntil ?? 0)) throw new UpstreamError('refuses requests from this server');
     return await planes(ctx, URLS.flightsMain, 'adsb.fi', () => FEEDS.flights.ttl);
@@ -465,8 +476,8 @@ async function flights(ctx) {
   }
 }
 
-async function planes(ctx, url, source, ttlFrom) {
-  const { body, headers } = await get(ctx, url);
+async function planes(ctx, url, source, ttlFrom, extraHeaders) {
+  const { body, headers } = await get(ctx, url, { headers: extraHeaders });
   if (!Array.isArray(body?.ac)) throw new UpstreamError('sent an unreadable reply');
   const time = finite(body.now);
   let hidden = 0;
@@ -681,6 +692,7 @@ export function createApi({
   now = Date.now,
   cache = globalThis.caches?.default ?? null,
   schedule = goraleighSchedule,
+  adsbLolKey = null,
 } = {}) {
   const indexed = indexSchedule(schedule);
   const memory = new Map(); // feed -> entry, per running copy of the code
@@ -706,7 +718,7 @@ export function createApi({
   async function build(feed, previous) {
     const { build: run, ttl, swr, hold } = FEEDS[feed];
     try {
-      const result = await run({ fetch: fetchImpl, now: now(), schedule: indexed, notes });
+      const result = await run({ fetch: fetchImpl, now: now(), schedule: indexed, notes, adsbLolKey });
       const at = now();
       const freshUntil = at + (result.ttl ?? ttl) * SECOND;
       return {
@@ -817,6 +829,6 @@ export function createApi({
 
 let shared;
 export function handleRequest(request, options) {
-  shared ??= createApi();
+  shared ??= createApi({ adsbLolKey: options?.adsbLolKey?.trim() || null });
   return shared(request, options);
 }

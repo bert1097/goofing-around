@@ -28,7 +28,7 @@ const REPLIES = {
 
 // An API over the fixtures. `replies` overrides them by address; a value may be a
 // function returning a body or a Response, or throwing.
-function setup({ replies = {}, cache = null, at = SAVED_AT } = {}) {
+function setup({ replies = {}, cache = null, at = SAVED_AT, adsbLolKey = null } = {}) {
   const calls = [];
   const clock = { now: at };
   const table = { ...REPLIES, ...replies };
@@ -39,7 +39,7 @@ function setup({ replies = {}, cache = null, at = SAVED_AT } = {}) {
     const reply = await table[key]();
     return reply instanceof Response ? reply : new Response(reply);
   };
-  const api = createApi({ fetch, cache, now: () => clock.now, schedule: json('schedule.json') });
+  const api = createApi({ fetch, cache, now: () => clock.now, schedule: json('schedule.json'), adsbLolKey });
   const background = [];
   const ask = async (feed, options = {}) => {
     const request = new Request(`https://map.example/api/${feed}`, options);
@@ -430,6 +430,21 @@ test('flights: a source that refuses us is not asked again that day', async () =
   assert.equal(main(), 1);
   clock.now += 20 * 3_600_000; await ask('flights');
   assert.equal(main(), 2);
+});
+
+test('flights: with a key, only adsb.lol is asked, and the key never leaves the server', async () => {
+  const adsbLolKey = 'test-key-123', store = new Map();
+  const cache = { match: async (r) => store.get(r.url)?.clone(), put: async (r, v) => { store.set(r.url, v.clone()); } };
+  const { ask, calls, settle } = setup({ adsbLolKey, cache });
+  const { body, response } = await ask('flights'); await settle();
+  assert.deepEqual([body.source, body.features.length, calls.length], ['adsb.lol', 4, 1]);
+  assert.equal(new Headers(calls[0].options.headers).get('x-api-key'), adsbLolKey);
+  const kept = await Promise.all([...store.values()].map((v) => v.text()));
+  assert.ok(kept.length && !JSON.stringify([body, [...response.headers], kept]).includes(adsbLolKey));
+  await ask('buses'); await ask('trains');
+  assert.ok(calls.slice(1).every((c) => !new Headers(c.options.headers).has('x-api-key')), 'no other source sees it');
+  const refused = await setup({ adsbLolKey, replies: { 'adsb.lol': fail(401) } }).ask('flights');
+  assert.deepEqual([refused.status, refused.body.error], [502, 'adsb.lol did not accept the key']);
 });
 
 test('flights: when both are rate limited, wait for whichever frees up first', async () => {
