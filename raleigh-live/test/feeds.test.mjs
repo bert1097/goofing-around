@@ -422,6 +422,16 @@ test('buses and flights: late viewers get new positions, or the last good ones i
   assert.match(kept.body.error, /last good copy/);
 });
 
+test('flights: a source that refuses us is not asked again that day', async () => {
+  const { ask, calls, clock } = setup({ replies: { 'adsb.fi': fail(403) } });
+  const main = () => calls.filter((c) => c.url.includes('adsb.fi')).length;
+  assert.equal((await ask('flights')).body.source, 'adsb.lol');
+  for (let i = 0; i < 5; i++) { clock.now += 3_600_000; assert.equal((await ask('flights')).status, 200); }
+  assert.equal(main(), 1);
+  clock.now += 20 * 3_600_000; await ask('flights');
+  assert.equal(main(), 2);
+});
+
 test('flights: when both are rate limited, wait for whichever frees up first', async () => {
   const { ask, calls, clock } = setup({ replies: {
     'adsb.fi': fail(429, { 'Retry-After': '600' }), 'adsb.lol': fail(429, { 'x-ratelimit-reset': '20500' }) } });

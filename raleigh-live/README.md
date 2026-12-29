@@ -16,7 +16,7 @@ Run it: `node dev.mjs`, then open http://localhost:8788. Tests: `npm test` (no n
 
 ## Layout
 - `public/` the page. `layers.json` is the layer list, `tiles/` the buildings, `vendor/` MapLibre GL 6.23.1.
-- `src/feeds.js` the live feeds, served at `/api/<feed>` by `functions/api/[feed].js` on Cloudflare Pages, or by `dev.mjs` locally.
+- `src/feeds.js` the live feeds, served at `/api/<feed>` by the published Worker (`tools/bundle.mjs`), or by `dev.mjs` locally.
 - `tools/` rebuilds the data: `download_buildings.py` then `build_buildings.mjs`; `build_transit.py` for GoRaleigh's schedule;
   `vet_layers.py` re-checks every layer against the live servers.
 
@@ -28,4 +28,11 @@ Run it: `node dev.mjs`, then open http://localhost:8788. Tests: `npm test` (no n
 - Not included: power outages (Duke Energy's public layer stopped updating on January 8, 2026) and NCDOT traffic incidents
   (the open feed closed; the new one needs a key).
 - adsb.fi flight data is for personal, non-commercial use.
-- It is not deployed. Publishing it needs Cloudflare Pages with Functions.
+
+## Publishing
+Live at https://raleigh-live.pages.dev. `./deploy.sh` runs the tests and republishes it.
+- The page and feeds are one bundled Pages Worker. The building tiles load from this public repo through jsDelivr, pinned to the commit
+  that last changed them. Keep the repo public, and note jsDelivr's 50 MB repo limit (it was 42 MB in December 2026).
+- **Flights often show no data on the published site.** adsb.fi refuses Cloudflare's servers, and adsb.lol's daily limit is shared
+  with everyone else on them. They work when run locally. A free key from another flight service would fix it.
+- Search engines are asked not to list it.
