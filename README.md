@@ -401,3 +401,23 @@ flights moving in real time, weather, and 195 city and county map layers. Tap a 
 Live at https://raleigh-live.pages.dev; `raleigh-live/deploy.sh` republishes it. To run it locally:
 `node raleigh-live/dev.mjs`, then open http://localhost:8788. Details, sources and upkeep are in `raleigh-live/README.md`.
 Tests: `cd raleigh-live && npm test`.
+
+---
+
+# Dust Bowl
+
+`dust-bowl/index.html` is a single-file 3D game in the spirit of Rocket League, with robot vacuums. Knock a giant
+ball of yarn under the other team's couch while the cats watch. Live copy: https://claude.ai/artifact/Tt7kzL51KcaWspvrUV1Sqq
+
+- **Cereal is boost**: spilled cereal fills your bin and boosting burns it. Some of what you burn lands back on the
+  rug, where anyone can take it. Goals blow cereal everywhere.
+- **Moves**: hop, a second hop to dodge, and boost in the air to climb. Ram an opponent at full boost and they spill
+  most of their bin.
+- **Modes**: one player with bots, or two on a split screen (same team or head to head). 1v1 to 3v3, three bot
+  levels, 2 to 5 minute matches, next goal wins in overtime.
+- **Extras**: ball camera, goal replays, shots, saves and assists, how much of the rug each team vacuumed, and a
+  passenger for the lid (cat, duck, cactus, cone or crown).
+- **Controls**: WASD or arrows, Shift to boost, Space to hop, C for the camera. Gamepads and touch work too.
+
+It loads three.js from jsDelivr, so it needs a connection. The physics, rules and bots are in the `sim` script block
+with no graphics in it. `node dust-bowl/tests/run.js` plays simulated matches; add `page` to play the page in Chromium too.
